@@ -1,9 +1,10 @@
 # What this is about
 
-This library is a Vite plugin that transforms human-written prompts into Playwright test cases. It
-uses an LLM fine-tuned specifically for this purpose, combined with libraries specialized in
-instruction parsing, to convert natural-language testing intentions into executable browser tests.
-It is designed to integrate with surrounding development and testing tools, including MSW.
+This library is a Vite plugin that transforms human-written Markdown specs into executable testing
+behavior. It uses deterministic source analysis, bounded LLM assistance, and consumer-owned intent
+handlers to convert natural-language testing intentions into browser interactions, mocked network
+behavior, assertions, and diagnostics. It is designed to integrate with surrounding development and
+testing tools, including Playwright and MSW.
 
 The goal is to empower the people who understand the business rules, product specifications, edge
 cases, and expected user behavior most deeply to define usage plans and diverse user journeys
@@ -30,10 +31,10 @@ specific routines from their own perspective and experience. This also aligns na
 agent-based workflows, since the input is plain human language written in Markdown and can therefore
 be read, extended, challenged, and maintained by both humans and AI agents.
 
-Philosophically, this can be viewed as a second generation of Gherkin: a broader, more expressive
-approach with an expanded vocabulary, designed for intensive use in testing UI behavior, visual
-aspects, interaction flows, and product-specific expectations, without requiring every new test case
-added to the codebase to be manually implemented in code.
+Philosophically, this should not be a Gherkin dialect. It is a Markdown-native intent language:
+human documents remain the source of product meaning, deterministic artifacts preserve source
+structure, LLMs help normalize varied human phrasing, and consumer-owned handlers decide how
+accepted intents become Playwright actions, MSW behavior, fixture setup, assertions, or reports.
 
 # Why this exists
 
@@ -323,20 +324,161 @@ internals, and which users should not need that knowledge.
 
 # Core workflow
 
-TODO: Describe the happy path from a human-authored Markdown file to a passing Playwright test.
+The happy path should be explicit about where determinism is required and where LLM assistance is
+allowed.
 
-Suggested stages:
+1. A human or agent writes a Markdown Human Spec.
+2. Source discovery finds the spec, inherited context, glossary roots, and assistive technical
+   files.
+3. Surface Analysis turns the Human Spec into a schema-owned Surface Artifact: headings, paragraphs,
+   sentences, list items, tables, links, source anchors, diagnostics, and grammar relations.
+4. LLM Advisory may inspect bounded Normalizer Input, including the raw Human Spec, selected Surface
+   Artifact structure, source anchors, glossary hints, and vocabulary hints.
+5. LLM Advisory returns Candidate Interpretations, ambiguity explanations, linguistic normalization
+   suggestions, or candidate intents. These suggestions are advisory data, not the canonical AST.
+6. Intent Normalization resolves the Surface Artifact into an Intent Artifact using deterministic
+   schema validation, glossary relationships, vocabulary hints, inherited context, candidate
+   interpretations, and consumer resolution rules.
+7. Ambiguity becomes source-anchored diagnostics or Partial Intent Artifacts. The system should not
+   silently guess.
+8. Reviewed choices can be persisted in Intent Locks keyed to source content and source anchors.
+9. Runtime dispatch derives an Execution Projection from the accepted Intent Graph, evaluates
+   dependencies and wait conditions, and invokes consumer-owned Intent Visitors, Intent Handlers,
+   resource mappings, and wait evaluators.
+10. DPS-specific handlers decide whether an intent becomes Playwright behavior, MSW manipulation,
+    fixture setup, file IO, domain calculation, assertion logic, or an unsupported-intent
+    diagnostic.
+11. Failures are reported back against the original source anchors and canonical intents, with
+    adapter stack traces as supporting detail.
 
-1. A human or agent writes a Markdown scenario.
-2. The plugin discovers the scenario.
-3. The plugin parses the intent and extracts structured instructions.
-4. The LLM converts the structured intent into a test plan or test implementation.
-5. The generated Playwright test is written, cached, or exposed to the test runner.
-6. The test runner executes the generated test.
-7. Failures are reported back in a way that preserves the original human intent.
+This flow allows LLMs to help at multiple moments without handing them authority over canonical
+artifacts. The model can help normalize different linguistic styles into the same meaning, propose
+candidate readings for complex paragraphs, and explain ambiguity. The framework still owns the
+schemas, validation, source anchors, locking, and dispatch boundaries.
 
-TODO: Describe how the workflow changes when the generated test is wrong, incomplete, flaky, or
-ambiguous.
+## Extensibility principle
+
+AAW should expose typed extension points throughout the Interpreter Pipeline. DPS is the first
+pressure case, not the only possible consumer. The framework should be flexible enough for DPS
+requirements while avoiding hardcoded DPS assumptions in the core.
+
+Useful extension points include:
+
+- Source discovery filters, context loaders, and glossary loaders.
+- Surface Analysis enrichers that add candidate grammar relations without replacing the canonical
+  Surface Artifact schema.
+- LLM Advisory providers that produce candidate interpretations, ambiguity explanations, authoring
+  suggestions, or candidate intents.
+- Vocabulary and glossary resolvers that explain how a source phrase may map to product language.
+- Normalization Visitors that turn surface nodes, context, and candidates into accepted, partial,
+  unsupported, or ambiguous intents.
+- Intent Artifact validators that enforce project-specific safety, completeness, or review rules.
+- Intent Lock policies that decide when reviewed choices can be reused or must be invalidated.
+- Dispatch middleware that can inspect accepted intents before side effects happen.
+- Wait evaluators, resource mappings, and runtime Intent Handlers for Playwright, MSW, fixtures,
+  file IO, domain services, and reporting.
+- Reporter hooks that turn source-anchored diagnostics into CLI, editor, CI, or human review output.
+
+The public API should not be a single generic visitor that forces consumers to write thousands of
+conditionals. It should expose multiple Visitor Families organized by phase and concern. The exact
+syntax is still open, but the ergonomics should be closer to Babel-style granular interception than
+to one `visit(node)` callback.
+
+Candidate visitor families include:
+
+- Surface visitors for headings, paragraphs, sentences, list items, tables, links, and grammar
+  relations.
+- Advisory visitors for candidate interpretations, candidate intents, candidate dependency edges,
+  and ambiguity explanations.
+- Vocabulary visitors for terms, aliases, glossary links, role resolution, and relationship labels.
+- Normalization visitors for setup relations, UI actions, network descriptions, assertions,
+  operation outcomes, wait conditions, and dependency edges.
+- Artifact validators for safety, completeness, ambiguity policy, graph validity, and lock reuse.
+- Dispatch middleware for inspecting or decorating accepted intents before runtime side effects.
+- Runtime handlers for closed core intent kinds such as setup, UI, network, assertion, and system
+  intents.
+- Wait evaluators for schema-bounded readiness requirements.
+- Resource mapping visitors for turning source-backed targets into selectors, routes, fixtures, or
+  domain adapters.
+- Reporter visitors for CLI, editor, CI, trace, and human review output.
+
+Each family should support granular Visitor Matchers: kind registrations, typed slots, structural
+patterns, source selectors, predicates, or graph/dependency selectors. Consumers should be able to
+intercept exactly the relevant shape, such as "a domain target argument inside a setup absence
+intent" or "a wait condition produced from explicit source text", without manually branching over
+the entire artifact.
+
+Visitor ordering should be explicit and inspectable. Registration order can be a final tie-breaker,
+but the API should support phases, priorities, specificity, and family-level ordering so consumers
+can explain why one resolver, advisory candidate, validator, handler, or mapper won over another.
+The framework should be able to emit Match Traces showing which matchers ran, which matched, which
+declined, which diagnostics were produced, and which result was accepted.
+
+Visitors should return structured Visitor Results rather than mutating artifacts directly. A result
+may contain candidate data, diagnostics, accepted transformations, Artifact Patches, dependency
+edges, mappings, or dispatch output. The framework should apply those results, record provenance,
+run stage-appropriate validation, and emit diagnostics when results conflict. This keeps ordering,
+locking, debugging, and replay inspectable.
+
+Visitor failures should become structured diagnostics unless the failure prevents the framework from
+continuing safely. Diagnostics should carry source anchors, severity, codes, provenance, visitor
+identity, and stage information. A separate Diagnostic Policy should decide whether those
+diagnostics are allowed in authoring mode, normalization, CI, runtime dispatch, or report
+generation. This lets an editor show partial artifacts and repair suggestions while CI can fail on
+the same issue.
+
+The extension model should be permissive about when consumers can participate, but strict about what
+core artifacts mean. Extension points may return candidate data, diagnostics, accepted
+transformations, mappings, or dispatch results. They should not silently mutate canonical artifacts
+in place, smuggle concrete runtime resources into serialized intent payloads, or bypass schema
+validation.
+
+Top-level intent kinds should remain a small closed vocabulary controlled by the active Intent
+Schema Version. Flexibility belongs in typed payloads, source-backed arguments, schema-bounded
+extensions, vocabulary hints, resource mappings, visitors, and handlers. For example, `Delivery Fee`
+should travel as source-backed domain meaning inside a generic setup, UI, assertion, network, or
+relationship intent; it should not force the core to invent a `delivery-fee.create` kind.
+
+Setup and state intents should be descriptive in canonical artifacts. They can express that a record
+is absent, a collection is empty, a response is available, an operation fails once, or every later
+attempt succeeds. They should not prescribe whether the consumer fulfills that state with MSW,
+fixtures, database setup, browser actions, file IO, or real application state. Fulfillment strategy
+belongs to resource mappings, dispatch middleware, and runtime Intent Handlers.
+
+Intent artifacts should be graph-capable from the beginning. Source order provides a stable default
+execution order, but it is not expressive enough for every spec. The artifact should also preserve
+dependency edges, grouped setup, wait conditions, and references between intents so authors can
+state that one action must wait until another action, operation, UI state, network condition, file
+workflow, or domain calculation has finished.
+
+The first dispatcher may execute a conservative sequential projection, but the artifact should not
+be limited to a flat step list. A later dispatcher should be able to use the same canonical graph to
+run independent branches concurrently, skip impossible branches with diagnostics, or visualize why
+one intent is blocked by another. Cycles, missing dependency targets, and unresolved wait conditions
+should be source-anchored diagnostics.
+
+Dependency inference should start conservative without painting the model into a corner. Source
+order can create a default execution projection. Stronger dependency edges should come from explicit
+wording, headings, list/table structure, accepted visitor decisions, or reviewed advisory
+suggestions. Every nontrivial edge should carry provenance such as source order, explicit source
+text, structural context, visitor name, advisory candidate, or human lock decision.
+
+LLM Advisory may propose dependency edges directly, especially for complex paragraphs where one
+sentence depends on another. Those edges must enter the system as Candidate Dependency Edges with
+source anchors, rationale, confidence or uncertainty metadata, and diagnostics. They should not
+become accepted graph edges unless a validator, Normalization Visitor, explicit human choice, or
+Intent Lock accepts them.
+
+This keeps v1 explainable while leaving room for richer inference later. Future normalizers can
+infer deeper paragraph-level or cross-section dependencies by emitting additional candidate edges
+with provenance and diagnostics, then accepting them through validation or locks. The graph shape
+does not need to change when inference becomes smarter.
+
+Every hook should receive the metadata it needs to be useful: source anchors, node ancestry,
+surrounding section context, active configuration, schema versions, glossary matches, candidate
+interpretations, prior accepted intents, diagnostics helpers, and stage-appropriate state. The
+framework can provide helper APIs and orchestration state, but the consumer decides how product
+meaning becomes executable behavior.
 
 # Source documents
 
@@ -366,19 +508,28 @@ files and generated metadata.
 
 ## Human-authored specs
 
-Human-authored specs should also be Markdown. The current exploratory shape is validated through the
-DPS corpus in `.lab/dps/specs`.
+Human-authored specs should also be Markdown. The current DPS corpus in `.lab/dps/specs` is useful
+as vocabulary pressure, but its Gherkin-like wording should be treated as a draft style to improve,
+not the target authoring model.
 
 Executable statements should be written as Markdown list items:
 
 ```md
 # Create a flat Delivery Fee component
 
-- Given there are no Delivery Fee components named "Sample Flat DF".
-- And saving a Delivery Fee component succeeds.
-- When I create a flat Delivery Fee component named "Sample Flat DF" with Delivery Fee "2.50".
-- Then I see that the Delivery Fee component was saved.
-- And the Delivery Fee component list contains "Sample Flat DF".
+## Business situation
+
+- There is no Delivery Fee component named "Sample Flat DF".
+- Saving a Delivery Fee component is expected to succeed.
+
+## Product behavior
+
+- Create a flat Delivery Fee component named "Sample Flat DF" with Delivery Fee "2.50".
+
+## Expected outcome
+
+- The Delivery Fee component is saved.
+- The Delivery Fee component list contains "Sample Flat DF".
 ```
 
 The list-item shape is not cosmetic. It preserves stable statement boundaries after Markdown
@@ -392,18 +543,20 @@ negative paths:
 ```md
 # Create a flat Delivery Fee component
 
-## Intent-Level Scenario
+## Business intent
 
-- Given ...
-- When ...
-- Then ...
+- Create a flat Delivery Fee component named "Sample Flat DF".
+- Confirm that the component is saved and available for later assignment.
 
-## Workflow-Level Scenario
+## Visible workflow
 
-- Given ...
-- When ...
-- And ...
-- Then ...
+- Open Price Schemes.
+- Choose Components.
+- Choose Delivery Fee.
+- Fill the component form.
+- Save the component.
+- Complete the save-comment prompt.
+- Confirm that the Delivery Fee table contains "Sample Flat DF".
 ```
 
 This distinction is important:
@@ -432,6 +585,8 @@ The first source shape should support:
 - Sequenced outcomes such as
   `the first attempt to save a Delivery Fee component fails because DPS is temporarily unavailable`
   followed by `every later attempt to save that Delivery Fee component succeeds`.
+- Dependency and readiness statements such as `wait until the CSV upload has finished`,
+  `calculate after vendor details load`, or `retry only after the temporary error is visible`.
 - User actions such as open, choose, create, fill, select, check, toggle, add, remove, reorder,
   download, upload, calculate, save, cancel, retry, and inspect.
 - Assertions such as visible notifications, table/list contents, record details, ordering,
@@ -440,13 +595,35 @@ The first source shape should support:
 
 # Prompt language
 
-The human-facing language should be plain Markdown with a small executable statement dialect inside
-list items. It can borrow the readability of Given/When/Then without requiring valid Gherkin syntax
-or Cucumber semantics.
+The human-facing language should be plain Markdown with section-aware executable fragments. Markdown
+headings give context and purpose. List items preserve statement boundaries and source anchors.
+Paragraphs may also carry meaning, especially when multiple sentences depend on each other.
+
+Given/When/Then may be accepted as one possible authoring style or import compatibility format, but
+it should not be the conceptual model. Gherkin can be generated as a compatibility target later if a
+consumer wants Cucumber output, but non-technical authors should not need to think in step
+definitions.
 
 The statement dialect should be vocabulary-driven rather than implementation-driven. The glossary
 defines product terms and relationships; the parser and normalizer resolve each statement into typed
 intent, state, action, assertion, relationship, or operation outcome nodes.
+
+Intent kinds should classify generic behavior, not proprietary domain concepts. Domain meaning
+travels through typed arguments and payload fields such as UI target descriptions, domain target
+descriptions, network target descriptions, text values, number values, path references, operation
+outcomes, relationship labels, and bounded extension metadata.
+
+The source structure can be deeper than a flat list of steps. A paragraph can contain several
+sentences whose meanings depend on earlier sentences, section context, table rows, glossary links,
+or previously introduced entities. Surface Analysis should preserve that structure as a source and
+grammar graph. Intent Normalization then decides which nodes become setup, UI, network, assertion,
+relationship, wait, unsupported, or ambiguous intents.
+
+Async behavior should be represented declaratively. A canonical intent may carry dependency metadata
+or schema-bounded `waitFor` conditions, but it should not carry resolved selectors, promises,
+timers, endpoint handles, or runtime callback references. Consumers provide Wait Evaluators and
+Intent Handlers that decide how a wait is fulfilled in Playwright, MSW, fixtures, or another
+environment.
 
 The smallest useful vocabulary is not only a list of verbs. It must cover the roles a product term
 can play in a sentence. DPS shows why: the same phrase, such as "Delivery Fee", may be a component,
@@ -489,10 +666,26 @@ journey should test:
 - Whether teams can extend vocabulary locally without changing AAW core.
 
 Terms that describe product meaning belong in glossary Markdown or spec Markdown. Terms that
-describe execution belong in assistive technical files. For example, `Delivery Fee`, `Campaign`,
-`Automatic Scheme Assignment`, `DPS Validator`, `first attempt fails`, and
-`every later attempt succeeds` are product/spec language. Endpoint paths, response fixture names,
-selectors, MSW handler names, Playwright locators, and route adapters are implementation details.
+describe execution belong in assistive technical files or consumer handlers. For example,
+`Delivery Fee`, `Campaign`, `Automatic Scheme Assignment`, `DPS Validator`, `first attempt fails`,
+and `every later attempt succeeds` are product/spec language. Endpoint paths, response fixture
+names, selectors, MSW handler names, Playwright locators, and route adapters are implementation
+details.
+
+Authoring examples should avoid implying that a keyword directly selects a tool. `Given` does not
+mean MSW. `Open` does not mean a specific Playwright click. A state/setup intent may be handled by a
+DPS visitor that uses MSW, fixtures, or another adapter. A UI navigation intent may be handled by a
+Playwright action, a page helper, or a domain-specific workflow macro.
+
+This boundary matters for portability. The same canonical setup intent should be executable in a
+local mocked UI, a staging environment, a generated fixture test, or a future non-Playwright
+adapter. Only the consumer-owned fulfillment strategy should change.
+
+The same portability rule applies to waits and dependencies. The spec can say that a save should
+wait for a visible confirmation, a network operation, or a domain calculation. The artifact should
+store that as source-backed dependency and wait metadata. The consumer decides whether fulfillment
+uses a Playwright locator, an MSW request observer, a fixture state check, or a domain-specific
+adapter.
 
 # Generated artifacts
 
@@ -548,14 +741,22 @@ TODO: Insert the system handshakes when available.
 
 Candidate handshakes:
 
-- Markdown discovery to parser
-- Parser to instruction model
-- Instruction model to LLM prompt builder
-- LLM response to generated test compiler
-- Generated test compiler to Vite module graph
-- Vite plugin to Playwright runner
-- Test runtime to MSW
-- Test runtime to browser context
+- Markdown discovery to Surface Analysis
+- Surface Analysis to Surface Artifact schema validation
+- Surface Artifact to Normalizer Input builder
+- Normalizer Input to LLM Advisory
+- LLM Advisory to Candidate Interpretations
+- Surface Artifact and Candidate Interpretations to Intent Normalization
+- Intent Normalization to Intent Artifact schema validation
+- Intent Artifact to Intent Lock storage
+- Intent Artifact to runtime Intent Dispatcher
+- Intent Graph to Execution Projection builder
+- Execution Projection to dependency and wait evaluation
+- Pipeline stages to registered Extension Points
+- Normalization context to consumer Normalization Visitors
+- Intent Dispatcher to consumer Intent Visitors and Intent Handlers
+- Intent Handlers to Resource Mapping
+- Intent Handlers to Playwright, MSW, fixtures, file IO, or domain adapters
 - Failure reporter to source Markdown
 - Cache layer to source hash
 - Agent workflow to documentation updates
@@ -579,11 +780,22 @@ Candidate boundaries:
 
 - Source discovery
 - Markdown parsing
-- Instruction normalization
-- Prompt construction
-- LLM invocation
-- Structured response validation
-- Test generation
+- Surface Analysis
+- Surface Artifact schema validation
+- Normalizer Input construction
+- LLM Advisory invocation
+- Candidate Interpretation validation
+- Intent Normalization
+- Extension Point registry
+- Normalization Visitor orchestration
+- Intent Artifact schema validation
+- Intent Lock management
+- Intent Graph validation
+- Execution Projection construction
+- Dependency and wait evaluation
+- Intent Dispatch
+- Consumer Intent Visitors and Intent Handlers
+- Resource Mapping
 - Vite integration
 - Playwright runtime integration
 - MSW integration
@@ -596,27 +808,53 @@ TODO: Define which modules are adapters around external tools.
 
 # Determinism and reviewability
 
-TODO: Define how the system keeps generated tests stable across runs.
+Canonical artifacts must be deterministic enough to inspect, cache, diff, and replay. A different
+LLM phrasing suggestion should not silently change the accepted source structure or runtime
+behavior.
 
-TODO: Define where nondeterminism is acceptable and how it is surfaced.
+The first deterministic boundary is the Surface Artifact. It is schema-owned, source-anchored, and
+not mutated by LLM Advisory. The second deterministic boundary is the accepted Intent Artifact. It
+is schema-validated, source-backed, and lockable.
 
-TODO: Define how generated output can be diffed, reviewed, and trusted.
+Nondeterminism is acceptable only before acceptance: candidate interpretations, ambiguity
+explanations, authoring suggestions, and normalization proposals may vary. Accepted choices should
+be stored in Intent Locks with enough metadata to explain which source span, schema version,
+normalizer profile, model/provider configuration, vocabulary hints, and human decisions produced the
+accepted artifact.
+
+Generated Playwright code, MSW setup, fixtures, and reports are downstream artifacts. They should be
+diffable and traceable to canonical intents, but the source of truth remains the Human Spec plus the
+accepted source-backed artifacts and locks.
 
 TODO: Define whether users can pin model versions, prompt versions, parser versions, or generation
 strategy versions.
 
 # Failure model
 
-TODO: Define expected failure categories.
+Failures should be represented as source-anchored diagnostics first, then interpreted by a
+Diagnostic Policy. The framework, visitors, validators, LLM advisory, wait evaluators, and runtime
+handlers can all emit diagnostics. The caller decides whether a given severity or code is fatal in a
+specific mode.
 
-Candidate categories:
+This separation is important because authoring, local exploration, CI, and runtime execution need
+different tolerance levels. Authoring tools should be able to show partial artifacts, candidate
+interpretations, and repair suggestions. CI should be able to reject ambiguity, unsupported
+instructions, unsafe setup, missing resource mappings, or runtime failures.
+
+Candidate diagnostic categories:
 
 - Invalid Markdown
 - Ambiguous intent
 - Unsupported instruction
+- Visitor conflict
+- Invalid Artifact Patch
+- Graph cycle
+- Missing dependency target
+- Unresolved wait condition
 - Missing fixture
 - Missing selector
 - LLM refusal or malformed output
+- Advisory candidate rejected
 - Generated code type error
 - Playwright runtime failure
 - MSW mismatch
@@ -624,7 +862,16 @@ Candidate categories:
 - Flaky timing
 - Product behavior regression
 
-TODO: Define how each category is detected, reported, retried, or escalated to a human.
+Each diagnostic should identify:
+
+- source anchors and related canonical artifact IDs;
+- stage and visitor/provider/handler identity;
+- severity and stable code;
+- provenance and suggested repair when available;
+- whether the issue blocks acceptance, dispatch, or only the current projection.
+
+TODO: Define the first Diagnostic Policy presets for authoring, local execution, CI, and report-only
+mode.
 
 # Security, privacy, and data handling
 
