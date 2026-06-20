@@ -1,0 +1,39 @@
+# Slide 159 - Assignments: Create a Standard Experiment
+
+Source: `DPS User Manual`, slide 159.
+Generated status: seed spec, review before execution.
+Generated target: human-language source spec for the Vite plugin.
+
+## Source intent
+
+The manual slide describes how a user interacts with DPS UI for: Assignments: Create a Standard Experiment.
+
+## Inherited and local context
+
+Assume a logged-in DPS user is using the staging environment unless this case explicitly says otherwise.
+Assume the intended country and Global Entity are selected before mutating DPS data.
+Use test vendors or safe staging vendors when a vendor filter is required.
+
+## Case
+
+Assignments: Create a Standard Experiment.
+
+To Create a Standard Experiment in DPS select: Assignments: Standard Experiments.
+Select Experiments Standard Experiments.
+Create New Experiment.
+
+The relevant assignment list should contain the created or updated item.
+
+## Compiler hints
+
+- Suggested macro: `assignments.experiments.standard.assignments.create.a.standard.experiment`.
+- Source slide: `159`.
+- Source folder: `logged/dps/assignments/experiments/standard`.
+- Prefer role, label, and accessible-name based locators when compiling to Playwright.
+- Treat this file as source sugar; generated Gherkin and Cucumber glue are build artifacts.
+
+## Manual phrases retained for review
+
+- To Create a Standard Experiment in DPS select: Assignments: Standard Experiments
+- Select Experiments Standard Experiments
+- Create New Experiment

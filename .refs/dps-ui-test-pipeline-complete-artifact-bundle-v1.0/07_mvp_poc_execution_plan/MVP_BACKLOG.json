@@ -1,0 +1,205 @@
+{
+  "tasks": [
+    {
+      "id": "MVP-001",
+      "epic": "Project scaffold",
+      "title": "Create TypeScript workspace",
+      "priority": "P0",
+      "deliverable": "Workspace with plugin package and demo app",
+      "acceptance": [
+        "pnpm install succeeds",
+        "pnpm build succeeds",
+        "pnpm test succeeds"
+      ]
+    },
+    {
+      "id": "MVP-002",
+      "epic": "Project scaffold",
+      "title": "Add plugin entry point",
+      "priority": "P0",
+      "deliverable": "Importable humanSpecs() Vite plugin",
+      "acceptance": [
+        "Plugin loads in example vite.config.ts",
+        "Plugin options are typed"
+      ]
+    },
+    {
+      "id": "MVP-003",
+      "epic": "Source discovery",
+      "title": "Discover source files",
+      "priority": "P0",
+      "deliverable": "Scan nested _context.spec.md and *.case.md files",
+      "acceptance": [
+        "Deep files discovered",
+        "Generated dirs ignored",
+        "Order deterministic"
+      ]
+    },
+    {
+      "id": "MVP-004",
+      "epic": "Source discovery",
+      "title": "Build source graph",
+      "priority": "P0",
+      "deliverable": "Directory-aware source graph",
+      "acceptance": [
+        "Case has ordered ancestor context chain"
+      ]
+    },
+    {
+      "id": "MVP-005",
+      "epic": "Markdown parsing",
+      "title": "Parse source documents",
+      "priority": "P0",
+      "deliverable": "Title + statements + source locations",
+      "acceptance": [
+        "Bullets and paragraphs parsed",
+        "Fenced code ignored",
+        "Line numbers retained"
+      ]
+    },
+    {
+      "id": "MVP-006",
+      "epic": "Context model",
+      "title": "Parse context statements",
+      "priority": "P0",
+      "deliverable": "Known context phrases produce typed operations",
+      "acceptance": [
+        "Logged/staging/persona statements parsed",
+        "Unknown statement produces HS000"
+      ]
+    },
+    {
+      "id": "MVP-007",
+      "epic": "Context model",
+      "title": "Resolve inherited context",
+      "priority": "P0",
+      "deliverable": "Resolved context per case",
+      "acceptance": [
+        "Root-to-leaf inheritance works",
+        "Explicit overrides work",
+        "Silent high-risk override fails"
+      ]
+    },
+    {
+      "id": "MVP-008",
+      "epic": "Controlled vocabulary",
+      "title": "Implement interaction patterns",
+      "priority": "P0",
+      "deliverable": "Initial UI grammar",
+      "acceptance": [
+        "Open/choose/fill/check/save/assert patterns work",
+        "Raw selectors rejected"
+      ]
+    },
+    {
+      "id": "MVP-009",
+      "epic": "Controlled vocabulary",
+      "title": "Add optional compromise helper",
+      "priority": "P1",
+      "deliverable": "Candidate extraction for suggestions",
+      "acceptance": [
+        "Unsupported verb/entity diagnostics improve"
+      ]
+    },
+    {
+      "id": "MVP-010",
+      "epic": "Catalog",
+      "title": "Load compiler catalog",
+      "priority": "P0",
+      "deliverable": "Validated JSON catalog",
+      "acceptance": [
+        "Invalid catalog fails clearly",
+        "Aliases resolve"
+      ]
+    },
+    {
+      "id": "MVP-011",
+      "epic": "Macros",
+      "title": "Implement macro registry",
+      "priority": "P0",
+      "deliverable": "Macro expansion to execution nodes",
+      "acceptance": [
+        "Flat Delivery Fee macro expands",
+        "Cycles detected"
+      ]
+    },
+    {
+      "id": "MVP-012",
+      "epic": "Generation",
+      "title": "Generate plan JSON",
+      "priority": "P0",
+      "deliverable": "Plan files per case",
+      "acceptance": [
+        "Plans include context/intents/nodes/source map",
+        "Snapshots stable"
+      ]
+    },
+    {
+      "id": "MVP-013",
+      "epic": "Generation",
+      "title": "Generate readable Gherkin",
+      "priority": "P0",
+      "deliverable": "Feature files per case",
+      "acceptance": [
+        "Cucumber parses generated feature",
+        "Steps map to support defs"
+      ]
+    },
+    {
+      "id": "MVP-014",
+      "epic": "Generation",
+      "title": "Generate manifest and diagnostics",
+      "priority": "P0",
+      "deliverable": "manifest.json and diagnostics.json",
+      "acceptance": [
+        "All cases listed",
+        "Diagnostics include file/line/text/suggestion"
+      ]
+    },
+    {
+      "id": "MVP-015",
+      "epic": "Runtime",
+      "title": "Implement Cucumber World",
+      "priority": "P0",
+      "deliverable": "World with Playwright page and plan runner",
+      "acceptance": [
+        "Plans load by case ID",
+        "Aliases stored"
+      ]
+    },
+    {
+      "id": "MVP-016",
+      "epic": "Runtime",
+      "title": "Implement leaf routines",
+      "priority": "P0",
+      "deliverable": "Generic Playwright routines",
+      "acceptance": [
+        "Routines use semantic locators",
+        "No source raw selectors"
+      ]
+    },
+    {
+      "id": "MVP-017",
+      "epic": "Demo app",
+      "title": "Build fake DPS dashboard",
+      "priority": "P0",
+      "deliverable": "Accessible demo UI",
+      "acceptance": [
+        "Flat fee flow works",
+        "Validation works",
+        "Validator output works"
+      ]
+    },
+    {
+      "id": "MVP-018",
+      "epic": "E2E proof",
+      "title": "Run five generated specs end-to-end",
+      "priority": "P0",
+      "deliverable": "Passing Cucumber/Playwright run",
+      "acceptance": [
+        "Five generated cases pass",
+        "Trace collected on failure"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,546 @@
+{
+  "version": "0.1",
+  "purpose": "Seed vocabulary and compiler map for DPS human-written UI specs.",
+  "sourceCorpus": {
+    "manual": "DPS User Manual (1).pdf",
+    "samplePackage": "dps-human-written-spec-samples-v0.2",
+    "selectedSlideCount": 121,
+    "caseCount": 118,
+    "contextCount": 3,
+    "runtimeCandidateCount": 114,
+    "baselineStrategyDocument": "ui-test-pipeline-living-strategy-v0.9"
+  },
+  "verbFamilies": [
+    {
+      "family": "Context / inheritance",
+      "canonical": [
+        "start from",
+        "use",
+        "for this folder only",
+        "for this case only",
+        "override",
+        "do not"
+      ],
+      "examples": [
+        "Use staging and an active Global Entity.",
+        "For this case only, use production.",
+        "Do not mutate application data."
+      ],
+      "intent": "context.set / context.override / safety.guard",
+      "gherkin": "Given I use <environment> / Given I am a <persona> / Given mutation is <policy>"
+    },
+    {
+      "family": "Navigation",
+      "canonical": [
+        "open",
+        "go to",
+        "access"
+      ],
+      "examples": [
+        "Open \"Price Schemes\".",
+        "Open the DH Ops Portal.",
+        "Go to the Validate tab."
+      ],
+      "intent": "navigation.open(surface|tab|page)",
+      "gherkin": "When I open the <surface> tab/page"
+    },
+    {
+      "family": "Choice / selection",
+      "canonical": [
+        "choose",
+        "select",
+        "pick"
+      ],
+      "examples": [
+        "Choose \"Delivery Fee\".",
+        "Select the Country dropdown.",
+        "Select an AB Test."
+      ],
+      "intent": "selection.choose(option, control?)",
+      "gherkin": "When I choose <option> from <control>"
+    },
+    {
+      "family": "Button / command activation",
+      "canonical": [
+        "press",
+        "click",
+        "continue",
+        "request"
+      ],
+      "examples": [
+        "Press \"Dynamic Pricing Service Dashboard\".",
+        "Click \"Continue to review\".",
+        "Request access."
+      ],
+      "intent": "command.invoke(button|link|menuItem)",
+      "gherkin": "When I press <buttonName>"
+    },
+    {
+      "family": "Text and numeric input",
+      "canonical": [
+        "fill",
+        "input",
+        "enter",
+        "write"
+      ],
+      "examples": [
+        "Fill \"Base Component Name\" with a unique value.",
+        "Enter a vendor code.",
+        "Write a short reason for the change."
+      ],
+      "intent": "field.fill(field, value)",
+      "gherkin": "When I fill <fieldName> with <value>"
+    },
+    {
+      "family": "Configuration / value setting",
+      "canonical": [
+        "set",
+        "configure",
+        "define",
+        "adjust"
+      ],
+      "examples": [
+        "Set Drive Distance range.",
+        "Configure the Campaign customer attributes condition.",
+        "Define an Experiment Hypothesis."
+      ],
+      "intent": "config.set(entity, property, value)",
+      "gherkin": "When I set <property> to <value>"
+    },
+    {
+      "family": "Boolean controls",
+      "canonical": [
+        "check",
+        "uncheck",
+        "tick",
+        "untick",
+        "toggle",
+        "activate",
+        "enable",
+        "disable"
+      ],
+      "examples": [
+        "Check the Flat Delivery Fee box.",
+        "Toggle unequal traffic split.",
+        "Activate Experiment ON."
+      ],
+      "intent": "boolean.set(control, state)",
+      "gherkin": "When I turn <control> on/off"
+    },
+    {
+      "family": "Collection editing",
+      "canonical": [
+        "add",
+        "remove",
+        "create",
+        "delete"
+      ],
+      "examples": [
+        "Add More Intervals.",
+        "Remove an unwanted range.",
+        "Create a new component."
+      ],
+      "intent": "collection.add/remove(kind)",
+      "gherkin": "When I add/remove a <rowKind>"
+    },
+    {
+      "family": "Persistence / cancellation",
+      "canonical": [
+        "save",
+        "cancel",
+        "submit",
+        "review"
+      ],
+      "examples": [
+        "Save the component configuration.",
+        "Cancel to drop the configuration.",
+        "Review your access request."
+      ],
+      "intent": "record.save / record.cancel / workflow.review",
+      "gherkin": "When I save <entity>"
+    },
+    {
+      "family": "Search / filter",
+      "canonical": [
+        "search",
+        "filter",
+        "find"
+      ],
+      "examples": [
+        "Search for the comment text.",
+        "Filter Vendors in the Validate tab.",
+        "Add Filter."
+      ],
+      "intent": "table.filter / search.query",
+      "gherkin": "When I filter <table> by <filterType> with <value>"
+    },
+    {
+      "family": "File handling",
+      "canonical": [
+        "download",
+        "choose file",
+        "upload",
+        "import"
+      ],
+      "examples": [
+        "Download Template.",
+        "Choose CSV File.",
+        "Upload CSV File.",
+        "Import ASA as target groups."
+      ],
+      "intent": "file.download/upload/import(kind)",
+      "gherkin": "When I upload <fileKind> from <path>"
+    },
+    {
+      "family": "Priority ordering",
+      "canonical": [
+        "edit priority",
+        "reorder",
+        "drag",
+        "move"
+      ],
+      "examples": [
+        "Open Edit Priority.",
+        "Drag the assignment to a new priority position.",
+        "Reorder Campaign priority."
+      ],
+      "intent": "priority.reorder(entity, from, to)",
+      "gherkin": "When I move <record> to priority <position>"
+    },
+    {
+      "family": "Validation / simulation",
+      "canonical": [
+        "validate",
+        "run",
+        "calculate",
+        "simulate",
+        "inspect"
+      ],
+      "examples": [
+        "Open DPS Validator.",
+        "Add Customer, Subscription and Order Details.",
+        "Inspect DPS Validator output."
+      ],
+      "intent": "validator.run(inputs) / validator.inspect(output)",
+      "gherkin": "When I run the DPS Validator with <inputSet>"
+    },
+    {
+      "family": "Assertions / expectations",
+      "canonical": [
+        "see",
+        "should appear",
+        "should contain",
+        "is visible",
+        "appears",
+        "matches"
+      ],
+      "examples": [
+        "The save-comment prompt should appear.",
+        "The table should contain the created record.",
+        "Fee Details are visible."
+      ],
+      "intent": "assert.visible / assert.tableContains / assert.valueMatches",
+      "gherkin": "Then I should see <thing> / Then <table> should contain <row>"
+    }
+  ],
+  "taxonomies": {
+    "productAreas": [
+      [
+        "access",
+        "Ops Portal access, DPS dashboard launch, country and Global Entity selection"
+      ],
+      [
+        "comments",
+        "save-comment prompt, listing tooltip, configuration-page comment"
+      ],
+      [
+        "price-schemes.components",
+        "component creation and configuration"
+      ],
+      [
+        "assignments.automatic-assignment",
+        "ASA creation, conditions, recurrence, priority"
+      ],
+      [
+        "assignments.component-overrides",
+        "override rules and priority"
+      ],
+      [
+        "assignments.subscriptions",
+        "subscription rule creation and priority"
+      ],
+      [
+        "assignments.campaigns",
+        "campaign creation, customer attributes, priority"
+      ],
+      [
+        "assignments.experiments",
+        "standard, incentive, subscriber, switchback, MAB, partial experiments"
+      ],
+      [
+        "validate.vendors",
+        "vendor filtering and vendor/scheme/component detail inspection"
+      ],
+      [
+        "validate.validator",
+        "customer/order inputs and pricing output inspection"
+      ],
+      [
+        "validate.co-funding",
+        "HS basket-value co-funding CSV upload"
+      ],
+      [
+        "external.access-request",
+        "Service Desk access-request flow; usually non-runtime"
+      ]
+    ],
+    "componentTypes": [
+      [
+        "Delivery Fee",
+        "distance-based, flat"
+      ],
+      [
+        "Minimum Order Value",
+        "flat, drive distance/time, fleet delay, flat SBF, distance-based SBF"
+      ],
+      [
+        "Fleet Delay Fee",
+        "percentage, absolute"
+      ],
+      [
+        "Basket Value",
+        "basket value ranges and delivery-fee surcharge/discount"
+      ],
+      [
+        "Service Fee",
+        "absolute, percentage with min/max caps"
+      ],
+      [
+        "Priority Fee",
+        "percentage of DBDF plus Fleet Delay, with optional caps"
+      ],
+      [
+        "Saver Fee",
+        "percentage of DBDF with optional caps"
+      ],
+      [
+        "Bad Weather Surcharge",
+        "component and override workflows"
+      ],
+      [
+        "Long Distance Fee",
+        "component workflow"
+      ],
+      [
+        "Payment Method Fee",
+        "component and override workflows"
+      ],
+      [
+        "Logistics Fee",
+        "absolute, percentage with optional caps"
+      ]
+    ],
+    "interactionTypes": [
+      [
+        "Tab/page navigation",
+        "Open tab/page/menu by visible label",
+        "open \"Price Schemes\"; open \"Validate\""
+      ],
+      [
+        "Modal/dialog/drawer workflow",
+        "Create forms, save-comment prompts, editors",
+        "create a component; save-comment prompt appears"
+      ],
+      [
+        "Form filling",
+        "Fill text/number/date/time fields",
+        "fill Base Component Name; set Start Time"
+      ],
+      [
+        "Dropdown/combobox selection",
+        "Select country, GEID, component type, AB Test, objective, HVA",
+        "select Global Entity ID; choose Delivery Fee"
+      ],
+      [
+        "Checkbox/toggle/radio",
+        "Boolean controls and mode choices",
+        "check Flat Delivery Fee; toggle Activate Experiment ON"
+      ],
+      [
+        "Dynamic rows/intervals",
+        "Add/remove interval rows and fill ranges",
+        "add interval; set thresholds; remove range"
+      ],
+      [
+        "Tables/listing pages",
+        "Assert rows, inspect tooltips, open actions menu",
+        "table contains record; hover comment tooltip"
+      ],
+      [
+        "Search/filter",
+        "Search comments, add vendor filters, filter tables",
+        "filter Vendors by Vendor ID"
+      ],
+      [
+        "Priority editor",
+        "Drag/move items to define priority",
+        "move ASA to priority 1"
+      ],
+      [
+        "File upload/download",
+        "Templates and CSV uploads",
+        "download template; choose CSV file; upload CSV file"
+      ],
+      [
+        "Validator input/output",
+        "Simulate real pricing scenario and inspect output",
+        "fill longitude/latitude, vendor, basket value; inspect Fee Details"
+      ],
+      [
+        "Access request wizard",
+        "External Service Desk flow",
+        "select application, namespace, permission, review request"
+      ]
+    ],
+    "parameterTypes": [
+      [
+        "environment",
+        "production | staging"
+      ],
+      [
+        "persona",
+        "dps-read | dps-write | public visitor | logged-in Ops Portal user"
+      ],
+      [
+        "productArea",
+        "access | price-schemes | assignments | validate | comments | external"
+      ],
+      [
+        "surface",
+        "DPS Dashboard | Ops Portal | Price Schemes | Components | Validate | Vendors | Validator"
+      ],
+      [
+        "componentType",
+        "Delivery Fee | Minimum Order Value | Fleet Delay | Basket Value | Service Fee | Priority Fee | Saver Fee | Bad Weather Surcharge | Long Distance Fee | Payment Method Fee | Logistics Fee"
+      ],
+      [
+        "assignmentType",
+        "Automatic Assignment | Component Override | Subscription | Campaign | Experiment"
+      ],
+      [
+        "experimentType",
+        "Standard | Incentive | Subscriber | Switchback | Multi-Armed Bandit | Partial"
+      ],
+      [
+        "fieldName",
+        "visible field label from per-surface UI catalog"
+      ],
+      [
+        "buttonName",
+        "visible button/link/menu item label"
+      ],
+      [
+        "filterType",
+        "Vendor ID | Chain ID | Activation Date | Zone ID | Vertical Type | AB Test | Tags | Marketing Tag | Delivery Type | Customer Type"
+      ],
+      [
+        "amount",
+        "numeric money/fee value with decimal support"
+      ],
+      [
+        "percentage",
+        "numeric percentage value"
+      ],
+      [
+        "timeValue",
+        "HH:mm or locale-specific time value"
+      ],
+      [
+        "dateValue",
+        "YYYY-MM-DD or controlled date alias"
+      ],
+      [
+        "uniqueText",
+        "generated unique test value seeded by case id"
+      ],
+      [
+        "rowRef",
+        "table row identity, usually the generated name or ID"
+      ],
+      [
+        "fileKind",
+        "CSV template | basket-value co-funding CSV"
+      ],
+      [
+        "outputSection",
+        "Fee Details | Assignments | JSON | error message | validation summary"
+      ]
+    ]
+  },
+  "macroFamilies": [
+    [
+      "context.logged.dps",
+      "Resolve logged-in/staging/GEID context inherited from folders."
+    ],
+    [
+      "navigation.openDpsDashboard",
+      "Open Ops Portal, launch DPS Dashboard, verify dashboard visible."
+    ],
+    [
+      "context.selectGlobalEntity",
+      "Choose country and GEID, then validate selected context."
+    ],
+    [
+      "component.openCreateForm",
+      "Open Price Schemes > Components > component type > Create New Component."
+    ],
+    [
+      "component.configure.<type>",
+      "Specialized component setup for DF, MOV, Fleet Delay, Service Fee, etc."
+    ],
+    [
+      "record.saveWithComment",
+      "Save record, handle optional comment prompt, assert saved state."
+    ],
+    [
+      "table.assertRecordVisible",
+      "Locate created/updated record in a listing table."
+    ],
+    [
+      "assignment.openCreateFlow",
+      "Open ASA/subscription/campaign/experiment/override creation flow."
+    ],
+    [
+      "assignment.configureFilters",
+      "Add vendor group filters and condition parameters."
+    ],
+    [
+      "priority.reorder",
+      "Open priority editor and move a record to a target position."
+    ],
+    [
+      "experiment.configureVariants",
+      "Configure variants, target groups, traffic split, rounding logic."
+    ],
+    [
+      "validator.runScenario",
+      "Fill Validator customer/order/subscription inputs and calculate output."
+    ],
+    [
+      "validator.inspectOutput",
+      "Assert fee details, assignment IDs, component links, JSON visibility."
+    ],
+    [
+      "coFunding.uploadCsv",
+      "Download template, choose CSV, upload, assert upload result."
+    ]
+  ],
+  "coverageEstimate": {
+    "coreGrammarPatterns": "25-35",
+    "customParameterTypes": "20-30",
+    "domainMacros": "25-40",
+    "genericCucumberStepDefinitions": "15-25",
+    "expectedCoverageOfCurrentSamples": "roughly 75-85% with generic grammar + catalog; remaining 15-25% needs specialized macros or validations",
+    "confidence": "directional estimate based on current generated sample corpus, not an implementation benchmark"
+  }
+}

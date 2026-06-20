@@ -1,0 +1,982 @@
+{
+  "version": "0.1",
+  "generatedAt": "2026-05-27T10:16:02.609683+00:00",
+  "sourceManual": "DPS User Manual (1).pdf",
+  "purpose": "Stakeholder-facing human-written source spec samples, one file for each selected usage-oriented slide.",
+  "baselineDocuments": [
+    "ui-test-pipeline-living-strategy-v0.9",
+    "dps-natural-language-scenario-samples-v0.6"
+  ],
+  "selectedSlideCount": 121,
+  "runtimeCandidateCount": 114,
+  "entries": [
+    {
+      "slide": 6,
+      "title": "Request DPS Dashboard production access - start request",
+      "kind": "case",
+      "runtimeCandidate": false,
+      "path": "src/external/access-request/production/p006-request-dps-dashboard-production-access-start-request.case.md",
+      "goal": "Request production access for the DPS Dashboard through the access request wizard."
+    },
+    {
+      "slide": 7,
+      "title": "Request DPS Dashboard production access - namespace and permissions",
+      "kind": "case",
+      "runtimeCandidate": false,
+      "path": "src/external/access-request/production/p007-request-dps-dashboard-production-access-namespace-and-permissions.case.md",
+      "goal": "Complete the production access request with valid namespace and permission selections."
+    },
+    {
+      "slide": 8,
+      "title": "Request DPS Dashboard staging access - start request",
+      "kind": "case",
+      "runtimeCandidate": false,
+      "path": "src/external/access-request/staging/p008-request-dps-dashboard-staging-access-start-request.case.md",
+      "goal": "Request staging access for the DPS Dashboard through the access request wizard."
+    },
+    {
+      "slide": 9,
+      "title": "Request DPS Dashboard staging access - namespace and permissions",
+      "kind": "case",
+      "runtimeCandidate": false,
+      "path": "src/external/access-request/staging/p009-request-dps-dashboard-staging-access-namespace-and-permissions.case.md",
+      "goal": "Complete the staging access request with the GLOBAL namespace and the required permission."
+    },
+    {
+      "slide": 12,
+      "title": "Open DPS Dashboard from production Ops Portal",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/access/production/p012-open-dps-dashboard-from-production-ops-portal.case.md",
+      "goal": "Open the DPS Dashboard from a selected production Ops Portal."
+    },
+    {
+      "slide": 13,
+      "title": "Open DPS Dashboard from staging Ops Portal",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/access/staging/p013-open-dps-dashboard-from-staging-ops-portal.case.md",
+      "goal": "Open the DPS Dashboard from staging and choose a Global Entity."
+    },
+    {
+      "slide": 14,
+      "title": "Select country and Global Entity",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/access/entity-selection/p014-select-country-and-global-entity.case.md",
+      "goal": "Select the country and Global Entity that will own subsequent DPS configurations."
+    },
+    {
+      "slide": 21,
+      "title": "View DPS comments on listing and configuration pages",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/comments/p021-view-dps-comments-on-listing-and-configuration-pages.case.md",
+      "goal": "Verify that comments added to components or assignments are visible in the listing tooltip and configuration page."
+    },
+    {
+      "slide": 22,
+      "title": "Add or update comment after saving configuration",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/comments/p022-add-or-update-comment-after-saving-configuration.case.md",
+      "goal": "Add a free-text comment from the save prompt after saving a component or assignment."
+    },
+    {
+      "slide": 32,
+      "title": "Upload HungerStation basket-value co-funding CSV",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/validate/co-funding/hungerstation/p032-upload-hungerstation-basket-value-co-funding-csv.case.md",
+      "goal": "Upload a basket-value co-funding CSV from the Validate tab."
+    },
+    {
+      "slide": 33,
+      "title": "Basket-value co-funding CSV field rules",
+      "kind": "context",
+      "runtimeCandidate": false,
+      "path": "src/logged/dps/validate/co-funding/hungerstation/p033-basket-value-co-funding-csv-field-rules.context.md",
+      "goal": "Define the CSV vocabulary and constraints used by basket-value co-funding upload specs."
+    },
+    {
+      "slide": 36,
+      "title": "Vendor group filter vocabulary",
+      "kind": "context",
+      "runtimeCandidate": false,
+      "path": "src/logged/dps/assignments/vendor-filters/p036-vendor-group-filter-vocabulary.context.md",
+      "goal": "Define the vendor filter names that can be used when creating assignments and experiments."
+    },
+    {
+      "slide": 40,
+      "title": "Open create component flow",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/price-schemes/components/p040-open-create-component-flow.case.md",
+      "goal": "Open the create-new-component form for a selected component type."
+    },
+    {
+      "slide": 43,
+      "title": "Create distance-based Delivery Fee component",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/price-schemes/components/delivery-fee/p043-create-distance-based-delivery-fee-component.case.md",
+      "goal": "Create a distance-based Delivery Fee component."
+    },
+    {
+      "slide": 44,
+      "title": "Create flat Delivery Fee component",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/price-schemes/components/delivery-fee/p044-create-flat-delivery-fee-component.case.md",
+      "goal": "Create a flat Delivery Fee component."
+    },
+    {
+      "slide": 48,
+      "title": "Select Minimum Order Value type",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/price-schemes/components/minimum-order-value/p048-select-minimum-order-value-type.case.md",
+      "goal": "Choose the Minimum Order Value type before configuring the component."
+    },
+    {
+      "slide": 49,
+      "title": "Create flat MOV component",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/price-schemes/components/minimum-order-value/p049-create-flat-mov-component.case.md",
+      "goal": "Create a flat Minimum Order Value component."
+    },
+    {
+      "slide": 50,
+      "title": "Create drive distance or drive time MOV component",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/price-schemes/components/minimum-order-value/p050-create-drive-distance-or-drive-time-mov-component.case.md",
+      "goal": "Create a distance- or time-dependent Minimum Order Value component."
+    },
+    {
+      "slide": 51,
+      "title": "Create fleet delay MOV component",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/price-schemes/components/minimum-order-value/p051-create-fleet-delay-mov-component.case.md",
+      "goal": "Create a fleet-delay-dependent Minimum Order Value component."
+    },
+    {
+      "slide": 52,
+      "title": "Configure flat Small Basket Fee",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/price-schemes/components/minimum-order-value/small-basket-fee/p052-configure-flat-small-basket-fee.case.md",
+      "goal": "Configure a flat Small Basket Fee on a Minimum Order Value component."
+    },
+    {
+      "slide": 53,
+      "title": "Configure distance-based Small Basket Fee",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/price-schemes/components/minimum-order-value/small-basket-fee/p053-configure-distance-based-small-basket-fee.case.md",
+      "goal": "Configure a distance-based Small Basket Fee on a Minimum Order Value component."
+    },
+    {
+      "slide": 57,
+      "title": "Create percentage Fleet Delay Fee - basic fields",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/price-schemes/components/fleet-delay-fee/p057-create-percentage-fleet-delay-fee-basic-fields.case.md",
+      "goal": "Start a percentage Fleet Delay Fee component."
+    },
+    {
+      "slide": 58,
+      "title": "Create percentage Fleet Delay Fee - thresholds",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/price-schemes/components/fleet-delay-fee/p058-create-percentage-fleet-delay-fee-thresholds.case.md",
+      "goal": "Configure distance/time and fleet-delay thresholds for a percentage Fleet Delay Fee."
+    },
+    {
+      "slide": 59,
+      "title": "Create absolute Fleet Delay Fee",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/price-schemes/components/fleet-delay-fee/p059-create-absolute-fleet-delay-fee.case.md",
+      "goal": "Create an absolute Fleet Delay Fee component."
+    },
+    {
+      "slide": 63,
+      "title": "Create Basket Value delivery deal component",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/price-schemes/components/basket-value/p063-create-basket-value-delivery-deal-component.case.md",
+      "goal": "Create a Basket Value based delivery deal component."
+    },
+    {
+      "slide": 66,
+      "title": "Create absolute Service Fee component",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/price-schemes/components/service-fee/p066-create-absolute-service-fee-component.case.md",
+      "goal": "Create an absolute Service Fee component."
+    },
+    {
+      "slide": 67,
+      "title": "Create percentage Service Fee component",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/price-schemes/components/service-fee/p067-create-percentage-service-fee-component.case.md",
+      "goal": "Create a percentage Service Fee component with optional min and max caps."
+    },
+    {
+      "slide": 70,
+      "title": "Create Priority Fee component",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/price-schemes/components/priority-fee/p070-create-priority-fee-component.case.md",
+      "goal": "Create a Priority Fee component."
+    },
+    {
+      "slide": 73,
+      "title": "Create Saver Fee component",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/price-schemes/components/saver-fee/p073-create-saver-fee-component.case.md",
+      "goal": "Create a Saver Fee component."
+    },
+    {
+      "slide": 76,
+      "title": "Create Bad Weather Surcharge component",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/price-schemes/components/bad-weather-surcharge/p076-create-bad-weather-surcharge-component.case.md",
+      "goal": "Create a Bad Weather Surcharge component."
+    },
+    {
+      "slide": 79,
+      "title": "Create Long Distance Fee component",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/price-schemes/components/long-distance-fee/p079-create-long-distance-fee-component.case.md",
+      "goal": "Create a Long Distance Fee component."
+    },
+    {
+      "slide": 82,
+      "title": "Create Payment Method Fee component",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/price-schemes/components/payment-method-fee/p082-create-payment-method-fee-component.case.md",
+      "goal": "Create a Payment Method Fee component for Cash on Delivery."
+    },
+    {
+      "slide": 85,
+      "title": "Create absolute Logistics Fee component",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/price-schemes/components/logistics-fee/p085-create-absolute-logistics-fee-component.case.md",
+      "goal": "Create an absolute Logistics Fee component."
+    },
+    {
+      "slide": 86,
+      "title": "Create percentage Logistics Fee component",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/price-schemes/components/logistics-fee/p086-create-percentage-logistics-fee-component.case.md",
+      "goal": "Create a percentage Logistics Fee component with optional min and max caps."
+    },
+    {
+      "slide": 88,
+      "title": "Open component requirements matrix for scheme assignments",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/component-requirements/p088-open-component-requirements-matrix-for-scheme-assignments.case.md",
+      "goal": "Open the matrix that explains which components are required by each scheme assignment."
+    },
+    {
+      "slide": 91,
+      "title": "Open create Automatic Assignment flow",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/automatic-assignment/p091-open-create-automatic-assignment-flow.case.md",
+      "goal": "Open the create-new Automatic Assignment form."
+    },
+    {
+      "slide": 92,
+      "title": "Configure Automatic Assignment basics",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/automatic-assignment/p092-configure-automatic-assignment-basics.case.md",
+      "goal": "Configure the basic fields, target metric, vendor filters, and components for an Automatic Assignment."
+    },
+    {
+      "slide": 93,
+      "title": "Add Automatic Assignment condition parameters",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/automatic-assignment/p093-add-automatic-assignment-condition-parameters.case.md",
+      "goal": "Add location and time-based condition parameters to an Automatic Assignment."
+    },
+    {
+      "slide": 94,
+      "title": "Configure Automatic Assignment HVA, location, and daily recurrence",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/automatic-assignment/p094-configure-automatic-assignment-hva-location-and-daily-recurrence.case.md",
+      "goal": "Configure HVA, customer location, and daily time recurrence for an Automatic Assignment."
+    },
+    {
+      "slide": 95,
+      "title": "Configure Automatic Assignment weekly recurrence",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/automatic-assignment/p095-configure-automatic-assignment-weekly-recurrence.case.md",
+      "goal": "Configure weekly recurrence for an Automatic Assignment."
+    },
+    {
+      "slide": 96,
+      "title": "Save Automatic Assignment and order priorities",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/automatic-assignment/p096-save-automatic-assignment-and-order-priorities.case.md",
+      "goal": "Save an Automatic Assignment and adjust condition priority order."
+    },
+    {
+      "slide": 97,
+      "title": "Open ASA priority editor",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/automatic-assignment/priority/p097-open-asa-priority-editor.case.md",
+      "goal": "Open the priority editor for Automatic Assignments."
+    },
+    {
+      "slide": 98,
+      "title": "Reorder ASA priority",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/automatic-assignment/priority/p098-reorder-asa-priority.case.md",
+      "goal": "Reorder Automatic Assignment priority and save the changes."
+    },
+    {
+      "slide": 101,
+      "title": "Open create Component Override flow",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/component-overrides/p101-open-create-component-override-flow.case.md",
+      "goal": "Open the create-new Component Override form."
+    },
+    {
+      "slide": 102,
+      "title": "Open Component Override priority editor",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/component-overrides/priority/p102-open-component-override-priority-editor.case.md",
+      "goal": "Open the priority editor for component overrides."
+    },
+    {
+      "slide": 103,
+      "title": "Reorder Component Override priority",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/component-overrides/priority/p103-reorder-component-override-priority.case.md",
+      "goal": "Reorder Component Override priority and save the changes."
+    },
+    {
+      "slide": 105,
+      "title": "Create Service Fee Override rule",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/component-overrides/service-fee/p105-create-service-fee-override-rule.case.md",
+      "goal": "Create a Service Fee Override rule."
+    },
+    {
+      "slide": 107,
+      "title": "Create Priority Fee Override rule",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/component-overrides/priority-fee/p107-create-priority-fee-override-rule.case.md",
+      "goal": "Create a Priority Fee Override rule."
+    },
+    {
+      "slide": 109,
+      "title": "Create Saver Fee Override rule",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/component-overrides/saver-fee/p109-create-saver-fee-override-rule.case.md",
+      "goal": "Create a Saver Fee Override rule."
+    },
+    {
+      "slide": 111,
+      "title": "Create Fleet Delay Override rule",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/component-overrides/fleet-delay/p111-create-fleet-delay-override-rule.case.md",
+      "goal": "Create a Fleet Delay Override rule."
+    },
+    {
+      "slide": 113,
+      "title": "Create Minimum Order Value Override rule",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/component-overrides/minimum-order-value/p113-create-minimum-order-value-override-rule.case.md",
+      "goal": "Create a Minimum Order Value Override rule."
+    },
+    {
+      "slide": 115,
+      "title": "Create Bad Weather Surcharge Override rule",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/component-overrides/bad-weather-surcharge/p115-create-bad-weather-surcharge-override-rule.case.md",
+      "goal": "Create a Bad Weather Surcharge Override rule."
+    },
+    {
+      "slide": 117,
+      "title": "Create Payment Method Fee Override rule",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/component-overrides/payment-method-fee/p117-create-payment-method-fee-override-rule.case.md",
+      "goal": "Create a Payment Method Fee Override rule."
+    },
+    {
+      "slide": 119,
+      "title": "Create Logistics Fee Override rule",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/component-overrides/logistics-fee/p119-create-logistics-fee-override-rule.case.md",
+      "goal": "Create a Logistics Fee Override rule."
+    },
+    {
+      "slide": 122,
+      "title": "Open create Subscription Rule flow",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/subscriptions/p122-open-create-subscription-rule-flow.case.md",
+      "goal": "Open the create-new Subscription Rule form."
+    },
+    {
+      "slide": 123,
+      "title": "Open Subscription priority editor",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/subscriptions/priority/p123-open-subscription-priority-editor.case.md",
+      "goal": "Open the priority editor for subscription rules."
+    },
+    {
+      "slide": 124,
+      "title": "Reorder Subscription priority",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/subscriptions/priority/p124-reorder-subscription-priority.case.md",
+      "goal": "Reorder subscription rules and save the changes."
+    },
+    {
+      "slide": 125,
+      "title": "Subscriptions (1/6)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/subscriptions/configuration/p125-subscriptions-1-6.case.md",
+      "goal": "Configure and save a Subscription Rule."
+    },
+    {
+      "slide": 126,
+      "title": "Subscriptions (2/6)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/subscriptions/configuration/p126-subscriptions-2-6.case.md",
+      "goal": "Configure and save a Subscription Rule."
+    },
+    {
+      "slide": 127,
+      "title": "Subscriptions (3/6)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/subscriptions/configuration/p127-subscriptions-3-6.case.md",
+      "goal": "Configure and save a Subscription Rule."
+    },
+    {
+      "slide": 128,
+      "title": "Subscriptions (4/6)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/subscriptions/configuration/p128-subscriptions-4-6.case.md",
+      "goal": "Configure and save a Subscription Rule."
+    },
+    {
+      "slide": 129,
+      "title": "Subscriptions (5/6)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/subscriptions/configuration/p129-subscriptions-5-6.case.md",
+      "goal": "Configure and save a Subscription Rule."
+    },
+    {
+      "slide": 130,
+      "title": "Subscriptions (6/6)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/subscriptions/configuration/p130-subscriptions-6-6.case.md",
+      "goal": "Configure and save a Subscription Rule."
+    },
+    {
+      "slide": 133,
+      "title": "Open create Campaign flow",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/campaigns/p133-open-create-campaign-flow.case.md",
+      "goal": "Open the create-new Campaign form."
+    },
+    {
+      "slide": 134,
+      "title": "Open Campaign priority editor",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/campaigns/priority/p134-open-campaign-priority-editor.case.md",
+      "goal": "Open the priority editor for campaigns."
+    },
+    {
+      "slide": 135,
+      "title": "Reorder Campaign priority",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/campaigns/priority/p135-reorder-campaign-priority.case.md",
+      "goal": "Reorder campaigns and save the changes."
+    },
+    {
+      "slide": 136,
+      "title": "Campaigns (1/7)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/campaigns/configuration/p136-campaigns-1-7.case.md",
+      "goal": "Configure and save a Campaign."
+    },
+    {
+      "slide": 137,
+      "title": "Campaigns (2/7)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/campaigns/configuration/p137-campaigns-2-7.case.md",
+      "goal": "Configure and save a Campaign."
+    },
+    {
+      "slide": 138,
+      "title": "Campaigns (3/7)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/campaigns/configuration/p138-campaigns-3-7.case.md",
+      "goal": "Configure and save a Campaign."
+    },
+    {
+      "slide": 139,
+      "title": "Campaigns (4/7)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/campaigns/configuration/p139-campaigns-4-7.case.md",
+      "goal": "Configure and save a Campaign."
+    },
+    {
+      "slide": 140,
+      "title": "Campaigns (5/7)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/campaigns/configuration/p140-campaigns-5-7.case.md",
+      "goal": "Configure and save a Campaign."
+    },
+    {
+      "slide": 141,
+      "title": "Campaigns (6/7)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/campaigns/configuration/p141-campaigns-6-7.case.md",
+      "goal": "Configure and save a Campaign."
+    },
+    {
+      "slide": 142,
+      "title": "Configure Campaign customer attributes condition",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/campaigns/configuration/p142-configure-campaign-customer-attributes-condition.case.md",
+      "goal": "Configure and save a Campaign."
+    },
+    {
+      "slide": 145,
+      "title": "Request Meal For One setup",
+      "kind": "context",
+      "runtimeCandidate": false,
+      "path": "src/external/meal-for-one-requests/p145-request-meal-for-one-setup.context.md",
+      "goal": "Document the non-dashboard request inputs needed for a Meal For One setup."
+    },
+    {
+      "slide": 152,
+      "title": "Import ASA as Experiment target groups",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/import-asa/p152-import-asa-as-experiment-target-groups.case.md",
+      "goal": "Import an Automatic Assignment as experiment target groups."
+    },
+    {
+      "slide": 153,
+      "title": "Import ASA for Price Elasticity test",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/import-asa/p153-import-asa-for-price-elasticity-test.case.md",
+      "goal": "Import an Automatic Assignment to populate target groups and variant delivery-fee values for a price elasticity test."
+    },
+    {
+      "slide": 154,
+      "title": "Experiment: Import Automatic Assignment for Price Elasticity test (2/3)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/import-asa/price-elasticity/p154-experiment-import-automatic-assignment-for-price-elasticity-test-2-3.case.md",
+      "goal": "Complete ASA import settings for a price elasticity test."
+    },
+    {
+      "slide": 155,
+      "title": "Configure Price Elasticity rounding logic",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/import-asa/price-elasticity/p155-configure-price-elasticity-rounding-logic.case.md",
+      "goal": "Complete ASA import settings for a price elasticity test."
+    },
+    {
+      "slide": 156,
+      "title": "Toggle unequal traffic split",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/traffic-split/p156-toggle-unequal-traffic-split.case.md",
+      "goal": "Enable or disable unequal traffic split for an experiment."
+    },
+    {
+      "slide": 159,
+      "title": "Open create Standard Experiment flow",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/standard/p159-open-create-standard-experiment-flow.case.md",
+      "goal": "Open the create-new Standard Experiment form."
+    },
+    {
+      "slide": 160,
+      "title": "Standard Experiments (1/8)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/standard/configuration/p160-standard-experiments-1-8.case.md",
+      "goal": "Configure and save a Standard Experiment."
+    },
+    {
+      "slide": 161,
+      "title": "Standard Experiments (2/8)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/standard/configuration/p161-standard-experiments-2-8.case.md",
+      "goal": "Configure and save a Standard Experiment."
+    },
+    {
+      "slide": 162,
+      "title": "Standard Experiments (3/8)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/standard/configuration/p162-standard-experiments-3-8.case.md",
+      "goal": "Configure and save a Standard Experiment."
+    },
+    {
+      "slide": 163,
+      "title": "Standard Experiments (4/8)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/standard/configuration/p163-standard-experiments-4-8.case.md",
+      "goal": "Configure and save a Standard Experiment."
+    },
+    {
+      "slide": 164,
+      "title": "Standard Experiments (5/8)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/standard/configuration/p164-standard-experiments-5-8.case.md",
+      "goal": "Configure and save a Standard Experiment."
+    },
+    {
+      "slide": 165,
+      "title": "Standard Experiments (6/8)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/standard/configuration/p165-standard-experiments-6-8.case.md",
+      "goal": "Configure and save a Standard Experiment."
+    },
+    {
+      "slide": 166,
+      "title": "Standard Experiments (7/8)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/standard/configuration/p166-standard-experiments-7-8.case.md",
+      "goal": "Configure and save a Standard Experiment."
+    },
+    {
+      "slide": 167,
+      "title": "Standard Experiments (8/8)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/standard/configuration/p167-standard-experiments-8-8.case.md",
+      "goal": "Configure and save a Standard Experiment."
+    },
+    {
+      "slide": 171,
+      "title": "Open create Incentive Experiment flow",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/incentive/p171-open-create-incentive-experiment-flow.case.md",
+      "goal": "Open the create-new Incentive Experiment form."
+    },
+    {
+      "slide": 172,
+      "title": "Incentive Experiments (1/10)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/incentive/configuration/p172-incentive-experiments-1-10.case.md",
+      "goal": "Configure and save an Incentive Experiment."
+    },
+    {
+      "slide": 173,
+      "title": "Incentive Experiments (2/10)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/incentive/configuration/p173-incentive-experiments-2-10.case.md",
+      "goal": "Configure and save an Incentive Experiment."
+    },
+    {
+      "slide": 174,
+      "title": "Incentive Experiments (3/10)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/incentive/configuration/p174-incentive-experiments-3-10.case.md",
+      "goal": "Configure and save an Incentive Experiment."
+    },
+    {
+      "slide": 175,
+      "title": "Incentive Experiments (4/10)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/incentive/configuration/p175-incentive-experiments-4-10.case.md",
+      "goal": "Configure and save an Incentive Experiment."
+    },
+    {
+      "slide": 176,
+      "title": "Incentive Experiments (5/10)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/incentive/configuration/p176-incentive-experiments-5-10.case.md",
+      "goal": "Configure and save an Incentive Experiment."
+    },
+    {
+      "slide": 177,
+      "title": "Incentive Experiments (6/10)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/incentive/configuration/p177-incentive-experiments-6-10.case.md",
+      "goal": "Configure and save an Incentive Experiment."
+    },
+    {
+      "slide": 178,
+      "title": "Incentive Experiments (7/10)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/incentive/configuration/p178-incentive-experiments-7-10.case.md",
+      "goal": "Configure and save an Incentive Experiment."
+    },
+    {
+      "slide": 179,
+      "title": "Incentive Experiments (8/10)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/incentive/configuration/p179-incentive-experiments-8-10.case.md",
+      "goal": "Configure and save an Incentive Experiment."
+    },
+    {
+      "slide": 180,
+      "title": "Incentive Experiments (9/10)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/incentive/configuration/p180-incentive-experiments-9-10.case.md",
+      "goal": "Configure and save an Incentive Experiment."
+    },
+    {
+      "slide": 181,
+      "title": "Configure Incentive Experiment customer attributes condition",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/incentive/configuration/p181-configure-incentive-experiment-customer-attributes-condition.case.md",
+      "goal": "Configure and save an Incentive Experiment."
+    },
+    {
+      "slide": 184,
+      "title": "Open create Subscriber Experiment flow",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/subscriber/p184-open-create-subscriber-experiment-flow.case.md",
+      "goal": "Open the create-new Subscriber Experiment form."
+    },
+    {
+      "slide": 185,
+      "title": "Subscriber Experiments (1/10)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/subscriber/configuration/p185-subscriber-experiments-1-10.case.md",
+      "goal": "Configure and save a Subscriber Experiment."
+    },
+    {
+      "slide": 186,
+      "title": "Subscriber Experiments (2/10)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/subscriber/configuration/p186-subscriber-experiments-2-10.case.md",
+      "goal": "Configure and save a Subscriber Experiment."
+    },
+    {
+      "slide": 187,
+      "title": "Subscriber Experiments (3/10)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/subscriber/configuration/p187-subscriber-experiments-3-10.case.md",
+      "goal": "Configure and save a Subscriber Experiment."
+    },
+    {
+      "slide": 188,
+      "title": "Subscriber Experiments (4/10)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/subscriber/configuration/p188-subscriber-experiments-4-10.case.md",
+      "goal": "Configure and save a Subscriber Experiment."
+    },
+    {
+      "slide": 189,
+      "title": "Subscriber Experiments (5/10)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/subscriber/configuration/p189-subscriber-experiments-5-10.case.md",
+      "goal": "Configure and save a Subscriber Experiment."
+    },
+    {
+      "slide": 190,
+      "title": "Subscriber Experiments (6/10)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/subscriber/configuration/p190-subscriber-experiments-6-10.case.md",
+      "goal": "Configure and save a Subscriber Experiment."
+    },
+    {
+      "slide": 191,
+      "title": "Subscriber Experiments (7/10)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/subscriber/configuration/p191-subscriber-experiments-7-10.case.md",
+      "goal": "Configure and save a Subscriber Experiment."
+    },
+    {
+      "slide": 192,
+      "title": "Subscriber Experiments (8/10)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/subscriber/configuration/p192-subscriber-experiments-8-10.case.md",
+      "goal": "Configure and save a Subscriber Experiment."
+    },
+    {
+      "slide": 193,
+      "title": "Subscriber Experiments (9/10)",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/subscriber/configuration/p193-subscriber-experiments-9-10.case.md",
+      "goal": "Configure and save a Subscriber Experiment."
+    },
+    {
+      "slide": 194,
+      "title": "Configure Subscriber Experiment customer attributes condition",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/subscriber/configuration/p194-configure-subscriber-experiment-customer-attributes-condition.case.md",
+      "goal": "Configure and save a Subscriber Experiment."
+    },
+    {
+      "slide": 197,
+      "title": "Open create Switchback test flow",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/switchback/p197-open-create-switchback-test-flow.case.md",
+      "goal": "Open the experiment form used to create a Switchback test."
+    },
+    {
+      "slide": 198,
+      "title": "Enable Switchback test",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/switchback/p198-enable-switchback-test.case.md",
+      "goal": "Enable Switchback Test in a Standard or Incentive Experiment."
+    },
+    {
+      "slide": 201,
+      "title": "Open create Multi-Armed Bandit test flow",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/multi-armed-bandit/p201-open-create-multi-armed-bandit-test-flow.case.md",
+      "goal": "Open the experiment form used to create a Multi-Armed Bandit test."
+    },
+    {
+      "slide": 202,
+      "title": "Enable Multi-Armed Bandit test",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/multi-armed-bandit/p202-enable-multi-armed-bandit-test.case.md",
+      "goal": "Enable Multi-Armed Bandit mode in a Standard or Incentive Experiment."
+    },
+    {
+      "slide": 206,
+      "title": "Leave component fields empty for Partial Experiment",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/assignments/experiments/partial/p206-leave-component-fields-empty-for-partial-experiment.case.md",
+      "goal": "Configure a Partial Experiment by leaving selected component fields empty."
+    },
+    {
+      "slide": 219,
+      "title": "Filter Vendors in Validate tab",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/validate/vendors/p219-filter-vendors-in-validate-tab.case.md",
+      "goal": "Filter vendors and load their assignment, scheme, and component details."
+    },
+    {
+      "slide": 220,
+      "title": "Edit Vendor filter and open details",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/validate/vendors/p220-edit-vendor-filter-and-open-details.case.md",
+      "goal": "Edit vendor filters and open details from the Vendors table."
+    },
+    {
+      "slide": 221,
+      "title": "Open vendor assignment, scheme, and component details",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/validate/vendors/p221-open-vendor-assignment-scheme-and-component-details.case.md",
+      "goal": "Open assignment, scheme, and component details from a vendor validation result."
+    },
+    {
+      "slide": 222,
+      "title": "Open DPS Validator",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/validate/validator/p222-open-dps-validator.case.md",
+      "goal": "Open the DPS Validator and reach the input form."
+    },
+    {
+      "slide": 223,
+      "title": "Fill DPS Validator inputs",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/validate/validator/p223-fill-dps-validator-inputs.case.md",
+      "goal": "Fill customer, subscription, and order details in DPS Validator."
+    },
+    {
+      "slide": 224,
+      "title": "Inspect DPS Validator output",
+      "kind": "case",
+      "runtimeCandidate": true,
+      "path": "src/logged/dps/validate/validator/p224-inspect-dps-validator-output.case.md",
+      "goal": "Inspect fee details, assignment origins, IDs, and JSON after validator calculation."
+    }
+  ]
+}

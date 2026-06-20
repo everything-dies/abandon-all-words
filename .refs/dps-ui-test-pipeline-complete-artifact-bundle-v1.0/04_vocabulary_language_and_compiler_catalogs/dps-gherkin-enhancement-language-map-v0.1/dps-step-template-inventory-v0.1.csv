@@ -1,0 +1,58 @@
+category,canonical,aliases,parameters,example source phrase,intent,notes
+semantic verb,open,open; go to; navigate to; start from,surface,"Open ""Price Schemes"". / Open ""Validate"".",ui.navigation.open(surface),"Should map to visible tabs, app cards, pages, dialogs, or sections."
+semantic verb,choose,choose; select; pick,option; optional target,"Choose ""Delivery Fee"". / Select the Global Entity ID from the top-right dropdown menu.","ui.selection.choose(option, target?)",Resolver decides dropdown vs tab vs radio vs component type from catalog/context.
+semantic verb,fill,fill; input; enter; write,field; value,"Fill ""Base Component Name"" with a unique value like ""Sample flat Delivery Fee"".","ui.form.fill(field, value)",Use field label/accessibility name. Avoid name attributes and DOM selectors.
+semantic verb,set,set; define; configure,target; value or structure,Set Start Date and End Date. / Set Fleet Delay thresholds.,"ui.form.set(target, value)",Good for complex values where a field may expand into multiple controls.
+semantic verb,toggle,toggle; activate; deactivate; enable; turn on; turn off,control; state,Toggle All Day on. / Activate Experiment ON.,"ui.control.toggle(control, state)",Normalize ON/OFF and active/inactive into boolean state.
+semantic verb,check,check; tick; untick; uncheck,checkbox; state,Check the Flat Delivery Fee box.,"ui.control.check(checkbox, state)",Checkbox-specific specialization of toggle.
+semantic verb,add,add; add more; create another,item; collection,Add More Intervals if needed. / Add Target Group if needed.,"ui.collection.add(item, collection?)","Creates repeatable form rows/blocks such as intervals, target groups, filters, component types."
+semantic verb,remove,remove; drop; delete,item,Remove a filter if needed.,ui.collection.remove(item),Should be guarded because delete-like actions may be destructive.
+semantic verb,save,save; submit; request access; continue to review,record or flow step,Save the component configuration. / Request access when the information is correct.,ui.persistence.submit(action),Often expands into save + comment prompt + confirmation assertion.
+semantic verb,assert-visible,appears; is visible; should appear; should be visible; contains,visible target,The created or updated record appears in the relevant DPS listing table.,ui.assert.visible(target),"Primary assertion family for notifications, dialogs, forms, tables, output sections."
+semantic verb,filter,filter; search; load vendors; add filter; edit filter,filter type; filter value,Add Filter to filter vendor based on a selected condition.,"ui.table.filter(table, filterType, value)",Central to Validate > Vendors and assignment vendor targeting.
+semantic verb,import-upload,import; upload; download template; choose CSV file,file action; file type,Upload a basket-value co-funding CSV from the Validate tab.,"ui.file.transfer(action, file)",Requires generated fixture files and file upload handling in Playwright.
+semantic verb,reorder,reorder; drag; move priority,items; target order,Drag priorities into the desired order.,"ui.ordering.reorder(list, order)",Priority editors may use drag-and-drop or explicit controls; hide implementation behind macro.
+interaction pattern,Context fragment,,,All cases under this folder start as a logged-in DPS user.,context.auth.loggedIn(persona),Inherited unless explicitly overridden.
+interaction pattern,Explicit override,,,"For this case only, use the external access-request wizard instead of the DPS Dashboard.",context.override(surface=external),Requires explicit override phrase.
+interaction pattern,Open section/tab,,,"Open ""Price Schemes"".",ui.navigation.open(section),Generated as When.
+interaction pattern,Choose domain option,,,"Choose ""Delivery Fee"".",ui.selection.choose(componentType),Context determines tab/list/dropdown.
+interaction pattern,Fill field,,,"Fill ""Delivery Fee"" with ""2.50"".","ui.form.fill(field, money)",Catalog maps label to locator and data type.
+interaction pattern,Set threshold/range,,,Set Drive Distance range and Add More Intervals if needed.,"ui.interval.configure(kind, rows)","Likely macro, not a single Playwright call."
+interaction pattern,Toggle state,,,Activate Experiment ON.,"ui.control.toggle(Activate Experiment, true)",Boolean normalized.
+interaction pattern,Check checkbox,,,Check the Flat Delivery Fee box.,"ui.control.check(Flat Delivery Fee, true)",Checkbox semantic.
+interaction pattern,Save with comment,,,"Save the component configuration. When the save-comment prompt appears, write a short reason.",macro.saveWithOptionalComment(recordType),Common DPS macro.
+interaction pattern,Table assertion,,,The Delivery Fee table should contain the unique component name.,"ui.assert.tableContains(table, record)",Requires record reference.
+interaction pattern,Notification assertion,,,A save confirmation appears.,ui.assert.notificationVisible(kind=save),Reusable global assertion.
+interaction pattern,Filter table,,,Add Filter to filter vendor based on a selected condition.,"ui.table.addFilter(table, type, value)",Vendor filter grammar.
+interaction pattern,Open details menu,,,Open the three-vertical-points menu to display details.,"ui.table.openRowMenu(row, menu)",Visible row action.
+interaction pattern,File upload,,,Choose the saved CSV file and Upload CSV File.,"ui.file.upload(field, fixture)",Needs fixture generation.
+interaction pattern,Validator run,,,Run the validator calculation.,macro.validator.calculate(),Fills inputs then calculates and asserts output.
+parameter type,persona,,dps-read|dps-write|ops-portal-user|external-access-requester,,auth/session setup,
+parameter type,environment,,staging|production,,base URL and safety guard,
+parameter type,section,,Price Schemes|Campaigns|Automatic Assignments|Experiments|Validate|...,,navigation,
+parameter type,componentType,,Delivery Fee|Minimum Order Value|Fleet Delay Fee|Basket Value|Service Fee|Priority Fee|Saver Fee|Bad Weather Surcharge|Long Distance Fee|Payment Method Fee|Logistics Fee|Cash on Delivery,,component-specific macro resolution,
+parameter type,assignmentType,,Automatic Scheme Assignment|Automatic Assignment|Component Override|Subscription|Campaign|Meal For One|Standard Experiment|Incentive Experiment|Subscriber Experiment|Switchback Test|Multi-Armed Bandit|Partial Experiment|Concurrent Experiment|Country Fallback|HVA Assignment|HVA Experiment,,assignment macro resolution,
+parameter type,experimentType,,Standard Experiment|Incentive Experiment|Subscriber Experiment|Switchback Test|Multi-Armed Bandit|Partial Experiment|Concurrent Experiment,,experiment macros,
+parameter type,fieldLabel,,user-visible field label,,locator by label / associated control,
+parameter type,controlLabel,,user-visible button/toggle/checkbox label,,role-based locator,
+parameter type,money,,decimal amount with currency semantics,,field formatter and assertions,
+parameter type,percentage,,number with percent semantics,,field formatter and assertions,
+parameter type,dateRange,,start date + end date,,date picker or text input macro,
+parameter type,timeRange,,start time + end time,,time controls,
+parameter type,thresholdInterval,,min/max/fee rows,,repeatable rows,
+parameter type,recordRef,,unique value or previously created object,,table and detail assertions,
+parameter type,filterType,,High Value Action|Customer Location|Time Recurrence|Customer Attribute|Zones|Parent Verticals|Vendor Group Filters|AB Test|Activation Date|Chain ID|Chain name|Customer Types|Delivery Types|Key Account|Marketing Tag|Name|Tags|Vendor IDs|Vertical Type|Zone IDs|Zone Names,,filter builder,
+parameter type,fileRef,,generated or attached CSV file,,Playwright file upload,
+parameter type,visibilityTarget,,notification|dialog|form|table row|validator output section,,assertion,
+macro family,context.logged-dps,,,,Given I am signed in as a {persona}; And I am using {environment}; And a Global Entity is selected,"Resolve auth state, environment, Global Entity, and permissions."
+macro family,open.dps.area,,,,When I open the {section} section,"Navigate to one DPS tab/sub-tab, waiting for the stable UI landmark."
+macro family,component.create.base,,,,When I start creating a {componentType} component,Open Price Schemes > Components > component type > create new component.
+macro family,component.configure.<type>,,,,When I configure the {componentType} component with ...,"Specialized form macros for Delivery Fee, MOV, Fleet Delay, etc."
+macro family,assignment.create.base,,,,When I start creating a {assignmentType},Open assignment area and create assignment/rule/override.
+macro family,condition.configure,,,,When I configure {conditionType} with ...,"Build HVA, location, time recurrence, customer attributes, vendor filters."
+macro family,priority.reorder,,,,When I reorder {assignmentType} priorities,"Open priority editor, drag or otherwise reorder rows, save, assert row order."
+macro family,save.with-comment,,,,When I save the {recordType} with comment {comment},Save record; handle optional comment prompt; assert save notification.
+macro family,table.row.assert,,,,Then the {table} table should contain {recordRef},Assert created/updated/deleted row state by record reference.
+macro family,validate.vendors.filter,,,,When I filter Vendors by {filterType},"Add/edit filters, load vendors, inspect assignments/schemes/components."
+macro family,validator.calculate,,,,When I calculate DPS Validator output,"Fill customer/order/subscription inputs, calculate, assert output sections."
+macro family,file.csv.upload,,,,When I upload a {fileRef} CSV,Generate/download/choose/upload CSV fixtures and assert result.

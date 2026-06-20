@@ -1,0 +1,608 @@
+{
+  "version": "0.1",
+  "baselines": {
+    "strategy": "ui-test-pipeline-living-strategy-v0.9",
+    "stakeholderSamples": "dps-human-written-spec-samples-v0.2/latest",
+    "sourceManual": "DPS User Manual (1).pdf"
+  },
+  "corpusStats": {
+    "caseFilesInspected": 118,
+    "humanSourceLinesInspected": 1239,
+    "observedVerbCounts": {
+      "open": 163,
+      "choose": 85,
+      "save": 72,
+      "fill": 54,
+      "configure": 48,
+      "set": 43,
+      "select": 39,
+      "create": 35,
+      "add": 29,
+      "press": 17,
+      "optionally": 13,
+      "review": 8,
+      "confirm": 8,
+      "toggle": 8,
+      "continue": 6,
+      "drag": 6,
+      "request": 5,
+      "check": 5,
+      "complete": 4,
+      "enable": 4,
+      "activate": 4,
+      "reorder": 4,
+      "search": 3,
+      "remove": 3,
+      "under": 3,
+      "input": 3,
+      "do": 2,
+      "verify": 2,
+      "edit": 2,
+      "upload": 2,
+      "import": 2,
+      "hover": 1,
+      "find": 1,
+      "ignore": 1,
+      "filter": 1,
+      "click": 1,
+      "load": 1,
+      "enter": 1,
+      "inspect": 1,
+      "run": 1,
+      "fee": 1,
+      "download": 1,
+      "in": 1,
+      "automatic": 1,
+      "leave": 1,
+      "ensure": 1,
+      "fleet": 1,
+      "define": 1
+    }
+  },
+  "verbs": [
+    {
+      "canonical": "open",
+      "intent": "navigate.open",
+      "aliases": [
+        "open",
+        "go to",
+        "access",
+        "enter",
+        "find"
+      ],
+      "meaning": "Move to a page, tab, section, menu, app card, drawer, or detail view."
+    },
+    {
+      "canonical": "choose",
+      "intent": "option.choose",
+      "aliases": [
+        "choose",
+        "pick",
+        "select option"
+      ],
+      "meaning": "Choose a visible option from a known group."
+    },
+    {
+      "canonical": "select",
+      "intent": "control.select",
+      "aliases": [
+        "select",
+        "set from dropdown",
+        "choose from dropdown"
+      ],
+      "meaning": "Select a value from a dropdown, combo box, listbox, or tab set."
+    },
+    {
+      "canonical": "press",
+      "intent": "control.press",
+      "aliases": [
+        "press",
+        "click",
+        "tap",
+        "hit"
+      ],
+      "meaning": "Activate a visible button, link, menu item, or icon by accessible label."
+    },
+    {
+      "canonical": "fill",
+      "intent": "field.fill",
+      "aliases": [
+        "fill",
+        "enter",
+        "input",
+        "write",
+        "type"
+      ],
+      "meaning": "Enter text, numbers, dates, IDs, or amounts into a labeled field."
+    },
+    {
+      "canonical": "set",
+      "intent": "field.set",
+      "aliases": [
+        "set",
+        "configure",
+        "define"
+      ],
+      "meaning": "Assign a value to a named field or setting; resolver chooses fill/select/toggle."
+    },
+    {
+      "canonical": "check",
+      "intent": "control.check",
+      "aliases": [
+        "check",
+        "tick",
+        "mark"
+      ],
+      "meaning": "Turn a checkbox or checkable option on."
+    },
+    {
+      "canonical": "uncheck",
+      "intent": "control.uncheck",
+      "aliases": [
+        "uncheck",
+        "untick",
+        "clear"
+      ],
+      "meaning": "Turn a checkbox or checkable option off."
+    },
+    {
+      "canonical": "toggle",
+      "intent": "control.toggle",
+      "aliases": [
+        "toggle",
+        "turn on",
+        "turn off",
+        "enable",
+        "disable",
+        "activate",
+        "deactivate"
+      ],
+      "meaning": "Change a switch/toggle state."
+    },
+    {
+      "canonical": "add",
+      "intent": "collection.add",
+      "aliases": [
+        "add",
+        "add more",
+        "add another",
+        "create another"
+      ],
+      "meaning": "Create a repeated row, interval, condition, parameter, filter, target group, or priority."
+    },
+    {
+      "canonical": "remove",
+      "intent": "collection.remove",
+      "aliases": [
+        "remove",
+        "delete",
+        "drop"
+      ],
+      "meaning": "Remove a repeated row, filter, condition, or interval."
+    },
+    {
+      "canonical": "create",
+      "intent": "entity.create",
+      "aliases": [
+        "create",
+        "create new",
+        "request new"
+      ],
+      "meaning": "Start or complete creation of a domain entity."
+    },
+    {
+      "canonical": "configure",
+      "intent": "entity.configure",
+      "aliases": [
+        "configure",
+        "parameterize",
+        "setup",
+        "set up"
+      ],
+      "meaning": "Configure a multi-field domain entity or form section."
+    },
+    {
+      "canonical": "save",
+      "intent": "record.save",
+      "aliases": [
+        "save",
+        "submit",
+        "request access",
+        "upload",
+        "load vendors"
+      ],
+      "meaning": "Persist or submit a record; often followed by confirmation/comment prompt."
+    },
+    {
+      "canonical": "cancel",
+      "intent": "record.cancel",
+      "aliases": [
+        "cancel",
+        "discard",
+        "drop"
+      ],
+      "meaning": "Abort a form or change before persistence."
+    },
+    {
+      "canonical": "search",
+      "intent": "data.search",
+      "aliases": [
+        "search",
+        "look for",
+        "find"
+      ],
+      "meaning": "Use a search field or global search surface."
+    },
+    {
+      "canonical": "filter",
+      "intent": "data.filter",
+      "aliases": [
+        "filter",
+        "add filter",
+        "apply filter"
+      ],
+      "meaning": "Apply criteria to a table/list and refresh results."
+    },
+    {
+      "canonical": "load",
+      "intent": "data.load",
+      "aliases": [
+        "load",
+        "refresh",
+        "retrieve"
+      ],
+      "meaning": "Load server-backed table or result data after filters are set."
+    },
+    {
+      "canonical": "drag",
+      "intent": "priority.drag",
+      "aliases": [
+        "drag",
+        "reorder",
+        "move above",
+        "move below"
+      ],
+      "meaning": "Change ordering/priority by drag-and-drop or equivalent controls."
+    },
+    {
+      "canonical": "import",
+      "intent": "file.import",
+      "aliases": [
+        "import",
+        "import as"
+      ],
+      "meaning": "Import values or structure from an existing DPS record."
+    },
+    {
+      "canonical": "download",
+      "intent": "file.download",
+      "aliases": [
+        "download",
+        "export"
+      ],
+      "meaning": "Download a generated file or template."
+    },
+    {
+      "canonical": "upload",
+      "intent": "file.upload",
+      "aliases": [
+        "upload",
+        "choose file",
+        "load csv"
+      ],
+      "meaning": "Upload a local file through a visible file input."
+    },
+    {
+      "canonical": "review",
+      "intent": "state.review",
+      "aliases": [
+        "review",
+        "inspect",
+        "open details"
+      ],
+      "meaning": "Inspect read-only details, hierarchy, output, JSON, or calculated results."
+    },
+    {
+      "canonical": "confirm",
+      "intent": "assert.confirm",
+      "aliases": [
+        "confirm",
+        "verify",
+        "ensure",
+        "should"
+      ],
+      "meaning": "Assert a visible user-facing outcome."
+    }
+  ],
+  "taxonomies": {
+    "surfaces": [
+      "Ops Portal",
+      "DPS Dashboard",
+      "Price Schemes",
+      "Components",
+      "Automatic Assignments",
+      "Component Overrides",
+      "Subscriptions",
+      "Campaigns",
+      "Experiments",
+      "Validate",
+      "Vendors",
+      "Validator",
+      "Optimizations"
+    ],
+    "componentTypes": [
+      "Delivery Fee",
+      "Minimum Order Value",
+      "Fleet Delay Fee",
+      "Basket Value",
+      "Service Fee",
+      "Priority Fee",
+      "Saver Fee",
+      "Bad Weather Surcharge",
+      "Long Distance Fee",
+      "Payment Method Fee",
+      "Logistics Fee"
+    ],
+    "assignmentTypes": [
+      "Automatic Assignment / ASA",
+      "Component Override",
+      "Subscription Rule",
+      "Campaign",
+      "Standard Experiment",
+      "Incentive Experiment",
+      "Subscriber Experiment",
+      "Switchback Test",
+      "Multi-Armed Bandit",
+      "Partial Experiment",
+      "Concurrent Experiment"
+    ],
+    "conditionTypes": [
+      "Vendor Group Filter",
+      "Customer Location",
+      "Time Recurrence",
+      "High Value Action / HVA",
+      "Customer Attributes",
+      "Co-Funding",
+      "Parent Vertical",
+      "Traffic Split",
+      "Target Group",
+      "Priority"
+    ],
+    "vendorFilterTypes": [
+      "AB Test",
+      "Activation Date",
+      "Chain ID",
+      "Chain Name",
+      "Customer Types",
+      "Delivery Types",
+      "Key Account",
+      "Marketing Tag",
+      "Name",
+      "Tags",
+      "Vendor IDs",
+      "Vertical Type",
+      "Zone IDs",
+      "Zone Names"
+    ],
+    "assertionTypes": [
+      "surface visible",
+      "form/editor visible",
+      "dialog/prompt visible",
+      "notification visible",
+      "field validation visible",
+      "table row appears",
+      "table row disappears",
+      "details panel visible",
+      "tooltip visible",
+      "download/upload result visible",
+      "validator output visible",
+      "JSON/details visible"
+    ]
+  },
+  "interactionTemplates": [
+    {
+      "family": "context",
+      "template": "inherit context",
+      "example": "All descendant cases start with a logged-in user.",
+      "compilerIR": "ContextStatement(auth.loggedIn)",
+      "generatedGherkinShape": "Given I am using the inherited DPS context"
+    },
+    {
+      "family": "context",
+      "template": "explicit override",
+      "example": "For this case only, use the external access-request wizard instead of the DPS Dashboard.",
+      "compilerIR": "ContextOverride(surface.externalAccessRequest)",
+      "generatedGherkinShape": "Given this case overrides the inherited context with \"external access-request wizard\""
+    },
+    {
+      "family": "navigation",
+      "template": "open surface",
+      "example": "Open \"Price Schemes\".",
+      "compilerIR": "UiAction(open, surface.priceSchemes)",
+      "generatedGherkinShape": "When I open the \"Price Schemes\" surface"
+    },
+    {
+      "family": "navigation",
+      "template": "open tab",
+      "example": "Open \"Components\".",
+      "compilerIR": "UiAction(open, tab.components)",
+      "generatedGherkinShape": "When I open the \"Components\" tab"
+    },
+    {
+      "family": "navigation",
+      "template": "choose domain option",
+      "example": "Choose \"Delivery Fee\".",
+      "compilerIR": "UiAction(choose, componentType.deliveryFee)",
+      "generatedGherkinShape": "When I choose the \"Delivery Fee\" component type"
+    },
+    {
+      "family": "entity",
+      "template": "create entity",
+      "example": "Create a new component.",
+      "compilerIR": "DomainAction(create, component)",
+      "generatedGherkinShape": "When I create a new component"
+    },
+    {
+      "family": "form",
+      "template": "fill field",
+      "example": "Fill \"Base Component Name\" with a unique value like \"Sample flat Delivery Fee\".",
+      "compilerIR": "UiAction(fill, field.baseComponentName, UniqueString)",
+      "generatedGherkinShape": "When I fill the \"Base Component Name\" field with a unique value like \"Sample flat Delivery Fee\""
+    },
+    {
+      "family": "form",
+      "template": "set numeric field",
+      "example": "Fill \"Delivery Fee\" with a valid amount like \"2.50\".",
+      "compilerIR": "UiAction(fill, field.deliveryFee, MoneyAmount)",
+      "generatedGherkinShape": "When I fill the \"Delivery Fee\" field with \"2.50\""
+    },
+    {
+      "family": "form",
+      "template": "select dropdown value",
+      "example": "Select Drive Distance (Kilometers).",
+      "compilerIR": "UiAction(select, metric.driveDistance)",
+      "generatedGherkinShape": "When I select \"Drive Distance (Kilometers)\""
+    },
+    {
+      "family": "form",
+      "template": "check checkbox",
+      "example": "Check the Flat Delivery Fee box.",
+      "compilerIR": "UiAction(check, checkbox.flatDeliveryFee)",
+      "generatedGherkinShape": "When I check the \"Flat Delivery Fee\" checkbox"
+    },
+    {
+      "family": "form",
+      "template": "toggle switch",
+      "example": "Toggle Unequal Variant Split according to need.",
+      "compilerIR": "UiAction(toggle, toggle.unequalVariantSplit)",
+      "generatedGherkinShape": "When I turn on \"Unequal Variant Split\""
+    },
+    {
+      "family": "repeating",
+      "template": "add interval",
+      "example": "Add More Intervals if another threshold is needed.",
+      "compilerIR": "UiAction(add, collection.interval)",
+      "generatedGherkinShape": "When I add another interval"
+    },
+    {
+      "family": "repeating",
+      "template": "remove interval",
+      "example": "Remove an interval when the story covers deleting an unwanted threshold.",
+      "compilerIR": "UiAction(remove, collection.interval)",
+      "generatedGherkinShape": "When I remove the unwanted interval"
+    },
+    {
+      "family": "assignment",
+      "template": "add vendor filter",
+      "example": "Add Filter to select vendors.",
+      "compilerIR": "DomainAction(add, vendorFilter)",
+      "generatedGherkinShape": "When I add a vendor filter"
+    },
+    {
+      "family": "assignment",
+      "template": "add condition parameter",
+      "example": "Add Parameter for HVA, Customer Location, or Time Recurrence.",
+      "compilerIR": "DomainAction(add, conditionParameter)",
+      "generatedGherkinShape": "When I add a \"Time Recurrence\" parameter"
+    },
+    {
+      "family": "priority",
+      "template": "drag priority",
+      "example": "Drag priorities into the desired order.",
+      "compilerIR": "UiAction(drag, priorityRow)",
+      "generatedGherkinShape": "When I drag the priority row to the desired rank"
+    },
+    {
+      "family": "persistence",
+      "template": "save form",
+      "example": "Save the component configuration.",
+      "compilerIR": "DomainAction(save, componentConfiguration)",
+      "generatedGherkinShape": "When I save the component configuration"
+    },
+    {
+      "family": "persistence",
+      "template": "save prompt",
+      "example": "Save the comment prompt.",
+      "compilerIR": "UiAction(press, button.save)",
+      "generatedGherkinShape": "When I save the comment prompt"
+    },
+    {
+      "family": "assertion",
+      "template": "confirmation appears",
+      "example": "A save confirmation or comment prompt appears when the record is saved.",
+      "compilerIR": "UiAssert(visible, notification.saveConfirmation | dialog.commentPrompt)",
+      "generatedGherkinShape": "Then a save confirmation or comment prompt should appear"
+    },
+    {
+      "family": "assertion",
+      "template": "row appears",
+      "example": "The created or updated record appears in the relevant DPS listing table.",
+      "compilerIR": "UiAssert(tableContains, table.currentListing, createdRecordName)",
+      "generatedGherkinShape": "Then the relevant DPS listing table should contain the created record"
+    },
+    {
+      "family": "assertion",
+      "template": "details visible",
+      "example": "The expected tab, page, drawer, dialog, form, or editor is visible.",
+      "compilerIR": "UiAssert(visible, resolvedSurface)",
+      "generatedGherkinShape": "Then the expected DPS surface should be visible"
+    },
+    {
+      "family": "validation",
+      "template": "field validation",
+      "example": "The required field validation should be displayed.",
+      "compilerIR": "UiAssert(validationVisible, field)",
+      "generatedGherkinShape": "Then the \"Base Component Name\" field should show a validation message"
+    },
+    {
+      "family": "validate",
+      "template": "load vendors",
+      "example": "Load Vendors once filters are parameterized.",
+      "compilerIR": "DomainAction(load, vendors)",
+      "generatedGherkinShape": "When I load vendors"
+    },
+    {
+      "family": "validate",
+      "template": "open details",
+      "example": "Press an Assignment Name to display the vendor assignment.",
+      "compilerIR": "UiAction(press, tableLink.assignmentName)",
+      "generatedGherkinShape": "When I open the assignment details from the vendor row"
+    },
+    {
+      "family": "validator",
+      "template": "fill validator inputs",
+      "example": "Fill customer, subscription, and order details in DPS Validator.",
+      "compilerIR": "Macro(validator.fillInputs)",
+      "generatedGherkinShape": "When I fill the DPS Validator inputs"
+    },
+    {
+      "family": "validator",
+      "template": "inspect output",
+      "example": "Inspect fee details, assignment origins, IDs, and JSON after validator calculation.",
+      "compilerIR": "UiAssert(visible, validator.outputSections)",
+      "generatedGherkinShape": "Then the DPS Validator output sections should be visible"
+    },
+    {
+      "family": "file",
+      "template": "download template",
+      "example": "Download the template CSV.",
+      "compilerIR": "FileAction(download, csvTemplate)",
+      "generatedGherkinShape": "When I download the CSV template"
+    },
+    {
+      "family": "file",
+      "template": "upload csv",
+      "example": "Upload the CSV file when the file is complete.",
+      "compilerIR": "FileAction(upload, csv)",
+      "generatedGherkinShape": "When I upload the completed CSV file"
+    }
+  ],
+  "estimatedImplementation": {
+    "genericStepDefinitions": "20-25",
+    "assertionStepDefinitions": "8-12",
+    "contextOverrideParsers": "10-15",
+    "dpsDomainMacros": "30-45",
+    "domainCatalogEntries": "60-100",
+    "targetDeterministicCoverage": "95%+ of approved source sentences after catalog hardening"
+  }
+}

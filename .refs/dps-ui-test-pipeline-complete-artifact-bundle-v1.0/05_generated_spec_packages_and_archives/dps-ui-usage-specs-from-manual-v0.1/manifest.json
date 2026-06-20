@@ -1,0 +1,1011 @@
+{
+  "sourcePdf": "DPS User Manual (1).pdf",
+  "generatedAt": "2026-05-27T09:57:44.284458+00:00",
+  "version": "0.1",
+  "primaryStrategyBaseline": "ui-test-pipeline-living-strategy-v0.9",
+  "dpsScenarioBaseline": "dps-natural-language-scenario-samples-v0.6",
+  "selectedSlideCount": 121,
+  "selectedSlides": [
+    {
+      "slide": 6,
+      "title": "Access Request to DPS Dashboard in Production (1/2)",
+      "sourcePath": "src/external/access-request/slide-006-access-request-to-dps-dashboard-in-production.case.md",
+      "folder": "external/access-request",
+      "suggestedMacro": "access-request.access.request.to.dps.dashboard.in.production",
+      "stepCount": 5
+    },
+    {
+      "slide": 7,
+      "title": "Access Request to DPS Dashboard in Production (2/2)",
+      "sourcePath": "src/external/access-request/slide-007-access-request-to-dps-dashboard-in-production.case.md",
+      "folder": "external/access-request",
+      "suggestedMacro": "access-request.access.request.to.dps.dashboard.in.production",
+      "stepCount": 8
+    },
+    {
+      "slide": 8,
+      "title": "Access Request to DPS Dashboard in Staging (1/2)",
+      "sourcePath": "src/external/access-request/slide-008-access-request-to-dps-dashboard-in-staging.case.md",
+      "folder": "external/access-request",
+      "suggestedMacro": "access-request.access.request.to.dps.dashboard.in.staging",
+      "stepCount": 5
+    },
+    {
+      "slide": 9,
+      "title": "Access Request to DPS Dashboard in Staging (2/2)",
+      "sourcePath": "src/external/access-request/slide-009-access-request-to-dps-dashboard-in-staging.case.md",
+      "folder": "external/access-request",
+      "suggestedMacro": "access-request.access.request.to.dps.dashboard.in.staging",
+      "stepCount": 8
+    },
+    {
+      "slide": 12,
+      "title": "Access DPS Dashboard - Production",
+      "sourcePath": "src/logged/dps/access/slide-012-access-dps-dashboard-production.case.md",
+      "folder": "logged/dps/access",
+      "suggestedMacro": "access.access.dps.dashboard.production",
+      "stepCount": 5
+    },
+    {
+      "slide": 13,
+      "title": "Access DPS Dashboard - Staging",
+      "sourcePath": "src/logged/dps/access/slide-013-access-dps-dashboard-staging.case.md",
+      "folder": "logged/dps/access",
+      "suggestedMacro": "access.access.dps.dashboard.staging",
+      "stepCount": 6
+    },
+    {
+      "slide": 14,
+      "title": "Select Country and Global Entity",
+      "sourcePath": "src/logged/dps/access/slide-014-select-country-and-global-entity.case.md",
+      "folder": "logged/dps/access",
+      "suggestedMacro": "access.select.country.and.global.entity",
+      "stepCount": 1
+    },
+    {
+      "slide": 21,
+      "title": "DPS Comments (1/2)",
+      "sourcePath": "src/logged/dps/comments/slide-021-dps-comments.case.md",
+      "folder": "logged/dps/comments",
+      "suggestedMacro": "comments.dps.comments",
+      "stepCount": 1
+    },
+    {
+      "slide": 22,
+      "title": "DPS Comments (2/2)",
+      "sourcePath": "src/logged/dps/comments/slide-022-dps-comments.case.md",
+      "folder": "logged/dps/comments",
+      "suggestedMacro": "comments.dps.comments",
+      "stepCount": 2
+    },
+    {
+      "slide": 32,
+      "title": "Basket-Value Co-funding Configuration (HungerStation) (1/4)",
+      "sourcePath": "src/logged/dps/cofunding/hungerstation/slide-032-basket-value-co-funding-configuration.case.md",
+      "folder": "logged/dps/cofunding/hungerstation",
+      "suggestedMacro": "cofunding.hungerstation.basket.value.co.funding.configuration",
+      "stepCount": 2
+    },
+    {
+      "slide": 33,
+      "title": "Basket-Value Co-funding CSV Configuration (HungerStation) (2/4)",
+      "sourcePath": "src/logged/dps/cofunding/hungerstation/slide-033-basket-value-co-funding-csv-configuration.case.md",
+      "folder": "logged/dps/cofunding/hungerstation",
+      "suggestedMacro": "cofunding.hungerstation.basket.value.co.funding.csv.configuration",
+      "stepCount": 6
+    },
+    {
+      "slide": 40,
+      "title": "Price Scheme: Create a Component",
+      "sourcePath": "src/logged/dps/components/slide-040-price-scheme-create-a-component.case.md",
+      "folder": "logged/dps/components",
+      "suggestedMacro": "components.price.scheme.create.a.component",
+      "stepCount": 1
+    },
+    {
+      "slide": 43,
+      "title": "DF: Distance Based Delivery Fee",
+      "sourcePath": "src/logged/dps/components/delivery-fee/slide-043-df-distance-based-delivery-fee.case.md",
+      "folder": "logged/dps/components/delivery-fee",
+      "suggestedMacro": "components.delivery-fee.df.distance.based.delivery.fee",
+      "stepCount": 6
+    },
+    {
+      "slide": 44,
+      "title": "DF: Flat Delivery Fee",
+      "sourcePath": "src/logged/dps/components/delivery-fee/slide-044-df-flat-delivery-fee.case.md",
+      "folder": "logged/dps/components/delivery-fee",
+      "suggestedMacro": "components.delivery-fee.df.flat.delivery.fee",
+      "stepCount": 4
+    },
+    {
+      "slide": 48,
+      "title": "MOV: Selection",
+      "sourcePath": "src/logged/dps/components/minimum-order-value/slide-048-mov-selection.case.md",
+      "folder": "logged/dps/components/minimum-order-value",
+      "suggestedMacro": "components.minimum-order-value.mov.selection",
+      "stepCount": 1
+    },
+    {
+      "slide": 49,
+      "title": "MOV: Flat MOV",
+      "sourcePath": "src/logged/dps/components/minimum-order-value/slide-049-mov-flat-mov.case.md",
+      "folder": "logged/dps/components/minimum-order-value",
+      "suggestedMacro": "components.minimum-order-value.mov.flat.mov",
+      "stepCount": 3
+    },
+    {
+      "slide": 50,
+      "title": "MOV: Drive Distance/Time MOV",
+      "sourcePath": "src/logged/dps/components/minimum-order-value/slide-050-mov-drive-distance-time-mov.case.md",
+      "folder": "logged/dps/components/minimum-order-value",
+      "suggestedMacro": "components.minimum-order-value.mov.drive.distance.time.mov",
+      "stepCount": 5
+    },
+    {
+      "slide": 51,
+      "title": "MOV: Fleet Delay MOV",
+      "sourcePath": "src/logged/dps/components/minimum-order-value/slide-051-mov-fleet-delay-mov.case.md",
+      "folder": "logged/dps/components/minimum-order-value",
+      "suggestedMacro": "components.minimum-order-value.mov.fleet.delay.mov",
+      "stepCount": 5
+    },
+    {
+      "slide": 52,
+      "title": "MOV: Flat Small Basket Fee",
+      "sourcePath": "src/logged/dps/components/minimum-order-value/slide-052-mov-flat-small-basket-fee.case.md",
+      "folder": "logged/dps/components/minimum-order-value",
+      "suggestedMacro": "components.minimum-order-value.mov.flat.small.basket.fee",
+      "stepCount": 4
+    },
+    {
+      "slide": 53,
+      "title": "MOV: Distance Based Small Basket Fee",
+      "sourcePath": "src/logged/dps/components/minimum-order-value/slide-053-mov-distance-based-small-basket-fee.case.md",
+      "folder": "logged/dps/components/minimum-order-value",
+      "suggestedMacro": "components.minimum-order-value.mov.distance.based.small.basket.fee",
+      "stepCount": 3
+    },
+    {
+      "slide": 57,
+      "title": "Fleet Delay Fee Percentage Type (1/2)",
+      "sourcePath": "src/logged/dps/components/fleet-delay-fee/slide-057-fleet-delay-fee-percentage-type.case.md",
+      "folder": "logged/dps/components/fleet-delay-fee",
+      "suggestedMacro": "components.fleet-delay-fee.fleet.delay.fee.percentage.type",
+      "stepCount": 3
+    },
+    {
+      "slide": 58,
+      "title": "Fleet Delay Fee Percentage Type (2/2)",
+      "sourcePath": "src/logged/dps/components/fleet-delay-fee/slide-058-fleet-delay-fee-percentage-type.case.md",
+      "folder": "logged/dps/components/fleet-delay-fee",
+      "suggestedMacro": "components.fleet-delay-fee.fleet.delay.fee.percentage.type",
+      "stepCount": 6
+    },
+    {
+      "slide": 59,
+      "title": "Fleet Delay Fee Absolute Type",
+      "sourcePath": "src/logged/dps/components/fleet-delay-fee/slide-059-fleet-delay-fee-absolute-type.case.md",
+      "folder": "logged/dps/components/fleet-delay-fee",
+      "suggestedMacro": "components.fleet-delay-fee.fleet.delay.fee.absolute.type",
+      "stepCount": 10
+    },
+    {
+      "slide": 63,
+      "title": "Basket Value Based Delivery Deal",
+      "sourcePath": "src/logged/dps/components/basket-value/slide-063-basket-value-based-delivery-deal.case.md",
+      "folder": "logged/dps/components/basket-value",
+      "suggestedMacro": "components.basket-value.basket.value.based.delivery.deal",
+      "stepCount": 6
+    },
+    {
+      "slide": 66,
+      "title": "Service Fee Absolute Type",
+      "sourcePath": "src/logged/dps/components/service-fee/slide-066-service-fee-absolute-type.case.md",
+      "folder": "logged/dps/components/service-fee",
+      "suggestedMacro": "components.service-fee.service.fee.absolute.type",
+      "stepCount": 4
+    },
+    {
+      "slide": 67,
+      "title": "Service Fee Percentage Type",
+      "sourcePath": "src/logged/dps/components/service-fee/slide-067-service-fee-percentage-type.case.md",
+      "folder": "logged/dps/components/service-fee",
+      "suggestedMacro": "components.service-fee.service.fee.percentage.type",
+      "stepCount": 5
+    },
+    {
+      "slide": 70,
+      "title": "Priority Fee",
+      "sourcePath": "src/logged/dps/components/priority-fee/slide-070-priority-fee.case.md",
+      "folder": "logged/dps/components/priority-fee",
+      "suggestedMacro": "components.priority-fee.priority.fee",
+      "stepCount": 4
+    },
+    {
+      "slide": 73,
+      "title": "Saver Fee",
+      "sourcePath": "src/logged/dps/components/saver-fee/slide-073-saver-fee.case.md",
+      "folder": "logged/dps/components/saver-fee",
+      "suggestedMacro": "components.saver-fee.saver.fee",
+      "stepCount": 4
+    },
+    {
+      "slide": 76,
+      "title": "Bad Weather Surcharge",
+      "sourcePath": "src/logged/dps/components/bad-weather-surcharge/slide-076-bad-weather-surcharge.case.md",
+      "folder": "logged/dps/components/bad-weather-surcharge",
+      "suggestedMacro": "components.bad-weather-surcharge.bad.weather.surcharge",
+      "stepCount": 3
+    },
+    {
+      "slide": 79,
+      "title": "Long Distance Fee",
+      "sourcePath": "src/logged/dps/components/long-distance-fee/slide-079-long-distance-fee.case.md",
+      "folder": "logged/dps/components/long-distance-fee",
+      "suggestedMacro": "components.long-distance-fee.long.distance.fee",
+      "stepCount": 6
+    },
+    {
+      "slide": 82,
+      "title": "Payment Method Fee",
+      "sourcePath": "src/logged/dps/components/payment-method-fee/slide-082-payment-method-fee.case.md",
+      "folder": "logged/dps/components/payment-method-fee",
+      "suggestedMacro": "components.payment-method-fee.payment.method.fee",
+      "stepCount": 3
+    },
+    {
+      "slide": 85,
+      "title": "Logistics Fee Absolute Type",
+      "sourcePath": "src/logged/dps/components/logistics-fee/slide-085-logistics-fee-absolute-type.case.md",
+      "folder": "logged/dps/components/logistics-fee",
+      "suggestedMacro": "components.logistics-fee.logistics.fee.absolute.type",
+      "stepCount": 4
+    },
+    {
+      "slide": 86,
+      "title": "Logistics Fee Percentage Type",
+      "sourcePath": "src/logged/dps/components/logistics-fee/slide-086-logistics-fee-percentage-type.case.md",
+      "folder": "logged/dps/components/logistics-fee",
+      "suggestedMacro": "components.logistics-fee.logistics.fee.percentage.type",
+      "stepCount": 5
+    },
+    {
+      "slide": 88,
+      "title": "Components Setup for each Scheme Assignment",
+      "sourcePath": "src/logged/dps/components/slide-088-components-setup-for-each-scheme-assignment.case.md",
+      "folder": "logged/dps/components",
+      "suggestedMacro": "components.components.setup.for.each.scheme.assignment",
+      "stepCount": 2
+    },
+    {
+      "slide": 91,
+      "title": "Assignments: Create an Automatic Assignment",
+      "sourcePath": "src/logged/dps/assignments/automatic-assignment/slide-091-assignments-create-an-automatic-assignment.case.md",
+      "folder": "logged/dps/assignments/automatic-assignment",
+      "suggestedMacro": "assignments.automatic-assignment.assignments.create.an.automatic.assignment",
+      "stepCount": 1
+    },
+    {
+      "slide": 92,
+      "title": "Automatic Assignment Configuration (1/5)",
+      "sourcePath": "src/logged/dps/assignments/automatic-assignment/slide-092-automatic-assignment-configuration.case.md",
+      "folder": "logged/dps/assignments/automatic-assignment",
+      "suggestedMacro": "assignments.automatic-assignment.automatic.assignment.configuration",
+      "stepCount": 5
+    },
+    {
+      "slide": 93,
+      "title": "Automatic Assignment Configuration (2/5)",
+      "sourcePath": "src/logged/dps/assignments/automatic-assignment/slide-093-automatic-assignment-configuration.case.md",
+      "folder": "logged/dps/assignments/automatic-assignment",
+      "suggestedMacro": "assignments.automatic-assignment.automatic.assignment.configuration",
+      "stepCount": 4
+    },
+    {
+      "slide": 94,
+      "title": "Automatic Assignment Configuration (3/5)",
+      "sourcePath": "src/logged/dps/assignments/automatic-assignment/slide-094-automatic-assignment-configuration.case.md",
+      "folder": "logged/dps/assignments/automatic-assignment",
+      "suggestedMacro": "assignments.automatic-assignment.automatic.assignment.configuration",
+      "stepCount": 4
+    },
+    {
+      "slide": 95,
+      "title": "Automatic Assignment Configuration (4/5)",
+      "sourcePath": "src/logged/dps/assignments/automatic-assignment/slide-095-automatic-assignment-configuration.case.md",
+      "folder": "logged/dps/assignments/automatic-assignment",
+      "suggestedMacro": "assignments.automatic-assignment.automatic.assignment.configuration",
+      "stepCount": 5
+    },
+    {
+      "slide": 96,
+      "title": "Automatic Assignment Configuration (5/5)",
+      "sourcePath": "src/logged/dps/assignments/automatic-assignment/slide-096-automatic-assignment-configuration.case.md",
+      "folder": "logged/dps/assignments/automatic-assignment",
+      "suggestedMacro": "assignments.automatic-assignment.automatic.assignment.configuration",
+      "stepCount": 2
+    },
+    {
+      "slide": 97,
+      "title": "Assignments: ASA Priority (1/2)",
+      "sourcePath": "src/logged/dps/assignments/automatic-assignment/slide-097-assignments-asa-priority.case.md",
+      "folder": "logged/dps/assignments/automatic-assignment",
+      "suggestedMacro": "assignments.automatic-assignment.assignments.asa.priority",
+      "stepCount": 1
+    },
+    {
+      "slide": 98,
+      "title": "Assignments: ASA Priority (2/2)",
+      "sourcePath": "src/logged/dps/assignments/automatic-assignment/slide-098-assignments-asa-priority.case.md",
+      "folder": "logged/dps/assignments/automatic-assignment",
+      "suggestedMacro": "assignments.automatic-assignment.assignments.asa.priority",
+      "stepCount": 2
+    },
+    {
+      "slide": 101,
+      "title": "Component Overrides: Create a Component Override",
+      "sourcePath": "src/logged/dps/assignments/component-overrides/slide-101-component-overrides-create-a-component-override.case.md",
+      "folder": "logged/dps/assignments/component-overrides",
+      "suggestedMacro": "assignments.component-overrides.component.overrides.create.a.component.override",
+      "stepCount": 3
+    },
+    {
+      "slide": 102,
+      "title": "Component Overrides: Component Override Priority (1/2)",
+      "sourcePath": "src/logged/dps/assignments/component-overrides/slide-102-component-overrides-component-override-priority.case.md",
+      "folder": "logged/dps/assignments/component-overrides",
+      "suggestedMacro": "assignments.component-overrides.component.overrides.component.override.priority",
+      "stepCount": 3
+    },
+    {
+      "slide": 103,
+      "title": "Component Overrides: Component Override Priority (2/2)",
+      "sourcePath": "src/logged/dps/assignments/component-overrides/slide-103-component-overrides-component-override-priority.case.md",
+      "folder": "logged/dps/assignments/component-overrides",
+      "suggestedMacro": "assignments.component-overrides.component.overrides.component.override.priority",
+      "stepCount": 2
+    },
+    {
+      "slide": 105,
+      "title": "Service Fee Overrides",
+      "sourcePath": "src/logged/dps/assignments/component-overrides/slide-105-service-fee-overrides.case.md",
+      "folder": "logged/dps/assignments/component-overrides",
+      "suggestedMacro": "assignments.component-overrides.service.fee.overrides",
+      "stepCount": 4
+    },
+    {
+      "slide": 107,
+      "title": "Priority Fee Overrides",
+      "sourcePath": "src/logged/dps/assignments/component-overrides/slide-107-priority-fee-overrides.case.md",
+      "folder": "logged/dps/assignments/component-overrides",
+      "suggestedMacro": "assignments.component-overrides.priority.fee.overrides",
+      "stepCount": 4
+    },
+    {
+      "slide": 109,
+      "title": "Saver Fee Overrides",
+      "sourcePath": "src/logged/dps/assignments/component-overrides/slide-109-saver-fee-overrides.case.md",
+      "folder": "logged/dps/assignments/component-overrides",
+      "suggestedMacro": "assignments.component-overrides.saver.fee.overrides",
+      "stepCount": 4
+    },
+    {
+      "slide": 111,
+      "title": "Fleet Delay Overrides",
+      "sourcePath": "src/logged/dps/assignments/component-overrides/slide-111-fleet-delay-overrides.case.md",
+      "folder": "logged/dps/assignments/component-overrides",
+      "suggestedMacro": "assignments.component-overrides.fleet.delay.overrides",
+      "stepCount": 4
+    },
+    {
+      "slide": 113,
+      "title": "Minimum Order Value Overrides",
+      "sourcePath": "src/logged/dps/assignments/component-overrides/slide-113-minimum-order-value-overrides.case.md",
+      "folder": "logged/dps/assignments/component-overrides",
+      "suggestedMacro": "assignments.component-overrides.minimum.order.value.overrides",
+      "stepCount": 5
+    },
+    {
+      "slide": 115,
+      "title": "Bad Weather Surcharge Overrides",
+      "sourcePath": "src/logged/dps/assignments/component-overrides/slide-115-bad-weather-surcharge-overrides.case.md",
+      "folder": "logged/dps/assignments/component-overrides",
+      "suggestedMacro": "assignments.component-overrides.bad.weather.surcharge.overrides",
+      "stepCount": 4
+    },
+    {
+      "slide": 117,
+      "title": "Payment Method Fee Override",
+      "sourcePath": "src/logged/dps/assignments/component-overrides/slide-117-payment-method-fee-override.case.md",
+      "folder": "logged/dps/assignments/component-overrides",
+      "suggestedMacro": "assignments.component-overrides.payment.method.fee.override",
+      "stepCount": 5
+    },
+    {
+      "slide": 119,
+      "title": "Logistics Fee Overrides",
+      "sourcePath": "src/logged/dps/assignments/component-overrides/slide-119-logistics-fee-overrides.case.md",
+      "folder": "logged/dps/assignments/component-overrides",
+      "suggestedMacro": "assignments.component-overrides.logistics.fee.overrides",
+      "stepCount": 5
+    },
+    {
+      "slide": 122,
+      "title": "Assignments: Create a Subscription",
+      "sourcePath": "src/logged/dps/assignments/subscriptions/slide-122-assignments-create-a-subscription.case.md",
+      "folder": "logged/dps/assignments/subscriptions",
+      "suggestedMacro": "assignments.subscriptions.assignments.create.a.subscription",
+      "stepCount": 1
+    },
+    {
+      "slide": 123,
+      "title": "Assignments: Subscription Rules Priority (1/2)",
+      "sourcePath": "src/logged/dps/assignments/subscriptions/slide-123-assignments-subscription-rules-priority.case.md",
+      "folder": "logged/dps/assignments/subscriptions",
+      "suggestedMacro": "assignments.subscriptions.assignments.subscription.rules.priority",
+      "stepCount": 3
+    },
+    {
+      "slide": 124,
+      "title": "Assignments: Subscription Rules Priority (2/2)",
+      "sourcePath": "src/logged/dps/assignments/subscriptions/slide-124-assignments-subscription-rules-priority.case.md",
+      "folder": "logged/dps/assignments/subscriptions",
+      "suggestedMacro": "assignments.subscriptions.assignments.subscription.rules.priority",
+      "stepCount": 2
+    },
+    {
+      "slide": 125,
+      "title": "Subscriptions (1/6)",
+      "sourcePath": "src/logged/dps/assignments/subscriptions/slide-125-subscriptions.case.md",
+      "folder": "logged/dps/assignments/subscriptions",
+      "suggestedMacro": "assignments.subscriptions.subscriptions",
+      "stepCount": 5
+    },
+    {
+      "slide": 126,
+      "title": "Subscriptions (2/6)",
+      "sourcePath": "src/logged/dps/assignments/subscriptions/slide-126-subscriptions.case.md",
+      "folder": "logged/dps/assignments/subscriptions",
+      "suggestedMacro": "assignments.subscriptions.subscriptions",
+      "stepCount": 4
+    },
+    {
+      "slide": 127,
+      "title": "Subscriptions (3/6)",
+      "sourcePath": "src/logged/dps/assignments/subscriptions/slide-127-subscriptions.case.md",
+      "folder": "logged/dps/assignments/subscriptions",
+      "suggestedMacro": "assignments.subscriptions.subscriptions",
+      "stepCount": 4
+    },
+    {
+      "slide": 128,
+      "title": "Subscriptions (4/6)",
+      "sourcePath": "src/logged/dps/assignments/subscriptions/slide-128-subscriptions.case.md",
+      "folder": "logged/dps/assignments/subscriptions",
+      "suggestedMacro": "assignments.subscriptions.subscriptions",
+      "stepCount": 5
+    },
+    {
+      "slide": 129,
+      "title": "Subscriptions (5/6)",
+      "sourcePath": "src/logged/dps/assignments/subscriptions/slide-129-subscriptions.case.md",
+      "folder": "logged/dps/assignments/subscriptions",
+      "suggestedMacro": "assignments.subscriptions.subscriptions",
+      "stepCount": 4
+    },
+    {
+      "slide": 130,
+      "title": "Subscriptions (6/6)",
+      "sourcePath": "src/logged/dps/assignments/subscriptions/slide-130-subscriptions.case.md",
+      "folder": "logged/dps/assignments/subscriptions",
+      "suggestedMacro": "assignments.subscriptions.subscriptions",
+      "stepCount": 2
+    },
+    {
+      "slide": 133,
+      "title": "Assignments: Create a Campaign",
+      "sourcePath": "src/logged/dps/assignments/campaigns/slide-133-assignments-create-a-campaign.case.md",
+      "folder": "logged/dps/assignments/campaigns",
+      "suggestedMacro": "assignments.campaigns.assignments.create.a.campaign",
+      "stepCount": 1
+    },
+    {
+      "slide": 134,
+      "title": "Assignments: Campaigns Priority (1/2)",
+      "sourcePath": "src/logged/dps/assignments/campaigns/slide-134-assignments-campaigns-priority.case.md",
+      "folder": "logged/dps/assignments/campaigns",
+      "suggestedMacro": "assignments.campaigns.assignments.campaigns.priority",
+      "stepCount": 3
+    },
+    {
+      "slide": 135,
+      "title": "Assignments: Campaigns Priority (2/2)",
+      "sourcePath": "src/logged/dps/assignments/campaigns/slide-135-assignments-campaigns-priority.case.md",
+      "folder": "logged/dps/assignments/campaigns",
+      "suggestedMacro": "assignments.campaigns.assignments.campaigns.priority",
+      "stepCount": 2
+    },
+    {
+      "slide": 136,
+      "title": "Campaigns (1/7)",
+      "sourcePath": "src/logged/dps/assignments/campaigns/slide-136-campaigns.case.md",
+      "folder": "logged/dps/assignments/campaigns",
+      "suggestedMacro": "assignments.campaigns.campaigns",
+      "stepCount": 5
+    },
+    {
+      "slide": 137,
+      "title": "Campaigns (2/7)",
+      "sourcePath": "src/logged/dps/assignments/campaigns/slide-137-campaigns.case.md",
+      "folder": "logged/dps/assignments/campaigns",
+      "suggestedMacro": "assignments.campaigns.campaigns",
+      "stepCount": 4
+    },
+    {
+      "slide": 138,
+      "title": "Campaigns (3/7)",
+      "sourcePath": "src/logged/dps/assignments/campaigns/slide-138-campaigns.case.md",
+      "folder": "logged/dps/assignments/campaigns",
+      "suggestedMacro": "assignments.campaigns.campaigns",
+      "stepCount": 5
+    },
+    {
+      "slide": 139,
+      "title": "Campaigns (4/7)",
+      "sourcePath": "src/logged/dps/assignments/campaigns/slide-139-campaigns.case.md",
+      "folder": "logged/dps/assignments/campaigns",
+      "suggestedMacro": "assignments.campaigns.campaigns",
+      "stepCount": 4
+    },
+    {
+      "slide": 140,
+      "title": "Campaigns (5/7)",
+      "sourcePath": "src/logged/dps/assignments/campaigns/slide-140-campaigns.case.md",
+      "folder": "logged/dps/assignments/campaigns",
+      "suggestedMacro": "assignments.campaigns.campaigns",
+      "stepCount": 3
+    },
+    {
+      "slide": 141,
+      "title": "Campaigns (6/7)",
+      "sourcePath": "src/logged/dps/assignments/campaigns/slide-141-campaigns.case.md",
+      "folder": "logged/dps/assignments/campaigns",
+      "suggestedMacro": "assignments.campaigns.campaigns",
+      "stepCount": 3
+    },
+    {
+      "slide": 142,
+      "title": "Campaigns (7/7)",
+      "sourcePath": "src/logged/dps/assignments/campaigns/slide-142-campaigns.case.md",
+      "folder": "logged/dps/assignments/campaigns",
+      "suggestedMacro": "assignments.campaigns.campaigns",
+      "stepCount": 5
+    },
+    {
+      "slide": 152,
+      "title": "Experiment: Import Automatic Assignment as Target Groups",
+      "sourcePath": "src/logged/dps/assignments/experiments/slide-152-experiment-import-automatic-assignment-as-target-groups.case.md",
+      "folder": "logged/dps/assignments/experiments",
+      "suggestedMacro": "assignments.experiments.experiment.import.automatic.assignment.as.target.groups",
+      "stepCount": 4
+    },
+    {
+      "slide": 153,
+      "title": "Experiment: Import Automatic Assignment for Price Elasticity Test (1/3)",
+      "sourcePath": "src/logged/dps/assignments/experiments/slide-153-experiment-import-automatic-assignment-for-price-elasticity-test.case.md",
+      "folder": "logged/dps/assignments/experiments",
+      "suggestedMacro": "assignments.experiments.experiment.import.automatic.assignment.for.price.elasticity.test",
+      "stepCount": 5
+    },
+    {
+      "slide": 154,
+      "title": "Experiment: Import Automatic Assignment for Price Elasticity Test (2/3)",
+      "sourcePath": "src/logged/dps/assignments/experiments/slide-154-experiment-import-automatic-assignment-for-price-elasticity-test.case.md",
+      "folder": "logged/dps/assignments/experiments",
+      "suggestedMacro": "assignments.experiments.experiment.import.automatic.assignment.for.price.elasticity.test",
+      "stepCount": 2
+    },
+    {
+      "slide": 155,
+      "title": "Experiment: Import Automatic Assignment for Price Elasticity Test (3/3)",
+      "sourcePath": "src/logged/dps/assignments/experiments/slide-155-experiment-import-automatic-assignment-for-price-elasticity-test.case.md",
+      "folder": "logged/dps/assignments/experiments",
+      "suggestedMacro": "assignments.experiments.experiment.import.automatic.assignment.for.price.elasticity.test",
+      "stepCount": 5
+    },
+    {
+      "slide": 156,
+      "title": "Experiment: Traffic Split",
+      "sourcePath": "src/logged/dps/assignments/experiments/slide-156-experiment-traffic-split.case.md",
+      "folder": "logged/dps/assignments/experiments",
+      "suggestedMacro": "assignments.experiments.experiment.traffic.split",
+      "stepCount": 1
+    },
+    {
+      "slide": 159,
+      "title": "Assignments: Create a Standard Experiment",
+      "sourcePath": "src/logged/dps/assignments/experiments/standard/slide-159-assignments-create-a-standard-experiment.case.md",
+      "folder": "logged/dps/assignments/experiments/standard",
+      "suggestedMacro": "assignments.experiments.standard.assignments.create.a.standard.experiment",
+      "stepCount": 3
+    },
+    {
+      "slide": 160,
+      "title": "Standard Experiments (1/8)",
+      "sourcePath": "src/logged/dps/assignments/experiments/standard/slide-160-standard-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/standard",
+      "suggestedMacro": "assignments.experiments.standard.standard.experiments",
+      "stepCount": 4
+    },
+    {
+      "slide": 161,
+      "title": "Standard Experiments (2/8)",
+      "sourcePath": "src/logged/dps/assignments/experiments/standard/slide-161-standard-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/standard",
+      "suggestedMacro": "assignments.experiments.standard.standard.experiments",
+      "stepCount": 3
+    },
+    {
+      "slide": 162,
+      "title": "Standard Experiments (3/8)",
+      "sourcePath": "src/logged/dps/assignments/experiments/standard/slide-162-standard-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/standard",
+      "suggestedMacro": "assignments.experiments.standard.standard.experiments",
+      "stepCount": 3
+    },
+    {
+      "slide": 163,
+      "title": "Standard Experiments (4/8)",
+      "sourcePath": "src/logged/dps/assignments/experiments/standard/slide-163-standard-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/standard",
+      "suggestedMacro": "assignments.experiments.standard.standard.experiments",
+      "stepCount": 3
+    },
+    {
+      "slide": 164,
+      "title": "Standard Experiments (5/8)",
+      "sourcePath": "src/logged/dps/assignments/experiments/standard/slide-164-standard-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/standard",
+      "suggestedMacro": "assignments.experiments.standard.standard.experiments",
+      "stepCount": 3
+    },
+    {
+      "slide": 165,
+      "title": "Standard Experiments (6/8)",
+      "sourcePath": "src/logged/dps/assignments/experiments/standard/slide-165-standard-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/standard",
+      "suggestedMacro": "assignments.experiments.standard.standard.experiments",
+      "stepCount": 5
+    },
+    {
+      "slide": 166,
+      "title": "Standard Experiments (7/8)",
+      "sourcePath": "src/logged/dps/assignments/experiments/standard/slide-166-standard-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/standard",
+      "suggestedMacro": "assignments.experiments.standard.standard.experiments",
+      "stepCount": 2
+    },
+    {
+      "slide": 167,
+      "title": "Standard Experiments (8/8)",
+      "sourcePath": "src/logged/dps/assignments/experiments/standard/slide-167-standard-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/standard",
+      "suggestedMacro": "assignments.experiments.standard.standard.experiments",
+      "stepCount": 2
+    },
+    {
+      "slide": 171,
+      "title": "Assignments: Create an Incentive Experiment",
+      "sourcePath": "src/logged/dps/assignments/experiments/incentive/slide-171-assignments-create-an-incentive-experiment.case.md",
+      "folder": "logged/dps/assignments/experiments/incentive",
+      "suggestedMacro": "assignments.experiments.incentive.assignments.create.an.incentive.experiment",
+      "stepCount": 3
+    },
+    {
+      "slide": 172,
+      "title": "Incentive Experiments (1/10)",
+      "sourcePath": "src/logged/dps/assignments/experiments/incentive/slide-172-incentive-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/incentive",
+      "suggestedMacro": "assignments.experiments.incentive.incentive.experiments",
+      "stepCount": 4
+    },
+    {
+      "slide": 173,
+      "title": "Incentive Experiments (2/10)",
+      "sourcePath": "src/logged/dps/assignments/experiments/incentive/slide-173-incentive-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/incentive",
+      "suggestedMacro": "assignments.experiments.incentive.incentive.experiments",
+      "stepCount": 3
+    },
+    {
+      "slide": 174,
+      "title": "Incentive Experiments (3/10)",
+      "sourcePath": "src/logged/dps/assignments/experiments/incentive/slide-174-incentive-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/incentive",
+      "suggestedMacro": "assignments.experiments.incentive.incentive.experiments",
+      "stepCount": 3
+    },
+    {
+      "slide": 175,
+      "title": "Incentive Experiments (4/10)",
+      "sourcePath": "src/logged/dps/assignments/experiments/incentive/slide-175-incentive-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/incentive",
+      "suggestedMacro": "assignments.experiments.incentive.incentive.experiments",
+      "stepCount": 3
+    },
+    {
+      "slide": 176,
+      "title": "Incentive Experiments (5/10)",
+      "sourcePath": "src/logged/dps/assignments/experiments/incentive/slide-176-incentive-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/incentive",
+      "suggestedMacro": "assignments.experiments.incentive.incentive.experiments",
+      "stepCount": 3
+    },
+    {
+      "slide": 177,
+      "title": "Incentive Experiments (6/10)",
+      "sourcePath": "src/logged/dps/assignments/experiments/incentive/slide-177-incentive-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/incentive",
+      "suggestedMacro": "assignments.experiments.incentive.incentive.experiments",
+      "stepCount": 5
+    },
+    {
+      "slide": 178,
+      "title": "Incentive Experiments (7/10)",
+      "sourcePath": "src/logged/dps/assignments/experiments/incentive/slide-178-incentive-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/incentive",
+      "suggestedMacro": "assignments.experiments.incentive.incentive.experiments",
+      "stepCount": 2
+    },
+    {
+      "slide": 179,
+      "title": "Incentive Experiments (8/10)",
+      "sourcePath": "src/logged/dps/assignments/experiments/incentive/slide-179-incentive-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/incentive",
+      "suggestedMacro": "assignments.experiments.incentive.incentive.experiments",
+      "stepCount": 4
+    },
+    {
+      "slide": 180,
+      "title": "Incentive Experiments (9/10)",
+      "sourcePath": "src/logged/dps/assignments/experiments/incentive/slide-180-incentive-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/incentive",
+      "suggestedMacro": "assignments.experiments.incentive.incentive.experiments",
+      "stepCount": 2
+    },
+    {
+      "slide": 181,
+      "title": "Incentive Experiments (10/10)",
+      "sourcePath": "src/logged/dps/assignments/experiments/incentive/slide-181-incentive-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/incentive",
+      "suggestedMacro": "assignments.experiments.incentive.incentive.experiments",
+      "stepCount": 5
+    },
+    {
+      "slide": 184,
+      "title": "Assignments: Create a Subscriber Experiment",
+      "sourcePath": "src/logged/dps/assignments/experiments/subscriber/slide-184-assignments-create-a-subscriber-experiment.case.md",
+      "folder": "logged/dps/assignments/experiments/subscriber",
+      "suggestedMacro": "assignments.experiments.subscriber.assignments.create.a.subscriber.experiment",
+      "stepCount": 3
+    },
+    {
+      "slide": 185,
+      "title": "Subscriber Experiments (1/10)",
+      "sourcePath": "src/logged/dps/assignments/experiments/subscriber/slide-185-subscriber-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/subscriber",
+      "suggestedMacro": "assignments.experiments.subscriber.subscriber.experiments",
+      "stepCount": 4
+    },
+    {
+      "slide": 186,
+      "title": "Subscriber Experiments (2/10)",
+      "sourcePath": "src/logged/dps/assignments/experiments/subscriber/slide-186-subscriber-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/subscriber",
+      "suggestedMacro": "assignments.experiments.subscriber.subscriber.experiments",
+      "stepCount": 2
+    },
+    {
+      "slide": 187,
+      "title": "Subscriber Experiments (3/10)",
+      "sourcePath": "src/logged/dps/assignments/experiments/subscriber/slide-187-subscriber-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/subscriber",
+      "suggestedMacro": "assignments.experiments.subscriber.subscriber.experiments",
+      "stepCount": 3
+    },
+    {
+      "slide": 188,
+      "title": "Subscriber Experiments (4/10)",
+      "sourcePath": "src/logged/dps/assignments/experiments/subscriber/slide-188-subscriber-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/subscriber",
+      "suggestedMacro": "assignments.experiments.subscriber.subscriber.experiments",
+      "stepCount": 4
+    },
+    {
+      "slide": 189,
+      "title": "Subscriber Experiments (5/10)",
+      "sourcePath": "src/logged/dps/assignments/experiments/subscriber/slide-189-subscriber-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/subscriber",
+      "suggestedMacro": "assignments.experiments.subscriber.subscriber.experiments",
+      "stepCount": 3
+    },
+    {
+      "slide": 190,
+      "title": "Subscriber Experiments (6/10)",
+      "sourcePath": "src/logged/dps/assignments/experiments/subscriber/slide-190-subscriber-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/subscriber",
+      "suggestedMacro": "assignments.experiments.subscriber.subscriber.experiments",
+      "stepCount": 5
+    },
+    {
+      "slide": 191,
+      "title": "Subscriber Experiments (7/10)",
+      "sourcePath": "src/logged/dps/assignments/experiments/subscriber/slide-191-subscriber-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/subscriber",
+      "suggestedMacro": "assignments.experiments.subscriber.subscriber.experiments",
+      "stepCount": 2
+    },
+    {
+      "slide": 192,
+      "title": "Subscriber Experiments (8/10)",
+      "sourcePath": "src/logged/dps/assignments/experiments/subscriber/slide-192-subscriber-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/subscriber",
+      "suggestedMacro": "assignments.experiments.subscriber.subscriber.experiments",
+      "stepCount": 4
+    },
+    {
+      "slide": 193,
+      "title": "Subscriber Experiments (9/10)",
+      "sourcePath": "src/logged/dps/assignments/experiments/subscriber/slide-193-subscriber-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/subscriber",
+      "suggestedMacro": "assignments.experiments.subscriber.subscriber.experiments",
+      "stepCount": 2
+    },
+    {
+      "slide": 194,
+      "title": "Subscriber Experiments (10/10)",
+      "sourcePath": "src/logged/dps/assignments/experiments/subscriber/slide-194-subscriber-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/subscriber",
+      "suggestedMacro": "assignments.experiments.subscriber.subscriber.experiments",
+      "stepCount": 5
+    },
+    {
+      "slide": 197,
+      "title": "Assignments: Create a Switchback Test",
+      "sourcePath": "src/logged/dps/assignments/experiments/switchback/slide-197-assignments-create-a-switchback-test.case.md",
+      "folder": "logged/dps/assignments/experiments/switchback",
+      "suggestedMacro": "assignments.experiments.switchback.assignments.create.a.switchback.test",
+      "stepCount": 3
+    },
+    {
+      "slide": 198,
+      "title": "Switchback Configuration Note",
+      "sourcePath": "src/logged/dps/assignments/experiments/switchback/slide-198-switchback-configuration-note.case.md",
+      "folder": "logged/dps/assignments/experiments/switchback",
+      "suggestedMacro": "assignments.experiments.switchback.switchback.configuration.note",
+      "stepCount": 2
+    },
+    {
+      "slide": 201,
+      "title": "Assignments: Create a Multi-Armed Bandit Test",
+      "sourcePath": "src/logged/dps/assignments/experiments/multi-armed-bandit/slide-201-assignments-create-a-multi-armed-bandit-test.case.md",
+      "folder": "logged/dps/assignments/experiments/multi-armed-bandit",
+      "suggestedMacro": "assignments.experiments.multi-armed-bandit.assignments.create.a.multi.armed.bandit.test",
+      "stepCount": 3
+    },
+    {
+      "slide": 202,
+      "title": "Multi-Armed Bandit Configuration Note",
+      "sourcePath": "src/logged/dps/assignments/experiments/multi-armed-bandit/slide-202-multi-armed-bandit-configuration-note.case.md",
+      "folder": "logged/dps/assignments/experiments/multi-armed-bandit",
+      "suggestedMacro": "assignments.experiments.multi-armed-bandit.multi.armed.bandit.configuration.note",
+      "stepCount": 2
+    },
+    {
+      "slide": 206,
+      "title": "Partial Experiments",
+      "sourcePath": "src/logged/dps/assignments/experiments/partial/slide-206-partial-experiments.case.md",
+      "folder": "logged/dps/assignments/experiments/partial",
+      "suggestedMacro": "assignments.experiments.partial.partial.experiments",
+      "stepCount": 3
+    },
+    {
+      "slide": 213,
+      "title": "Concurrent Experiment - Zone Overlap Handling",
+      "sourcePath": "src/logged/dps/assignments/experiments/concurrent/slide-213-concurrent-experiment-zone-overlap-handling.case.md",
+      "folder": "logged/dps/assignments/experiments/concurrent",
+      "suggestedMacro": "assignments.experiments.concurrent.concurrent.experiment.zone.overlap.handling",
+      "stepCount": 1
+    },
+    {
+      "slide": 214,
+      "title": "Concurrent Experiment - Vendor Parent Vertical",
+      "sourcePath": "src/logged/dps/assignments/experiments/concurrent/slide-214-concurrent-experiment-vendor-parent-vertical.case.md",
+      "folder": "logged/dps/assignments/experiments/concurrent",
+      "suggestedMacro": "assignments.experiments.concurrent.concurrent.experiment.vendor.parent.vertical",
+      "stepCount": 1
+    },
+    {
+      "slide": 219,
+      "title": "Vendors (1/3)",
+      "sourcePath": "src/logged/dps/validate/vendors/slide-219-vendors.case.md",
+      "folder": "logged/dps/validate/vendors",
+      "suggestedMacro": "validate.vendors.vendors",
+      "stepCount": 6
+    },
+    {
+      "slide": 220,
+      "title": "Vendors (2/3)",
+      "sourcePath": "src/logged/dps/validate/vendors/slide-220-vendors.case.md",
+      "folder": "logged/dps/validate/vendors",
+      "suggestedMacro": "validate.vendors.vendors",
+      "stepCount": 3
+    },
+    {
+      "slide": 221,
+      "title": "Vendors (3/3)",
+      "sourcePath": "src/logged/dps/validate/vendors/slide-221-vendors.case.md",
+      "folder": "logged/dps/validate/vendors",
+      "suggestedMacro": "validate.vendors.vendors",
+      "stepCount": 3
+    },
+    {
+      "slide": 222,
+      "title": "DPS Validator",
+      "sourcePath": "src/logged/dps/validate/validator/slide-222-dps-validator.case.md",
+      "folder": "logged/dps/validate/validator",
+      "suggestedMacro": "validate.validator.dps.validator",
+      "stepCount": 5
+    },
+    {
+      "slide": 223,
+      "title": "DPS Validator - Inputs",
+      "sourcePath": "src/logged/dps/validate/validator/slide-223-dps-validator-inputs.case.md",
+      "folder": "logged/dps/validate/validator",
+      "suggestedMacro": "validate.validator.dps.validator.inputs",
+      "stepCount": 10
+    },
+    {
+      "slide": 224,
+      "title": "DPS Validator - Output",
+      "sourcePath": "src/logged/dps/validate/validator/slide-224-dps-validator-output.case.md",
+      "folder": "logged/dps/validate/validator",
+      "suggestedMacro": "validate.validator.dps.validator.output",
+      "stepCount": 2
+    }
+  ],
+  "folderCounts": {
+    "external/access-request": 4,
+    "logged/dps/access": 3,
+    "logged/dps/assignments/automatic-assignment": 8,
+    "logged/dps/assignments/campaigns": 10,
+    "logged/dps/assignments/component-overrides": 11,
+    "logged/dps/assignments/experiments": 5,
+    "logged/dps/assignments/experiments/concurrent": 2,
+    "logged/dps/assignments/experiments/incentive": 11,
+    "logged/dps/assignments/experiments/multi-armed-bandit": 2,
+    "logged/dps/assignments/experiments/partial": 1,
+    "logged/dps/assignments/experiments/standard": 9,
+    "logged/dps/assignments/experiments/subscriber": 11,
+    "logged/dps/assignments/experiments/switchback": 2,
+    "logged/dps/assignments/subscriptions": 9,
+    "logged/dps/cofunding/hungerstation": 2,
+    "logged/dps/comments": 2,
+    "logged/dps/components": 2,
+    "logged/dps/components/bad-weather-surcharge": 1,
+    "logged/dps/components/basket-value": 1,
+    "logged/dps/components/delivery-fee": 2,
+    "logged/dps/components/fleet-delay-fee": 3,
+    "logged/dps/components/logistics-fee": 2,
+    "logged/dps/components/long-distance-fee": 1,
+    "logged/dps/components/minimum-order-value": 6,
+    "logged/dps/components/payment-method-fee": 1,
+    "logged/dps/components/priority-fee": 1,
+    "logged/dps/components/saver-fee": 1,
+    "logged/dps/components/service-fee": 2,
+    "logged/dps/validate/validator": 3,
+    "logged/dps/validate/vendors": 3
+  },
+  "notes": "Seed human-language specs. Review and bind to DSL catalog before execution."
+}

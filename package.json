@@ -1,0 +1,13 @@
+{
+  "name": "abandon-all-words",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Workspace for Abandon All Words planning, glossary, and documentation experiments.",
+  "scripts": {
+    "format": "prettier --write \"*.md\" \"*.json\" \".idea/**/*.md\" \".lab/**/*.{md,json,jsonc,yml,yaml}\" \".vscode/**/*.{json,jsonc}\"",
+    "format:check": "prettier --check \"*.md\" \"*.json\" \".idea/**/*.md\" \".lab/**/*.{md,json,jsonc,yml,yaml}\" \".vscode/**/*.{json,jsonc}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.8.4"
+  }
+}

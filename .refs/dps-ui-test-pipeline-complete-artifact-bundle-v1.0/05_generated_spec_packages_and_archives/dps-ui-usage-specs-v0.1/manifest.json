@@ -1,0 +1,1118 @@
+[
+  {
+    "source_slide": 6,
+    "title": "Access request - production dashboard, first half",
+    "area": "access",
+    "domain": "access.request.production",
+    "source_case_path": "src/public/access-requests/production/p006-access-request-production-dashboard-first-half.case.md",
+    "generated_preview_path": "generated-preview/public/access-requests/production/p006-access-request-production-dashboard-first-half.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 7,
+    "title": "Access request - production dashboard, second half",
+    "area": "access",
+    "domain": "access.request.production",
+    "source_case_path": "src/public/access-requests/production/p007-access-request-production-dashboard-second-half.case.md",
+    "generated_preview_path": "generated-preview/public/access-requests/production/p007-access-request-production-dashboard-second-half.feature",
+    "steps": 8
+  },
+  {
+    "source_slide": 8,
+    "title": "Access request - staging dashboard, first half",
+    "area": "access",
+    "domain": "access.request.staging",
+    "source_case_path": "src/public/access-requests/staging/p008-access-request-staging-dashboard-first-half.case.md",
+    "generated_preview_path": "generated-preview/public/access-requests/staging/p008-access-request-staging-dashboard-first-half.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 9,
+    "title": "Access request - staging dashboard, second half",
+    "area": "access",
+    "domain": "access.request.staging",
+    "source_case_path": "src/public/access-requests/staging/p009-access-request-staging-dashboard-second-half.case.md",
+    "generated_preview_path": "generated-preview/public/access-requests/staging/p009-access-request-staging-dashboard-second-half.feature",
+    "steps": 7
+  },
+  {
+    "source_slide": 12,
+    "title": "Access DPS Dashboard - Production",
+    "area": "access",
+    "domain": "dps.access.dashboard",
+    "source_case_path": "src/logged/dps/access/dashboard/p012-access-dps-dashboard-production.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/access/dashboard/p012-access-dps-dashboard-production.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 13,
+    "title": "Access DPS Dashboard - Staging",
+    "area": "access",
+    "domain": "dps.access.dashboard",
+    "source_case_path": "src/logged/dps/access/dashboard/p013-access-dps-dashboard-staging.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/access/dashboard/p013-access-dps-dashboard-staging.feature",
+    "steps": 6
+  },
+  {
+    "source_slide": 14,
+    "title": "Select Country and Global Entity",
+    "area": "access",
+    "domain": "dps.access.dashboard",
+    "source_case_path": "src/logged/dps/access/dashboard/p014-select-country-and-global-entity.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/access/dashboard/p014-select-country-and-global-entity.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 21,
+    "title": "DPS Comments - listing and configuration visibility",
+    "area": "shared",
+    "domain": "dps.shared.comments",
+    "source_case_path": "src/logged/dps/shared/comments/p021-dps-comments-listing-and-configuration-visibility.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/shared/comments/p021-dps-comments-listing-and-configuration-visibility.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 22,
+    "title": "DPS Comments - save prompt, edit, and search",
+    "area": "shared",
+    "domain": "dps.shared.comments",
+    "source_case_path": "src/logged/dps/shared/comments/p022-dps-comments-save-prompt-edit-and-search.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/shared/comments/p022-dps-comments-save-prompt-edit-and-search.feature",
+    "steps": 6
+  },
+  {
+    "source_slide": 32,
+    "title": "Basket-Value Co-funding - upload CSV through Validate",
+    "area": "validate",
+    "domain": "dps.validate.hs-co-funding",
+    "source_case_path": "src/logged/dps/validate/hs-co-funding/p032-basket-value-co-funding-upload-csv-through-validate.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/validate/hs-co-funding/p032-basket-value-co-funding-upload-csv-through-validate.feature",
+    "steps": 8
+  },
+  {
+    "source_slide": 33,
+    "title": "Basket-Value Co-funding - CSV field validation",
+    "area": "validate",
+    "domain": "dps.validate.hs-co-funding",
+    "source_case_path": "src/logged/dps/validate/hs-co-funding/p033-basket-value-co-funding-csv-field-validation.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/validate/hs-co-funding/p033-basket-value-co-funding-csv-field-validation.feature",
+    "steps": 8
+  },
+  {
+    "source_slide": 36,
+    "title": "Vendor Group Filters and Tags",
+    "area": "assignments",
+    "domain": "dps.assignments.vendor-filters",
+    "source_case_path": "src/logged/dps/assignments/shared/vendor-filters/p036-vendor-group-filters-and-tags.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/shared/vendor-filters/p036-vendor-group-filters-and-tags.feature",
+    "steps": 6
+  },
+  {
+    "source_slide": 40,
+    "title": "Price Scheme - open create component flow",
+    "area": "components",
+    "domain": "dps.components.delivery-fee",
+    "source_case_path": "src/logged/dps/components/delivery-fee/p040-price-scheme-open-create-component-flow.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/components/delivery-fee/p040-price-scheme-open-create-component-flow.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 43,
+    "title": "Delivery Fee - configure distance based delivery fee",
+    "area": "components",
+    "domain": "dps.components.delivery-fee",
+    "source_case_path": "src/logged/dps/components/delivery-fee/p043-delivery-fee-configure-distance-based-delivery-fee.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/components/delivery-fee/p043-delivery-fee-configure-distance-based-delivery-fee.feature",
+    "steps": 9
+  },
+  {
+    "source_slide": 44,
+    "title": "Delivery Fee - configure flat delivery fee",
+    "area": "components",
+    "domain": "dps.components.delivery-fee",
+    "source_case_path": "src/logged/dps/components/delivery-fee/p044-delivery-fee-configure-flat-delivery-fee.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/components/delivery-fee/p044-delivery-fee-configure-flat-delivery-fee.feature",
+    "steps": 7
+  },
+  {
+    "source_slide": 48,
+    "title": "MOV - select MOV type",
+    "area": "components",
+    "domain": "dps.components.minimum-order-value",
+    "source_case_path": "src/logged/dps/components/minimum-order-value/p048-mov-select-mov-type.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/components/minimum-order-value/p048-mov-select-mov-type.feature",
+    "steps": 4
+  },
+  {
+    "source_slide": 49,
+    "title": "MOV - configure flat MOV",
+    "area": "components",
+    "domain": "dps.components.minimum-order-value",
+    "source_case_path": "src/logged/dps/components/minimum-order-value/p049-mov-configure-flat-mov.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/components/minimum-order-value/p049-mov-configure-flat-mov.feature",
+    "steps": 4
+  },
+  {
+    "source_slide": 50,
+    "title": "MOV - configure drive distance or drive time MOV",
+    "area": "components",
+    "domain": "dps.components.minimum-order-value",
+    "source_case_path": "src/logged/dps/components/minimum-order-value/p050-mov-configure-drive-distance-or-drive-time-mov.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/components/minimum-order-value/p050-mov-configure-drive-distance-or-drive-time-mov.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 51,
+    "title": "MOV - configure fleet delay MOV",
+    "area": "components",
+    "domain": "dps.components.minimum-order-value",
+    "source_case_path": "src/logged/dps/components/minimum-order-value/p051-mov-configure-fleet-delay-mov.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/components/minimum-order-value/p051-mov-configure-fleet-delay-mov.feature",
+    "steps": 6
+  },
+  {
+    "source_slide": 52,
+    "title": "MOV - configure flat small basket fee",
+    "area": "components",
+    "domain": "dps.components.minimum-order-value",
+    "source_case_path": "src/logged/dps/components/minimum-order-value/p052-mov-configure-flat-small-basket-fee.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/components/minimum-order-value/p052-mov-configure-flat-small-basket-fee.feature",
+    "steps": 3
+  },
+  {
+    "source_slide": 53,
+    "title": "MOV - configure distance based small basket fee",
+    "area": "components",
+    "domain": "dps.components.minimum-order-value",
+    "source_case_path": "src/logged/dps/components/minimum-order-value/p053-mov-configure-distance-based-small-basket-fee.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/components/minimum-order-value/p053-mov-configure-distance-based-small-basket-fee.feature",
+    "steps": 3
+  },
+  {
+    "source_slide": 57,
+    "title": "Fleet Delay Fee - percentage type, base ranges",
+    "area": "components",
+    "domain": "dps.components.fleet-delay-fee",
+    "source_case_path": "src/logged/dps/components/fleet-delay-fee/p057-fleet-delay-fee-percentage-type-base-ranges.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/components/fleet-delay-fee/p057-fleet-delay-fee-percentage-type-base-ranges.feature",
+    "steps": 3
+  },
+  {
+    "source_slide": 58,
+    "title": "Fleet Delay Fee - percentage type, thresholds and values",
+    "area": "components",
+    "domain": "dps.components.fleet-delay-fee",
+    "source_case_path": "src/logged/dps/components/fleet-delay-fee/p058-fleet-delay-fee-percentage-type-thresholds-and-values.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/components/fleet-delay-fee/p058-fleet-delay-fee-percentage-type-thresholds-and-values.feature",
+    "steps": 7
+  },
+  {
+    "source_slide": 59,
+    "title": "Fleet Delay Fee - absolute type",
+    "area": "components",
+    "domain": "dps.components.fleet-delay-fee",
+    "source_case_path": "src/logged/dps/components/fleet-delay-fee/p059-fleet-delay-fee-absolute-type.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/components/fleet-delay-fee/p059-fleet-delay-fee-absolute-type.feature",
+    "steps": 10
+  },
+  {
+    "source_slide": 63,
+    "title": "Basket Value - configure basket value delivery deal",
+    "area": "components",
+    "domain": "dps.components.basket-value",
+    "source_case_path": "src/logged/dps/components/basket-value/p063-basket-value-configure-basket-value-delivery-deal.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/components/basket-value/p063-basket-value-configure-basket-value-delivery-deal.feature",
+    "steps": 6
+  },
+  {
+    "source_slide": 66,
+    "title": "Service Fee - configure absolute type",
+    "area": "components",
+    "domain": "dps.components.service-fee",
+    "source_case_path": "src/logged/dps/components/service-fee/p066-service-fee-configure-absolute-type.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/components/service-fee/p066-service-fee-configure-absolute-type.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 67,
+    "title": "Service Fee - configure percentage type",
+    "area": "components",
+    "domain": "dps.components.service-fee",
+    "source_case_path": "src/logged/dps/components/service-fee/p067-service-fee-configure-percentage-type.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/components/service-fee/p067-service-fee-configure-percentage-type.feature",
+    "steps": 8
+  },
+  {
+    "source_slide": 70,
+    "title": "Priority Fee - configure percentage over DBDF and fleet delay",
+    "area": "components",
+    "domain": "dps.components.priority-fee",
+    "source_case_path": "src/logged/dps/components/priority-fee/p070-priority-fee-configure-percentage-over-dbdf-and-fleet-delay.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/components/priority-fee/p070-priority-fee-configure-percentage-over-dbdf-and-fleet-delay.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 73,
+    "title": "Saver Fee - configure percentage over DBDF",
+    "area": "components",
+    "domain": "dps.components.saver-fee",
+    "source_case_path": "src/logged/dps/components/saver-fee/p073-saver-fee-configure-percentage-over-dbdf.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/components/saver-fee/p073-saver-fee-configure-percentage-over-dbdf.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 76,
+    "title": "Bad Weather Surcharge - configure weather severity values",
+    "area": "components",
+    "domain": "dps.components.bad-weather-surcharge",
+    "source_case_path": "src/logged/dps/components/bad-weather-surcharge/p076-bad-weather-surcharge-configure-weather-severity-values.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/components/bad-weather-surcharge/p076-bad-weather-surcharge-configure-weather-severity-values.feature",
+    "steps": 4
+  },
+  {
+    "source_slide": 79,
+    "title": "Long Distance Fee - configure distance or time tiers",
+    "area": "components",
+    "domain": "dps.components.long-distance-fee",
+    "source_case_path": "src/logged/dps/components/long-distance-fee/p079-long-distance-fee-configure-distance-or-time-tiers.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/components/long-distance-fee/p079-long-distance-fee-configure-distance-or-time-tiers.feature",
+    "steps": 6
+  },
+  {
+    "source_slide": 82,
+    "title": "Payment Method Fee - configure cash on delivery fee",
+    "area": "components",
+    "domain": "dps.components.payment-method-fee",
+    "source_case_path": "src/logged/dps/components/payment-method-fee/p082-payment-method-fee-configure-cash-on-delivery-fee.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/components/payment-method-fee/p082-payment-method-fee-configure-cash-on-delivery-fee.feature",
+    "steps": 4
+  },
+  {
+    "source_slide": 85,
+    "title": "Logistics Fee - configure absolute type",
+    "area": "components",
+    "domain": "dps.components.logistics-fee",
+    "source_case_path": "src/logged/dps/components/logistics-fee/p085-logistics-fee-configure-absolute-type.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/components/logistics-fee/p085-logistics-fee-configure-absolute-type.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 86,
+    "title": "Logistics Fee - configure percentage type",
+    "area": "components",
+    "domain": "dps.components.logistics-fee",
+    "source_case_path": "src/logged/dps/components/logistics-fee/p086-logistics-fee-configure-percentage-type.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/components/logistics-fee/p086-logistics-fee-configure-percentage-type.feature",
+    "steps": 8
+  },
+  {
+    "source_slide": 88,
+    "title": "Settings - review component requirements for scheme assignments",
+    "area": "settings",
+    "domain": "dps.settings.scheme-assignments",
+    "source_case_path": "src/logged/dps/settings/scheme-assignments/p088-settings-review-component-requirements-for-scheme-assignments.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/settings/scheme-assignments/p088-settings-review-component-requirements-for-scheme-assignments.feature",
+    "steps": 4
+  },
+  {
+    "source_slide": 91,
+    "title": "ASA - open create automatic assignment flow",
+    "area": "assignments",
+    "domain": "dps.assignments.automatic-assignment",
+    "source_case_path": "src/logged/dps/assignments/automatic-assignment/p091-asa-open-create-automatic-assignment-flow.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/automatic-assignment/p091-asa-open-create-automatic-assignment-flow.feature",
+    "steps": 2
+  },
+  {
+    "source_slide": 92,
+    "title": "ASA - configure assignment basics and vendors",
+    "area": "assignments",
+    "domain": "dps.assignments.automatic-assignment",
+    "source_case_path": "src/logged/dps/assignments/automatic-assignment/p092-asa-configure-assignment-basics-and-vendors.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/automatic-assignment/p092-asa-configure-assignment-basics-and-vendors.feature",
+    "steps": 6
+  },
+  {
+    "source_slide": 93,
+    "title": "ASA - add conditional priority parameters",
+    "area": "assignments",
+    "domain": "dps.assignments.automatic-assignment",
+    "source_case_path": "src/logged/dps/assignments/automatic-assignment/p093-asa-add-conditional-priority-parameters.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/automatic-assignment/p093-asa-add-conditional-priority-parameters.feature",
+    "steps": 4
+  },
+  {
+    "source_slide": 94,
+    "title": "ASA - configure HVA, location, and daily recurrence",
+    "area": "assignments",
+    "domain": "dps.assignments.automatic-assignment",
+    "source_case_path": "src/logged/dps/assignments/automatic-assignment/p094-asa-configure-hva-location-and-daily-recurrence.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/automatic-assignment/p094-asa-configure-hva-location-and-daily-recurrence.feature",
+    "steps": 6
+  },
+  {
+    "source_slide": 95,
+    "title": "ASA - configure weekly recurrence",
+    "area": "assignments",
+    "domain": "dps.assignments.automatic-assignment",
+    "source_case_path": "src/logged/dps/assignments/automatic-assignment/p095-asa-configure-weekly-recurrence.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/automatic-assignment/p095-asa-configure-weekly-recurrence.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 96,
+    "title": "ASA - reorder priorities and save assignment",
+    "area": "assignments",
+    "domain": "dps.assignments.automatic-assignment",
+    "source_case_path": "src/logged/dps/assignments/automatic-assignment/p096-asa-reorder-priorities-and-save-assignment.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/automatic-assignment/p096-asa-reorder-priorities-and-save-assignment.feature",
+    "steps": 3
+  },
+  {
+    "source_slide": 97,
+    "title": "ASA - open priority editing",
+    "area": "assignments",
+    "domain": "dps.assignments.automatic-assignment",
+    "source_case_path": "src/logged/dps/assignments/automatic-assignment/p097-asa-open-priority-editing.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/automatic-assignment/p097-asa-open-priority-editing.feature",
+    "steps": 2
+  },
+  {
+    "source_slide": 98,
+    "title": "ASA - reorder assignment priority hierarchy",
+    "area": "assignments",
+    "domain": "dps.assignments.automatic-assignment",
+    "source_case_path": "src/logged/dps/assignments/automatic-assignment/p098-asa-reorder-assignment-priority-hierarchy.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/automatic-assignment/p098-asa-reorder-assignment-priority-hierarchy.feature",
+    "steps": 2
+  },
+  {
+    "source_slide": 101,
+    "title": "Component Override - open create override flow",
+    "area": "assignments",
+    "domain": "dps.assignments.component-overrides",
+    "source_case_path": "src/logged/dps/assignments/component-overrides/p101-component-override-open-create-override-flow.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/component-overrides/p101-component-override-open-create-override-flow.feature",
+    "steps": 3
+  },
+  {
+    "source_slide": 102,
+    "title": "Component Override - open priority editing",
+    "area": "assignments",
+    "domain": "dps.assignments.component-overrides",
+    "source_case_path": "src/logged/dps/assignments/component-overrides/p102-component-override-open-priority-editing.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/component-overrides/p102-component-override-open-priority-editing.feature",
+    "steps": 3
+  },
+  {
+    "source_slide": 103,
+    "title": "Component Override - reorder override hierarchy",
+    "area": "assignments",
+    "domain": "dps.assignments.component-overrides",
+    "source_case_path": "src/logged/dps/assignments/component-overrides/p103-component-override-reorder-override-hierarchy.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/component-overrides/p103-component-override-reorder-override-hierarchy.feature",
+    "steps": 2
+  },
+  {
+    "source_slide": 105,
+    "title": "Service Fee Override - configure vendor-targeted override",
+    "area": "assignments",
+    "domain": "dps.assignments.component-overrides.specific-components",
+    "source_case_path": "src/logged/dps/assignments/component-overrides/specific-components/p105-service-fee-override-configure-vendor-targeted-override.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/component-overrides/specific-components/p105-service-fee-override-configure-vendor-targeted-override.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 107,
+    "title": "Priority Fee Override - configure vendor-targeted override",
+    "area": "assignments",
+    "domain": "dps.assignments.component-overrides.specific-components",
+    "source_case_path": "src/logged/dps/assignments/component-overrides/specific-components/p107-priority-fee-override-configure-vendor-targeted-override.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/component-overrides/specific-components/p107-priority-fee-override-configure-vendor-targeted-override.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 109,
+    "title": "Saver Fee Override - configure vendor-targeted override",
+    "area": "assignments",
+    "domain": "dps.assignments.component-overrides.specific-components",
+    "source_case_path": "src/logged/dps/assignments/component-overrides/specific-components/p109-saver-fee-override-configure-vendor-targeted-override.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/component-overrides/specific-components/p109-saver-fee-override-configure-vendor-targeted-override.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 111,
+    "title": "Fleet Delay Override - configure vendor-targeted override",
+    "area": "assignments",
+    "domain": "dps.assignments.component-overrides.specific-components",
+    "source_case_path": "src/logged/dps/assignments/component-overrides/specific-components/p111-fleet-delay-override-configure-vendor-targeted-override.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/component-overrides/specific-components/p111-fleet-delay-override-configure-vendor-targeted-override.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 113,
+    "title": "MOV Override - configure vendor-targeted override",
+    "area": "assignments",
+    "domain": "dps.assignments.component-overrides.specific-components",
+    "source_case_path": "src/logged/dps/assignments/component-overrides/specific-components/p113-mov-override-configure-vendor-targeted-override.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/component-overrides/specific-components/p113-mov-override-configure-vendor-targeted-override.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 115,
+    "title": "Bad Weather Surcharge Override - configure vendor-targeted override",
+    "area": "assignments",
+    "domain": "dps.assignments.component-overrides.specific-components",
+    "source_case_path": "src/logged/dps/assignments/component-overrides/specific-components/p115-bad-weather-surcharge-override-configure-vendor-targeted-override.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/component-overrides/specific-components/p115-bad-weather-surcharge-override-configure-vendor-targeted-override.feature",
+    "steps": 6
+  },
+  {
+    "source_slide": 117,
+    "title": "Payment Method Fee Override - configure vendor-targeted override",
+    "area": "assignments",
+    "domain": "dps.assignments.component-overrides.specific-components",
+    "source_case_path": "src/logged/dps/assignments/component-overrides/specific-components/p117-payment-method-fee-override-configure-vendor-targeted-override.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/component-overrides/specific-components/p117-payment-method-fee-override-configure-vendor-targeted-override.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 119,
+    "title": "Logistics Fee Override - configure vendors and optional customer condition",
+    "area": "assignments",
+    "domain": "dps.assignments.component-overrides.specific-components",
+    "source_case_path": "src/logged/dps/assignments/component-overrides/specific-components/p119-logistics-fee-override-configure-vendors-and-optional-customer-condition.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/component-overrides/specific-components/p119-logistics-fee-override-configure-vendors-and-optional-customer-condition.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 122,
+    "title": "Subscription - open create subscription rule flow",
+    "area": "assignments",
+    "domain": "dps.assignments.subscriptions",
+    "source_case_path": "src/logged/dps/assignments/subscriptions/p122-subscription-open-create-subscription-rule-flow.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/subscriptions/p122-subscription-open-create-subscription-rule-flow.feature",
+    "steps": 1
+  },
+  {
+    "source_slide": 123,
+    "title": "Subscription - open priority editing",
+    "area": "assignments",
+    "domain": "dps.assignments.subscriptions",
+    "source_case_path": "src/logged/dps/assignments/subscriptions/p123-subscription-open-priority-editing.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/subscriptions/p123-subscription-open-priority-editing.feature",
+    "steps": 3
+  },
+  {
+    "source_slide": 124,
+    "title": "Subscription - reorder priority hierarchy",
+    "area": "assignments",
+    "domain": "dps.assignments.subscriptions",
+    "source_case_path": "src/logged/dps/assignments/subscriptions/p124-subscription-reorder-priority-hierarchy.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/subscriptions/p124-subscription-reorder-priority-hierarchy.feature",
+    "steps": 2
+  },
+  {
+    "source_slide": 125,
+    "title": "Subscription - configure basics, funding, vendors, and components",
+    "area": "assignments",
+    "domain": "dps.assignments.subscriptions",
+    "source_case_path": "src/logged/dps/assignments/subscriptions/p125-subscription-configure-basics-funding-vendors-and-components.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/subscriptions/p125-subscription-configure-basics-funding-vendors-and-components.feature",
+    "steps": 6
+  },
+  {
+    "source_slide": 126,
+    "title": "Subscription - add conditional priority parameters",
+    "area": "assignments",
+    "domain": "dps.assignments.subscriptions",
+    "source_case_path": "src/logged/dps/assignments/subscriptions/p126-subscription-add-conditional-priority-parameters.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/subscriptions/p126-subscription-add-conditional-priority-parameters.feature",
+    "steps": 4
+  },
+  {
+    "source_slide": 127,
+    "title": "Subscription - configure customer location and daily recurrence",
+    "area": "assignments",
+    "domain": "dps.assignments.subscriptions",
+    "source_case_path": "src/logged/dps/assignments/subscriptions/p127-subscription-configure-customer-location-and-daily-recurrence.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/subscriptions/p127-subscription-configure-customer-location-and-daily-recurrence.feature",
+    "steps": 4
+  },
+  {
+    "source_slide": 128,
+    "title": "Subscription - configure weekly recurrence",
+    "area": "assignments",
+    "domain": "dps.assignments.subscriptions",
+    "source_case_path": "src/logged/dps/assignments/subscriptions/p128-subscription-configure-weekly-recurrence.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/subscriptions/p128-subscription-configure-weekly-recurrence.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 129,
+    "title": "Subscription - configure HVA order conditions",
+    "area": "assignments",
+    "domain": "dps.assignments.subscriptions",
+    "source_case_path": "src/logged/dps/assignments/subscriptions/p129-subscription-configure-hva-order-conditions.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/subscriptions/p129-subscription-configure-hva-order-conditions.feature",
+    "steps": 4
+  },
+  {
+    "source_slide": 130,
+    "title": "Subscription - reorder priorities and save rule",
+    "area": "assignments",
+    "domain": "dps.assignments.subscriptions",
+    "source_case_path": "src/logged/dps/assignments/subscriptions/p130-subscription-reorder-priorities-and-save-rule.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/subscriptions/p130-subscription-reorder-priorities-and-save-rule.feature",
+    "steps": 3
+  },
+  {
+    "source_slide": 133,
+    "title": "Campaign - open create campaign flow",
+    "area": "assignments",
+    "domain": "dps.assignments.campaigns",
+    "source_case_path": "src/logged/dps/assignments/campaigns/p133-campaign-open-create-campaign-flow.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/campaigns/p133-campaign-open-create-campaign-flow.feature",
+    "steps": 1
+  },
+  {
+    "source_slide": 134,
+    "title": "Campaign - open priority editing",
+    "area": "assignments",
+    "domain": "dps.assignments.campaigns",
+    "source_case_path": "src/logged/dps/assignments/campaigns/p134-campaign-open-priority-editing.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/campaigns/p134-campaign-open-priority-editing.feature",
+    "steps": 3
+  },
+  {
+    "source_slide": 135,
+    "title": "Campaign - reorder priority hierarchy",
+    "area": "assignments",
+    "domain": "dps.assignments.campaigns",
+    "source_case_path": "src/logged/dps/assignments/campaigns/p135-campaign-reorder-priority-hierarchy.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/campaigns/p135-campaign-reorder-priority-hierarchy.feature",
+    "steps": 2
+  },
+  {
+    "source_slide": 136,
+    "title": "Campaign - configure activation, dates, and parameters",
+    "area": "assignments",
+    "domain": "dps.assignments.campaigns",
+    "source_case_path": "src/logged/dps/assignments/campaigns/p136-campaign-configure-activation-dates-and-parameters.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/campaigns/p136-campaign-configure-activation-dates-and-parameters.feature",
+    "steps": 6
+  },
+  {
+    "source_slide": 137,
+    "title": "Campaign - configure location and daily recurrence",
+    "area": "assignments",
+    "domain": "dps.assignments.campaigns",
+    "source_case_path": "src/logged/dps/assignments/campaigns/p137-campaign-configure-location-and-daily-recurrence.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/campaigns/p137-campaign-configure-location-and-daily-recurrence.feature",
+    "steps": 4
+  },
+  {
+    "source_slide": 138,
+    "title": "Campaign - configure weekly recurrence",
+    "area": "assignments",
+    "domain": "dps.assignments.campaigns",
+    "source_case_path": "src/logged/dps/assignments/campaigns/p138-campaign-configure-weekly-recurrence.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/campaigns/p138-campaign-configure-weekly-recurrence.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 139,
+    "title": "Campaign - configure HVA order conditions",
+    "area": "assignments",
+    "domain": "dps.assignments.campaigns",
+    "source_case_path": "src/logged/dps/assignments/campaigns/p139-campaign-configure-hva-order-conditions.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/campaigns/p139-campaign-configure-hva-order-conditions.feature",
+    "steps": 4
+  },
+  {
+    "source_slide": 140,
+    "title": "Campaign - configure vendor filters and co-funding",
+    "area": "assignments",
+    "domain": "dps.assignments.campaigns",
+    "source_case_path": "src/logged/dps/assignments/campaigns/p140-campaign-configure-vendor-filters-and-co-funding.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/campaigns/p140-campaign-configure-vendor-filters-and-co-funding.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 141,
+    "title": "Campaign - select override components and save",
+    "area": "assignments",
+    "domain": "dps.assignments.campaigns",
+    "source_case_path": "src/logged/dps/assignments/campaigns/p141-campaign-select-override-components-and-save.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/campaigns/p141-campaign-select-override-components-and-save.feature",
+    "steps": 2
+  },
+  {
+    "source_slide": 142,
+    "title": "Campaign - configure customer attributes",
+    "area": "assignments",
+    "domain": "dps.assignments.campaigns",
+    "source_case_path": "src/logged/dps/assignments/campaigns/p142-campaign-configure-customer-attributes.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/campaigns/p142-campaign-configure-customer-attributes.feature",
+    "steps": 7
+  },
+  {
+    "source_slide": 145,
+    "title": "Meal For One - dashboard availability and setup request",
+    "area": "assignments",
+    "domain": "dps.assignments.campaigns.meal-for-one",
+    "source_case_path": "src/logged/dps/assignments/campaigns/meal-for-one/p145-meal-for-one-dashboard-availability-and-setup-request.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/campaigns/meal-for-one/p145-meal-for-one-dashboard-availability-and-setup-request.feature",
+    "steps": 4
+  },
+  {
+    "source_slide": 149,
+    "title": "Experiment - naming validation expectations",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.shared",
+    "source_case_path": "src/logged/dps/assignments/experiments/shared/p149-experiment-naming-validation-expectations.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/shared/p149-experiment-naming-validation-expectations.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 152,
+    "title": "Experiment - import ASA as target groups",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.shared",
+    "source_case_path": "src/logged/dps/assignments/experiments/shared/p152-experiment-import-asa-as-target-groups.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/shared/p152-experiment-import-asa-as-target-groups.feature",
+    "steps": 6
+  },
+  {
+    "source_slide": 153,
+    "title": "Experiment - import ASA for price elasticity test, start flow",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.shared",
+    "source_case_path": "src/logged/dps/assignments/experiments/shared/p153-experiment-import-asa-for-price-elasticity-test-start-flow.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/shared/p153-experiment-import-asa-for-price-elasticity-test-start-flow.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 154,
+    "title": "Experiment - price elasticity variant percentage setup",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.shared",
+    "source_case_path": "src/logged/dps/assignments/experiments/shared/p154-experiment-price-elasticity-variant-percentage-setup.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/shared/p154-experiment-price-elasticity-variant-percentage-setup.feature",
+    "steps": 2
+  },
+  {
+    "source_slide": 155,
+    "title": "Experiment - price elasticity rounding logic",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.shared",
+    "source_case_path": "src/logged/dps/assignments/experiments/shared/p155-experiment-price-elasticity-rounding-logic.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/shared/p155-experiment-price-elasticity-rounding-logic.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 156,
+    "title": "Experiment - toggle unequal traffic split",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.shared",
+    "source_case_path": "src/logged/dps/assignments/experiments/shared/p156-experiment-toggle-unequal-traffic-split.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/shared/p156-experiment-toggle-unequal-traffic-split.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 159,
+    "title": "Standard Experiment - open create experiment flow",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.standard",
+    "source_case_path": "src/logged/dps/assignments/experiments/standard/p159-standard-experiment-open-create-experiment-flow.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/standard/p159-standard-experiment-open-create-experiment-flow.feature",
+    "steps": 2
+  },
+  {
+    "source_slide": 160,
+    "title": "Standard Experiment - configure name, hypothesis, objective, activation",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.standard",
+    "source_case_path": "src/logged/dps/assignments/experiments/standard/p160-standard-experiment-configure-name-hypothesis-objective-activation.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/standard/p160-standard-experiment-configure-name-hypothesis-objective-activation.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 161,
+    "title": "Standard Experiment - choose AB test, zones, and parent verticals",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.standard",
+    "source_case_path": "src/logged/dps/assignments/experiments/standard/p161-standard-experiment-choose-ab-test-zones-and-parent-verticals.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/standard/p161-standard-experiment-choose-ab-test-zones-and-parent-verticals.feature",
+    "steps": 3
+  },
+  {
+    "source_slide": 162,
+    "title": "Standard Experiment - configure variants, share, and optional ASA import",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.standard",
+    "source_case_path": "src/logged/dps/assignments/experiments/standard/p162-standard-experiment-configure-variants-share-and-optional-asa-import.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/standard/p162-standard-experiment-configure-variants-share-and-optional-asa-import.feature",
+    "steps": 3
+  },
+  {
+    "source_slide": 163,
+    "title": "Standard Experiment - configure vendor filters and optional parameters",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.standard",
+    "source_case_path": "src/logged/dps/assignments/experiments/standard/p163-standard-experiment-configure-vendor-filters-and-optional-parameters.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/standard/p163-standard-experiment-configure-vendor-filters-and-optional-parameters.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 164,
+    "title": "Standard Experiment - configure daily recurrence",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.standard",
+    "source_case_path": "src/logged/dps/assignments/experiments/standard/p164-standard-experiment-configure-daily-recurrence.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/standard/p164-standard-experiment-configure-daily-recurrence.feature",
+    "steps": 3
+  },
+  {
+    "source_slide": 165,
+    "title": "Standard Experiment - configure weekly recurrence",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.standard",
+    "source_case_path": "src/logged/dps/assignments/experiments/standard/p165-standard-experiment-configure-weekly-recurrence.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/standard/p165-standard-experiment-configure-weekly-recurrence.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 166,
+    "title": "Standard Experiment - select components for control and variations",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.standard",
+    "source_case_path": "src/logged/dps/assignments/experiments/standard/p166-standard-experiment-select-components-for-control-and-variations.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/standard/p166-standard-experiment-select-components-for-control-and-variations.feature",
+    "steps": 2
+  },
+  {
+    "source_slide": 167,
+    "title": "Standard Experiment - add target groups and save",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.standard",
+    "source_case_path": "src/logged/dps/assignments/experiments/standard/p167-standard-experiment-add-target-groups-and-save.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/standard/p167-standard-experiment-add-target-groups-and-save.feature",
+    "steps": 4
+  },
+  {
+    "source_slide": 171,
+    "title": "Incentive Experiment - open create experiment flow",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.incentive",
+    "source_case_path": "src/logged/dps/assignments/experiments/incentive/p171-incentive-experiment-open-create-experiment-flow.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/incentive/p171-incentive-experiment-open-create-experiment-flow.feature",
+    "steps": 2
+  },
+  {
+    "source_slide": 172,
+    "title": "Incentive Experiment - configure name, hypothesis, objective, activation",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.incentive",
+    "source_case_path": "src/logged/dps/assignments/experiments/incentive/p172-incentive-experiment-configure-name-hypothesis-objective-activation.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/incentive/p172-incentive-experiment-configure-name-hypothesis-objective-activation.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 173,
+    "title": "Incentive Experiment - choose AB test, zones, and parent verticals",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.incentive",
+    "source_case_path": "src/logged/dps/assignments/experiments/incentive/p173-incentive-experiment-choose-ab-test-zones-and-parent-verticals.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/incentive/p173-incentive-experiment-choose-ab-test-zones-and-parent-verticals.feature",
+    "steps": 3
+  },
+  {
+    "source_slide": 174,
+    "title": "Incentive Experiment - configure variants, share, incentive flag, ASA import",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.incentive",
+    "source_case_path": "src/logged/dps/assignments/experiments/incentive/p174-incentive-experiment-configure-variants-share-incentive-flag-asa-import.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/incentive/p174-incentive-experiment-configure-variants-share-incentive-flag-asa-import.feature",
+    "steps": 4
+  },
+  {
+    "source_slide": 175,
+    "title": "Incentive Experiment - configure vendor filters and optional parameters",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.incentive",
+    "source_case_path": "src/logged/dps/assignments/experiments/incentive/p175-incentive-experiment-configure-vendor-filters-and-optional-parameters.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/incentive/p175-incentive-experiment-configure-vendor-filters-and-optional-parameters.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 176,
+    "title": "Incentive Experiment - configure daily recurrence",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.incentive",
+    "source_case_path": "src/logged/dps/assignments/experiments/incentive/p176-incentive-experiment-configure-daily-recurrence.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/incentive/p176-incentive-experiment-configure-daily-recurrence.feature",
+    "steps": 3
+  },
+  {
+    "source_slide": 177,
+    "title": "Incentive Experiment - configure weekly recurrence",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.incentive",
+    "source_case_path": "src/logged/dps/assignments/experiments/incentive/p177-incentive-experiment-configure-weekly-recurrence.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/incentive/p177-incentive-experiment-configure-weekly-recurrence.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 178,
+    "title": "Incentive Experiment - select components for control and variations",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.incentive",
+    "source_case_path": "src/logged/dps/assignments/experiments/incentive/p178-incentive-experiment-select-components-for-control-and-variations.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/incentive/p178-incentive-experiment-select-components-for-control-and-variations.feature",
+    "steps": 2
+  },
+  {
+    "source_slide": 179,
+    "title": "Incentive Experiment - configure HVA order conditions",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.incentive",
+    "source_case_path": "src/logged/dps/assignments/experiments/incentive/p179-incentive-experiment-configure-hva-order-conditions.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/incentive/p179-incentive-experiment-configure-hva-order-conditions.feature",
+    "steps": 4
+  },
+  {
+    "source_slide": 180,
+    "title": "Incentive Experiment - add target groups and save",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.incentive",
+    "source_case_path": "src/logged/dps/assignments/experiments/incentive/p180-incentive-experiment-add-target-groups-and-save.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/incentive/p180-incentive-experiment-add-target-groups-and-save.feature",
+    "steps": 4
+  },
+  {
+    "source_slide": 181,
+    "title": "Incentive Experiment - configure customer attributes",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.incentive",
+    "source_case_path": "src/logged/dps/assignments/experiments/incentive/p181-incentive-experiment-configure-customer-attributes.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/incentive/p181-incentive-experiment-configure-customer-attributes.feature",
+    "steps": 7
+  },
+  {
+    "source_slide": 184,
+    "title": "Subscriber Experiment - open create experiment flow",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.subscriber",
+    "source_case_path": "src/logged/dps/assignments/experiments/subscriber/p184-subscriber-experiment-open-create-experiment-flow.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/subscriber/p184-subscriber-experiment-open-create-experiment-flow.feature",
+    "steps": 2
+  },
+  {
+    "source_slide": 185,
+    "title": "Subscriber Experiment - configure name, hypothesis, objective, activation",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.subscriber",
+    "source_case_path": "src/logged/dps/assignments/experiments/subscriber/p185-subscriber-experiment-configure-name-hypothesis-objective-activation.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/subscriber/p185-subscriber-experiment-configure-name-hypothesis-objective-activation.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 186,
+    "title": "Subscriber Experiment - choose zones and parent verticals",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.subscriber",
+    "source_case_path": "src/logged/dps/assignments/experiments/subscriber/p186-subscriber-experiment-choose-zones-and-parent-verticals.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/subscriber/p186-subscriber-experiment-choose-zones-and-parent-verticals.feature",
+    "steps": 2
+  },
+  {
+    "source_slide": 187,
+    "title": "Subscriber Experiment - configure variants, share, unequal split, ASA import",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.subscriber",
+    "source_case_path": "src/logged/dps/assignments/experiments/subscriber/p187-subscriber-experiment-configure-variants-share-unequal-split-asa-import.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/subscriber/p187-subscriber-experiment-configure-variants-share-unequal-split-asa-import.feature",
+    "steps": 4
+  },
+  {
+    "source_slide": 188,
+    "title": "Subscriber Experiment - configure vendor filters, parameters, and co-funding",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.subscriber",
+    "source_case_path": "src/logged/dps/assignments/experiments/subscriber/p188-subscriber-experiment-configure-vendor-filters-parameters-and-co-funding.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/subscriber/p188-subscriber-experiment-configure-vendor-filters-parameters-and-co-funding.feature",
+    "steps": 6
+  },
+  {
+    "source_slide": 189,
+    "title": "Subscriber Experiment - configure daily recurrence",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.subscriber",
+    "source_case_path": "src/logged/dps/assignments/experiments/subscriber/p189-subscriber-experiment-configure-daily-recurrence.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/subscriber/p189-subscriber-experiment-configure-daily-recurrence.feature",
+    "steps": 3
+  },
+  {
+    "source_slide": 190,
+    "title": "Subscriber Experiment - configure weekly recurrence",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.subscriber",
+    "source_case_path": "src/logged/dps/assignments/experiments/subscriber/p190-subscriber-experiment-configure-weekly-recurrence.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/subscriber/p190-subscriber-experiment-configure-weekly-recurrence.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 191,
+    "title": "Subscriber Experiment - select components for control and variations",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.subscriber",
+    "source_case_path": "src/logged/dps/assignments/experiments/subscriber/p191-subscriber-experiment-select-components-for-control-and-variations.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/subscriber/p191-subscriber-experiment-select-components-for-control-and-variations.feature",
+    "steps": 2
+  },
+  {
+    "source_slide": 192,
+    "title": "Subscriber Experiment - configure HVA order conditions",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.subscriber",
+    "source_case_path": "src/logged/dps/assignments/experiments/subscriber/p192-subscriber-experiment-configure-hva-order-conditions.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/subscriber/p192-subscriber-experiment-configure-hva-order-conditions.feature",
+    "steps": 4
+  },
+  {
+    "source_slide": 193,
+    "title": "Subscriber Experiment - target groups, draft, save, and deactivate",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.subscriber",
+    "source_case_path": "src/logged/dps/assignments/experiments/subscriber/p193-subscriber-experiment-target-groups-draft-save-and-deactivate.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/subscriber/p193-subscriber-experiment-target-groups-draft-save-and-deactivate.feature",
+    "steps": 3
+  },
+  {
+    "source_slide": 194,
+    "title": "Subscriber Experiment - configure customer attributes",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.subscriber",
+    "source_case_path": "src/logged/dps/assignments/experiments/subscriber/p194-subscriber-experiment-configure-customer-attributes.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/subscriber/p194-subscriber-experiment-configure-customer-attributes.feature",
+    "steps": 7
+  },
+  {
+    "source_slide": 197,
+    "title": "Switchback Experiment - open create switchback flow",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.switchback",
+    "source_case_path": "src/logged/dps/assignments/experiments/switchback/p197-switchback-experiment-open-create-switchback-flow.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/switchback/p197-switchback-experiment-open-create-switchback-flow.feature",
+    "steps": 2
+  },
+  {
+    "source_slide": 198,
+    "title": "Switchback Experiment - activate switchback mode",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.switchback",
+    "source_case_path": "src/logged/dps/assignments/experiments/switchback/p198-switchback-experiment-activate-switchback-mode.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/switchback/p198-switchback-experiment-activate-switchback-mode.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 201,
+    "title": "Multi-Armed Bandit - open create MAB flow",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.multi-armed-bandit",
+    "source_case_path": "src/logged/dps/assignments/experiments/multi-armed-bandit/p201-multi-armed-bandit-open-create-mab-flow.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/multi-armed-bandit/p201-multi-armed-bandit-open-create-mab-flow.feature",
+    "steps": 2
+  },
+  {
+    "source_slide": 202,
+    "title": "Multi-Armed Bandit - enable MAB mode",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.multi-armed-bandit",
+    "source_case_path": "src/logged/dps/assignments/experiments/multi-armed-bandit/p202-multi-armed-bandit-enable-mab-mode.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/multi-armed-bandit/p202-multi-armed-bandit-enable-mab-mode.feature",
+    "steps": 4
+  },
+  {
+    "source_slide": 206,
+    "title": "Partial Experiment - leave component fields empty",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.partial",
+    "source_case_path": "src/logged/dps/assignments/experiments/partial/p206-partial-experiment-leave-component-fields-empty.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/partial/p206-partial-experiment-leave-component-fields-empty.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 213,
+    "title": "Concurrent Experiment - zone overlap validation",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.concurrent",
+    "source_case_path": "src/logged/dps/assignments/experiments/concurrent/p213-concurrent-experiment-zone-overlap-validation.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/concurrent/p213-concurrent-experiment-zone-overlap-validation.feature",
+    "steps": 5
+  },
+  {
+    "source_slide": 214,
+    "title": "Concurrent Experiment - parent vertical selection behavior",
+    "area": "assignments",
+    "domain": "dps.assignments.experiments.concurrent",
+    "source_case_path": "src/logged/dps/assignments/experiments/concurrent/p214-concurrent-experiment-parent-vertical-selection-behavior.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/assignments/experiments/concurrent/p214-concurrent-experiment-parent-vertical-selection-behavior.feature",
+    "steps": 6
+  },
+  {
+    "source_slide": 219,
+    "title": "Validate Vendors - filter and load vendors",
+    "area": "validate",
+    "domain": "dps.validate.vendors",
+    "source_case_path": "src/logged/dps/validate/vendors/p219-validate-vendors-filter-and-load-vendors.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/validate/vendors/p219-validate-vendors-filter-and-load-vendors.feature",
+    "steps": 9
+  },
+  {
+    "source_slide": 220,
+    "title": "Validate Vendors - edit filters and open vendor details",
+    "area": "validate",
+    "domain": "dps.validate.vendors",
+    "source_case_path": "src/logged/dps/validate/vendors/p220-validate-vendors-edit-filters-and-open-vendor-details.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/validate/vendors/p220-validate-vendors-edit-filters-and-open-vendor-details.feature",
+    "steps": 6
+  },
+  {
+    "source_slide": 221,
+    "title": "Validate Vendors - open assignment, scheme, and component details",
+    "area": "validate",
+    "domain": "dps.validate.vendors",
+    "source_case_path": "src/logged/dps/validate/vendors/p221-validate-vendors-open-assignment-scheme-and-component-details.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/validate/vendors/p221-validate-vendors-open-assignment-scheme-and-component-details.feature",
+    "steps": 6
+  },
+  {
+    "source_slide": 222,
+    "title": "DPS Validator - open validator flow",
+    "area": "validate",
+    "domain": "dps.validate.validator",
+    "source_case_path": "src/logged/dps/validate/dps-validator/p222-dps-validator-open-validator-flow.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/validate/dps-validator/p222-dps-validator-open-validator-flow.feature",
+    "steps": 4
+  },
+  {
+    "source_slide": 223,
+    "title": "DPS Validator - fill customer, subscription, and order inputs",
+    "area": "validate",
+    "domain": "dps.validate.validator",
+    "source_case_path": "src/logged/dps/validate/dps-validator/p223-dps-validator-fill-customer-subscription-and-order-inputs.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/validate/dps-validator/p223-dps-validator-fill-customer-subscription-and-order-inputs.feature",
+    "steps": 10
+  },
+  {
+    "source_slide": 224,
+    "title": "DPS Validator - inspect fee, assignment, and JSON output",
+    "area": "validate",
+    "domain": "dps.validate.validator",
+    "source_case_path": "src/logged/dps/validate/dps-validator/p224-dps-validator-inspect-fee-assignment-and-json-output.case.md",
+    "generated_preview_path": "generated-preview/logged/dps/validate/dps-validator/p224-dps-validator-inspect-fee-assignment-and-json-output.feature",
+    "steps": 7
+  }
+]

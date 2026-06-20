@@ -1,0 +1,988 @@
+{
+  "name": "DPS Gherkin enhancement language map",
+  "version": "0.1",
+  "created_from": [
+    "DPS User Manual (1).pdf",
+    "dps-human-written-spec-samples-v0.2"
+  ],
+  "strategy_baseline": "ui-test-pipeline-living-strategy-v0.9",
+  "source_model": "human-language context fragments and case files compiled by a Vite plugin into standard Gherkin/Cucumber/Playwright artifacts",
+  "taxonomies": {
+    "context": {
+      "persona": [
+        "logged-in DPS user",
+        "DPS read user",
+        "DPS write user",
+        "Ops Portal user",
+        "external access requester"
+      ],
+      "environment": [
+        "staging",
+        "production"
+      ],
+      "session_state": [
+        "logged",
+        "public",
+        "external"
+      ],
+      "scope": [
+        "Global Entity ID",
+        "country",
+        "namespace",
+        "brand",
+        "region"
+      ],
+      "safety": [
+        "non-production",
+        "read-only",
+        "write-enabled",
+        "external-flow",
+        "non-runtime-candidate"
+      ],
+      "override_phrases": [
+        "For this case only",
+        "For this folder only",
+        "override",
+        "instead of",
+        "unless this case explicitly says otherwise"
+      ]
+    },
+    "product_areas": [
+      "access",
+      "entity-selection",
+      "comments",
+      "price-schemes",
+      "components",
+      "assignments",
+      "automatic-assignments",
+      "component-overrides",
+      "subscriptions",
+      "campaigns",
+      "experiments",
+      "validate",
+      "vendors",
+      "validator",
+      "co-funding",
+      "optimizations"
+    ],
+    "component_types": [
+      "Delivery Fee",
+      "Minimum Order Value",
+      "Fleet Delay Fee",
+      "Basket Value",
+      "Service Fee",
+      "Priority Fee",
+      "Saver Fee",
+      "Bad Weather Surcharge",
+      "Long Distance Fee",
+      "Payment Method Fee",
+      "Logistics Fee",
+      "Cash on Delivery"
+    ],
+    "assignment_types": [
+      "Automatic Scheme Assignment",
+      "Automatic Assignment",
+      "Component Override",
+      "Subscription",
+      "Campaign",
+      "Meal For One",
+      "Standard Experiment",
+      "Incentive Experiment",
+      "Subscriber Experiment",
+      "Switchback Test",
+      "Multi-Armed Bandit",
+      "Partial Experiment",
+      "Concurrent Experiment",
+      "Country Fallback",
+      "HVA Assignment",
+      "HVA Experiment"
+    ],
+    "condition_types": [
+      "High Value Action",
+      "Customer Location",
+      "Time Recurrence",
+      "Customer Attribute",
+      "Zones",
+      "Parent Verticals",
+      "Vendor Group Filters",
+      "AB Test",
+      "Activation Date",
+      "Chain ID",
+      "Chain name",
+      "Customer Types",
+      "Delivery Types",
+      "Key Account",
+      "Marketing Tag",
+      "Name",
+      "Tags",
+      "Vendor IDs",
+      "Vertical Type",
+      "Zone IDs",
+      "Zone Names"
+    ],
+    "validation_entities": [
+      "Vendors tab",
+      "Validator tab",
+      "vendor filter",
+      "assignment details",
+      "scheme details",
+      "component details",
+      "customer details",
+      "subscription details",
+      "order details",
+      "validator calculation output",
+      "Delivery Fee output",
+      "Service Fee output",
+      "Minimum Order Value output",
+      "Payment Method Fee override output"
+    ],
+    "data_types": [
+      "short text",
+      "unique text",
+      "long comment",
+      "currency amount",
+      "percentage",
+      "integer",
+      "decimal",
+      "date",
+      "date range",
+      "time",
+      "timestamp",
+      "duration",
+      "boolean",
+      "enum value",
+      "ID",
+      "Global Entity ID",
+      "namespace",
+      "vendor code",
+      "vendor ID",
+      "chain ID",
+      "zone ID",
+      "latitude",
+      "longitude",
+      "CSV file",
+      "JSON output",
+      "priority rank",
+      "range/threshold interval"
+    ],
+    "ui_surfaces": [
+      "tab",
+      "sub-tab",
+      "page",
+      "card",
+      "form",
+      "dialog",
+      "drawer",
+      "modal",
+      "dropdown",
+      "combobox",
+      "search box",
+      "text field",
+      "textarea",
+      "checkbox",
+      "radio",
+      "toggle",
+      "button",
+      "link",
+      "table",
+      "table row",
+      "table cell",
+      "three-dot menu",
+      "tooltip",
+      "priority editor",
+      "CSV uploader",
+      "validator result area"
+    ]
+  },
+  "semantic_verbs": [
+    {
+      "canonical": "open",
+      "aliases": [
+        "open",
+        "go to",
+        "navigate to",
+        "start from"
+      ],
+      "parameters": [
+        "surface"
+      ],
+      "examples": [
+        "Open \"Price Schemes\".",
+        "Open \"Validate\"."
+      ],
+      "intent": "ui.navigation.open(surface)",
+      "notes": "Should map to visible tabs, app cards, pages, dialogs, or sections."
+    },
+    {
+      "canonical": "choose",
+      "aliases": [
+        "choose",
+        "select",
+        "pick"
+      ],
+      "parameters": [
+        "option",
+        "optional target"
+      ],
+      "examples": [
+        "Choose \"Delivery Fee\".",
+        "Select the Global Entity ID from the top-right dropdown menu."
+      ],
+      "intent": "ui.selection.choose(option, target?)",
+      "notes": "Resolver decides dropdown vs tab vs radio vs component type from catalog/context."
+    },
+    {
+      "canonical": "fill",
+      "aliases": [
+        "fill",
+        "input",
+        "enter",
+        "write"
+      ],
+      "parameters": [
+        "field",
+        "value"
+      ],
+      "examples": [
+        "Fill \"Base Component Name\" with a unique value like \"Sample flat Delivery Fee\"."
+      ],
+      "intent": "ui.form.fill(field, value)",
+      "notes": "Use field label/accessibility name. Avoid name attributes and DOM selectors."
+    },
+    {
+      "canonical": "set",
+      "aliases": [
+        "set",
+        "define",
+        "configure"
+      ],
+      "parameters": [
+        "target",
+        "value or structure"
+      ],
+      "examples": [
+        "Set Start Date and End Date.",
+        "Set Fleet Delay thresholds."
+      ],
+      "intent": "ui.form.set(target, value)",
+      "notes": "Good for complex values where a field may expand into multiple controls."
+    },
+    {
+      "canonical": "toggle",
+      "aliases": [
+        "toggle",
+        "activate",
+        "deactivate",
+        "enable",
+        "turn on",
+        "turn off"
+      ],
+      "parameters": [
+        "control",
+        "state"
+      ],
+      "examples": [
+        "Toggle All Day on.",
+        "Activate Experiment ON."
+      ],
+      "intent": "ui.control.toggle(control, state)",
+      "notes": "Normalize ON/OFF and active/inactive into boolean state."
+    },
+    {
+      "canonical": "check",
+      "aliases": [
+        "check",
+        "tick",
+        "untick",
+        "uncheck"
+      ],
+      "parameters": [
+        "checkbox",
+        "state"
+      ],
+      "examples": [
+        "Check the Flat Delivery Fee box."
+      ],
+      "intent": "ui.control.check(checkbox, state)",
+      "notes": "Checkbox-specific specialization of toggle."
+    },
+    {
+      "canonical": "add",
+      "aliases": [
+        "add",
+        "add more",
+        "create another"
+      ],
+      "parameters": [
+        "item",
+        "collection"
+      ],
+      "examples": [
+        "Add More Intervals if needed.",
+        "Add Target Group if needed."
+      ],
+      "intent": "ui.collection.add(item, collection?)",
+      "notes": "Creates repeatable form rows/blocks such as intervals, target groups, filters, component types."
+    },
+    {
+      "canonical": "remove",
+      "aliases": [
+        "remove",
+        "drop",
+        "delete"
+      ],
+      "parameters": [
+        "item"
+      ],
+      "examples": [
+        "Remove a filter if needed."
+      ],
+      "intent": "ui.collection.remove(item)",
+      "notes": "Should be guarded because delete-like actions may be destructive."
+    },
+    {
+      "canonical": "save",
+      "aliases": [
+        "save",
+        "submit",
+        "request access",
+        "continue to review"
+      ],
+      "parameters": [
+        "record or flow step"
+      ],
+      "examples": [
+        "Save the component configuration.",
+        "Request access when the information is correct."
+      ],
+      "intent": "ui.persistence.submit(action)",
+      "notes": "Often expands into save + comment prompt + confirmation assertion."
+    },
+    {
+      "canonical": "assert-visible",
+      "aliases": [
+        "appears",
+        "is visible",
+        "should appear",
+        "should be visible",
+        "contains"
+      ],
+      "parameters": [
+        "visible target"
+      ],
+      "examples": [
+        "The created or updated record appears in the relevant DPS listing table."
+      ],
+      "intent": "ui.assert.visible(target)",
+      "notes": "Primary assertion family for notifications, dialogs, forms, tables, output sections."
+    },
+    {
+      "canonical": "filter",
+      "aliases": [
+        "filter",
+        "search",
+        "load vendors",
+        "add filter",
+        "edit filter"
+      ],
+      "parameters": [
+        "filter type",
+        "filter value"
+      ],
+      "examples": [
+        "Add Filter to filter vendor based on a selected condition."
+      ],
+      "intent": "ui.table.filter(table, filterType, value)",
+      "notes": "Central to Validate > Vendors and assignment vendor targeting."
+    },
+    {
+      "canonical": "import-upload",
+      "aliases": [
+        "import",
+        "upload",
+        "download template",
+        "choose CSV file"
+      ],
+      "parameters": [
+        "file action",
+        "file type"
+      ],
+      "examples": [
+        "Upload a basket-value co-funding CSV from the Validate tab."
+      ],
+      "intent": "ui.file.transfer(action, file)",
+      "notes": "Requires generated fixture files and file upload handling in Playwright."
+    },
+    {
+      "canonical": "reorder",
+      "aliases": [
+        "reorder",
+        "drag",
+        "move priority"
+      ],
+      "parameters": [
+        "items",
+        "target order"
+      ],
+      "examples": [
+        "Drag priorities into the desired order."
+      ],
+      "intent": "ui.ordering.reorder(list, order)",
+      "notes": "Priority editors may use drag-and-drop or explicit controls; hide implementation behind macro."
+    }
+  ],
+  "interaction_patterns": [
+    [
+      "Context fragment",
+      "All cases under this folder start as a logged-in DPS user.",
+      "context.auth.loggedIn(persona)",
+      "Inherited unless explicitly overridden."
+    ],
+    [
+      "Explicit override",
+      "For this case only, use the external access-request wizard instead of the DPS Dashboard.",
+      "context.override(surface=external)",
+      "Requires explicit override phrase."
+    ],
+    [
+      "Open section/tab",
+      "Open \"Price Schemes\".",
+      "ui.navigation.open(section)",
+      "Generated as When."
+    ],
+    [
+      "Choose domain option",
+      "Choose \"Delivery Fee\".",
+      "ui.selection.choose(componentType)",
+      "Context determines tab/list/dropdown."
+    ],
+    [
+      "Fill field",
+      "Fill \"Delivery Fee\" with \"2.50\".",
+      "ui.form.fill(field, money)",
+      "Catalog maps label to locator and data type."
+    ],
+    [
+      "Set threshold/range",
+      "Set Drive Distance range and Add More Intervals if needed.",
+      "ui.interval.configure(kind, rows)",
+      "Likely macro, not a single Playwright call."
+    ],
+    [
+      "Toggle state",
+      "Activate Experiment ON.",
+      "ui.control.toggle(Activate Experiment, true)",
+      "Boolean normalized."
+    ],
+    [
+      "Check checkbox",
+      "Check the Flat Delivery Fee box.",
+      "ui.control.check(Flat Delivery Fee, true)",
+      "Checkbox semantic."
+    ],
+    [
+      "Save with comment",
+      "Save the component configuration. When the save-comment prompt appears, write a short reason.",
+      "macro.saveWithOptionalComment(recordType)",
+      "Common DPS macro."
+    ],
+    [
+      "Table assertion",
+      "The Delivery Fee table should contain the unique component name.",
+      "ui.assert.tableContains(table, record)",
+      "Requires record reference."
+    ],
+    [
+      "Notification assertion",
+      "A save confirmation appears.",
+      "ui.assert.notificationVisible(kind=save)",
+      "Reusable global assertion."
+    ],
+    [
+      "Filter table",
+      "Add Filter to filter vendor based on a selected condition.",
+      "ui.table.addFilter(table, type, value)",
+      "Vendor filter grammar."
+    ],
+    [
+      "Open details menu",
+      "Open the three-vertical-points menu to display details.",
+      "ui.table.openRowMenu(row, menu)",
+      "Visible row action."
+    ],
+    [
+      "File upload",
+      "Choose the saved CSV file and Upload CSV File.",
+      "ui.file.upload(field, fixture)",
+      "Needs fixture generation."
+    ],
+    [
+      "Validator run",
+      "Run the validator calculation.",
+      "macro.validator.calculate()",
+      "Fills inputs then calculates and asserts output."
+    ]
+  ],
+  "parameter_types": [
+    [
+      "persona",
+      "dps-read|dps-write|ops-portal-user|external-access-requester",
+      "auth/session setup"
+    ],
+    [
+      "environment",
+      "staging|production",
+      "base URL and safety guard"
+    ],
+    [
+      "section",
+      "Price Schemes|Campaigns|Automatic Assignments|Experiments|Validate|...",
+      "navigation"
+    ],
+    [
+      "componentType",
+      "Delivery Fee|Minimum Order Value|Fleet Delay Fee|Basket Value|Service Fee|Priority Fee|Saver Fee|Bad Weather Surcharge|Long Distance Fee|Payment Method Fee|Logistics Fee|Cash on Delivery",
+      "component-specific macro resolution"
+    ],
+    [
+      "assignmentType",
+      "Automatic Scheme Assignment|Automatic Assignment|Component Override|Subscription|Campaign|Meal For One|Standard Experiment|Incentive Experiment|Subscriber Experiment|Switchback Test|Multi-Armed Bandit|Partial Experiment|Concurrent Experiment|Country Fallback|HVA Assignment|HVA Experiment",
+      "assignment macro resolution"
+    ],
+    [
+      "experimentType",
+      "Standard Experiment|Incentive Experiment|Subscriber Experiment|Switchback Test|Multi-Armed Bandit|Partial Experiment|Concurrent Experiment",
+      "experiment macros"
+    ],
+    [
+      "fieldLabel",
+      "user-visible field label",
+      "locator by label / associated control"
+    ],
+    [
+      "controlLabel",
+      "user-visible button/toggle/checkbox label",
+      "role-based locator"
+    ],
+    [
+      "money",
+      "decimal amount with currency semantics",
+      "field formatter and assertions"
+    ],
+    [
+      "percentage",
+      "number with percent semantics",
+      "field formatter and assertions"
+    ],
+    [
+      "dateRange",
+      "start date + end date",
+      "date picker or text input macro"
+    ],
+    [
+      "timeRange",
+      "start time + end time",
+      "time controls"
+    ],
+    [
+      "thresholdInterval",
+      "min/max/fee rows",
+      "repeatable rows"
+    ],
+    [
+      "recordRef",
+      "unique value or previously created object",
+      "table and detail assertions"
+    ],
+    [
+      "filterType",
+      "High Value Action|Customer Location|Time Recurrence|Customer Attribute|Zones|Parent Verticals|Vendor Group Filters|AB Test|Activation Date|Chain ID|Chain name|Customer Types|Delivery Types|Key Account|Marketing Tag|Name|Tags|Vendor IDs|Vertical Type|Zone IDs|Zone Names",
+      "filter builder"
+    ],
+    [
+      "fileRef",
+      "generated or attached CSV file",
+      "Playwright file upload"
+    ],
+    [
+      "visibilityTarget",
+      "notification|dialog|form|table row|validator output section",
+      "assertion"
+    ]
+  ],
+  "macro_families": [
+    [
+      "context.logged-dps",
+      "Resolve auth state, environment, Global Entity, and permissions.",
+      "Given I am signed in as a {persona}; And I am using {environment}; And a Global Entity is selected"
+    ],
+    [
+      "open.dps.area",
+      "Navigate to one DPS tab/sub-tab, waiting for the stable UI landmark.",
+      "When I open the {section} section"
+    ],
+    [
+      "component.create.base",
+      "Open Price Schemes > Components > component type > create new component.",
+      "When I start creating a {componentType} component"
+    ],
+    [
+      "component.configure.<type>",
+      "Specialized form macros for Delivery Fee, MOV, Fleet Delay, etc.",
+      "When I configure the {componentType} component with ..."
+    ],
+    [
+      "assignment.create.base",
+      "Open assignment area and create assignment/rule/override.",
+      "When I start creating a {assignmentType}"
+    ],
+    [
+      "condition.configure",
+      "Build HVA, location, time recurrence, customer attributes, vendor filters.",
+      "When I configure {conditionType} with ..."
+    ],
+    [
+      "priority.reorder",
+      "Open priority editor, drag or otherwise reorder rows, save, assert row order.",
+      "When I reorder {assignmentType} priorities"
+    ],
+    [
+      "save.with-comment",
+      "Save record; handle optional comment prompt; assert save notification.",
+      "When I save the {recordType} with comment {comment}"
+    ],
+    [
+      "table.row.assert",
+      "Assert created/updated/deleted row state by record reference.",
+      "Then the {table} table should contain {recordRef}"
+    ],
+    [
+      "validate.vendors.filter",
+      "Add/edit filters, load vendors, inspect assignments/schemes/components.",
+      "When I filter Vendors by {filterType}"
+    ],
+    [
+      "validator.calculate",
+      "Fill customer/order/subscription inputs, calculate, assert output sections.",
+      "When I calculate DPS Validator output"
+    ],
+    [
+      "file.csv.upload",
+      "Generate/download/choose/upload CSV fixtures and assert result.",
+      "When I upload a {fileRef} CSV"
+    ]
+  ],
+  "canonical_gherkin_templates": [
+    "Given I am signed in as a {persona}",
+    "Given I am using the {environment} environment",
+    "Given the active Global Entity is {geid}",
+    "Given this case overrides {contextProperty} with {contextValue}",
+    "When I open the {section} section",
+    "When I choose {option} from {surface}",
+    "When I start creating a {componentType} component",
+    "When I start creating a {assignmentType}",
+    "When I fill the {fieldLabel} field with {value}",
+    "When I set {controlLabel} to {state}",
+    "When I add a {collectionItem} to {collection}",
+    "When I remove {collectionItem} from {collection}",
+    "When I configure {conditionType} with {conditionValues}",
+    "When I upload the {fileRef} file through {surface}",
+    "When I save the {recordType} configuration",
+    "When I save the comment prompt with {comment}",
+    "Then I should see a {notificationType} confirmation",
+    "Then the {tableName} table should contain {recordRef}",
+    "Then the {tableName} table should not contain {recordRef}",
+    "Then the {outputArea} should show {outputSection}"
+  ],
+  "coverage_estimate": {
+    "corpus": {
+      "case_files": 118,
+      "context_files": 10,
+      "source_statements": 1239,
+      "unique_first_tokens": 59,
+      "top_first_tokens": [
+        [
+          "open",
+          163
+        ],
+        [
+          "the",
+          118
+        ],
+        [
+          "start",
+          115
+        ],
+        [
+          "use",
+          115
+        ],
+        [
+          "choose",
+          85
+        ],
+        [
+          "a",
+          81
+        ],
+        [
+          "save",
+          72
+        ],
+        [
+          "when",
+          58
+        ],
+        [
+          "fill",
+          54
+        ],
+        [
+          "configure",
+          48
+        ],
+        [
+          "set",
+          43
+        ],
+        [
+          "select",
+          39
+        ],
+        [
+          "create",
+          35
+        ],
+        [
+          "add",
+          29
+        ],
+        [
+          "(optional)",
+          26
+        ],
+        [
+          "press",
+          17
+        ],
+        [
+          "optionally",
+          13
+        ],
+        [
+          "if",
+          11
+        ],
+        [
+          "review",
+          8
+        ],
+        [
+          "confirm",
+          8
+        ]
+      ],
+      "top_quoted_labels": [
+        [
+          "Experiments",
+          35
+        ],
+        [
+          "Price Schemes",
+          22
+        ],
+        [
+          "Components",
+          22
+        ],
+        [
+          "Automatic Assignments",
+          19
+        ],
+        [
+          "Base Component Name",
+          16
+        ],
+        [
+          "Component Overrides",
+          11
+        ],
+        [
+          "Incentive Experiments",
+          11
+        ],
+        [
+          "Subscriber Experiments",
+          11
+        ],
+        [
+          "Campaigns",
+          10
+        ],
+        [
+          "Standard Experiments",
+          9
+        ],
+        [
+          "Subscriptions",
+          9
+        ],
+        [
+          "Minimum Order Value",
+          7
+        ],
+        [
+          "Validate",
+          6
+        ],
+        [
+          "Edit Priority",
+          4
+        ],
+        [
+          "Experiment Name",
+          3
+        ],
+        [
+          "Experiment Hypothesis",
+          3
+        ],
+        [
+          "an Experiment Objective",
+          3
+        ],
+        [
+          "Zones for the experiment",
+          3
+        ],
+        [
+          "Delivery Fee",
+          3
+        ],
+        [
+          "Fleet Delay",
+          3
+        ],
+        [
+          "Percentage for the type",
+          3
+        ],
+        [
+          "Logistics Fee",
+          3
+        ],
+        [
+          "Service Fee",
+          3
+        ],
+        [
+          "Validator",
+          3
+        ],
+        [
+          "Vendors",
+          3
+        ],
+        [
+          "Dynamic Pricing Service (logistics-dynamic-pricing)",
+          2
+        ],
+        [
+          "Import As",
+          2
+        ],
+        [
+          "AB Test",
+          2
+        ],
+        [
+          "Import after selecting an ASA",
+          2
+        ],
+        [
+          "Drive Distance (Kilometers)",
+          2
+        ]
+      ],
+      "pattern_counts": [
+        {
+          "label": "Context setup",
+          "phase": "Given/context",
+          "count": 234,
+          "example": "For this case only, use the external access-request wizard instead of the DPS Dashboard."
+        },
+        {
+          "label": "Navigation and page/section selection",
+          "phase": "When/navigation",
+          "count": 288,
+          "example": "Open the Service Desk application access request form."
+        },
+        {
+          "label": "Form field entry",
+          "phase": "When/form",
+          "count": 58,
+          "example": "Fill the reason field."
+        },
+        {
+          "label": "Set/select values and options",
+          "phase": "When/form",
+          "count": 167,
+          "example": "Select either read or write permission."
+        },
+        {
+          "label": "Toggle/check/activate",
+          "phase": "When/control-state",
+          "count": 21,
+          "example": "Toggle All Day on for full-day configuration, or off for time-of-day adjustments."
+        },
+        {
+          "label": "Add/remove dynamic rows or blocks",
+          "phase": "When/collection",
+          "count": 32,
+          "example": "Add each entity namespace of interest with \"+ Namespace\"."
+        },
+        {
+          "label": "Search/filter/load lists",
+          "phase": "When/table-filter",
+          "count": 17,
+          "example": "Search for \"Dynamic Pricing Service (logistics-dynamic-pricing)\"."
+        },
+        {
+          "label": "Import/upload/download files",
+          "phase": "When/file",
+          "count": 6,
+          "example": "Import an Automatic Assignment as experiment target groups."
+        },
+        {
+          "label": "Priority ordering / drag-and-drop",
+          "phase": "When/ordering",
+          "count": 11,
+          "example": "Drag priorities into the desired order."
+        },
+        {
+          "label": "Save/cancel/submit/continue",
+          "phase": "When/persistence",
+          "count": 91,
+          "example": "Request production access for the DPS Dashboard through the access request wizard."
+        },
+        {
+          "label": "Assertions and visible results",
+          "phase": "Then/assertion",
+          "count": 236,
+          "example": "The DPS dashboard, selected portal page, or selected entity state is visible."
+        }
+      ]
+    },
+    "recommendation": {
+      "canonical_step_templates": "20-30 for the first generated Gherkin layer",
+      "custom_parameter_types": "15-20",
+      "macro_families": "12-18 initially; around 25 once all experiment variants are mature",
+      "domain_enum_entries": "80-120 labels/entities/conditions/field aliases for DPS v1",
+      "playwright_leaf_routines": "50-80 reusable routines if the UI catalog is clean; more if controls are inconsistent",
+      "mvp_coverage_estimate": "60-70% of the sample statements with generic UI grammar + inherited context",
+      "phase_2_coverage_estimate": "80-90% with component/assignment/experiment macros and table/assertion catalog",
+      "phase_3_coverage_estimate": "90-95% with validator/file-upload/priority-editor specializations and authoring diagnostics",
+      "manual_review_needed": "remaining 5-10%: ambiguous phrases, product-specific caveats, external access request flows, and one-off conceptual slides"
+    }
+  }
+}

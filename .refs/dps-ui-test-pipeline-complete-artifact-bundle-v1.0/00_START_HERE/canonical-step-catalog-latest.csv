@@ -1,0 +1,29 @@
+family,template,example_source_line,compiler_ir,generated_gherkin_shape
+context,inherit context,All descendant cases start with a logged-in user.,ContextStatement(auth.loggedIn),Given I am using the inherited DPS context
+context,explicit override,"For this case only, use the external access-request wizard instead of the DPS Dashboard.",ContextOverride(surface.externalAccessRequest),"Given this case overrides the inherited context with ""external access-request wizard"""
+navigation,open surface,"Open ""Price Schemes"".","UiAction(open, surface.priceSchemes)","When I open the ""Price Schemes"" surface"
+navigation,open tab,"Open ""Components"".","UiAction(open, tab.components)","When I open the ""Components"" tab"
+navigation,choose domain option,"Choose ""Delivery Fee"".","UiAction(choose, componentType.deliveryFee)","When I choose the ""Delivery Fee"" component type"
+entity,create entity,Create a new component.,"DomainAction(create, component)",When I create a new component
+form,fill field,"Fill ""Base Component Name"" with a unique value like ""Sample flat Delivery Fee"".","UiAction(fill, field.baseComponentName, UniqueString)","When I fill the ""Base Component Name"" field with a unique value like ""Sample flat Delivery Fee"""
+form,set numeric field,"Fill ""Delivery Fee"" with a valid amount like ""2.50"".","UiAction(fill, field.deliveryFee, MoneyAmount)","When I fill the ""Delivery Fee"" field with ""2.50"""
+form,select dropdown value,Select Drive Distance (Kilometers).,"UiAction(select, metric.driveDistance)","When I select ""Drive Distance (Kilometers)"""
+form,check checkbox,Check the Flat Delivery Fee box.,"UiAction(check, checkbox.flatDeliveryFee)","When I check the ""Flat Delivery Fee"" checkbox"
+form,toggle switch,Toggle Unequal Variant Split according to need.,"UiAction(toggle, toggle.unequalVariantSplit)","When I turn on ""Unequal Variant Split"""
+repeating,add interval,Add More Intervals if another threshold is needed.,"UiAction(add, collection.interval)",When I add another interval
+repeating,remove interval,Remove an interval when the story covers deleting an unwanted threshold.,"UiAction(remove, collection.interval)",When I remove the unwanted interval
+assignment,add vendor filter,Add Filter to select vendors.,"DomainAction(add, vendorFilter)",When I add a vendor filter
+assignment,add condition parameter,"Add Parameter for HVA, Customer Location, or Time Recurrence.","DomainAction(add, conditionParameter)","When I add a ""Time Recurrence"" parameter"
+priority,drag priority,Drag priorities into the desired order.,"UiAction(drag, priorityRow)",When I drag the priority row to the desired rank
+persistence,save form,Save the component configuration.,"DomainAction(save, componentConfiguration)",When I save the component configuration
+persistence,save prompt,Save the comment prompt.,"UiAction(press, button.save)",When I save the comment prompt
+assertion,confirmation appears,A save confirmation or comment prompt appears when the record is saved.,"UiAssert(visible, notification.saveConfirmation | dialog.commentPrompt)",Then a save confirmation or comment prompt should appear
+assertion,row appears,The created or updated record appears in the relevant DPS listing table.,"UiAssert(tableContains, table.currentListing, createdRecordName)",Then the relevant DPS listing table should contain the created record
+assertion,details visible,"The expected tab, page, drawer, dialog, form, or editor is visible.","UiAssert(visible, resolvedSurface)",Then the expected DPS surface should be visible
+validation,field validation,The required field validation should be displayed.,"UiAssert(validationVisible, field)","Then the ""Base Component Name"" field should show a validation message"
+validate,load vendors,Load Vendors once filters are parameterized.,"DomainAction(load, vendors)",When I load vendors
+validate,open details,Press an Assignment Name to display the vendor assignment.,"UiAction(press, tableLink.assignmentName)",When I open the assignment details from the vendor row
+validator,fill validator inputs,"Fill customer, subscription, and order details in DPS Validator.",Macro(validator.fillInputs),When I fill the DPS Validator inputs
+validator,inspect output,"Inspect fee details, assignment origins, IDs, and JSON after validator calculation.","UiAssert(visible, validator.outputSections)",Then the DPS Validator output sections should be visible
+file,download template,Download the template CSV.,"FileAction(download, csvTemplate)",When I download the CSV template
+file,upload csv,Upload the CSV file when the file is complete.,"FileAction(upload, csv)",When I upload the completed CSV file
