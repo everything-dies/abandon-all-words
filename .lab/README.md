@@ -1,15 +1,10 @@
 # Lab
 
-This folder contains early working material for Abandon All Words.
+This folder contains isolated experiments for Abandon All Words.
 
-The first workspace is a human-maintained DPS glossary. It is meant to capture product language in
-plain Markdown before any technical bindings, generated indexes, selectors, fixtures, endpoints, or
-test implementation details are introduced.
+Each child folder can carry its own glossary, configuration, source material, and conventions so
+multiple approaches can evolve at the same time without implying a shared shape too early.
 
-The glossary is intentionally simple:
+## Workspaces
 
-- One concept per Markdown file.
-- The file path and heading identify the concept.
-- Aliases help readers and agents recognize alternative names.
-- Relationships explain how concepts affect each other.
-- Notes focus on how a non-technical person would describe expected behavior in a human spec.
+- [`dps`](dps): Dynamic Pricing Service glossary and product-language experiments.

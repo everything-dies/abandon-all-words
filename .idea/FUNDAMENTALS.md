@@ -157,13 +157,16 @@ Aliases: Delivery Fee, DF, delivery cost, Delivery Fee component
 Delivery Fee is one of the base pricing components. It defines what the customer pays for delivery
 before other discounts, surcharges, incentives, or add-on components are considered.
 
-## Related concepts
+## Relationships
 
-- [Distance Based Delivery Fee](distance-based-delivery-fee.md): a Delivery Fee that changes by
-  distance or travel time.
-- [Standard Fee](../pricing-logic/standard-fee.md): the non-incentivized Delivery Fee used to show
-  discounts.
-- [Campaign](../assignments/campaign.md): can temporarily reduce or override Delivery Fee.
+- Kind of [Base Component](../core/base-component.md): Delivery Fee is one of the core pricing
+  values that a pricing setup must usually resolve.
+- Has variant [Distance Based Delivery Fee](distance-based-delivery-fee.md): a Delivery Fee that
+  changes by distance or travel time.
+- Compared with [Standard Fee](../pricing-logic/standard-fee.md): the non-incentivized Delivery Fee
+  used to show discounts.
+- Adjusted by [Campaign](../assignments/campaign.md): a campaign can temporarily reduce or override
+  Delivery Fee.
 
 ## Spec-writing notes
 
@@ -189,6 +192,68 @@ belong in separate assistive files maintained by developers or agents. For examp
 
 This separation lets the glossary remain safe for nontechnical contributors while still giving the
 system enough structure to build useful retrieval context and intermediate state.
+
+## Relationship dialect
+
+Glossary relationships should describe business semantics, not storage shape. The relationship is
+directional from the current glossary entry to the linked entry, and each bullet should explain why
+the link matters in product language.
+
+Recommended shape:
+
+```md
+## Relationships
+
+- <Relation> [Linked Concept](relative-path.md): why the relationship matters.
+```
+
+Useful relation labels include:
+
+- `Kind of`: the current concept is a business subtype or specialized form of the linked concept.
+- `Has variant`: the linked concept is a named business variant of the current concept.
+- `Part of`: the current concept is one piece of the linked concept.
+- `Contains`: the current concept is made from, or groups, the linked concept.
+- `Targets`: the current concept applies to the linked concept as an audience, vendor set, customer
+  group, location, or condition.
+- `Applies to`: the current concept is meant for the linked audience, status, or context.
+- `Applies through`: the linked concept is the mechanism that makes the current concept active.
+- `Applies when`: the linked concept is a condition for the current concept.
+- `Requires`: the current concept needs the linked concept as business input or context.
+- `Provides`: the current concept supplies the linked concept.
+- `Provided by`: the linked concept supplies the current concept.
+- `Used by`: the linked concept commonly uses the current concept.
+- `Calculated from`: the current concept's value is derived from the linked concept.
+- `Adjusts`: the current concept changes the linked concept's value.
+- `Adjusted by`: the linked concept changes the current concept's value.
+- `Overrides`: the current concept replaces the linked concept when both are active.
+- `Overridden by`: the linked concept can replace the current concept.
+- `Excludes`: the current concept removes the linked concept from a final outcome.
+- `Has priority over`: the current concept wins over the linked concept in business resolution.
+- `Orders`: the current concept defines the linked concept's place in priority or resolution order.
+- `Ordered by`: the linked concept defines priority or resolution order for the current concept.
+- `Resolved by`: the linked concept determines the current concept's final business outcome.
+- `Resolved into`: the linked concept is the final business result of resolving the current concept.
+- `Filled by`: the linked concept supplies missing parts of the current concept.
+- `Falls back to`: the current concept uses the linked concept when no stronger business rule
+  applies.
+- `Compared with`: the linked concept is used as a baseline, control, or before/after reference.
+- `Funded by`: the linked concept describes who pays for the current concept.
+- `Competes with`: the current and linked concepts can both apply, and business resolution decides
+  which one contributes.
+- `Can combine with`: the current and linked concepts can both contribute when the business rules
+  allow it.
+- `Shown in`: the current concept appears in the linked validation, reporting, or review surface.
+- `Shows`: the current concept displays or exposes the linked concept.
+- `Related to`: use only when the relationship is genuinely broad or still unknown.
+
+The dialect should stay small and ordinary. A domain team may add a new relation label when the
+business meaning is clear, but it should avoid implementation-coupled wording such as "foreign key",
+"table", "DTO", "resolver", "endpoint", "selector", or "page object". Terms like `belongs to` and
+`has many` are useful analogies, but the glossary should prefer durable product meaning such as
+`Kind of`, `Part of`, `Contains`, `Targets`, `Overrides`, and `Has priority over`.
+
+One linked concept per bullet is preferred. Multiple links are acceptable only when the same
+relation and explanation apply to all of them.
 
 ## Configuration inheritance
 
@@ -291,7 +356,7 @@ bullet lists, aliases, examples, and Markdown links. The recommended sections ar
 - A short definition immediately after the heading.
 - An `Aliases:` line for alternate names, acronyms, and common phrases.
 - A `Meaning` section for product explanation.
-- A `Related concepts` section with Markdown links to other glossary entries.
+- A `Relationships` section with Markdown links and small business-language relation labels.
 - A `Spec-writing notes` section for guidance on how humans should mention the concept in specs.
 
 Glossary files should not contain implementation details such as selectors, endpoints, database
