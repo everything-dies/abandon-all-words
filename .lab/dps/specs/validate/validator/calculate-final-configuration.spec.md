@@ -1,0 +1,21 @@
+# Calculate final pricing configuration in DPS Validator
+
+- Given vendor "10040" has an Automatic Scheme Assignment.
+- And a Payment Method Fee override applies to Cash on Delivery.
+- And the DPS Validator can calculate prices.
+- When I open Validate.
+- And I choose Validator.
+- And I enter customer longitude "46.6753".
+- And I enter customer latitude "24.7136".
+- And I mark the customer as unsubscribed.
+- And I select vendor "10040".
+- And I set Basket Value to "50.00".
+- And I select Delivery Type "Platform Delivery".
+- And I select Payment Method "Cash on Delivery".
+- And I calculate the final configuration.
+- Then the Validator output shows Delivery Fee.
+- And the Validator output shows Service Fee.
+- And the Validator output shows Minimum Order Value.
+- And the Validator output shows Payment Method Fee.
+- And the Validator output shows which assignment produced each fee.
+- And the Validator JSON details can be opened.

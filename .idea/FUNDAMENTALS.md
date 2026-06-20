@@ -120,7 +120,7 @@ end-to-intent testing workflow, the first proposed script shape is:
 ```
 
 The configuration file should start small. At this stage, it only needs to identify where the
-glossary lives and where human-authored specs will eventually live:
+glossary lives and where human-authored specs live:
 
 ```json
 {
@@ -129,9 +129,10 @@ glossary lives and where human-authored specs will eventually live:
 }
 ```
 
-For now, this document only defines the glossary part. The `specs` field is present to show the
-intended shape of the API, but the spec language, test generation contract, and runner behavior
-remain open.
+The glossary is the first vocabulary source. The `specs` directory is the first executable source of
+human intent. For now, the source language should be defined before the final test generation
+contract or runner behavior, because the authoring ergonomics determine whether the library is worth
+using.
 
 ## Glossary-first setup
 
@@ -363,44 +364,135 @@ Glossary files should not contain implementation details such as selectors, endp
 fields, fixture factories, Playwright locators, or MSW handlers. Those belong in separate assistive
 files and generated metadata.
 
-TODO: Define the source document shape for human-authored specs.
+## Human-authored specs
 
-TODO: Define whether one spec Markdown file maps to one test file, one suite, multiple tests, or a
-generated test module.
+Human-authored specs should also be Markdown. The current exploratory shape is validated through the
+DPS corpus in `.lab/dps/specs`.
 
-TODO: Define how spec examples, tables, variants, fixtures, preconditions, assertions, visual
-expectations, accessibility expectations, and negative paths are represented.
+Executable statements should be written as Markdown list items:
+
+```md
+# Create a flat Delivery Fee component
+
+- Given there are no Delivery Fee components named "Sample Flat DF".
+- And saving a Delivery Fee component succeeds.
+- When I create a flat Delivery Fee component named "Sample Flat DF" with Delivery Fee "2.50".
+- Then I see that the Delivery Fee component was saved.
+- And the Delivery Fee component list contains "Sample Flat DF".
+```
+
+The list-item shape is not cosmetic. It preserves stable statement boundaries after Markdown
+formatting, gives each executable sentence a source anchor, and prevents Prettier from merging
+consecutive prose lines into one paragraph.
+
+A spec file may contain one or more scenarios. The first level-one heading names the file-level
+journey or suite. Lower headings may name different scenario variants, abstraction levels, or
+negative paths:
+
+```md
+# Create a flat Delivery Fee component
+
+## Intent-Level Scenario
+
+- Given ...
+- When ...
+- Then ...
+
+## Workflow-Level Scenario
+
+- Given ...
+- When ...
+- And ...
+- Then ...
+```
+
+This distinction is important:
+
+- Intent-level specs describe the business action directly, such as creating a flat Delivery Fee
+  component.
+- Workflow-level specs describe the visible user journey through the UI, such as opening Price
+  Schemes, choosing Components, choosing Delivery Fee, filling fields, saving, and handling a
+  comment prompt.
+
+Both levels should be first-class. Intent-level specs are easier for non-technical authors and can
+expand through macros or known workflows. Workflow-level specs are necessary when the UI path itself
+is the behavior under test.
+
+Spec Markdown should still avoid implementation bindings. It may name visible product concepts,
+business states, operation outcomes, files, dates, money, distances, durations, rows, variants, and
+expected results. It should not name CSS selectors, endpoint paths, response fixture files, database
+tables, reducers, page-object methods, or Playwright locators.
+
+The first source shape should support:
+
+- Context files or inherited context statements for environment, persona, safety, active entity,
+  market, namespace, feature flags, and default fixture policy.
+- State setup statements such as `there are no Delivery Fee components named "Sample Flat DF"`.
+- Domain operation outcome statements such as `saving a Delivery Fee component succeeds`.
+- Sequenced outcomes such as
+  `the first attempt to save a Delivery Fee component fails because DPS is temporarily unavailable`
+  followed by `every later attempt to save that Delivery Fee component succeeds`.
+- User actions such as open, choose, create, fill, select, check, toggle, add, remove, reorder,
+  download, upload, calculate, save, cancel, retry, and inspect.
+- Assertions such as visible notifications, table/list contents, record details, ordering,
+  calculated output, JSON details, rejection reasons, and relationship outcomes.
+- Negative and resilience paths even when the source product manual only documents happy paths.
 
 # Prompt language
 
-TODO: Define the human-facing language used to describe browser behavior.
+The human-facing language should be plain Markdown with a small executable statement dialect inside
+list items. It can borrow the readability of Given/When/Then without requiring valid Gherkin syntax
+or Cucumber semantics.
 
-TODO: Decide whether this is plain Markdown, a constrained Markdown dialect, a Gherkin-like syntax,
-or a mixed format.
+The statement dialect should be vocabulary-driven rather than implementation-driven. The glossary
+defines product terms and relationships; the parser and normalizer resolve each statement into typed
+intent, state, action, assertion, relationship, or operation outcome nodes.
 
-TODO: Define the smallest useful vocabulary for the first version.
+The smallest useful vocabulary is not only a list of verbs. It must cover the roles a product term
+can play in a sentence. DPS shows why: the same phrase, such as "Delivery Fee", may be a component,
+field, option, table, list, override target, calculated output, or assignment result depending on
+the sentence.
 
-Candidate concepts:
+The first vocabulary capability set should include:
 
-- Feature
-- Scenario
-- User journey
-- Given state
-- User action
-- Expected result
-- Visual expectation
-- Accessibility expectation
-- Network expectation
-- Mocked service response
-- Fixture
-- Variant
-- Example table
-- Assertion
-- Setup
-- Teardown
+- Context: persona, environment, permission, active Global Entity, market, namespace, production
+  safety, and explicit overrides.
+- State: empty collections, existing records, seeded records, generated names, scenario-local state,
+  fixtures, inline tables, linked files, and CSV/JSON data.
+- Domain operations: save, load, calculate, upload, import, retry, reject, succeed, fail
+  temporarily, fail permanently, and reflect current state.
+- UI actions: open, choose, create, edit, delete, fill, clear, select, check, uncheck, toggle, add,
+  remove, reorder, search, filter, download, upload, inspect, save, cancel, and retry.
+- Repeated structures: intervals, thresholds, filters, target groups, experiment variants, component
+  slots, priority lists, and CSV rows.
+- Conditions: `if condition is active`, `if All Day is off`, customer location, time recurrence,
+  HVA, customer attributes, subscriber status, delivery type, payment method, and vendor filters.
+- Optional behavior: optional priority, optional parent verticals, optional target groups, optional
+  parameters, and skip/fixture policies for optional steps.
+- Assertions: notification appears, validation appears, list/table contains, row has values, order
+  persists, output shows a fee, JSON details are available, upload is rejected with a reason, and a
+  relationship outcome holds.
+- Relationships: overrides, falls back to, has priority over, applies to, targets, funded by,
+  resolved into, filled by, and shown in.
 
-TODO: Define which terms belong in a future root `CONTEXT.md` glossary and which terms are
-implementation details.
+The parser should not treat vocabulary recognition as success by itself. A term is only useful when
+it can be resolved into the role required by the sentence and then into a typed node. Ambiguous
+terms should produce compile-time diagnostics with candidate roles and suggested glossary fixes.
+
+The source product manual should be used as a vocabulary pressure corpus. Each manual-derived
+journey should test:
+
+- Whether important terms and aliases are recognized.
+- Whether terms resolve into the correct role for the sentence shape.
+- Whether relationships from the glossary help explain business assertions.
+- Whether unsupported or ambiguous phrases fail with useful diagnostics.
+- Whether teams can extend vocabulary locally without changing AAW core.
+
+Terms that describe product meaning belong in glossary Markdown or spec Markdown. Terms that
+describe execution belong in assistive technical files. For example, `Delivery Fee`, `Campaign`,
+`Automatic Scheme Assignment`, `DPS Validator`, `first attempt fails`, and
+`every later attempt succeeds` are product/spec language. Endpoint paths, response fixture names,
+selectors, MSW handler names, Playwright locators, and route adapters are implementation details.
 
 # Generated artifacts
 
@@ -559,8 +651,10 @@ The minimum configuration needed for the glossary-first slice is:
 `glossary` is active in this slice. It points to a directory of human-maintained Markdown concept
 files.
 
-`specs` is reserved for the next slice. It shows the intended ergonomics but does not yet define the
-spec language or test generation behavior.
+`specs` points to a directory of human-authored Markdown specs. Specs should use headings for
+journeys and scenario variants, and Markdown list items for executable statements. This keeps
+statement boundaries stable after formatting and gives the compiler source anchors for diagnostics,
+generated artifacts, and failure reports.
 
 Configuration files should support inheritance. The effective configuration for a source node is
 built by walking from the root toward that node, merging configuration files found along the path,
@@ -595,6 +689,25 @@ For the glossary slice, defaults should be conservative:
   conflict is explicitly resolved.
 - Technical bindings are not read from glossary Markdown.
 - The effective merged configuration should be printable for debugging.
+
+For the first specs slice, defaults should also be conservative:
+
+- Markdown is the only accepted spec format.
+- Missing specs directory is a configuration error when spec execution is requested.
+- Executable statements are discovered from Markdown list items, not from arbitrary prose
+  paragraphs.
+- Headings, statement text, file paths, and line numbers are preserved as source anchors.
+- Context files and inherited configuration may supply persona, market, namespace, safety, fixture
+  policy, and feature-flag defaults.
+- Intent-level and workflow-level scenarios are both valid source forms.
+- Specs may describe product state, visible actions, business outcomes, operation failures, retries,
+  calculations, uploads, downloads, filtering, ordering, and assertions.
+- Specs must not require endpoint paths, selectors, fixture filenames, MSW handler names, database
+  tables, reducers, or Playwright locators.
+- Manual-derived journeys should be accepted as vocabulary pressure tests even when they cannot yet
+  be fully executed.
+- Ambiguous terms, unsupported sentence shapes, and missing technical bindings should fail with
+  actionable diagnostics rather than silently generating weak tests.
 
 TODO: Define defaults carefully for spec discovery, generation, test output, caching, model
 selection, and runner integration.

@@ -1,0 +1,30 @@
+# Create a Standard Experiment with two variants
+
+- Given there are no Standard Experiments named "DF Elasticity AB Test".
+- And saving a Standard Experiment succeeds.
+- And a Delivery Fee component named "Control DF" exists.
+- And a Delivery Fee component named "Variant DF" exists.
+- When I open Experiments.
+- And I choose Standard Experiments.
+- And I create a new experiment.
+- And I fill "Experiment Name" with "DF Elasticity AB Test".
+- And I fill "Experiment Hypothesis" with "Lower Delivery Fee improves conversion".
+- And I select "Conversion" as the Experiment Objective.
+- And I select AB Test.
+- And I select Zone "Zone A".
+- And I set Number of Variations to "1".
+- And I set Total Participant Share to "20".
+- And I add a vendor filter for Vendor IDs including "10040".
+- And I add Component Type "Delivery Fee".
+- And I select "Control DF" for Control.
+- And I select "Variant DF" for Variation 1.
+- And I add Target Group if needed.
+- And I activate the experiment.
+- And I save the experiment.
+- Then a saved confirmation appears.
+- And the Standard Experiment list contains "DF Elasticity AB Test".
+- And "DF Elasticity AB Test" has one Control and one Variation.
+- When I stop the experiment.
+- And I toggle Activate Experiment off.
+- And I save the experiment.
+- Then "DF Elasticity AB Test" is inactive.
