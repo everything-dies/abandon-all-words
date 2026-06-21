@@ -1,13 +1,36 @@
 {
-  "name": "abandon-all-words",
+  "name": "@everything-dies/abandon-all-words",
   "version": "0.0.0",
   "private": true,
-  "description": "Workspace for Abandon All Words planning, glossary, and documentation experiments.",
+  "description": "Markdown-native human spec interpreter experiments for Abandon All Words.",
+  "type": "module",
+  "bin": {
+    "aaw": "./dist/src/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "types": "./dist/src/index.d.ts",
   "scripts": {
-    "format": "prettier --write \"*.md\" \"*.json\" \".idea/**/*.md\" \".lab/**/*.{md,json,jsonc,yml,yaml}\" \".vscode/**/*.{json,jsonc}\"",
-    "format:check": "prettier --check \"*.md\" \"*.json\" \".idea/**/*.md\" \".lab/**/*.{md,json,jsonc,yml,yaml}\" \".vscode/**/*.{json,jsonc}\""
+    "build": "tsc -p tsconfig.json",
+    "check": "npm run build && npm test && npm run format:check",
+    "format": "prettier --write \"*.md\" \"*.json\" \"src/**/*.ts\" \"test/**/*.ts\" \".idea/**/*.md\" \".lab/**/*.{md,json,jsonc,yml,yaml}\" \".vscode/**/*.{json,jsonc}\"",
+    "format:check": "prettier --check \"*.md\" \"*.json\" \"src/**/*.ts\" \"test/**/*.ts\" \".idea/**/*.md\" \".lab/**/*.{md,json,jsonc,yml,yaml}\" \".vscode/**/*.{json,jsonc}\"",
+    "test": "npm run build && node --test dist/test"
   },
   "devDependencies": {
-    "prettier": "^3.8.4"
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^26.0.0",
+    "@types/unist": "^3.0.3",
+    "prettier": "^3.8.4",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "unified": "^11.0.5"
   }
 }
