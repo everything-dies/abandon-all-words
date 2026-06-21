@@ -109,6 +109,27 @@ consumer resolution rules. _Avoid_: Free-form prompt response, resource mapping
 contains accepted intents, partial intents, source anchors, diagnostics, and schema metadata, but no
 concrete runtime resources. _Avoid_: Runtime dispatch, generated Playwright file
 
+**Intent Artifact Schema Validation**: Runtime validation of **Intent Artifact** records and graph
+references against the active schema version. Validation rejects unknown v0 intent kinds, unknown
+resolution statuses, unknown v0 dependency edge kinds, missing source anchors, invalid group or edge
+references, and concrete runtime resources inside canonical payloads. _Avoid_: Type-only contract,
+silent malformed artifact
+
+**Schema Adapter**: An internal boundary around the runtime validation library used to validate
+schema-owned artifacts. The adapter keeps public artifacts and pipeline code from depending directly
+on Valibot details, preserving the option to change validation libraries later. _Avoid_: Scattered
+validator imports, schema-library-shaped domain code
+
+**Schema Public API Boundary**: The rule that public consumers receive stable artifact types and
+validation functions rather than raw validation-library schema objects. Raw Valibot schemas stay
+internal while the artifact shape is still evolving. _Avoid_: Exported Valibot schema contract,
+schema-library leakage
+
+**Intent Resolution Status**: The normalization status of source-backed meaning inside an **Intent
+Artifact**, such as accepted, partial, unsupported, or ambiguous. Execution may use only accepted
+intents, but non-accepted statuses remain part of the artifact for diagnostics, authoring, review,
+and debug output. _Avoid_: Dropped source, vague normalization error
+
 **Intent Graph**: The dependency-aware structure inside an **Intent Artifact**. It preserves stable
 source order while also allowing explicit dependencies, grouped intents, readiness requirements, and
 non-flat relationships between accepted intents. _Avoid_: Flat step list only, hidden async chain
@@ -117,6 +138,11 @@ non-flat relationships between accepted intents. _Avoid_: Flat step list only, h
 or interpretation. Dependency Edges should carry provenance so consumers can distinguish source
 order, explicit author wording, section or table structure, visitor decisions, and accepted advisory
 suggestions. _Avoid_: Hidden inferred order, unexplainable scheduler rule
+
+**V0 Dependency Edge Vocabulary**: The first generic **Dependency Edge** relationship set: after,
+requires, waitsFor, uses, and guards. Domain relationships such as overrides, fills, fallsBackTo, or
+competesWith should remain payload or domain metadata unless execution ordering or projection
+requires graph semantics. _Avoid_: Domain-specific graph edge by default, hidden execution link
 
 **Dependency Provenance**: Metadata that explains why a **Dependency Edge** exists. Provenance lets
 the system start with conservative inference while leaving room for richer dependency inference
@@ -144,10 +170,60 @@ typed payload. A Canonical Intent captures source-backed meaning without embeddi
 endpoint routes, fixture implementations, or runtime handles. _Avoid_: Step definition, selector
 command, endpoint binding
 
+**Canonical Intent Record**: The artifact record for one **Canonical Intent**. It carries stable
+identity, **V0 Intent Vocabulary** kind, **Intent Resolution Status**, source reference, optional
+**Intent Group** reference, runtime-agnostic **Intent Payload**, optional execution policy, guards,
+wait conditions, provenance, and diagnostics, but excludes concrete runtime resources and generated
+test code. _Avoid_: Runtime command object, generated test step
+
 **Core Intent Vocabulary**: The small closed set of top-level **Canonical Intent** kinds supported
 by an intent schema version. Consumers can add meaning through payloads, arguments, extensions,
-visitors, handlers, and resource mappings, but should not invent arbitrary top-level kinds. _Avoid_:
-Consumer-owned top-level kind, domain-specific core kind
+visitors, handlers, and resource mappings, but should not invent arbitrary top-level kinds. Core
+intent kinds describe source-backed meaning, not the runtime system that fulfills it. _Avoid_:
+Consumer-owned top-level kind, domain-specific core kind, Playwright kind, MSW kind
+
+**V0 Intent Vocabulary**: The first locked **Core Intent Vocabulary**: **Setup Intent**, **Action
+Intent**, **Assertion Intent**, **Capture Intent**, and **Wait Intent**. Unknown top-level
+**Canonical Intent** kinds should fail schema validation; extensibility belongs in payload metadata,
+extensions, visitors, handlers, resource mappings, guards, groups, and graph edges. _Avoid_:
+Provisional extra kind, consumer-specific top-level kind
+
+**Intent Group**: A structural container for related **Canonical Intents**, such as a scenario,
+case, section, table row, or inherited context area. Intent Groups organize and scope intent
+resolution but are not executable top-level intent kinds. _Avoid_: Case intent, context intent,
+scenario command
+
+**Intent Group Record**: The artifact record for one **Intent Group**. It carries stable identity,
+group kind, source reference, parent group reference, title or label, role metadata, inherited
+policy or guards, context, and diagnostics so hierarchy remains inspectable without becoming
+executable intent. _Avoid_: Group string only, hidden section role
+
+**Table Intent Group**: An **Intent Group** derived from a source table or matrix. The table
+provides row identity, column roles, inherited section meaning, and row-scoped context; individual
+rows or cells may normalize into ordinary intents. _Avoid_: Table intent, matrix command
+
+**Business Rule Context**: Source-backed product rule text that informs normalization, vocabulary,
+and later assertions without automatically becoming executable intent. Business Rule Context becomes
+an **Assertion Intent** only when source structure frames it as a check, expected outcome, or
+scenario-specific verification. _Avoid_: Automatic rule test, hidden assertion
+
+**Inherited Setup Context**: Source-backed context inherited by one or more specs that can normalize
+into **Setup Intents** when it describes required runtime state, such as logged-in users or active
+business entities. Inherited setup context differs from safety or environment policy, which
+constrains where and how execution may run. _Avoid_: Global hidden setup, environment command
+
+**Safety Policy**: Source-backed or configured rules that constrain whether a scenario is allowed to
+run, such as forbidding write scenarios against production. Safety Policy informs diagnostics and
+execution gating, not the core intent vocabulary. _Avoid_: Safety intent, production setup command
+
+**Intent Execution Policy**: Source-backed metadata that changes how an intent or **Intent Group**
+should be considered for execution, such as optionality, skip behavior, or conditional
+applicability. Execution policy is not a top-level intent kind. _Avoid_: Optional intent, skip
+command
+
+**Intent Guard**: A source-backed condition attached to an intent or **Intent Group** that describes
+when it applies. Intent Guards represent conditional meaning without creating an `if` intent kind.
+_Avoid_: If intent, branch command, hidden conditional
 
 **Intent Payload**: The typed source-backed data transported by a **Canonical Intent**. Payloads may
 carry generic values, domain descriptions, definitions, references, wait requirements, and bounded
@@ -164,9 +240,48 @@ without expanding the core kind vocabulary casually. _Avoid_: Free-form top-leve
 schema
 
 **Setup Intent**: A descriptive **Canonical Intent** that states required starting state, data
-shape, availability, absence, failure policy, or operation outcome before runtime actions proceed.
-Setup Intents do not prescribe how that state is fulfilled. _Avoid_: Fixture command, MSW command,
-database seed instruction
+shape, availability, absence, permission, feature flag, controlled failure policy, retry behavior,
+or operation outcome before or during runtime actions. Setup Intents do not prescribe how that state
+or condition is fulfilled. _Avoid_: Fixture command, MSW command, database seed instruction
+
+**Action Intent**: A descriptive **Canonical Intent** that represents something an actor or system
+does, such as opening, creating, saving, uploading, validating, retrying, reordering, or
+calculating. Action Intents stay broad at the top level; routing and fulfillment should be guided by
+typed metadata such as actor, operation, target, inputs, modality, and domain meaning. _Avoid_: UI
+action kind, system action kind, Playwright command
+
+**Operation Meaning**: The source-backed operation carried inside an **Action Intent**, such as add,
+remove, move, reorder, fill, set, select, upload, download, validate, calculate, retry, or save.
+Operation Meaning is action metadata, not a top-level intent kind. _Avoid_: Add intent, remove
+intent, reorder intent
+
+**Operation Outcome Meaning**: A source-backed statement that an operation succeeds, fails, is
+rejected, explains an error, or produces a result. Outcome meaning may normalize into **Setup
+Intents** when it describes controlled scenario behavior and into **Assertion Intents** when it
+describes an observed expected result. Section role and source structure decide the distinction.
+_Avoid_: Success intent, failure intent, rejected intent
+
+**Assertion Intent**: A descriptive **Canonical Intent** that represents an expected outcome, state,
+value, ordering, absence, presence, or unchanged condition. Assertion Intents stay broad at the top
+level; routing and fulfillment should be guided by typed metadata such as subject, expectation,
+expected value, comparison details, evidence type, and domain meaning. _Avoid_: UI assertion kind,
+network assertion kind, Playwright expect command
+
+**Absence Meaning**: A source-backed statement that something does not exist, is not visible, is not
+used, or should not contribute to an outcome. Absence Meaning belongs inside a **Setup Intent** when
+it is a precondition and inside an **Assertion Intent** when it is an expected result. _Avoid_:
+Absence intent, negative intent kind
+
+**Capture Intent**: A descriptive **Canonical Intent** that binds a source-backed value, reference,
+or produced artifact for later use by other intents. Capture Intents make reuse and dependencies
+explicit without saying whether the value comes from UI text, a network response, fixture state,
+file output, or a domain adapter. _Avoid_: Hidden action metadata, Playwright text read, runtime
+variable assignment
+
+**Wait Intent**: A descriptive **Canonical Intent** that represents an explicit author-requested
+wait as a meaningful step in the scenario. Wait Intents differ from **Wait Conditions**, which may
+also appear as readiness metadata attached to another intent or dependency edge. _Avoid_: Implicit
+readiness metadata, Playwright wait command
 
 **Wait Condition**: A schema-bounded readiness requirement carried by an intent or dependency edge.
 Wait Conditions can describe waiting for another intent, a source-backed target, a duration, a
@@ -177,6 +292,11 @@ _Avoid_: Playwright wait command, free-form wait JSON
 satisfied in the current environment. Wait Evaluators may use Playwright, MSW, fixtures, domain
 adapters, or other runtime state, but those resources are not serialized into the intent artifact.
 _Avoid_: Normalizer rule, canonical resource binding
+
+**Cleanup Policy**: The runner-owned or consumer-owned lifecycle rule that restores environment,
+fixture, mocked network, or adapter state outside the canonical intent graph. Cleanup is not a v0
+core intent kind unless the source text describes product behavior that should instead normalize
+into ordinary action and assertion intents. _Avoid_: Cleanup intent, fixture reset step
 
 **Intent Dispatcher**: The runtime coordinator that walks an **Execution Projection**, respects
 dependency and wait metadata, invokes wait evaluators, and delivers accepted intents to handlers.
