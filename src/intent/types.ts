@@ -1,6 +1,8 @@
-import type { SourceAnchor } from "../surface/types.js";
+import type { DataRecord } from "../schema/types.js";
+import type { SourceReference } from "../source/types.js";
 
-export type { ValidationIssue, ValidationResult } from "../schema/types.js";
+export type { DataRecord, DataValue, ValidationIssue, ValidationResult } from "../schema/types.js";
+export type { SourceReference } from "../source/types.js";
 
 export const kinds = ["setup", "action", "assertion", "capture", "wait"] as const;
 
@@ -30,17 +32,6 @@ export type DependencyEdgeKind = (typeof edgeKinds)[number];
 export type IntentGroupKind = (typeof groupKinds)[number];
 
 export type DiagnosticSeverity = (typeof severities)[number];
-
-export type DataValue = null | boolean | number | string | DataValue[] | DataRecord;
-
-export type DataRecord = {
-  [key: string]: DataValue;
-};
-
-export type SourceReference = {
-  anchor: SourceAnchor;
-  text: string;
-};
 
 export type IntentArtifact = {
   schemaVersion: "intent/v0";

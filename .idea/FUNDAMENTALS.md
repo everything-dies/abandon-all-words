@@ -332,24 +332,32 @@ allowed.
 2. Source discovery finds the spec, inherited context, glossary roots, and assistive technical
    files.
 3. Surface Analysis turns the Human Spec into a schema-owned Surface Artifact: headings, paragraphs,
-   sentences, list items, tables, links, source anchors, diagnostics, and grammar relations.
-4. LLM Advisory may inspect bounded Normalizer Input, including the raw Human Spec, selected Surface
-   Artifact structure, source anchors, glossary hints, and vocabulary hints.
-5. LLM Advisory returns Candidate Interpretations, ambiguity explanations, linguistic normalization
-   suggestions, or candidate intents. These suggestions are advisory data, not the canonical AST.
-6. Intent Normalization resolves the Surface Artifact into an Intent Artifact using deterministic
-   schema validation, glossary relationships, vocabulary hints, inherited context, candidate
-   interpretations, and consumer resolution rules.
-7. Ambiguity becomes source-anchored diagnostics or Partial Intent Artifacts. The system should not
+   list items, tables, links, source anchors, and source order.
+4. Fragment extraction derives Source Fragments from the Surface Artifact, separating clean prose
+   content from Markdown formatting while preserving heading context, table nesting, source order,
+   and anchors.
+5. Grammar Analysis derives a Grammar Graph from Source Fragments. This graph may contain sentence,
+   term, value, and operation candidates plus containment, source-order, and local-argument
+   relations. It is not an intent artifact and should not be modeled as Gherkin.
+6. LLM Advisory may inspect bounded Normalizer Input, including the raw Human Spec, selected Surface
+   Artifact structure, Source Fragments, Grammar Graph candidates, source anchors, glossary hints,
+   and vocabulary hints.
+7. LLM Advisory returns Candidate Interpretations, ambiguity explanations, linguistic normalization
+   suggestions, grammar refinements, or candidate intents. These suggestions are advisory data, not
+   the canonical AST.
+8. Intent Normalization resolves Source Fragments and the Grammar Graph into an Intent Artifact
+   using deterministic schema validation, glossary relationships, vocabulary hints, inherited
+   context, candidate interpretations, and consumer resolution rules.
+9. Ambiguity becomes source-anchored diagnostics or Partial Intent Artifacts. The system should not
    silently guess.
-8. Reviewed choices can be persisted in Intent Locks keyed to source content and source anchors.
-9. Runtime dispatch derives an Execution Projection from the accepted Intent Graph, evaluates
-   dependencies and wait conditions, and invokes consumer-owned Intent Visitors, Intent Handlers,
-   resource mappings, and wait evaluators.
-10. DPS-specific handlers decide whether an intent becomes Playwright behavior, MSW manipulation,
+10. Reviewed choices can be persisted in Intent Locks keyed to source content and source anchors.
+11. Runtime dispatch derives an Execution Projection from the accepted Intent Graph, evaluates
+    dependencies and wait conditions, and invokes consumer-owned Intent Visitors, Intent Handlers,
+    resource mappings, and wait evaluators.
+12. DPS-specific handlers decide whether an intent becomes Playwright behavior, MSW manipulation,
     fixture setup, file IO, domain calculation, assertion logic, or an unsupported-intent
     diagnostic.
-11. Failures are reported back against the original source anchors and canonical intents, with
+13. Failures are reported back against the original source anchors and canonical intents, with
     adapter stack traces as supporting detail.
 
 This flow allows LLMs to help at multiple moments without handing them authority over canonical
@@ -628,9 +636,10 @@ outcomes, relationship labels, and bounded extension metadata.
 
 The source structure can be deeper than a flat list of steps. A paragraph can contain several
 sentences whose meanings depend on earlier sentences, section context, table rows, glossary links,
-or previously introduced entities. Surface Analysis should preserve that structure as a source and
-grammar graph. Intent Normalization then decides which nodes become setup, UI, network, assertion,
-relationship, wait, unsupported, or ambiguous intents.
+or previously introduced entities. Surface Analysis should preserve source structure, Fragment
+extraction should preserve clean source-backed excerpts, and Grammar Analysis should derive a
+candidate graph that can be resolved inside-out. Intent Normalization then decides which source
+meaning becomes setup, action, assertion, capture, wait, unsupported, partial, or ambiguous intent.
 
 Async behavior should be represented declaratively. A canonical intent may carry dependency metadata
 or schema-bounded `waitFor` conditions, but it should not carry resolved selectors, promises,

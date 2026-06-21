@@ -13,8 +13,10 @@ import {
   string,
 } from "valibot";
 
+import type { DataRecord } from "../schema/types.js";
+
 import { isRecord } from "./data.js";
-import { edgeKinds, groupKinds, kinds, severities, statuses, type DataRecord } from "./types.js";
+import { edgeKinds, groupKinds, kinds, severities, statuses } from "./types.js";
 
 const nonEmptyString = pipe(string(), nonEmpty());
 const oneBasedInteger = pipe(number(), integer(), minValue(1));

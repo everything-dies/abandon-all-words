@@ -15,9 +15,25 @@ structure. It may use parser libraries and bounded LLM advice internally, but th
 owned by the project schema. _Avoid_: LLM AST, raw parser output
 
 **Surface Artifact**: The canonical source-structure artifact produced by **Surface Analysis**. It
-represents headings, blocks, sentences, phrases, links, tables, source anchors, diagnostics, and
-grammar relations, but not browser behavior or test execution. _Avoid_: Intent tree, Playwright AST,
-generated test
+represents Markdown-derived structure such as headings, paragraphs, list items, tables, links,
+source anchors, source order, and diagnostics, but not grammar candidates, browser behavior, or test
+execution. _Avoid_: Intent tree, Playwright AST, generated test
+
+**Source Fragment**: A source-anchored prose, heading, list item, table, table row, or table cell
+excerpt derived from a **Surface Artifact**. Source Fragments separate human content from Markdown
+formatting while preserving heading context, table nesting, source order, and anchors. _Avoid_:
+Generated step, intent, unanchored text snippet
+
+**Grammar Graph**: A deterministic candidate graph built from **Source Fragments** before intent
+normalization. It may contain sentence, term, value, and operation candidates plus relationships
+such as containment, source order, or local arguments. It is not an execution graph and does not
+decide canonical intent kinds. _Avoid_: Gherkin AST, generated command list, LLM-owned parse tree
+
+**Grammar Candidate**: A source-backed node inside the **Grammar Graph**, such as a possible domain
+term, quoted value, numeric value, or operation verb. Grammar Candidates support inside-out
+resolution: leaf candidates such as `Delivery Fee` or `"Sample Flat DF"` can be resolved before a
+surrounding operation such as `create` is interpreted. _Avoid_: Accepted intent, resolved selector,
+runtime argument
 
 **Interpreter Pipeline**: The staged process that carries a **Human Spec** from discovery through
 surface analysis, advisory interpretation, normalization, locking, dispatch, and reporting. Each
@@ -101,9 +117,9 @@ or another non-authoritative stage. Candidate Dependency Edges may explain possi
 readiness, or semantic dependency, but they are not accepted graph structure until validated or
 locked. _Avoid_: Implicit accepted dependency, hidden scheduler hint
 
-**Intent Normalization**: The phase that resolves a **Surface Artifact** into source-backed
-**Canonical Intents** using the glossary, vocabulary hints, context, candidate interpretations, and
-consumer resolution rules. _Avoid_: Free-form prompt response, resource mapping
+**Intent Normalization**: The phase that resolves **Source Fragments**, the **Grammar Graph**,
+glossary matches, vocabulary hints, context, candidate interpretations, and consumer resolution
+rules into source-backed **Canonical Intents**. _Avoid_: Free-form prompt response, resource mapping
 
 **Intent Artifact**: The canonical, serializable product output of **Intent Normalization**. It
 contains accepted intents, partial intents, source anchors, diagnostics, and schema metadata, but no

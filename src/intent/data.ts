@@ -1,4 +1,4 @@
-import type { DataRecord, DataValue } from "./types.js";
+import type { DataRecord, DataValue } from "../schema/types.js";
 
 export function isRecord(value: unknown): value is DataRecord {
   return (

@@ -1,4 +1,12 @@
 import { load as loadConfig } from "./config/load.js";
+import { from as fragmentsFrom } from "./fragments/from.js";
+import { kinds as fragmentKinds } from "./fragments/types.js";
+import { analyze as analyzeGrammar } from "./grammar/analyze.js";
+import {
+  edgeKinds as grammarEdgeKinds,
+  nodeKinds as grammarNodeKinds,
+  resolutionStages,
+} from "./grammar/types.js";
 import { parse as parseIntent, safeParse as safeParseIntent } from "./intent/parse.js";
 import {
   edgeKinds,
@@ -14,6 +22,18 @@ import { collect } from "./visitors/collect.js";
 
 export const config = {
   load: loadConfig,
+};
+
+export const fragments = {
+  from: fragmentsFrom,
+  kinds: fragmentKinds,
+};
+
+export const grammar = {
+  analyze: analyzeGrammar,
+  edgeKinds: grammarEdgeKinds,
+  nodeKinds: grammarNodeKinds,
+  resolutionStages,
 };
 
 export const intent = {
@@ -41,6 +61,15 @@ export const runner = {
 };
 
 export type { ProjectConfig, RawConfig } from "./config/types.js";
+export type { FragmentArtifact, FragmentKind, SourceFragment } from "./fragments/types.js";
+export type {
+  GrammarArtifact,
+  GrammarEdge,
+  GrammarEdgeKind,
+  GrammarNode,
+  GrammarNodeKind,
+  ResolutionStage,
+} from "./grammar/types.js";
 export type {
   CanonicalIntent,
   DataRecord,
