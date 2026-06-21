@@ -1,3 +1,8 @@
+import { mock } from "./advisory/mock.js";
+import { openai } from "./advisory/openai.js";
+import { apiKey, from as advisoryFrom, model as advisoryModel } from "./advisory/provider.js";
+import { parse as parseAdvisory, safeParse as safeParseAdvisory } from "./advisory/parse.js";
+import { diagnosticSeverities, suggestionKinds } from "./advisory/types.js";
 import { load as loadConfig } from "./config/load.js";
 import { from as fragmentsFrom } from "./fragments/from.js";
 import { kinds as fragmentKinds } from "./fragments/types.js";
@@ -22,6 +27,18 @@ import { collect } from "./visitors/collect.js";
 
 export const config = {
   load: loadConfig,
+};
+
+export const advisory = {
+  apiKey,
+  diagnosticSeverities,
+  from: advisoryFrom,
+  mock,
+  model: advisoryModel,
+  openai,
+  parse: parseAdvisory,
+  safeParse: safeParseAdvisory,
+  suggestionKinds,
 };
 
 export const fragments = {
@@ -61,6 +78,19 @@ export const runner = {
 };
 
 export type { ProjectConfig, RawConfig } from "./config/types.js";
+export type {
+  AdvisoryAlternative,
+  AdvisoryArtifact,
+  AdvisoryDetail,
+  AdvisoryDiagnostic,
+  AdvisoryInput,
+  AdvisoryProvider,
+  AdvisoryProviderMeta,
+  AdvisorySuggestion,
+  DiagnosticSeverity as AdvisoryDiagnosticSeverity,
+  OpenAIOptions,
+  SuggestionKind,
+} from "./advisory/types.js";
 export type { FragmentArtifact, FragmentKind, SourceFragment } from "./fragments/types.js";
 export type {
   GrammarArtifact,

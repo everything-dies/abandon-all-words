@@ -341,7 +341,7 @@ allowed.
    relations. It is not an intent artifact and should not be modeled as Gherkin.
 6. LLM Advisory may inspect bounded Normalizer Input, including the raw Human Spec, selected Surface
    Artifact structure, Source Fragments, Grammar Graph candidates, source anchors, glossary hints,
-   and vocabulary hints.
+   retrieved context, and vocabulary hints.
 7. LLM Advisory returns Candidate Interpretations, ambiguity explanations, linguistic normalization
    suggestions, grammar refinements, or candidate intents. These suggestions are advisory data, not
    the canonical AST.
@@ -360,10 +360,12 @@ allowed.
 13. Failures are reported back against the original source anchors and canonical intents, with
     adapter stack traces as supporting detail.
 
-This flow allows LLMs to help at multiple moments without handing them authority over canonical
-artifacts. The model can help normalize different linguistic styles into the same meaning, propose
-candidate readings for complex paragraphs, and explain ambiguity. The framework still owns the
-schemas, validation, source anchors, locking, and dispatch boundaries.
+This flow allows LLMs and other Advisory Sources to help at multiple moments without handing them
+authority over canonical artifacts. A general model, fine-tuned model, embedding retrieval, RAG
+pipeline, glossary retriever, reviewed lock history, or multi-model comparison can help normalize
+different linguistic styles into the same meaning, propose candidate readings for complex
+paragraphs, and explain ambiguity. The framework still owns the schemas, validation, source anchors,
+locking, and dispatch boundaries.
 
 ## Extensibility principle
 
@@ -376,8 +378,9 @@ Useful extension points include:
 - Source discovery filters, context loaders, and glossary loaders.
 - Surface Analysis enrichers that add candidate grammar relations without replacing the canonical
   Surface Artifact schema.
-- LLM Advisory providers that produce candidate interpretations, ambiguity explanations, authoring
-  suggestions, or candidate intents.
+- LLM Advisory providers and other Advisory Sources that produce candidate interpretations,
+  ambiguity explanations, authoring suggestions, retrieved context, grammar refinements, or
+  candidate intents.
 - Vocabulary and glossary resolvers that explain how a source phrase may map to product language.
 - Normalization Visitors that turn surface nodes, context, and candidates into accepted, partial,
   unsupported, or ambiguous intents.
@@ -743,6 +746,21 @@ lines or sections through source anchors.
 
 TODO: Insert the public API surfaces when available.
 
+Current experimental advisory command:
+
+```shell
+aaw advise \
+  --spec .lab/dps/specs/price-schemes/components/delivery-fee/create-flat.spec.md \
+  --config .lab/dps/.aaw/e2i.json \
+  --provider openai \
+  --focus glossary-and-intents
+```
+
+The OpenAI provider reads `AAW_OPENAI_API_KEY` or `OPENAI_API_KEY`, uses `AAW_OPENAI_MODEL` when
+provided, and otherwise defaults to the current first OpenAI advisory model configured by the
+library. `--provider mock` runs the same artifact path without network access and is meant only for
+contract tests and offline debugging.
+
 Candidate API surfaces:
 
 - Vite plugin API
@@ -1027,6 +1045,10 @@ Candidate options:
 - Source document globs
 - Glossary root
 - Visitor roots
+- Advisory provider
+- Advisory model
+- Advisory retrieval roots
+- Advisory context budget
 - Output directory
 - Generation mode
 - LLM provider

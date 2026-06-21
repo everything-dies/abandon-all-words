@@ -107,6 +107,16 @@ visitor-owned run policy
 linguistic normalization, and authoring feedback. LLM Advisory can propose interpretations, but it
 does not own canonical artifacts. _Avoid_: LLM authority, model-owned schema
 
+**Advisory Source**: A non-authoritative provider of candidate meaning, such as a general LLM,
+fine-tuned model, embedding retrieval, RAG pipeline, glossary retriever, reviewed lock history,
+domain classifier, or multi-model comparison. Advisory Sources produce evidence for normalization
+but do not mutate canonical artifacts directly. _Avoid_: Hidden resolver, single hardcoded prompt
+
+**Advisory Artifact**: A schema-owned record of advisory suggestions, rationales, confidence,
+alternatives, and diagnostics produced by one or more **Advisory Sources**. Advisory Artifacts make
+model and retrieval feedback inspectable before **Intent Normalization** accepts, rejects, or marks
+meaning as ambiguous. _Avoid_: Raw model text, prompt-only side channel
+
 **Candidate Interpretation**: A proposed reading of source text that can help normalization but must
 be validated before it becomes accepted intent. Candidate Interpretations are useful when different
 authors express the same meaning in different linguistic styles. _Avoid_: Accepted intent, hidden
