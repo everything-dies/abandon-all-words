@@ -8,6 +8,10 @@ understand when a domain person describes DPS behavior in product language.
 These specs deliberately avoid selectors, endpoints, JSON response names, Playwright actions, and
 MSW handlers. Technical bindings should be connected later by developers or agents.
 
+The current `*.spec.md` files are still useful as pressure cases, but they lean too much toward
+Gherkin-style phrasing. The next iteration should move toward plain Markdown sections, lists,
+tables, and prose that product maintainers can read without learning a testing dialect.
+
 ## Source Anchors
 
 The first slice covers manual areas that put pressure on different parts of the language:
@@ -25,11 +29,12 @@ The first slice covers manual areas that put pressure on different parts of the 
 
 The corpus intentionally tries several capabilities that the parser should eventually support:
 
-- State setup: `Given there are no Delivery Fee components named "...".`
-- Domain operation outcomes: `Given saving a Delivery Fee component succeeds.`
+- State setup: `There is no Delivery Fee component named "...".`
+- Domain operation outcomes: `Saving a Delivery Fee component is expected to succeed.`
 - Sequenced outcomes:
-  `Given the first attempt to save a Delivery Fee component fails because DPS is temporarily unavailable.`
-- Retry policy: `And every later attempt to save that Delivery Fee component succeeds.`
+  `The first attempt to save a Delivery Fee component fails because DPS is temporarily unavailable.`
+- Retry policy: `Every later attempt to save that Delivery Fee component succeeds.`
+- Dependency and readiness: `Retry only after the temporary error is visible to the user.`
 - Current subject references: `that component`, `the campaign`, `the selected vendor`,
   `the same save`.
 - Repeated form structures: intervals, filters, target groups, variants, and CSV rows.
@@ -37,6 +42,21 @@ The corpus intentionally tries several capabilities that the parser should event
 - Optional actions: `Optionally set a Priority to the assignment.`
 - Relationship assertions: campaigns override ASA, partial experiments fall back to lower
   assignments, validator output shows which assignment produced each fee.
+
+## Authoring Style Prototypes
+
+[`authoring-styles/partial-experiment-fallback.md`](authoring-styles/partial-experiment-fallback.md)
+compares three possible ways to write the same complex DPS rule:
+
+- Sectioned Product Rule: first-class shape for journeys, setup, business rules, and expected
+  outcomes.
+- Decision Table: first-class shape for matrix-heavy cases, variants, thresholds, and compact
+  examples.
+- Narrative With Extracted Checks: valuable pressure for prose analysis, but not the safest default
+  until diagnostics and review locks are stronger.
+
+The first applied A+B source example is
+[`assignments/experiments/partial-experiment-fallback.spec.md`](assignments/experiments/partial-experiment-fallback.spec.md).
 
 ## Initial Finding
 

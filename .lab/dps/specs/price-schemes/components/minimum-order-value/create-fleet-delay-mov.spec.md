@@ -1,18 +1,32 @@
 # Create a Fleet Delay Minimum Order Value component
 
-- Given there are no Minimum Order Value components named "Fleet Delay MOV".
-- And saving a Minimum Order Value component succeeds.
-- When I open Price Schemes.
-- And I choose Components.
-- And I choose Minimum Order Value.
-- And I create a new component.
-- And I fill "Base Component Name" with "Fleet Delay MOV".
-- And I select "Fleet Delay Dependent" as the Minimum Order Value type.
-- And I fill "Flat Minimum Order Value" with "10.00".
-- And I add a Fleet Delay threshold from "0" to "10" minutes with Minimum Order Value "10.00".
-- And I add another Fleet Delay threshold from "10" to "20" minutes with Minimum Order Value
-  "12.00".
-- And I save the component.
-- Then a saved confirmation appears.
-- And the Minimum Order Value table contains "Fleet Delay MOV".
-- And the Minimum Order Value component "Fleet Delay MOV" has two Fleet Delay thresholds.
+## Starting point
+
+- There is no Minimum Order Value component named "Fleet Delay MOV".
+- Saving a Minimum Order Value component is expected to succeed.
+
+## Component configuration
+
+- Open Price Schemes.
+- Choose Components.
+- Choose Minimum Order Value.
+- Create a new component named "Fleet Delay MOV".
+
+| Field or option          | Value                   |
+| ------------------------ | ----------------------- |
+| Minimum Order Value type | "Fleet Delay Dependent" |
+| Flat Minimum Order Value | "10.00"                 |
+
+## Fleet Delay thresholds
+
+| Fleet Delay from | Fleet Delay to | Minimum Order Value |
+| ---------------- | -------------- | ------------------- |
+| "0"              | "10" minutes   | "10.00"             |
+| "10"             | "20" minutes   | "12.00"             |
+
+## Expected outcome
+
+- Save the component.
+- A saved confirmation appears.
+- The Minimum Order Value table contains "Fleet Delay MOV".
+- The Minimum Order Value component "Fleet Delay MOV" has two Fleet Delay thresholds.

@@ -1,21 +1,35 @@
 # Calculate final pricing configuration in DPS Validator
 
-- Given vendor "10040" has an Automatic Scheme Assignment.
-- And a Payment Method Fee override applies to Cash on Delivery.
-- And the DPS Validator can calculate prices.
-- When I open Validate.
-- And I choose Validator.
-- And I enter customer longitude "46.6753".
-- And I enter customer latitude "24.7136".
-- And I mark the customer as unsubscribed.
-- And I select vendor "10040".
-- And I set Basket Value to "50.00".
-- And I select Delivery Type "Platform Delivery".
-- And I select Payment Method "Cash on Delivery".
-- And I calculate the final configuration.
-- Then the Validator output shows Delivery Fee.
-- And the Validator output shows Service Fee.
-- And the Validator output shows Minimum Order Value.
-- And the Validator output shows Payment Method Fee.
-- And the Validator output shows which assignment produced each fee.
-- And the Validator JSON details can be opened.
+## Starting point
+
+- Vendor "10040" has an Automatic Scheme Assignment.
+- A Payment Method Fee override applies to Cash on Delivery.
+- The DPS Validator can calculate prices.
+
+## Validator input
+
+- Open Validate.
+- Choose Validator.
+
+| Input field        | Value               |
+| ------------------ | ------------------- |
+| Customer longitude | "46.6753"           |
+| Customer latitude  | "24.7136"           |
+| Subscriber state   | Unsubscribed        |
+| Vendor             | "10040"             |
+| Basket Value       | "50.00"             |
+| Delivery Type      | "Platform Delivery" |
+| Payment Method     | "Cash on Delivery"  |
+
+## Expected output
+
+- Calculate the final configuration.
+
+| Output area | Expected result                                |
+| ----------- | ---------------------------------------------- |
+| Fees        | Delivery Fee is shown                          |
+| Fees        | Service Fee is shown                           |
+| Fees        | Minimum Order Value is shown                   |
+| Fees        | Payment Method Fee is shown                    |
+| Trace       | The assignment that produced each fee is shown |
+| Details     | Validator JSON details can be opened           |

@@ -1,30 +1,46 @@
 # Create a Standard Experiment with two variants
 
-- Given there are no Standard Experiments named "DF Elasticity AB Test".
-- And saving a Standard Experiment succeeds.
-- And a Delivery Fee component named "Control DF" exists.
-- And a Delivery Fee component named "Variant DF" exists.
-- When I open Experiments.
-- And I choose Standard Experiments.
-- And I create a new experiment.
-- And I fill "Experiment Name" with "DF Elasticity AB Test".
-- And I fill "Experiment Hypothesis" with "Lower Delivery Fee improves conversion".
-- And I select "Conversion" as the Experiment Objective.
-- And I select AB Test.
-- And I select Zone "Zone A".
-- And I set Number of Variations to "1".
-- And I set Total Participant Share to "20".
-- And I add a vendor filter for Vendor IDs including "10040".
-- And I add Component Type "Delivery Fee".
-- And I select "Control DF" for Control.
-- And I select "Variant DF" for Variation 1.
-- And I add Target Group if needed.
-- And I activate the experiment.
-- And I save the experiment.
-- Then a saved confirmation appears.
-- And the Standard Experiment list contains "DF Elasticity AB Test".
-- And "DF Elasticity AB Test" has one Control and one Variation.
-- When I stop the experiment.
-- And I toggle Activate Experiment off.
-- And I save the experiment.
-- Then "DF Elasticity AB Test" is inactive.
+## Starting point
+
+- There is no Standard Experiment named "DF Elasticity AB Test".
+- Saving a Standard Experiment is expected to succeed.
+- A Delivery Fee component named "Control DF" exists.
+- A Delivery Fee component named "Variant DF" exists.
+
+## Experiment configuration
+
+- Open Experiments.
+- Choose Standard Experiments.
+- Create a new experiment named "DF Elasticity AB Test".
+- Set Experiment Hypothesis to "Lower Delivery Fee improves conversion".
+- Select "Conversion" as the Experiment Objective.
+- Select AB Test.
+- Select Zone "Zone A".
+- Set Number of Variations to "1".
+- Set Total Participant Share to "20".
+- Add a vendor filter for Vendor IDs including "10040".
+- Add Target Group if needed.
+- Activate the experiment.
+
+## Variant matrix
+
+- Add Component Type "Delivery Fee".
+
+| Variant     | Delivery Fee component |
+| ----------- | ---------------------- |
+| Control     | "Control DF"           |
+| Variation 1 | "Variant DF"           |
+
+## Save result
+
+- Save the experiment.
+- A saved confirmation appears.
+- The Standard Experiment list contains "DF Elasticity AB Test".
+- "DF Elasticity AB Test" has one Control and one Variation.
+
+## Stop result
+
+- Stop the experiment.
+- Turn Activate Experiment off.
+- Save the experiment.
+- "DF Elasticity AB Test" is inactive.

@@ -1,26 +1,34 @@
 # Create a flat Delivery Fee component
 
-## Intent-Level Scenario
+## Starting point
 
-- Given there are no Delivery Fee components named "Sample Flat DF".
-- And saving a Delivery Fee component succeeds.
-- When I create a flat Delivery Fee component named "Sample Flat DF" with Delivery Fee "2.50".
-- Then I see that the Delivery Fee component was saved.
-- And the Delivery Fee component list contains "Sample Flat DF".
+- There is no Delivery Fee component named "Sample Flat DF".
+- Saving a Delivery Fee component is expected to succeed.
 
-## Workflow-Level Scenario
+## Business intent
 
-- Given there are no Delivery Fee components named "Sample Flat DF".
-- And saving a Delivery Fee component succeeds.
-- When I open Price Schemes.
-- And I choose Components.
-- And I choose Delivery Fee.
-- And I create a new component.
-- And I fill "Base Component Name" with "Sample Flat DF".
-- And I check "Flat Delivery Fee".
-- And I fill "Delivery Fee" with "2.50".
-- And I save the component.
-- And when the save-comment prompt appears, I write "Testing flat Delivery Fee creation".
-- And I save the comment prompt.
-- Then a saved confirmation appears.
-- And the Delivery Fee table contains "Sample Flat DF".
+- Create a flat Delivery Fee component named "Sample Flat DF" with Delivery Fee "2.50".
+- Confirm that the Delivery Fee component was saved.
+- Confirm that the Delivery Fee component list contains "Sample Flat DF".
+
+## Visible workflow
+
+- Open Price Schemes.
+- Choose Components.
+- Choose Delivery Fee.
+- Create a new component.
+
+| Field or option     | Value            |
+| ------------------- | ---------------- |
+| Base Component Name | "Sample Flat DF" |
+| Flat Delivery Fee   | Checked          |
+| Delivery Fee        | "2.50"           |
+
+- Save the component.
+- After the save-comment prompt appears, write "Testing flat Delivery Fee creation".
+- Save the comment prompt.
+
+## Expected outcome
+
+- A saved confirmation appears.
+- The Delivery Fee table contains "Sample Flat DF".

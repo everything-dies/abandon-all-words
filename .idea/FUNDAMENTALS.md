@@ -536,6 +536,18 @@ The list-item shape is not cosmetic. It preserves stable statement boundaries af
 formatting, gives each executable sentence a source anchor, and prevents Prettier from merging
 consecutive prose lines into one paragraph.
 
+The first authoring model should support two primary shapes:
+
+- Sectioned Product Rules, where normal Markdown headings explain the role of each group and each
+  executable or reviewable statement lives in a bullet.
+- Decision Tables, where a compact table expresses a matrix of cases, variants, examples,
+  thresholds, or expected outcomes.
+
+Both shapes should be first-class and may appear in the same spec. Sectioned Product Rules are
+better for journeys, setup, business rules, and expected outcomes. Decision Tables are better when
+the behavior is clearer as rows and columns. Narrative prose should remain valid source material,
+but extracted facts, checks, dependencies, and ambiguities should be reviewable before execution.
+
 A spec file may contain one or more scenarios. The first level-one heading names the file-level
 journey or suite. Lower headings may name different scenario variants, abstraction levels, or
 negative paths:
