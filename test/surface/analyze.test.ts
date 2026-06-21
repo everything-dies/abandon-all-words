@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-import { analyzeMarkdownSpec } from "../../src/surface/analyze.js";
+import { surface } from "../../src/index.js";
 
 test("analyzes sectioned product rules and decision tables with source anchors", async () => {
   const path = ".lab/dps/specs/assignments/experiments/partial-experiment-fallback.spec.md";
   const content = await readFile(path, "utf8");
-  const artifact = analyzeMarkdownSpec({ path, content });
+  const artifact = surface.parse({ path, content });
 
   assert.equal(artifact.schemaVersion, "surface/v0");
   assert.equal(artifact.source.path, path);

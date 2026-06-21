@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-import { analyzeMarkdownSpec } from "./surface/analyze.js";
-import { discoverMarkdownFiles, readMarkdownFiles } from "./surface/discover.js";
+import { surface } from "./index.js";
 
 type ParsedArgs = {
   command?: string;
@@ -16,9 +15,9 @@ async function main(argv: string[]): Promise<void> {
     return;
   }
 
-  const files = await discoverMarkdownFiles(args.specsRoot);
-  const documents = await readMarkdownFiles(files);
-  const artifacts = documents.map((document) => analyzeMarkdownSpec(document));
+  const files = await surface.discover(args.specsRoot);
+  const documents = await surface.read(files);
+  const artifacts = documents.map(surface.parse);
 
   process.stdout.write(`${JSON.stringify({ artifacts }, null, 2)}\n`);
 }

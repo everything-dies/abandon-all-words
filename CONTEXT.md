@@ -58,6 +58,16 @@ accepted transformations, diagnostics, dependency edges, resource mappings, disp
 artifact patches. Visitor Results let the framework apply changes, record provenance, and validate
 artifacts. _Avoid_: Direct artifact mutation, hidden side effect
 
+**Visitor Module**: A consumer-owned module discovered from configured visitor roots. Visitor
+Modules export visitor registrations or factories for one or more Visitor Families, and are loaded
+recursively by the runner before normalization or dispatch. _Avoid_: Hardcoded visitor import,
+single central callback file
+
+**Visitor Export Group**: A named export from a Visitor Module that groups related registrations by
+Visitor Family, such as surface, vocabulary, normalize, dispatch, resources, waits, or report.
+Visitor Export Groups make module loading inspectable without requiring one default catch-all
+object. _Avoid_: Unstructured default export, mixed visitor bag
+
 **Artifact Patch**: A schema-bounded change request against a canonical or candidate artifact. The
 framework applies Artifact Patches after ordering, validation, and provenance recording rather than
 letting visitors mutate artifacts in place. _Avoid_: Mutable shared artifact, untracked rewrite
@@ -110,6 +120,19 @@ later without changing the core graph shape. _Avoid_: Opaque dependency, model-o
 **Execution Projection**: A derived ordered view of an **Intent Graph** that a dispatcher can run.
 The projection may be sequential for v1, but it should be derived from explicit order and dependency
 metadata rather than treated as the whole artifact. _Avoid_: Canonical execution-only list
+
+**Build-Time Test Projection**: An ephemeral projection created while tests are being built or
+loaded. It turns accepted source-backed meaning into test-runner registrations in memory, without
+writing intermediary test files to disk. _Avoid_: Generated test file, committed test artifact
+
+**Test Entrypoint**: A small consumer-owned test script target that points the test runner at a
+library-owned runner file plus configuration. The Test Entrypoint delegates discovery, visitor
+loading, normalization, projection, and in-memory test registration to AAW. _Avoid_: Generated spec
+file, hand-written duplicate test wrapper
+
+**Debug Artifact**: An opt-in file or report emitted only to inspect, explain, or troubleshoot the
+pipeline. Debug Artifacts are not required for execution and are never the source of truth. _Avoid_:
+Required intermediate output, committed generated source
 
 **Canonical Intent**: A schema-defined normalized instruction with a stable namespaced kind and
 typed payload. A Canonical Intent captures source-backed meaning without embedding selectors,

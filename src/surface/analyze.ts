@@ -40,7 +40,18 @@ type WalkContext = {
   counters: Record<string, number>;
 };
 
-export function analyzeMarkdownSpec(document: SourceDocument): SurfaceArtifact {
+type ListItemInput = {
+  node: ListItem;
+  ordered: boolean;
+};
+
+type TableCellInput = {
+  cell: TableCell;
+  rowId: string;
+  index: number;
+};
+
+export function parse(document: SourceDocument): SurfaceArtifact {
   const tree = unified().use(remarkParse).use(remarkGfm).parse(document.content);
   const context: WalkContext = {
     sourcePath: document.path,
@@ -84,7 +95,7 @@ function visitRootBlock(node: Root["children"][number], context: WalkContext): v
 
 function visitList(list: List, context: WalkContext): void {
   for (const child of list.children) {
-    context.blocks.push(toListItem(child, list, context));
+    context.blocks.push(toListItem({ node: child, ordered: Boolean(list.ordered) }, context));
   }
 }
 
@@ -113,13 +124,13 @@ function toParagraph(node: Paragraph, context: WalkContext): SurfaceParagraph {
   };
 }
 
-function toListItem(node: ListItem, list: List, context: WalkContext): SurfaceListItem {
+function toListItem(input: ListItemInput, context: WalkContext): SurfaceListItem {
   return {
     id: nextId("listItem", context),
     kind: "listItem",
-    text: nodeText(node),
-    ordered: Boolean(list.ordered),
-    anchor: anchorFor(node, context.sourcePath),
+    text: nodeText(input.node),
+    ordered: input.ordered,
+    anchor: anchorFor(input.node, context.sourcePath),
     headingPath: headingPath(context),
   };
 }
@@ -144,20 +155,15 @@ function toTableRow(row: TableRow, context: WalkContext): SurfaceTableRow {
   return {
     id: rowId,
     anchor: anchorFor(row, context.sourcePath),
-    cells: row.children.map((cell, cellIndex) => toTableCell(cell, rowId, cellIndex, context)),
+    cells: row.children.map((cell, index) => toTableCell({ cell, rowId, index }, context)),
   };
 }
 
-function toTableCell(
-  cell: TableCell,
-  rowId: string,
-  cellIndex: number,
-  context: WalkContext,
-): SurfaceTableCell {
+function toTableCell(input: TableCellInput, context: WalkContext): SurfaceTableCell {
   return {
-    id: `${rowId}:cell-${cellIndex + 1}`,
-    anchor: anchorFor(cell, context.sourcePath),
-    text: nodeText(cell),
+    id: `${input.rowId}:cell-${input.index + 1}`,
+    anchor: anchorFor(input.cell, context.sourcePath),
+    text: nodeText(input.cell),
   };
 }
 

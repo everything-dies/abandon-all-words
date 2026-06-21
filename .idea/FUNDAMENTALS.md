@@ -314,7 +314,8 @@ surface that conflict as a glossary ambiguity and ask for a human decision.
 
 TODO: Describe the primary users who write natural-language test intent.
 
-TODO: Describe the developers or agents who review, debug, and maintain the generated tests.
+TODO: Describe the developers or agents who review, debug, and maintain the Build-Time Test
+Projection, Debug Artifacts, visitors, handlers, and resource mappings.
 
 TODO: Describe how product owners, designers, QA engineers, support teams, domain experts, and
 developers each participate in the workflow.
@@ -699,26 +700,35 @@ store that as source-backed dependency and wait metadata. The consumer decides w
 uses a Playwright locator, an MSW request observer, a fixture state check, or a domain-specific
 adapter.
 
-# Generated artifacts
+# Build-time projections and debug artifacts
 
-TODO: Define exactly what the plugin generates.
+Normal test execution should not generate intermediary files. Human Specs remain the source of
+truth, and test-runner code should be created as an in-memory Build-Time Test Projection while the
+test suite is being built or loaded.
 
-Candidate outputs:
+The default pipeline is:
 
-- Playwright test files
-- Test fixtures
-- Page-object helpers
-- MSW handlers
-- Test data builders
-- Traceability metadata
-- Debug reports
-- Intermediate structured plans
+1. Discover Human Specs, glossary files, configuration, and consumer registrations.
+2. Run Surface Analysis and later pipeline stages in process.
+3. Normalize accepted source-backed meaning into intent artifacts and an execution projection.
+4. Register executable tests with the test runner in memory.
+5. Execute through consumer-owned handlers, wait evaluators, resource mappings, fixtures, MSW, and
+   browser adapters.
 
-TODO: Define which artifacts are committed to source control and which are ephemeral build output.
+AAW may write files only when debugging output is explicitly requested. Those files can include
+surface artifacts, candidate interpretations, intent artifacts, execution projections, match traces,
+diagnostics, debug reports, or generated test previews. They are inspection aids, not required
+intermediate outputs.
 
-TODO: Define how generated artifacts link back to the original Markdown lines or sections.
+Debug Artifacts should not be committed as normal project source. If a team stores them in CI, they
+should be treated as build artifacts with a retention policy.
 
-TODO: Define what must remain stable so generated code can be reviewed meaningfully across runs.
+No generated Playwright file, fixture file, MSW handler file, page-object helper, or test data
+builder should be required for the normal AAW execution path. If a consumer wants to generate such
+files for migration, auditing, or comparison, that should be an explicit debug/export mode.
+
+Every Build-Time Test Projection and Debug Artifact must remain traceable to the original Markdown
+lines or sections through source anchors.
 
 # Public APIs
 
@@ -736,6 +746,60 @@ Candidate API surfaces:
 - Cache API
 - Reporter API
 - Debugging API
+
+The first test-runner integration should be config-driven. A consumer should be able to make a test
+script point at a library-owned runner file and pass a config file. The runner reads the config,
+discovers Human Specs, glossary files, and Visitor Modules, then registers tests in memory with the
+test runner.
+
+Example shape:
+
+```json
+{
+  "scripts": {
+    "test:e2i": "playwright test path/to/library-owned-runner --config=.aaw/e2i.json"
+  }
+}
+```
+
+The exact command shape still needs to be verified against Playwright package resolution, but the
+ownership boundary is fixed: consumers should not need to write a local generated spec file or
+manually import every visitor.
+
+Visitor Modules should use grouped named exports. Each export name is a Visitor Family or a stable
+family alias, and each exported value contains that family's registrations or factories.
+
+Example shape:
+
+```ts
+export const surface = {
+  tables: [],
+  listItems: [],
+};
+
+export const vocabulary = {
+  terms: [],
+  relationships: [],
+};
+
+export const normalize = {
+  setup: [],
+  actions: [],
+  assertions: [],
+};
+
+export const dispatch = {
+  handlers: [],
+};
+```
+
+The runner should collect known Visitor Export Groups from every discovered Visitor Module. Grouped
+named exports are preferred over a single default export because they keep namespacing explicit and
+avoid one large mixed visitor object.
+
+Unknown Visitor Export Groups should fail by default. A typo such as `normalise`, an unsupported
+group such as `foo`, or a default export should stop the run with a clear module-path error. The
+first implementation only needs a simple thrown error; richer diagnostics can come later.
 
 For each API, capture:
 
@@ -834,9 +898,9 @@ be stored in Intent Locks with enough metadata to explain which source span, sch
 normalizer profile, model/provider configuration, vocabulary hints, and human decisions produced the
 accepted artifact.
 
-Generated Playwright code, MSW setup, fixtures, and reports are downstream artifacts. They should be
-diffable and traceable to canonical intents, but the source of truth remains the Human Spec plus the
-accepted source-backed artifacts and locks.
+Build-Time Test Projections are downstream runtime views. Debug Artifacts and explicit export
+previews should be traceable to canonical intents, but the source of truth remains the Human Spec
+plus the accepted source-backed artifacts and locks.
 
 TODO: Define whether users can pin model versions, prompt versions, parser versions, or generation
 strategy versions.
@@ -903,7 +967,8 @@ The minimum configuration needed for the glossary-first slice is:
 ```json
 {
   "glossary": "some/path/to/customer/business-logic/definitions",
-  "specs": "some/path/to/customer/human-specs"
+  "specs": "some/path/to/customer/human-specs",
+  "visitors": "some/path/to/customer/visitors"
 }
 ```
 
@@ -913,7 +978,12 @@ files.
 `specs` points to a directory of human-authored Markdown specs. Specs should use headings for
 journeys and scenario variants, and Markdown list items for executable statements. This keeps
 statement boundaries stable after formatting and gives the compiler source anchors for diagnostics,
-generated artifacts, and failure reports.
+Debug Artifacts, in-memory test registration, and failure reports.
+
+`visitors` points to one or more directories of consumer-owned Visitor Modules. The runner should
+traverse those directories recursively, load supported module files, collect registrations, and make
+them available to the appropriate Visitor Families. Visitor loading should be explicit,
+deterministic, inspectable, and source-configured rather than hidden in a hardcoded import list.
 
 Configuration files should support inheritance. The effective configuration for a source node is
 built by walking from the root toward that node, merging configuration files found along the path,
@@ -927,6 +997,7 @@ Candidate options:
 
 - Source document globs
 - Glossary root
+- Visitor roots
 - Output directory
 - Generation mode
 - LLM provider
@@ -971,6 +1042,23 @@ For the first specs slice, defaults should also be conservative:
 TODO: Define defaults carefully for spec discovery, generation, test output, caching, model
 selection, and runner integration.
 
+# Implementation style
+
+Generated and hand-written framework code should stay functional by default:
+
+- Prefer pure functions and explicit return values.
+- Avoid shared mutable state unless there is a clear runtime boundary that requires it.
+- Prefer one parameter per function; use two parameters only when it keeps the call site clearer.
+- Avoid functions with three or more parameters. Group related values into a named object instead.
+- Prefer simple method names that feel close to native JavaScript vocabulary, such as `push`,
+  `slice`, `reduce`, `filter`, `map`, `load`, `read`, `parse`, `resolve`, or `run`.
+- Do not use `aaw` as a prefix for code symbols. Namespacing should come from object paths such as
+  `surface.parse`, `glossary.load`, `visitors.collect`, or `runner.run`.
+- Keep module names and exported object names descriptive enough that method names can stay short.
+- TypeScript `namespace` may be used when it improves static type organization, but runtime module
+  contracts should prefer ESM grouped exports and object paths. This keeps dynamic visitor loading
+  simple and inspectable.
+
 # Developer and agent workflow
 
 TODO: Define how humans and agents collaborate on the documents.
@@ -999,11 +1087,11 @@ Candidate test layers:
 - Instruction model validation tests
 - Prompt snapshot tests
 - LLM response contract tests
-- Test generation snapshot tests
+- Build-Time Test Projection snapshot tests
 - Vite plugin integration tests
 - Playwright fixture tests
 - MSW integration tests
-- End-to-end generated test execution
+- End-to-end projected test execution
 - Golden Markdown scenario corpus
 
 TODO: Define which checks must run without network access or paid model calls.
@@ -1019,8 +1107,8 @@ For the MVP, decide:
 - Supported assertions
 - Supported mock data model
 - Supported Playwright features
-- Whether generation happens at build time, test time, or explicitly through a CLI
-- Whether generated tests are committed or transient
+- Whether projection happens at build time, test-load time, or explicitly through a CLI
+- Which Debug Artifacts or export previews are available on request
 - How failures are reported
 - What is intentionally out of scope
 
@@ -1061,10 +1149,9 @@ Initial questions:
 2. Who is the first target author: product, QA, developer, designer, support, or agent?
 3. Is the Markdown source meant to be executable specification, product documentation, or both
    equally?
-4. Should generated tests be committed, generated on demand, or hidden behind the Vite plugin module
-   graph?
+4. Which test runner entrypoint should create the Build-Time Test Projection first?
 5. What is the first integration handshake that must be absolutely correct?
-6. Which output is the source of truth when Markdown intent and generated code disagree?
+6. Which output is the source of truth when Markdown intent and a Debug Artifact disagree?
 7. What level of ambiguity should the system reject instead of guessing?
 8. How much Playwright knowledge should leak into the prompt language?
 9. What does the system do when the product lacks stable selectors?
@@ -1078,12 +1165,12 @@ context, and based on a trade-off.
 Candidate decisions:
 
 - Markdown as executable source of intent
-- Vite plugin as the first integration surface
-- Playwright as the first generated test target
+- Library-owned Playwright runner as the first integration surface
+- Playwright as the first Build-Time Test Projection target
 - MSW as the first mock integration
-- Generated code committed versus ephemeral
+- Debug/export artifacts versus normal in-memory execution
 - LLM provider abstraction versus one provider first
-- Strict structured intermediate representation before code generation
+- Strict structured intermediate representation before runtime projection
 - Local deterministic mode for CI
 
 # Roadmap slices
@@ -1093,12 +1180,12 @@ TODO: Break implementation into independently buildable slices for multiple agen
 Candidate slices:
 
 1. Documentation and glossary foundation.
-2. Markdown scenario parser.
-3. Instruction intermediate representation.
+2. Markdown Surface Analysis.
+3. Intent Artifact representation.
 4. Prompt builder and response schema.
-5. Generated Playwright code compiler.
-6. Vite plugin integration.
-7. Playwright execution harness.
+5. Build-Time Test Projection builder.
+6. Library-owned Playwright runner.
+7. Vite plugin integration if needed.
 8. MSW integration.
 9. Diagnostics and traceability.
 10. Cache and determinism layer.
