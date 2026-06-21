@@ -1,5 +1,4 @@
 import type {
-  Content,
   Heading,
   List,
   ListItem,
@@ -15,6 +14,7 @@ import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
 
+import { change } from "../change.js";
 import type {
   SourceAnchor,
   SourceDocument,
@@ -40,9 +40,39 @@ type WalkContext = {
   counters: Record<string, number>;
 };
 
+type BlockResult<T extends SurfaceBlock = SurfaceBlock> = {
+  context: WalkContext;
+  block: T;
+};
+
+type CounterInput = {
+  context: WalkContext;
+  prefix: string;
+};
+
+type CounterResult = {
+  context: WalkContext;
+  id: string;
+};
+
 type ListItemInput = {
   node: ListItem;
   ordered: boolean;
+};
+
+type TableRowsInput = {
+  context: WalkContext;
+  rows: TableRow[];
+};
+
+type TableRowsResult = {
+  context: WalkContext;
+  rows: SurfaceTableRow[];
+};
+
+type TableRowResult = {
+  context: WalkContext;
+  row: SurfaceTableRow;
 };
 
 type TableCellInput = {
@@ -53,16 +83,7 @@ type TableCellInput = {
 
 export function parse(document: SourceDocument): SurfaceArtifact {
   const tree = unified().use(remarkParse).use(remarkGfm).parse(document.content);
-  const context: WalkContext = {
-    sourcePath: document.path,
-    blocks: [],
-    headingStack: [],
-    counters: {},
-  };
-
-  for (const child of tree.children) {
-    visitRootBlock(child, context);
-  }
+  const context = tree.children.reduce(visitRootBlock, initialContext(document.path));
 
   return {
     schemaVersion: "surface/v0",
@@ -74,94 +95,142 @@ export function parse(document: SourceDocument): SurfaceArtifact {
   };
 }
 
-function visitRootBlock(node: Root["children"][number], context: WalkContext): void {
+function initialContext(sourcePath: string): WalkContext {
+  return {
+    sourcePath,
+    blocks: [],
+    headingStack: [],
+    counters: {},
+  };
+}
+
+function visitRootBlock(context: WalkContext, node: Root["children"][number]): WalkContext {
   switch (node.type) {
     case "heading":
-      context.blocks.push(toHeading(node, context));
-      return;
+      return append(toHeading(node, context));
     case "paragraph":
-      context.blocks.push(toParagraph(node, context));
-      return;
+      return append(toParagraph(node, context));
     case "list":
-      visitList(node, context);
-      return;
+      return visitList(context, node);
     case "table":
-      context.blocks.push(toTable(node, context));
-      return;
+      return append(toTable(node, context));
     default:
-      return;
+      return context;
   }
 }
 
-function visitList(list: List, context: WalkContext): void {
-  for (const child of list.children) {
-    context.blocks.push(toListItem({ node: child, ordered: Boolean(list.ordered) }, context));
-  }
+function visitList(context: WalkContext, list: List): WalkContext {
+  return list.children.reduce(
+    (next, node) => append(toListItem({ node, ordered: Boolean(list.ordered) }, next)),
+    context,
+  );
 }
 
-function toHeading(node: Heading, context: WalkContext): SurfaceHeading {
+function toHeading(node: Heading, context: WalkContext): BlockResult<SurfaceHeading> {
   const text = nodeText(node);
-  context.headingStack = context.headingStack.filter((heading) => heading.depth < node.depth);
-  context.headingStack.push({ depth: node.depth, text });
+  const counted = nextId({ context, prefix: "heading" });
+  const headingStack = [
+    ...counted.context.headingStack.filter((heading) => heading.depth < node.depth),
+    { depth: node.depth, text },
+  ];
+  const next = change(counted.context, {
+    headingStack: { $set: headingStack },
+  });
 
   return {
-    id: nextId("heading", context),
-    kind: "heading",
-    depth: node.depth,
-    text,
-    anchor: anchorFor(node, context.sourcePath),
-    headingPath: context.headingStack.map((heading) => heading.text),
+    context: next,
+    block: {
+      id: counted.id,
+      kind: "heading",
+      depth: node.depth,
+      text,
+      anchor: anchorFor(node, next.sourcePath),
+      headingPath: headingPath(next),
+    },
   };
 }
 
-function toParagraph(node: Paragraph, context: WalkContext): SurfaceParagraph {
+function toParagraph(node: Paragraph, context: WalkContext): BlockResult<SurfaceParagraph> {
+  const counted = nextId({ context, prefix: "paragraph" });
+
   return {
-    id: nextId("paragraph", context),
-    kind: "paragraph",
-    text: nodeText(node),
-    anchor: anchorFor(node, context.sourcePath),
-    headingPath: headingPath(context),
+    context: counted.context,
+    block: {
+      id: counted.id,
+      kind: "paragraph",
+      text: nodeText(node),
+      anchor: anchorFor(node, counted.context.sourcePath),
+      headingPath: headingPath(counted.context),
+    },
   };
 }
 
-function toListItem(input: ListItemInput, context: WalkContext): SurfaceListItem {
+function toListItem(input: ListItemInput, context: WalkContext): BlockResult<SurfaceListItem> {
+  const counted = nextId({ context, prefix: "listItem" });
+
   return {
-    id: nextId("listItem", context),
-    kind: "listItem",
-    text: nodeText(input.node),
-    ordered: input.ordered,
-    anchor: anchorFor(input.node, context.sourcePath),
-    headingPath: headingPath(context),
+    context: counted.context,
+    block: {
+      id: counted.id,
+      kind: "listItem",
+      text: nodeText(input.node),
+      ordered: input.ordered,
+      anchor: anchorFor(input.node, counted.context.sourcePath),
+      headingPath: headingPath(counted.context),
+    },
   };
 }
 
-function toTable(node: Table, context: WalkContext): SurfaceTable {
-  const rows = node.children.map((row) => toTableRow(row, context));
-  const [header, ...bodyRows] = rows;
+function toTable(node: Table, context: WalkContext): BlockResult<SurfaceTable> {
+  const counted = nextId({ context, prefix: "table" });
+  const result = tableRows({ context: counted.context, rows: node.children });
+  const [header, ...bodyRows] = result.rows;
 
   return {
-    id: nextId("table", context),
-    kind: "table",
-    anchor: anchorFor(node, context.sourcePath),
-    headingPath: headingPath(context),
-    header: header?.cells ?? [],
-    rows: bodyRows,
+    context: result.context,
+    block: {
+      id: counted.id,
+      kind: "table",
+      anchor: anchorFor(node, result.context.sourcePath),
+      headingPath: headingPath(result.context),
+      header: header?.cells ?? [],
+      rows: bodyRows,
+    },
   };
 }
 
-function toTableRow(row: TableRow, context: WalkContext): SurfaceTableRow {
-  const rowId = nextId("tableRow", context);
+function tableRows(input: TableRowsInput): TableRowsResult {
+  return input.rows.reduce<TableRowsResult>(
+    (result, row) => {
+      const next = toTableRow(row, result.context);
+
+      return {
+        context: next.context,
+        rows: [...result.rows, next.row],
+      };
+    },
+    { context: input.context, rows: [] },
+  );
+}
+
+function toTableRow(row: TableRow, context: WalkContext): TableRowResult {
+  const counted = nextId({ context, prefix: "tableRow" });
 
   return {
-    id: rowId,
-    anchor: anchorFor(row, context.sourcePath),
-    cells: row.children.map((cell, index) => toTableCell({ cell, rowId, index }, context)),
+    context: counted.context,
+    row: {
+      id: counted.id,
+      anchor: anchorFor(row, counted.context.sourcePath),
+      cells: row.children.map((cell, index) =>
+        toTableCell({ cell, rowId: counted.id, index }, counted.context),
+      ),
+    },
   };
 }
 
 function toTableCell(input: TableCellInput, context: WalkContext): SurfaceTableCell {
   return {
-    id: `${input.rowId}:cell-${input.index + 1}`,
+    id: `${input.rowId}:cell-${String(input.index + 1)}`,
     anchor: anchorFor(input.cell, context.sourcePath),
     text: nodeText(input.cell),
   };
@@ -174,7 +243,7 @@ function nodeText(node: Nodes): string {
 
   if ("children" in node && Array.isArray(node.children)) {
     return node.children
-      .map((child) => nodeText(child as Content))
+      .map((child) => nodeText(child as Nodes))
       .filter(Boolean)
       .join(" ")
       .replace(/\s+/g, " ")
@@ -197,6 +266,13 @@ function anchorFor(node: { position?: Position | undefined }, sourcePath: string
 }
 
 function pointFor(point: Point): SourceAnchor["start"] {
+  if (point.offset === undefined) {
+    return {
+      line: point.line,
+      column: point.column,
+    };
+  }
+
   return {
     line: point.line,
     column: point.column,
@@ -208,9 +284,23 @@ function headingPath(context: WalkContext): string[] {
   return context.headingStack.map((heading) => heading.text);
 }
 
-function nextId(prefix: string, context: WalkContext): string {
-  context.counters[prefix] = (context.counters[prefix] ?? 0) + 1;
-  return `${prefix}-${context.counters[prefix]}`;
+function append(result: BlockResult): WalkContext {
+  return change(result.context, {
+    blocks: { $push: [result.block] },
+  });
+}
+
+function nextId(input: CounterInput): CounterResult {
+  const value = (input.context.counters[input.prefix] ?? 0) + 1;
+
+  return {
+    context: change(input.context, {
+      counters: {
+        [input.prefix]: { $set: value },
+      },
+    }),
+    id: `${input.prefix}-${String(value)}`,
+  };
 }
 
 function countLines(content: string): number {

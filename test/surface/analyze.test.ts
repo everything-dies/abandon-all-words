@@ -4,7 +4,7 @@ import test from "node:test";
 
 import { surface } from "../../src/index.js";
 
-test("analyzes sectioned product rules and decision tables with source anchors", async () => {
+void test("analyzes sectioned product rules and decision tables with source anchors", async () => {
   const path = ".lab/dps/specs/assignments/experiments/partial-experiment-fallback.spec.md";
   const content = await readFile(path, "utf8");
   const artifact = surface.parse({ path, content });

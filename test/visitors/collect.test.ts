@@ -6,7 +6,7 @@ import test from "node:test";
 
 import { visitors } from "../../src/index.js";
 
-test("collects grouped visitor exports from nested modules", async (t) => {
+void test("collects grouped visitor exports from nested modules", async (t) => {
   const root = await mkdtemp(path.join(os.tmpdir(), "visitors-"));
   t.after(() => rm(root, { force: true, recursive: true }));
 
@@ -17,8 +17,16 @@ test("collects grouped visitor exports from nested modules", async (t) => {
   await writeFile(
     modulePath,
     `
-      export const normalize = { setup: ["setup visitor"] };
-      export const dispatch = { handlers: ["handler"] };
+      export const normalize = {
+        setup(context) {
+          return context.meta.kind;
+        }
+      };
+      export const dispatch = {
+        handlers(context) {
+          return context.methods.names();
+        }
+      };
     `,
   );
   await writeFile(path.join(root, "notes.md"), "# Ignored");
@@ -27,12 +35,26 @@ test("collects grouped visitor exports from nested modules", async (t) => {
 
   assert.equal(registry.normalize.length, 1);
   assert.equal(registry.normalize[0]?.path, modulePath);
-  assert.deepEqual(registry.normalize[0]?.value, { setup: ["setup visitor"] });
-  assert.deepEqual(registry.dispatch[0]?.value, { handlers: ["handler"] });
+  const setup = registry.normalize[0]?.group["setup"];
+  const handlers = registry.dispatch[0]?.group["handlers"];
+
+  if (typeof setup !== "function" || typeof handlers !== "function") {
+    assert.fail("Expected collected visitor functions.");
+  }
+
+  assert.equal(setup({ meta: { kind: "setup" } }), "setup");
+  assert.deepEqual(
+    handlers({
+      methods: {
+        names: () => ["handler"],
+      },
+    }),
+    ["handler"],
+  );
   assert.equal(registry.surface.length, 0);
 });
 
-test("rejects unknown visitor export groups", async (t) => {
+void test("rejects unknown visitor export groups", async (t) => {
   const root = await mkdtemp(path.join(os.tmpdir(), "visitors-"));
   t.after(() => rm(root, { force: true, recursive: true }));
 
@@ -41,5 +63,17 @@ test("rejects unknown visitor export groups", async (t) => {
   await assert.rejects(
     () => visitors.collect({ roots: [root] }),
     /Unknown visitor export group "normalise"/,
+  );
+});
+
+void test("rejects non-function visitors inside known groups", async (t) => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "visitors-"));
+  t.after(() => rm(root, { force: true, recursive: true }));
+
+  await writeFile(path.join(root, "data.mjs"), `export const normalize = { setup: [] };`);
+
+  await assert.rejects(
+    () => visitors.collect({ roots: [root] }),
+    /Visitor "normalize.setup".*must be a function/,
   );
 });

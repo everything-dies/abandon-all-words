@@ -1,16 +1,30 @@
-import { Dirent, promises as fs } from "node:fs";
-import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { families, type CollectInput, type VisitorFamily, type VisitorRegistry } from "./types.js";
+import { change } from "../change.js";
+import { find } from "../files.js";
+import {
+  families,
+  type CollectInput,
+  type VisitorFamily,
+  type VisitorGroup,
+  type VisitorRegistry,
+} from "./types.js";
 
-type WalkInput = {
-  root: string;
+type ExportInput = {
+  path: string;
+  name: string;
+  value: unknown;
 };
 
-type EntryInput = {
-  entry: Dirent;
-  root: string;
+type VisitorInput = ExportInput & {
+  visitor: string;
+  fn: unknown;
+};
+
+type AppendInput = {
+  registry: VisitorRegistry;
+  module: ModuleInput;
+  family: VisitorFamily;
 };
 
 type ModuleInput = {
@@ -21,51 +35,15 @@ type ModuleInput = {
 const extensions = [".js", ".mjs"] as const;
 
 export async function collect(input: CollectInput): Promise<VisitorRegistry> {
-  const files = await discover(input.roots);
+  const files = await find({ roots: input.roots, extensions: [...extensions] });
   const modules = await Promise.all(files.map(load));
 
   return modules.reduce(push, empty());
 }
 
-async function discover(roots: string[]): Promise<string[]> {
-  const discovered = await Promise.all(roots.map((root) => walk({ root: path.resolve(root) })));
-
-  return discovered.flat().sort((left, right) => left.localeCompare(right));
-}
-
-async function walk(input: WalkInput): Promise<string[]> {
-  const entries = await fs.readdir(input.root, { withFileTypes: true });
-  const discovered = await Promise.all(
-    entries.map((entry) => entryFiles({ entry, root: input.root })),
-  );
-
-  return discovered.flat();
-}
-
-async function entryFiles(input: EntryInput): Promise<string[]> {
-  const entryPath = path.join(input.root, input.entry.name);
-
-  if (ignore(input.entry)) {
-    return [];
-  }
-
-  if (input.entry.isDirectory()) {
-    return walk({ root: entryPath });
-  }
-
-  if (
-    input.entry.isFile() &&
-    extensions.some((extension) => input.entry.name.endsWith(extension))
-  ) {
-    return [entryPath];
-  }
-
-  return [];
-}
-
 async function load(filePath: string): Promise<ModuleInput> {
-  const imported = await import(pathToFileURL(filePath).href);
-  const module = imported as Record<string, unknown>;
+  const imported: unknown = await import(pathToFileURL(filePath).href);
+  const module = toModule(imported);
 
   validate({ path: filePath, module });
 
@@ -76,44 +54,93 @@ async function load(filePath: string): Promise<ModuleInput> {
 }
 
 function validate(input: ModuleInput): void {
-  for (const name of Object.keys(input.module)) {
-    if (!isFamily(name)) {
-      throw new Error(
-        `Unknown visitor export group "${name}" in ${input.path}. Supported groups: ${families.join(
-          ", ",
-        )}.`,
-      );
-    }
+  const [error] = Object.entries(input.module).flatMap(([name, value]) =>
+    exportErrors({ path: input.path, name, value }),
+  );
+
+  if (error) {
+    throw new Error(error);
   }
 }
 
 function push(registry: VisitorRegistry, input: ModuleInput): VisitorRegistry {
-  return families.reduce((next, family) => {
-    if (family in input.module) {
-      next[family] = [
-        ...next[family],
-        {
-          path: input.path,
-          value: input.module[family],
-        },
-      ];
-    }
-
-    return next;
-  }, registry);
+  return families.reduce(
+    (next, family) => append({ registry: next, module: input, family }),
+    registry,
+  );
 }
 
 function empty(): VisitorRegistry {
-  return families.reduce((registry, family) => {
-    registry[family] = [];
-    return registry;
-  }, {} as VisitorRegistry);
+  return {
+    dispatch: [],
+    normalize: [],
+    report: [],
+    resources: [],
+    surface: [],
+    vocabulary: [],
+    waits: [],
+  };
+}
+
+function exportErrors(input: ExportInput): string[] {
+  if (!isFamily(input.name)) {
+    return [
+      `Unknown visitor export group "${input.name}" in ${
+        input.path
+      }. Supported groups: ${families.join(", ")}.`,
+    ];
+  }
+
+  if (!isGroup(input.value)) {
+    return [`Visitor export group "${input.name}" in ${input.path} must be an object.`];
+  }
+
+  return Object.entries(input.value).flatMap(([visitor, fn]) =>
+    visitorErrors({ ...input, visitor, fn }),
+  );
+}
+
+function visitorErrors(input: VisitorInput): string[] {
+  if (typeof input.fn === "function") {
+    return [];
+  }
+
+  return [
+    `Visitor "${input.name}.${input.visitor}" in ${
+      input.path
+    } must be a function that accepts context.`,
+  ];
+}
+
+function append(input: AppendInput): VisitorRegistry {
+  if (!(input.family in input.module.module)) {
+    return input.registry;
+  }
+
+  return change(input.registry, {
+    [input.family]: {
+      $push: [
+        {
+          path: input.module.path,
+          group: input.module.module[input.family] as VisitorGroup,
+        },
+      ],
+    },
+  });
 }
 
 function isFamily(value: string): value is VisitorFamily {
   return families.includes(value as VisitorFamily);
 }
 
-function ignore(entry: Dirent): boolean {
-  return entry.isDirectory() && (entry.name === "node_modules" || entry.name === ".git");
+function toModule(value: unknown): Record<string, unknown> {
+  if (isGroup(value)) {
+    return value;
+  }
+
+  throw new Error("Visitor module must export an object.");
+}
+
+function isGroup(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }

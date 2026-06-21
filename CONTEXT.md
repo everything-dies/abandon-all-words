@@ -59,14 +59,19 @@ artifact patches. Visitor Results let the framework apply changes, record proven
 artifacts. _Avoid_: Direct artifact mutation, hidden side effect
 
 **Visitor Module**: A consumer-owned module discovered from configured visitor roots. Visitor
-Modules export visitor registrations or factories for one or more Visitor Families, and are loaded
-recursively by the runner before normalization or dispatch. _Avoid_: Hardcoded visitor import,
-single central callback file
+Modules export Visitor Export Groups for one or more Visitor Families, and are loaded recursively by
+the runner before normalization or dispatch. _Avoid_: Hardcoded visitor import, single central
+callback file
 
 **Visitor Export Group**: A named export from a Visitor Module that groups related registrations by
-Visitor Family, such as surface, vocabulary, normalize, dispatch, resources, waits, or report.
-Visitor Export Groups make module loading inspectable without requiring one default catch-all
-object. _Avoid_: Unstructured default export, mixed visitor bag
+Visitor Family, such as surface, vocabulary, normalize, dispatch, resources, waits, or report. Each
+group contains named visitor functions that receive injected Visitor Context. Visitor Export Groups
+make module loading inspectable without requiring one default catch-all object. _Avoid_:
+Unstructured default export, mixed visitor bag
+
+**Visitor Function**: A function inside a Visitor Export Group. It receives a single injected
+Visitor Context argument containing the relevant state, metadata, helper methods, and stage
+capabilities for that visitor family. _Avoid_: Static visitor data, positional callback arguments
 
 **Artifact Patch**: A schema-bounded change request against a canonical or candidate artifact. The
 framework applies Artifact Patches after ordering, validation, and provenance recording rather than

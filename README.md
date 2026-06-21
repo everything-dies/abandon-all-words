@@ -12,14 +12,18 @@ source-anchored `surface/v0` artifact containing:
 - paragraphs;
 - GitHub-flavored Markdown tables with headers, rows, cells, and source anchors.
 
+It can also load a project config, resolve `specs`, `glossary`, and `visitors` paths relative to
+that config file, and recursively collect grouped visitor functions from consumer modules.
+
 It does not perform glossary resolution, LLM advisory, intent normalization, or runtime dispatch
 yet.
 
-CLI smoke example:
+CLI smoke examples:
 
 ```shell
 npm run build
 node dist/src/cli.js surface --specs .lab/dps/specs/assignments/experiments
+node dist/src/cli.js project --config .lab/dps/.aaw/e2i.json
 ```
 
 ## Tooling

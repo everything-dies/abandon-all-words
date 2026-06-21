@@ -767,29 +767,47 @@ ownership boundary is fixed: consumers should not need to write a local generate
 manually import every visitor.
 
 Visitor Modules should use grouped named exports. Each export name is a Visitor Family or a stable
-family alias, and each exported value contains that family's registrations or factories.
+family alias, and each exported value is an object of named Visitor Functions. Each Visitor Function
+receives one injected context object with the relevant state, metadata, helper methods, and stage
+capabilities for that family.
 
 Example shape:
 
 ```ts
 export const surface = {
-  tables: [],
-  listItems: [],
+  tables(context) {
+    return context.methods.visitTables();
+  },
+  listItems(context) {
+    return context.methods.visitListItems();
+  },
 };
 
 export const vocabulary = {
-  terms: [],
-  relationships: [],
+  terms(context) {
+    return context.methods.matchTerms();
+  },
+  relationships(context) {
+    return context.methods.matchRelationships();
+  },
 };
 
 export const normalize = {
-  setup: [],
-  actions: [],
-  assertions: [],
+  setup(context) {
+    return context.methods.acceptSetup();
+  },
+  actions(context) {
+    return context.methods.acceptActions();
+  },
+  assertions(context) {
+    return context.methods.acceptAssertions();
+  },
 };
 
 export const dispatch = {
-  handlers: [],
+  handlers(context) {
+    return context.methods.handle();
+  },
 };
 ```
 
@@ -799,7 +817,9 @@ avoid one large mixed visitor object.
 
 Unknown Visitor Export Groups should fail by default. A typo such as `normalise`, an unsupported
 group such as `foo`, or a default export should stop the run with a clear module-path error. The
-first implementation only needs a simple thrown error; richer diagnostics can come later.
+first implementation only needs a simple thrown error; richer diagnostics can come later. Known
+groups that contain non-functions should also fail, because static visitor data would bypass the
+injected context contract.
 
 For each API, capture:
 
@@ -1048,16 +1068,32 @@ Generated and hand-written framework code should stay functional by default:
 
 - Prefer pure functions and explicit return values.
 - Avoid shared mutable state unless there is a clear runtime boundary that requires it.
+- Prefer `map`, `filter`, `reduce`, `flatMap`, and small recursive helpers over `for` and `while`
+  loops. Imperative loops should be treated as exceptional and justified by a concrete readability
+  or performance reason.
+- Prefer `const` bindings and returned values over `let` plus reassignment.
+- Do not use `any`. Use `unknown`, precise domain types, discriminated unions, or schema-validated
+  values instead.
 - Prefer one parameter per function; use two parameters only when it keeps the call site clearer.
 - Avoid functions with three or more parameters. Group related values into a named object instead.
 - Prefer simple method names that feel close to native JavaScript vocabulary, such as `push`,
   `slice`, `reduce`, `filter`, `map`, `load`, `read`, `parse`, `resolve`, or `run`.
+- Use utility libraries for ordinary collection and object transformations when they improve
+  readability. `lodash-es` is the preferred ESM utility library for now; use it sparingly, avoid
+  clever chains, and fall back to plain TypeScript when the utility version weakens types or makes
+  intent harder to read.
+- Use `immutability-helper` for nested immutable updates when object spread would make the
+  transformation noisy or fragile. Keep the helper behind small local wrappers if package interop or
+  typing details would otherwise leak into domain code.
 - Do not use `aaw` as a prefix for code symbols. Namespacing should come from object paths such as
   `surface.parse`, `glossary.load`, `visitors.collect`, or `runner.run`.
 - Keep module names and exported object names descriptive enough that method names can stay short.
 - TypeScript `namespace` may be used when it improves static type organization, but runtime module
   contracts should prefer ESM grouped exports and object paths. This keeps dynamic visitor loading
   simple and inspectable.
+- Style preferences should be enforced by tooling, not memory. TypeScript should run in strict mode
+  with additional safety flags where they improve signal, and ESLint should fail on loops, `let`,
+  explicit `any`, floating promises, unsafe values, and similar drift from the preferred style.
 
 # Developer and agent workflow
 
