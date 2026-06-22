@@ -1,0 +1,427 @@
+{
+  "schemaVersion": "ground-truth/v0",
+  "adjudication": {
+    "by": "codex",
+    "notes": "Final blind term-span convergence sample for the vendor details validation spec. Labels were authored from the spec and glossary before running classifier or advisory output for this sample."
+  },
+  "labels": [
+    {
+      "id": "l01-vendors",
+      "kind": "term",
+      "source": {
+        "text": "vendors",
+        "anchor": {
+          "path": "specs/validate/vendors/filter-and-load-vendor-details.spec.md",
+          "start": {
+            "line": 1,
+            "column": 10
+          },
+          "end": {
+            "line": 1,
+            "column": 17
+          }
+        }
+      },
+      "termIds": ["glossary/core/vendor.md"]
+    },
+    {
+      "id": "l01-assignment",
+      "kind": "term",
+      "source": {
+        "text": "assignment",
+        "anchor": {
+          "path": "specs/validate/vendors/filter-and-load-vendor-details.spec.md",
+          "start": {
+            "line": 1,
+            "column": 30
+          },
+          "end": {
+            "line": 1,
+            "column": 40
+          }
+        }
+      },
+      "termIds": ["glossary/core/assignment.md"]
+    },
+    {
+      "id": "l05-vendor",
+      "kind": "term",
+      "source": {
+        "text": "Vendor",
+        "anchor": {
+          "path": "specs/validate/vendors/filter-and-load-vendor-details.spec.md",
+          "start": {
+            "line": 5,
+            "column": 3
+          },
+          "end": {
+            "line": 5,
+            "column": 9
+          }
+        }
+      },
+      "termIds": ["glossary/core/vendor.md"]
+    },
+    {
+      "id": "l05-automatic-scheme-assignment",
+      "kind": "term",
+      "source": {
+        "text": "Automatic Scheme Assignment",
+        "anchor": {
+          "path": "specs/validate/vendors/filter-and-load-vendor-details.spec.md",
+          "start": {
+            "line": 5,
+            "column": 35
+          },
+          "end": {
+            "line": 5,
+            "column": 62
+          }
+        }
+      },
+      "termIds": ["glossary/assignments/automatic-scheme-assignment.md"]
+    },
+    {
+      "id": "l06-vendor-details",
+      "kind": "term",
+      "source": {
+        "text": "Vendor details",
+        "anchor": {
+          "path": "specs/validate/vendors/filter-and-load-vendor-details.spec.md",
+          "start": {
+            "line": 6,
+            "column": 3
+          },
+          "end": {
+            "line": 6,
+            "column": 17
+          }
+        }
+      },
+      "termIds": ["glossary/validation/vendor-validation.md"]
+    },
+    {
+      "id": "l10-validate",
+      "kind": "term",
+      "source": {
+        "text": "Validate",
+        "anchor": {
+          "path": "specs/validate/vendors/filter-and-load-vendor-details.spec.md",
+          "start": {
+            "line": 10,
+            "column": 8
+          },
+          "end": {
+            "line": 10,
+            "column": 16
+          }
+        }
+      },
+      "termIds": ["glossary/validation/validate.md"]
+    },
+    {
+      "id": "l11-vendors",
+      "kind": "term",
+      "source": {
+        "text": "Vendors",
+        "anchor": {
+          "path": "specs/validate/vendors/filter-and-load-vendor-details.spec.md",
+          "start": {
+            "line": 11,
+            "column": 10
+          },
+          "end": {
+            "line": 11,
+            "column": 17
+          }
+        }
+      },
+      "termIds": ["glossary/core/vendor.md"]
+    },
+    {
+      "id": "l15-vendor-ids",
+      "kind": "term",
+      "source": {
+        "text": "Vendor IDs",
+        "anchor": {
+          "path": "specs/validate/vendors/filter-and-load-vendor-details.spec.md",
+          "start": {
+            "line": 15,
+            "column": 3
+          },
+          "end": {
+            "line": 15,
+            "column": 13
+          }
+        }
+      },
+      "termIds": ["glossary/core/vendor.md"]
+    },
+    {
+      "id": "l17-vendors",
+      "kind": "term",
+      "source": {
+        "text": "vendors",
+        "anchor": {
+          "path": "specs/validate/vendors/filter-and-load-vendor-details.spec.md",
+          "start": {
+            "line": 17,
+            "column": 8
+          },
+          "end": {
+            "line": 17,
+            "column": 15
+          }
+        }
+      },
+      "termIds": ["glossary/core/vendor.md"]
+    },
+    {
+      "id": "l21-vendors",
+      "kind": "term",
+      "source": {
+        "text": "Vendors",
+        "anchor": {
+          "path": "specs/validate/vendors/filter-and-load-vendor-details.spec.md",
+          "start": {
+            "line": 21,
+            "column": 7
+          },
+          "end": {
+            "line": 21,
+            "column": 14
+          }
+        }
+      },
+      "termIds": ["glossary/core/vendor.md"]
+    },
+    {
+      "id": "l21-vendor",
+      "kind": "term",
+      "source": {
+        "text": "vendor",
+        "anchor": {
+          "path": "specs/validate/vendors/filter-and-load-vendor-details.spec.md",
+          "start": {
+            "line": 21,
+            "column": 30
+          },
+          "end": {
+            "line": 21,
+            "column": 36
+          }
+        }
+      },
+      "termIds": ["glossary/core/vendor.md"]
+    },
+    {
+      "id": "l22-vendor",
+      "kind": "term",
+      "source": {
+        "text": "vendor",
+        "anchor": {
+          "path": "specs/validate/vendors/filter-and-load-vendor-details.spec.md",
+          "start": {
+            "line": 22,
+            "column": 20
+          },
+          "end": {
+            "line": 22,
+            "column": 26
+          }
+        }
+      },
+      "termIds": ["glossary/core/vendor.md"]
+    },
+    {
+      "id": "l26-assignments",
+      "kind": "term",
+      "source": {
+        "text": "Assignments",
+        "anchor": {
+          "path": "specs/validate/vendors/filter-and-load-vendor-details.spec.md",
+          "start": {
+            "line": 26,
+            "column": 3
+          },
+          "end": {
+            "line": 26,
+            "column": 14
+          }
+        }
+      },
+      "termIds": ["glossary/core/assignment.md"]
+    },
+    {
+      "id": "l26-vendor",
+      "kind": "term",
+      "source": {
+        "text": "Vendor",
+        "anchor": {
+          "path": "specs/validate/vendors/filter-and-load-vendor-details.spec.md",
+          "start": {
+            "line": 26,
+            "column": 22
+          },
+          "end": {
+            "line": 26,
+            "column": 28
+          }
+        }
+      },
+      "termIds": ["glossary/core/vendor.md"]
+    },
+    {
+      "id": "l26-assignment",
+      "kind": "term",
+      "source": {
+        "text": "assignment",
+        "anchor": {
+          "path": "specs/validate/vendors/filter-and-load-vendor-details.spec.md",
+          "start": {
+            "line": 26,
+            "column": 29
+          },
+          "end": {
+            "line": 26,
+            "column": 39
+          }
+        }
+      },
+      "termIds": ["glossary/core/assignment.md"]
+    },
+    {
+      "id": "l27-assignment-types",
+      "kind": "term",
+      "source": {
+        "text": "Assignment",
+        "anchor": {
+          "path": "specs/validate/vendors/filter-and-load-vendor-details.spec.md",
+          "start": {
+            "line": 27,
+            "column": 22
+          },
+          "end": {
+            "line": 27,
+            "column": 32
+          }
+        }
+      },
+      "termIds": ["glossary/core/assignment.md"]
+    },
+    {
+      "id": "l27-assignment-priority",
+      "kind": "term",
+      "source": {
+        "text": "assignment",
+        "anchor": {
+          "path": "specs/validate/vendors/filter-and-load-vendor-details.spec.md",
+          "start": {
+            "line": 27,
+            "column": 54
+          },
+          "end": {
+            "line": 27,
+            "column": 64
+          }
+        }
+      },
+      "termIds": ["glossary/core/assignment.md"]
+    },
+    {
+      "id": "l28-assignment-links",
+      "kind": "term",
+      "source": {
+        "text": "Assignment",
+        "anchor": {
+          "path": "specs/validate/vendors/filter-and-load-vendor-details.spec.md",
+          "start": {
+            "line": 28,
+            "column": 3
+          },
+          "end": {
+            "line": 28,
+            "column": 13
+          }
+        }
+      },
+      "termIds": ["glossary/core/assignment.md"]
+    },
+    {
+      "id": "l28-assignment-name",
+      "kind": "term",
+      "source": {
+        "text": "Assignment Name",
+        "anchor": {
+          "path": "specs/validate/vendors/filter-and-load-vendor-details.spec.md",
+          "start": {
+            "line": 28,
+            "column": 25
+          },
+          "end": {
+            "line": 28,
+            "column": 40
+          }
+        }
+      },
+      "termIds": ["glossary/core/assignment.md"]
+    },
+    {
+      "id": "l29-component-links",
+      "kind": "term",
+      "source": {
+        "text": "Component",
+        "anchor": {
+          "path": "specs/validate/vendors/filter-and-load-vendor-details.spec.md",
+          "start": {
+            "line": 29,
+            "column": 3
+          },
+          "end": {
+            "line": 29,
+            "column": 12
+          }
+        }
+      },
+      "termIds": ["glossary/core/component.md"]
+    },
+    {
+      "id": "l29-scheme",
+      "kind": "term",
+      "source": {
+        "text": "Scheme",
+        "anchor": {
+          "path": "specs/validate/vendors/filter-and-load-vendor-details.spec.md",
+          "start": {
+            "line": 29,
+            "column": 24
+          },
+          "end": {
+            "line": 29,
+            "column": 30
+          }
+        }
+      },
+      "termIds": ["glossary/core/price-scheme.md"]
+    },
+    {
+      "id": "l29-component",
+      "kind": "term",
+      "source": {
+        "text": "Component",
+        "anchor": {
+          "path": "specs/validate/vendors/filter-and-load-vendor-details.spec.md",
+          "start": {
+            "line": 29,
+            "column": 34
+          },
+          "end": {
+            "line": 29,
+            "column": 43
+          }
+        }
+      },
+      "termIds": ["glossary/core/component.md"]
+    }
+  ]
+}

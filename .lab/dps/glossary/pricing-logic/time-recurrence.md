@@ -2,7 +2,8 @@
 
 A condition that makes a pricing setup apply during selected days or times.
 
-Aliases: Time Recurrence, recurring time condition, daily recurrence, weekly recurrence
+Aliases: Time Recurrence, time condition, recurring time condition, daily recurrence, weekly
+recurrence
 
 ## Meaning
 

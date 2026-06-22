@@ -1,9 +1,26 @@
 import { mock } from "./advisory/mock.js";
+import { ollama } from "./advisory/ollama.js";
 import { openai } from "./advisory/openai.js";
-import { apiKey, from as advisoryFrom, model as advisoryModel } from "./advisory/provider.js";
+import {
+  artifact as advisoryArtifact,
+  diagnostics as advisoryDiagnostics,
+} from "./advisory/failure.js";
+import {
+  apiKey,
+  baseUrl as advisoryBaseUrl,
+  from as advisoryFrom,
+  model as advisoryModel,
+} from "./advisory/provider.js";
 import { parse as parseAdvisory, safeParse as safeParseAdvisory } from "./advisory/parse.js";
 import { diagnosticSeverities, suggestionKinds } from "./advisory/types.js";
+import { from as classificationFrom } from "./classification/from.js";
 import { load as loadConfig } from "./config/load.js";
+import { from as evaluationFrom } from "./evaluation/from.js";
+import {
+  dependencyKinds,
+  deterministicDependencies,
+  from as dependencyEvaluationFrom,
+} from "./evaluation/dependencies.js";
 import { from as fragmentsFrom } from "./fragments/from.js";
 import { kinds as fragmentKinds } from "./fragments/types.js";
 import { analyze as analyzeGrammar } from "./grammar/analyze.js";
@@ -20,8 +37,17 @@ import {
   severities,
   statuses,
 } from "./intent/types.js";
+import {
+  find as findOperation,
+  ids as operationIds,
+  scan as scanOperations,
+  vocabulary as operationVocabulary,
+} from "./operations/vocabulary.js";
 import { parse } from "./surface/analyze.js";
 import { discover, read } from "./surface/discover.js";
+import { find as findTerm, index as indexTerms, scan as scanTerms } from "./terms/index.js";
+import { sectionize } from "./tree/sectionize.js";
+import { structuralKinds } from "./tree/types.js";
 import { load as loadRunner } from "./runner/load.js";
 import { collect } from "./visitors/collect.js";
 
@@ -29,12 +55,27 @@ export const config = {
   load: loadConfig,
 };
 
+export const classification = {
+  from: classificationFrom,
+};
+
+export const evaluation = {
+  dependencies: dependencyEvaluationFrom,
+  dependencyKinds,
+  deterministicDependencies,
+  from: evaluationFrom,
+};
+
 export const advisory = {
+  artifact: advisoryArtifact,
   apiKey,
+  baseUrl: advisoryBaseUrl,
+  diagnostics: advisoryDiagnostics,
   diagnosticSeverities,
   from: advisoryFrom,
   mock,
   model: advisoryModel,
+  ollama,
   openai,
   parse: parseAdvisory,
   safeParse: safeParseAdvisory,
@@ -63,6 +104,13 @@ export const intent = {
   statuses,
 };
 
+export const operations = {
+  find: findOperation,
+  ids: operationIds,
+  scan: scanOperations,
+  vocabulary: operationVocabulary,
+};
+
 export const surface = {
   discover,
   parse,
@@ -77,18 +125,79 @@ export const runner = {
   load: loadRunner,
 };
 
+export const terms = {
+  find: findTerm,
+  index: indexTerms,
+  scan: scanTerms,
+};
+
+export const tree = {
+  sectionize,
+  structuralKinds,
+};
+
 export type { ProjectConfig, RawConfig } from "./config/types.js";
+export type {
+  ClassifiedSpan,
+  ClassifiedNode,
+  ClassifiedTermCandidate,
+  ClassificationArtifact,
+  ClassificationDiagnostic,
+  ClassificationInputArtifact,
+  ClassificationInputs,
+  ClassifiedOperationCandidate,
+  ClassifiedOperationSpan,
+  ClassificationProvenance,
+  ClassificationSeverity,
+  ClassificationSource,
+  ClassifiedSpanBase,
+  ClassifiedTermSpan,
+  ContentHash,
+  ClassifyInput,
+  SpanProvenance,
+} from "./classification/types.js";
+export type {
+  EvaluationAgreement,
+  EvaluationArtifact,
+  EvaluationDiagnostic,
+  EvaluationInput,
+  EvaluationOutcome,
+  EvaluationPrediction,
+  EvaluationScore,
+  EvaluationStatus,
+  EvaluationSummary,
+  GroundTruthAdjudication,
+  GroundTruthArtifact,
+  GroundTruthLabel,
+  GroundTruthOperationLabel,
+  GroundTruthTermLabel,
+} from "./evaluation/types.js";
+export type {
+  DependencyEvaluationArtifact,
+  DependencyEvaluationInput,
+  DependencyGroundTruthArtifact,
+  DependencyKind,
+  DependencyLabel,
+  DependencyOutcome,
+  DependencyPrediction,
+  DependencyScore,
+  DependencyUnit,
+} from "./evaluation/dependencies.js";
 export type {
   AdvisoryAlternative,
   AdvisoryArtifact,
+  AdvisoryError,
+  AdvisoryFetch,
   AdvisoryDetail,
   AdvisoryDiagnostic,
   AdvisoryInput,
   AdvisoryProvider,
   AdvisoryProviderMeta,
+  AdvisoryResult,
   AdvisorySuggestion,
   DiagnosticSeverity as AdvisoryDiagnosticSeverity,
   OpenAIOptions,
+  OllamaOptions,
   SuggestionKind,
 } from "./advisory/types.js";
 export type { FragmentArtifact, FragmentKind, SourceFragment } from "./fragments/types.js";
@@ -117,6 +226,12 @@ export type {
   ValidationIssue,
   ValidationResult,
 } from "./intent/types.js";
+export type {
+  OperationCategory,
+  OperationDefinition,
+  OperationId,
+  OperationMatch,
+} from "./operations/types.js";
 export type { LoadInput, Project } from "./runner/types.js";
 export type {
   SourceAnchor,
@@ -130,6 +245,27 @@ export type {
   SurfaceTableCell,
   SurfaceTableRow,
 } from "./surface/types.js";
+export type {
+  IndexInput,
+  TermAlias,
+  TermAliasSource,
+  TermDiagnostic,
+  TermDiagnosticSeverity,
+  TermEntry,
+  TermIndex,
+  TermLink,
+  TermMatch,
+  TermRelationship,
+  TermSection,
+  TermSource,
+} from "./terms/types.js";
+export type {
+  SectionizeInput,
+  SemanticNode,
+  SemanticTree,
+  SourcePoint,
+  StructuralNodeKind,
+} from "./tree/types.js";
 export type {
   CollectInput,
   VisitorContext,

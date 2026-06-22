@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>DPS Fixture - Create Flat Delivery Fee</title>
+  </head>
+  <body>
+    <main>
+      <h1>Price Schemes</h1>
+      <nav aria-label="Primary">
+        <button data-testid="open-price-schemes" type="button">Price Schemes</button>
+        <button data-testid="choose-components" type="button" hidden>Components</button>
+        <button data-testid="choose-delivery-fee" type="button" hidden>Delivery Fee</button>
+      </nav>
+
+      <section data-testid="delivery-fee-section" hidden>
+        <h2>Delivery Fee Components</h2>
+        <button data-testid="create-component" type="button">Create a new component</button>
+      </section>
+
+      <form data-testid="delivery-fee-form" hidden>
+        <label>
+          Base Component Name
+          <input data-testid="base-component-name" name="name" type="text" />
+        </label>
+        <label>
+          <input data-testid="flat-delivery-fee" name="flat" type="checkbox" />
+          Flat Delivery Fee
+        </label>
+        <label>
+          Delivery Fee
+          <input data-testid="delivery-fee-value" name="value" type="text" />
+        </label>
+        <button data-testid="save-component" type="button">Save the component</button>
+      </form>
+
+      <section data-testid="save-comment-prompt" hidden>
+        <h2>Save comment</h2>
+        <label>
+          Comment
+          <textarea data-testid="save-comment"></textarea>
+        </label>
+        <button data-testid="save-comment-submit" type="button">Save the comment prompt</button>
+      </section>
+
+      <p data-testid="saved-confirmation" hidden>A saved confirmation appears.</p>
+
+      <table data-testid="delivery-fee-table">
+        <caption>
+          Delivery Fee
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Type</th>
+            <th scope="col">Value</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </main>
+    <script>
+      const show = (selector) => {
+        document.querySelector(selector).hidden = false;
+      };
+
+      const value = (selector) => document.querySelector(selector).value;
+
+      document.querySelector("[data-testid='open-price-schemes']").addEventListener("click", () => {
+        show("[data-testid='choose-components']");
+      });
+
+      document.querySelector("[data-testid='choose-components']").addEventListener("click", () => {
+        show("[data-testid='choose-delivery-fee']");
+      });
+
+      document
+        .querySelector("[data-testid='choose-delivery-fee']")
+        .addEventListener("click", () => {
+          show("[data-testid='delivery-fee-section']");
+        });
+
+      document.querySelector("[data-testid='create-component']").addEventListener("click", () => {
+        show("[data-testid='delivery-fee-form']");
+      });
+
+      document.querySelector("[data-testid='save-component']").addEventListener("click", () => {
+        show("[data-testid='save-comment-prompt']");
+      });
+
+      document
+        .querySelector("[data-testid='save-comment-submit']")
+        .addEventListener("click", () => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+          <td>${value("[data-testid='base-component-name']")}</td>
+          <td>${document.querySelector("[data-testid='flat-delivery-fee']").checked ? "Flat Delivery Fee" : "Delivery Fee"}</td>
+          <td>${value("[data-testid='delivery-fee-value']")}</td>
+        `;
+
+          document.querySelector("[data-testid='delivery-fee-table'] tbody").append(row);
+          show("[data-testid='saved-confirmation']");
+        });
+    </script>
+  </body>
+</html>

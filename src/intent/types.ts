@@ -1,8 +1,10 @@
 import type { DataRecord } from "../schema/types.js";
 import type { SourceReference } from "../source/types.js";
+import { severities } from "../schema/primitives.js";
 
 export type { DataRecord, DataValue, ValidationIssue, ValidationResult } from "../schema/types.js";
 export type { SourceReference } from "../source/types.js";
+export { severities };
 
 export const kinds = ["setup", "action", "assertion", "capture", "wait"] as const;
 
@@ -20,8 +22,6 @@ export const groupKinds = [
   "context",
   "rule",
 ] as const;
-
-export const severities = ["info", "warning", "error"] as const;
 
 export type IntentKind = (typeof kinds)[number];
 

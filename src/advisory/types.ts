@@ -1,6 +1,10 @@
 import type { FragmentArtifact } from "../fragments/types.js";
 import type { GrammarArtifact } from "../grammar/types.js";
+import type { Result } from "../schema/result.js";
+import type { ValidationIssue } from "../schema/types.js";
 import type { SourceReference } from "../source/types.js";
+import type { TermIndex } from "../terms/types.js";
+import { severities } from "../schema/primitives.js";
 
 export const suggestionKinds = [
   "term",
@@ -12,7 +16,7 @@ export const suggestionKinds = [
   "authoring",
 ] as const;
 
-export const diagnosticSeverities = ["info", "warning", "error"] as const;
+export const diagnosticSeverities = severities;
 
 export type SuggestionKind = (typeof suggestionKinds)[number];
 
@@ -22,12 +26,55 @@ export type AdvisoryInput = {
   fragments: FragmentArtifact;
   grammar: GrammarArtifact;
   glossary: FragmentArtifact[];
+  terms?: TermIndex;
   focus?: string;
 };
 
 export type AdvisoryProvider = {
-  suggest(input: AdvisoryInput): Promise<AdvisoryArtifact>;
+  provider: AdvisoryProviderMeta;
+  suggest(input: AdvisoryInput): Promise<AdvisoryResult>;
 };
+
+export type AdvisoryFetch = (input: string | URL, init?: RequestInit) => Promise<Response>;
+
+export type AdvisoryResult = Result<AdvisoryArtifact, AdvisoryError>;
+
+export type AdvisoryError =
+  | {
+      kind: "provider-unavailable";
+      provider: string;
+      status?: number;
+      reason?: "fetch-failed" | "http-error" | "missing-api-key";
+    }
+  | {
+      kind: "model-missing";
+      provider: string;
+      model: string;
+      status?: number;
+    }
+  | {
+      kind: "timeout";
+      provider: string;
+      ms: number;
+    }
+  | {
+      kind: "malformed-response";
+      provider: string;
+    }
+  | {
+      kind: "schema-invalid";
+      provider: string;
+      issues: ValidationIssue[];
+    }
+  | {
+      kind: "output-rejected";
+      provider: string;
+      reason: string;
+    }
+  | {
+      kind: "egress-disallowed";
+      provider: string;
+    };
 
 export type AdvisoryArtifact = {
   schemaVersion: "advisory/v0";
@@ -49,6 +96,8 @@ export type AdvisorySuggestion = {
   source: SourceReference;
   sourceText: string;
   confidence: number;
+  operationId?: string | undefined;
+  termId?: string | undefined;
   title: string;
   rationale: string;
   details: AdvisoryDetail[];
@@ -74,6 +123,17 @@ export type AdvisoryDiagnostic = {
 };
 
 export type OpenAIOptions = {
-  apiKey: string;
+  apiKey?: string;
+  fetch?: AdvisoryFetch;
   model: string;
+  retries?: number;
+  timeoutMs?: number;
+};
+
+export type OllamaOptions = {
+  baseUrl: string;
+  fetch?: AdvisoryFetch;
+  model: string;
+  retries?: number;
+  timeoutMs?: number;
 };

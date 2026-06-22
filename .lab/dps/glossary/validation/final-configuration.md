@@ -2,7 +2,8 @@
 
 The resolved pricing result after DPS combines all applicable assignments and components.
 
-Aliases: Final Configuration, final assignment, resolved pricing, final pricing result
+Aliases: Final Configuration, final assignment, resolved pricing, final pricing result, final
+pricing configuration
 
 ## Meaning
 

@@ -3,6 +3,39 @@
 This context defines the language used to discuss human-authored specs, source structure, intent
 normalization, and consumer-owned execution behavior.
 
+## Thesis
+
+AAW lets the people who own requirements write user-journey tests in plain Markdown, so behavior can
+be verified from the perspective of the people who define it rather than being re-encoded only
+through developer bias.
+
+The product succeeds only when pass/fail results happen for reasons the human author would
+recognize. An honest diagnostic is better than a confident-but-wrong test. AAW should therefore make
+wrong-reason outcomes loud and detectable, especially when specs are ambiguous, under-specified, or
+missing technical bindings.
+
+The economic bet is reusable developer-owned bindings. Developers still supply the concrete bridge
+to selectors, endpoints, fixtures, handlers, and adapters, but that work should be occasional and
+amortized across many stakeholder-authored specs.
+
+## MVP Shape
+
+The first credible proof should split the two hard problems:
+
+- **Partial Experiment fallback:** normalization-hard and execution-stubbed. Proves deterministic
+  structure, glossary-backed classification, ambiguity handling, and honest diagnostics on the
+  richest DPS domain rule.
+- **Flat Delivery Fee:** execution-real and normalization-easy. Proves the in-memory Playwright
+  projection and binding-reuse story against a minimal fixture app.
+
+## Non-Goals
+
+- AAW will not guess how an application works without human-supplied vocabulary and bindings.
+- AAW is not a test runner; it coordinates trusted tools.
+- AAW is not Gherkin and not mere documentation.
+- AAW will not promise correct tests from vague specs.
+- AAW will not replace all hand-written tests, product discovery, QA judgment, or code review.
+
 ## Language
 
 **Human Spec**: A Markdown-authored document written for humans first and analyzed into
@@ -11,29 +44,68 @@ examples, and ambiguous phrasing that needs validation. _Avoid_: Gherkin feature
 script
 
 **Surface Analysis**: The deterministic analysis phase that turns a **Human Spec** into source
-structure. It may use parser libraries and bounded LLM advice internally, but the accepted output is
-owned by the project schema. _Avoid_: LLM AST, raw parser output
+structure. It may use parser libraries internally, but it should not rely on LLM advice to produce
+accepted source structure. LLM Advisory consumes source artifacts later as untrusted suggestion
+data. _Avoid_: LLM AST, raw parser output, model-shaped source structure
 
 **Surface Artifact**: The canonical source-structure artifact produced by **Surface Analysis**. It
 represents Markdown-derived structure such as headings, paragraphs, list items, tables, links,
 source anchors, source order, and diagnostics, but not grammar candidates, browser behavior, or test
 execution. _Avoid_: Intent tree, Playwright AST, generated test
 
-**Source Fragment**: A source-anchored prose, heading, list item, table, table row, or table cell
-excerpt derived from a **Surface Artifact**. Source Fragments separate human content from Markdown
-formatting while preserving heading context, table nesting, source order, and anchors. _Avoid_:
-Generated step, intent, unanchored text snippet
+**Semantic Tree**: An AAW-owned structural tree built from Markdown source structure after parsing.
+The first Semantic Tree phase rebuilds explicit section containment from heading depth, preserves
+statement lists, tables, table rows, table cells, and inline links with URLs, and avoids
+interpreting terms, values, or operations as child nodes. _Avoid_: Flattened Markdown text,
+LLM-owned AST, classification-as-structure
 
-**Grammar Graph**: A deterministic candidate graph built from **Source Fragments** before intent
-normalization. It may contain sentence, term, value, and operation candidates plus relationships
-such as containment, source order, or local arguments. It is not an execution graph and does not
-decide canonical intent kinds. _Avoid_: Gherkin AST, generated command list, LLM-owned parse tree
+**Structural Node**: A deterministic **Semantic Tree** node that is a fact of the source document,
+such as `document`, `section`, `statementList`, `statement`, `table`, `tableRow`, `tableCell`, or
+`link`. Structural Nodes carry source anchors, heading path, role hints, text, metadata, and
+children, but not accepted business meaning. _Avoid_: Intent node, resolved term node, generated
+step
 
-**Grammar Candidate**: A source-backed node inside the **Grammar Graph**, such as a possible domain
-term, quoted value, numeric value, or operation verb. Grammar Candidates support inside-out
-resolution: leaf candidates such as `Delivery Fee` or `"Sample Flat DF"` can be resolved before a
-surrounding operation such as `create` is interpreted. _Avoid_: Accepted intent, resolved selector,
-runtime argument
+**Term Index**: A deterministic glossary artifact built from human-maintained Markdown glossary
+files. It owns canonical term entries, aliases, relationships, links, source anchors, diagnostics,
+and lookup keys. A Term Index is vocabulary evidence, not accepted interpretation of a spec
+statement. _Avoid_: Technical binding registry, selector map, LLM-generated glossary
+
+**Deterministic Classification**: The deterministic phase that scans **Semantic Tree** scenario
+titles, statements, and table header/data cells against source-backed vocabularies and emits
+candidate spans such as `Delivery Fee`, `DF`, `open`, or `save`. Classification records possible
+source meaning with provenance and diagnostics, but it does not create structural nodes or
+executable intents. _Avoid_: Classification-as-structure, accepted intent, hidden resolver
+
+**Classification Artifact**: A schema-owned record of classified nodes, candidate spans, input
+hashes, artifact hashes, provenance, and diagnostics. It is a replayable bridge between source
+structure and later normalization. _Avoid_: Runtime plan, generated test file, accepted intent graph
+
+**Classified Span**: A source-node-relative range that may refer to one or more glossary terms or
+operation meanings. It preserves all exact-span candidates when a phrase is ambiguous and carries
+deterministic provenance plus a source anchor for locks and diagnostics. _Avoid_: Resolved selector,
+accepted field binding, normalized operation
+
+**Evaluation Artifact**: A schema-owned comparison of deterministic and optional advisory
+classification candidates against human-labeled ground truth. It currently scores term-span and
+operation labels, records agreement buckets and ground-truth correctness status, supports negative
+labels, and reports predictions outside labeled spans, so `advisory-only`, `conflict`, and unlabeled
+model additions do not get mistaken for model value without adjudication. _Avoid_: Oracle-less model
+score, production quality gate, accepted intent
+
+**Source Fragment**: An older experimental source-anchored excerpt derived from a **Surface
+Artifact**. Source Fragments may remain useful for advisory prompts or future extraction
+experiments, but they are not the current canonical path for glossary-backed classification.
+_Avoid_: Required intermediate output, generated step, accepted intent
+
+**Grammar Graph**: An older experimental candidate graph built from **Source Fragments** before the
+current structural-tree and classification spine. It may remain useful as research input, but it
+should not be treated as the canonical AST or required normalization input. _Avoid_: Gherkin AST,
+generated command list, LLM-owned parse tree
+
+**Grammar Candidate**: A source-backed node inside the experimental **Grammar Graph**, such as a
+possible domain term, quoted value, numeric value, or operation verb. Use current **Classified
+Spans** for glossary-backed term candidates. _Avoid_: Accepted intent, resolved selector, runtime
+argument
 
 **Interpreter Pipeline**: The staged process that carries a **Human Spec** from discovery through
 surface analysis, advisory interpretation, normalization, locking, dispatch, and reporting. Each
@@ -112,10 +184,21 @@ fine-tuned model, embedding retrieval, RAG pipeline, glossary retriever, reviewe
 domain classifier, or multi-model comparison. Advisory Sources produce evidence for normalization
 but do not mutate canonical artifacts directly. _Avoid_: Hidden resolver, single hardcoded prompt
 
+**Local Advisory Provider**: An **Advisory Source** that runs through a local or self-hosted model
+runtime, such as Ollama, and returns the same **Advisory Artifact** contract as hosted providers.
+Local Advisory Providers are useful for free/offline experimentation, privacy-sensitive specs, and
+comparing model behavior without changing normalization semantics. _Avoid_: Separate local-only AST,
+runtime-specific canonical output
+
 **Advisory Artifact**: A schema-owned record of advisory suggestions, rationales, confidence,
 alternatives, and diagnostics produced by one or more **Advisory Sources**. Advisory Artifacts make
 model and retrieval feedback inspectable before **Intent Normalization** accepts, rejects, or marks
 meaning as ambiguous. _Avoid_: Raw model text, prompt-only side channel
+
+Term suggestions may carry a typed `termId` when they refer to a known **Term Index** entry. Generic
+details remain useful context, but evaluation treats typed `termId` as the only scorable glossary
+identity. A term suggestion without `termId` is still model activity at that source span; it is
+recorded as an unresolved prediction rather than being parsed from prose details.
 
 **Candidate Interpretation**: A proposed reading of source text that can help normalization but must
 be validated before it becomes accepted intent. Candidate Interpretations are useful when different
@@ -127,9 +210,10 @@ or another non-authoritative stage. Candidate Dependency Edges may explain possi
 readiness, or semantic dependency, but they are not accepted graph structure until validated or
 locked. _Avoid_: Implicit accepted dependency, hidden scheduler hint
 
-**Intent Normalization**: The phase that resolves **Source Fragments**, the **Grammar Graph**,
-glossary matches, vocabulary hints, context, candidate interpretations, and consumer resolution
-rules into source-backed **Canonical Intents**. _Avoid_: Free-form prompt response, resource mapping
+**Intent Normalization**: The future phase that resolves the **Semantic Tree**, **Term Index**,
+**Classification Artifact**, optional **Advisory Artifacts**, context, and consumer resolution rules
+into source-backed **Canonical Intents**. _Avoid_: Free-form prompt response, resource mapping,
+LLM-owned normalization
 
 **Intent Artifact**: The canonical, serializable product output of **Intent Normalization**. It
 contains accepted intents, partial intents, source anchors, diagnostics, and schema metadata, but no
@@ -333,10 +417,11 @@ such as using MSW, fixtures, browser setup, file IO, domain adapters, or real ap
 Fulfillment Strategy belongs to handlers and mappings, not canonical intent payloads. _Avoid_:
 Serialized selector, embedded handler name
 
-**Normalization Visitor**: A consumer-provided callback that helps resolve **Surface Artifact**
-structure, glossary matches, vocabulary hints, and candidate interpretations into accepted, partial,
-unsupported, or ambiguous **Canonical Intents**. Normalization Visitors should be source-backed and
-side-effect-light. _Avoid_: Runtime handler, parser rule
+**Normalization Visitor**: A consumer-provided callback that helps resolve **Semantic Tree**
+structure, **Term Index** entries, **Classification Artifact** spans, vocabulary hints, and optional
+advisory candidates into accepted, partial, unsupported, or ambiguous **Canonical Intents**.
+Normalization Visitors should be source-backed and side-effect-light. _Avoid_: Runtime handler,
+parser rule
 
 **Intent Visitor**: A broader consumer-provided callback that receives source-backed intent or
 surface metadata and contributes consumer-specific resolution, transformation, diagnostics, or
@@ -359,8 +444,9 @@ Human Spec. _Avoid_: Inline hidden metadata, fuzzy reuse
 Product expert: "I wrote that a Delivery Fee save should fail once and then work after retrying."
 
 Developer: "That stays in the Human Spec as product language. Surface Analysis anchors the sentence,
-LLM Advisory may suggest that it means a temporary save failure, and Intent Normalization can turn
-that into a source-backed setup intent plus a retry action."
+the Semantic Tree preserves its section context, deterministic classification identifies glossary
+terms, and optional LLM Advisory may suggest a reading. Intent Normalization can later turn accepted
+meaning into a source-backed setup intent plus a retry action."
 
 Product expert: "So does the spec mention MSW?"
 

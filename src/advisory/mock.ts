@@ -1,15 +1,24 @@
 import { take } from "lodash-es";
 
+import { ok } from "../schema/result.js";
+
 import type {
   AdvisoryArtifact,
   AdvisoryInput,
   AdvisoryProvider,
+  AdvisoryProviderMeta,
   AdvisorySuggestion,
 } from "./types.js";
 
+const provider: AdvisoryProviderMeta = {
+  name: "mock",
+  model: "deterministic",
+};
+
 export function mock(): AdvisoryProvider {
   return {
-    suggest: (input) => Promise.resolve(suggest(input)),
+    provider,
+    suggest: (input) => Promise.resolve(ok(suggest(input))),
   };
 }
 
@@ -19,10 +28,7 @@ function suggest(input: AdvisoryInput): AdvisoryArtifact {
 
   return {
     schemaVersion: "advisory/v0",
-    provider: {
-      name: "mock",
-      model: "deterministic",
-    },
+    provider,
     suggestions: [
       ...take(terms, 3).map((node, index) => suggestion({ kind: "term", index, input, node })),
       ...take(operations, 3).map((node, index) =>

@@ -1,5 +1,10 @@
 # Human Spec Testing
 
+> Historical reference: this imported context predates the current AAW direction. Current repo
+> vocabulary lives in `/CONTEXT.md` and centers Structural Semantic Tree, Term Index, deterministic
+> Classification Artifact, optional LLM Advisory, and in-memory test projection rather than managed
+> LLM normalization or generated test files.
+
 This context describes a human-authored markdown language whose text is preserved as deterministic source structure and normalized into canonical intents before later layers attach concrete resources and behavior.
 
 ## Language

@@ -21,6 +21,7 @@ export const schema = {
     },
     suggestions: {
       type: "array",
+      maxItems: 8,
       items: {
         type: "object",
         additionalProperties: false,
@@ -63,6 +64,12 @@ export const schema = {
             type: "string",
           },
           confidence: numberSchema(),
+          operationId: {
+            type: "string",
+          },
+          termId: {
+            type: "string",
+          },
           title: {
             type: "string",
           },
@@ -71,6 +78,7 @@ export const schema = {
           },
           details: {
             type: "array",
+            maxItems: 8,
             items: {
               type: "object",
               additionalProperties: false,
@@ -87,6 +95,7 @@ export const schema = {
           },
           alternatives: {
             type: "array",
+            maxItems: 2,
             items: {
               type: "object",
               additionalProperties: false,
@@ -107,6 +116,7 @@ export const schema = {
     },
     diagnostics: {
       type: "array",
+      maxItems: 12,
       items: {
         type: "object",
         additionalProperties: false,

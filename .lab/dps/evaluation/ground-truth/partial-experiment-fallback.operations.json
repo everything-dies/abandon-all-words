@@ -1,0 +1,693 @@
+{
+  "schemaVersion": "ground-truth/v0",
+  "adjudication": {
+    "by": "claude-blind + fernando-adjudicated",
+    "notes": "Blind operation labels by Claude (from spec prose + frozen vocabulary, before any classifier/advisory output), HUMAN-ADJUDICATED by Fernando. Decisions: create-flat/016 'Checked' -> ['check'] (form-table value encodes the input action); partial/008 'sits above ... hierarchy' kept [] (precedence relationship, not an operation); domain verbs provide/use/override/fallback/preserve kept as operations for this slice (revisit at the dependency layer). All other Claude blind labels accepted as-is."
+  },
+  "labels": [
+    {
+      "id": "operation-label-001",
+      "kind": "operation",
+      "source": {
+        "text": "Resolve a Partial Experiment through lower assignment layers",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 1,
+            "column": 1
+          },
+          "end": {
+            "line": 1,
+            "column": 63
+          }
+        }
+      },
+      "operationIds": ["resolve"]
+    },
+    {
+      "id": "operation-label-002",
+      "kind": "operation",
+      "source": {
+        "text": "A Partial Experiment may leave one or more component slots empty.",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 5,
+            "column": 1
+          },
+          "end": {
+            "line": 5,
+            "column": 68
+          }
+        }
+      },
+      "operationIds": ["leave"]
+    },
+    {
+      "id": "operation-label-003",
+      "kind": "operation",
+      "source": {
+        "text": "Empty component slots are resolved from the next applicable lower assignment layer.",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 6,
+            "column": 1
+          },
+          "end": {
+            "line": 6,
+            "column": 86
+          }
+        }
+      },
+      "operationIds": ["resolve"]
+    },
+    {
+      "id": "operation-label-004",
+      "kind": "operation",
+      "source": {
+        "text": "A Zero Component is not an empty slot.",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 7,
+            "column": 1
+          },
+          "end": {
+            "line": 7,
+            "column": 41
+          }
+        }
+      },
+      "operationIds": ["be-empty"]
+    },
+    {
+      "id": "operation-label-005",
+      "kind": "operation",
+      "source": {
+        "text": "A selected Zero Component intentionally sets that component value to zero.",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 8,
+            "column": 1
+          },
+          "end": {
+            "line": 8,
+            "column": 77
+          }
+        }
+      },
+      "operationIds": ["select", "set"]
+    },
+    {
+      "id": "operation-label-006",
+      "kind": "operation",
+      "source": {
+        "text": "Lower assignment layers must not fill a component slot that was explicitly set to a Zero Component.",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 9,
+            "column": 1
+          },
+          "end": {
+            "line": 10,
+            "column": 13
+          }
+        }
+      },
+      "operationIds": ["fill", "set"]
+    },
+    {
+      "id": "operation-label-007",
+      "kind": "operation",
+      "source": {
+        "text": "A customer belongs to the Control group of a Partial Standard Experiment.",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 14,
+            "column": 1
+          },
+          "end": {
+            "line": 14,
+            "column": 76
+          }
+        }
+      },
+      "operationIds": ["belong"]
+    },
+    {
+      "id": "operation-label-008",
+      "kind": "operation",
+      "source": {
+        "text": "The Partial Standard Experiment sits above other applicable assignments in the assignment hierarchy.",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 15,
+            "column": 1
+          },
+          "end": {
+            "line": 16,
+            "column": 13
+          }
+        }
+      },
+      "operationIds": []
+    },
+    {
+      "id": "operation-label-009",
+      "kind": "operation",
+      "source": {
+        "text": "Lower assignment layers are available to provide values for component slots that the experiment leaves empty.",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 17,
+            "column": 1
+          },
+          "end": {
+            "line": 18,
+            "column": 16
+          }
+        }
+      },
+      "operationIds": ["be-available", "provide", "leave"]
+    },
+    {
+      "id": "operation-label-010",
+      "kind": "operation",
+      "source": {
+        "text": "DPS resolves the final configuration for the customer in the experiment Control group.",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 22,
+            "column": 1
+          },
+          "end": {
+            "line": 22,
+            "column": 89
+          }
+        }
+      },
+      "operationIds": ["resolve"]
+    },
+    {
+      "id": "operation-label-011",
+      "kind": "operation",
+      "source": {
+        "text": "Each row describes one component slot and the expected final resolution for that slot.",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 23,
+            "column": 1
+          },
+          "end": {
+            "line": 23,
+            "column": 89
+          }
+        }
+      },
+      "operationIds": ["describe"]
+    },
+    {
+      "id": "operation-label-012",
+      "kind": "operation",
+      "source": {
+        "text": "Case",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 25,
+            "column": 1
+          },
+          "end": {
+            "line": 25,
+            "column": 26
+          }
+        }
+      },
+      "operationIds": []
+    },
+    {
+      "id": "operation-label-013",
+      "kind": "operation",
+      "source": {
+        "text": "Partial Experiment",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 25,
+            "column": 26
+          },
+          "end": {
+            "line": 25,
+            "column": 56
+          }
+        }
+      },
+      "operationIds": []
+    },
+    {
+      "id": "operation-label-014",
+      "kind": "operation",
+      "source": {
+        "text": "Experiment slot",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 25,
+            "column": 56
+          },
+          "end": {
+            "line": 25,
+            "column": 91
+          }
+        }
+      },
+      "operationIds": []
+    },
+    {
+      "id": "operation-label-015",
+      "kind": "operation",
+      "source": {
+        "text": "Lower assignment input",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 25,
+            "column": 91
+          },
+          "end": {
+            "line": 25,
+            "column": 153
+          }
+        }
+      },
+      "operationIds": []
+    },
+    {
+      "id": "operation-label-016",
+      "kind": "operation",
+      "source": {
+        "text": "Expected final resolution",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 25,
+            "column": 153
+          },
+          "end": {
+            "line": 25,
+            "column": 210
+          }
+        }
+      },
+      "operationIds": []
+    },
+    {
+      "id": "operation-label-017",
+      "kind": "operation",
+      "source": {
+        "text": "Empty Delivery Fee",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 27,
+            "column": 1
+          },
+          "end": {
+            "line": 27,
+            "column": 26
+          }
+        }
+      },
+      "operationIds": []
+    },
+    {
+      "id": "operation-label-018",
+      "kind": "operation",
+      "source": {
+        "text": "\"Partial DF Test\"",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 27,
+            "column": 26
+          },
+          "end": {
+            "line": 27,
+            "column": 56
+          }
+        }
+      },
+      "operationIds": []
+    },
+    {
+      "id": "operation-label-019",
+      "kind": "operation",
+      "source": {
+        "text": "Delivery Fee is empty",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 27,
+            "column": 56
+          },
+          "end": {
+            "line": 27,
+            "column": 91
+          }
+        }
+      },
+      "operationIds": ["be-empty"]
+    },
+    {
+      "id": "operation-label-020",
+      "kind": "operation",
+      "source": {
+        "text": "Automatic Scheme Assignment provides \"ASA DF\"",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 27,
+            "column": 91
+          },
+          "end": {
+            "line": 27,
+            "column": 153
+          }
+        }
+      },
+      "operationIds": ["provide"]
+    },
+    {
+      "id": "operation-label-021",
+      "kind": "operation",
+      "source": {
+        "text": "Delivery Fee uses component \"ASA DF\"",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 27,
+            "column": 153
+          },
+          "end": {
+            "line": 27,
+            "column": 210
+          }
+        }
+      },
+      "operationIds": ["use"]
+    },
+    {
+      "id": "operation-label-022",
+      "kind": "operation",
+      "source": {
+        "text": "Empty Fleet Delay",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 28,
+            "column": 1
+          },
+          "end": {
+            "line": 28,
+            "column": 26
+          }
+        }
+      },
+      "operationIds": []
+    },
+    {
+      "id": "operation-label-023",
+      "kind": "operation",
+      "source": {
+        "text": "\"Partial DF Test\"",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 28,
+            "column": 26
+          },
+          "end": {
+            "line": 28,
+            "column": 56
+          }
+        }
+      },
+      "operationIds": []
+    },
+    {
+      "id": "operation-label-024",
+      "kind": "operation",
+      "source": {
+        "text": "Fleet Delay Fee is empty",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 28,
+            "column": 56
+          },
+          "end": {
+            "line": 28,
+            "column": 91
+          }
+        }
+      },
+      "operationIds": ["be-empty"]
+    },
+    {
+      "id": "operation-label-025",
+      "kind": "operation",
+      "source": {
+        "text": "Component Override provides \"Override Fleet Delay\"",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 28,
+            "column": 91
+          },
+          "end": {
+            "line": 28,
+            "column": 153
+          }
+        }
+      },
+      "operationIds": ["provide"]
+    },
+    {
+      "id": "operation-label-026",
+      "kind": "operation",
+      "source": {
+        "text": "Fleet Delay Fee uses component \"Override Fleet Delay\"",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 28,
+            "column": 153
+          },
+          "end": {
+            "line": 28,
+            "column": 210
+          }
+        }
+      },
+      "operationIds": ["use"]
+    },
+    {
+      "id": "operation-label-027",
+      "kind": "operation",
+      "source": {
+        "text": "Explicit Priority zero",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 29,
+            "column": 1
+          },
+          "end": {
+            "line": 29,
+            "column": 26
+          }
+        }
+      },
+      "operationIds": []
+    },
+    {
+      "id": "operation-label-028",
+      "kind": "operation",
+      "source": {
+        "text": "\"Partial Priority Fee Test\"",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 29,
+            "column": 26
+          },
+          "end": {
+            "line": 29,
+            "column": 56
+          }
+        }
+      },
+      "operationIds": []
+    },
+    {
+      "id": "operation-label-029",
+      "kind": "operation",
+      "source": {
+        "text": "Priority Fee uses Zero Component",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 29,
+            "column": 56
+          },
+          "end": {
+            "line": 29,
+            "column": 91
+          }
+        }
+      },
+      "operationIds": ["use"]
+    },
+    {
+      "id": "operation-label-030",
+      "kind": "operation",
+      "source": {
+        "text": "Lower assignment provides a non-zero Priority Fee component",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 29,
+            "column": 91
+          },
+          "end": {
+            "line": 29,
+            "column": 153
+          }
+        }
+      },
+      "operationIds": ["provide"]
+    },
+    {
+      "id": "operation-label-031",
+      "kind": "operation",
+      "source": {
+        "text": "Priority Fee remains value \"0\"",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 29,
+            "column": 153
+          },
+          "end": {
+            "line": 29,
+            "column": 210
+          }
+        }
+      },
+      "operationIds": ["remain"]
+    },
+    {
+      "id": "operation-label-032",
+      "kind": "operation",
+      "source": {
+        "text": "Every component slot left empty by the Partial Experiment is filled by the next applicable lower assignment.",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 33,
+            "column": 1
+          },
+          "end": {
+            "line": 34,
+            "column": 14
+          }
+        }
+      },
+      "operationIds": ["leave", "fill"]
+    },
+    {
+      "id": "operation-label-033",
+      "kind": "operation",
+      "source": {
+        "text": "The Delivery Fee slot in \"Partial DF Test\" is filled by the lower Automatic Scheme Assignment.",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 35,
+            "column": 1
+          },
+          "end": {
+            "line": 35,
+            "column": 97
+          }
+        }
+      },
+      "operationIds": ["fill"]
+    },
+    {
+      "id": "operation-label-034",
+      "kind": "operation",
+      "source": {
+        "text": "The Fleet Delay Fee slot in \"Partial DF Test\" is filled by the lower Component Override.",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 36,
+            "column": 1
+          },
+          "end": {
+            "line": 36,
+            "column": 91
+          }
+        }
+      },
+      "operationIds": ["fill"]
+    },
+    {
+      "id": "operation-label-035",
+      "kind": "operation",
+      "source": {
+        "text": "The Priority Fee slot in \"Partial Priority Fee Test\" is not filled by the lower assignment.",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 37,
+            "column": 1
+          },
+          "end": {
+            "line": 37,
+            "column": 94
+          }
+        }
+      },
+      "operationIds": ["fill"]
+    },
+    {
+      "id": "operation-label-036",
+      "kind": "operation",
+      "source": {
+        "text": "The final configuration preserves the explicit Zero Component as Priority Fee value \"0\".",
+        "anchor": {
+          "path": "specs/assignments/experiments/partial-experiment-fallback.spec.md",
+          "start": {
+            "line": 38,
+            "column": 1
+          },
+          "end": {
+            "line": 38,
+            "column": 91
+          }
+        }
+      },
+      "operationIds": ["preserve"]
+    }
+  ]
+}

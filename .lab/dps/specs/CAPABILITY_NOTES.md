@@ -48,8 +48,10 @@ sentences.
 
 These two shapes should be allowed in the same spec. A section may define the business rule and
 setup in bullets, then use a table to express variants, rows, thresholds, or expected outcomes.
-Narrative prose should remain valid input, but it needs stronger LLM Advisory, Candidate Dependency
-Edges, diagnostics, and human-review locks before becoming a safe default for executable specs.
+Narrative prose should remain valid input, but it needs stronger deterministic extraction and
+classification, Candidate Dependency Edges, diagnostics, and human-review locks before becoming a
+safe default for executable specs. Optional LLM Advisory may suggest candidates, but it should not
+be the mechanism that makes prose executable by itself.
 
 ## Technical Bindings Developers Will Need To Supply Later
 

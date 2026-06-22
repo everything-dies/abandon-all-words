@@ -4,19 +4,28 @@ Markdown-native human spec interpreter experiments for Abandon All Words.
 
 ## Current implementation
 
-The first implemented slice is deterministic Surface Analysis. It parses Markdown Human Specs into a
-source-anchored `surface/v0` artifact containing:
+The current implementation is an experimental deterministic interpreter spine:
 
-- headings with heading paths;
-- list items with source anchors;
-- paragraphs;
-- GitHub-flavored Markdown tables with headers, rows, cells, and source anchors.
+- `surface.parse` parses Markdown Human Specs into a source-anchored `surface/v0` artifact.
+- `tree.sectionize` rebuilds structural section containment and preserves statements, tables, and
+  inline links as `tree/v0`.
+- `terms.index`, `terms.find`, and `terms.scan` build and query a deterministic glossary-backed
+  `terms/v0` index.
+- `classification.from({ tree, terms })` emits deterministic `classification/v0` term and operation
+  spans across scenario titles, statements, and table header/data cells with source anchors, hashes,
+  provenance, and ambiguity diagnostics.
+- `evaluation.from({ classification, truth, advisory })` scores deterministic and optional advisory
+  term-span and operation candidates against human-labeled ground truth, including negative labels
+  and unlabeled false-positive predictions. Advisory term suggestions need typed `termId` values,
+  and advisory operation suggestions need typed `operationId` values, to score as known identities.
+- `operations.vocabulary`, `operations.scan`, and `operations.find` expose the provisional closed
+  operation label space used by the first interpretive eval.
+- `advisory.from` can run advisory providers through `mock`, `ollama`, or `openai`; advisory output
+  remains untrusted suggestion data.
+- `config.load`, `runner.load`, and `visitors.collect` load the current lab project shape and
+  grouped visitor modules.
 
-It can also load a project config, resolve `specs`, `glossary`, and `visitors` paths relative to
-that config file, and recursively collect grouped visitor functions from consumer modules.
-
-It does not perform glossary resolution, LLM advisory, intent normalization, or runtime dispatch
-yet.
+It does not perform intent normalization, build-time test registration, or runtime dispatch yet.
 
 CLI smoke examples:
 
@@ -24,7 +33,11 @@ CLI smoke examples:
 npm run build
 node dist/src/cli.js surface --specs .lab/dps/specs/assignments/experiments
 node dist/src/cli.js project --config .lab/dps/.aaw/e2i.json
+node dist/src/cli.js advise --spec .lab/dps/specs/price-schemes/components/delivery-fee/create-flat.spec.md --config .lab/dps/.aaw/e2i.json
 ```
+
+`advise` defaults to the deterministic `mock` provider. Real local advisory uses
+`--provider ollama`; remote advisory uses `--provider openai` and requires an explicit API key.
 
 ## Tooling
 
@@ -32,6 +45,9 @@ Runtime dependencies:
 
 - `unified`, `remark-parse`, and `remark-gfm`: parse Markdown and GFM tables into source-positioned
   syntax trees.
+- `valibot`: validates schema-owned artifacts behind internal parse helpers.
+- `lodash-es` and `immutability-helper`: support functional collection work and immutable updates in
+  the experimental pipeline.
 
 Development dependencies:
 

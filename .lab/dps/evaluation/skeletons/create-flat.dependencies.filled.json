@@ -1,0 +1,558 @@
+{
+  "schemaVersion": "dependency-ground-truth/v0",
+  "adjudication": {
+    "by": "claude-blind + fernando-adjudicated",
+    "notes": "Blind dependency labels by Claude, HUMAN-ADJUDICATED by Fernando (the anchor that breaks the LLM-labels-LLM circularity). Decisions: (1) INCLUDE rule->outcome edges in partial-experiment-fallback (035->006, 036->005, 032->003) — they capture the zero-component discriminator and test rule-reasoning; (2) KEEP create-flat's assertion-after-action edges and the borderline 019->003. All Claude blind edges accepted as-is. Maximally subjective layer: expect low inter-labeler agreement; read the dependency eval number against that floor. SCORE create-flat (sequencing, semi-deterministic) and partial (inferential) SEPARATELY."
+  },
+  "edgeKinds": ["after", "requires", "waitsFor", "uses", "guards"],
+  "direction": {
+    "from": "dependent, consumer, guarded unit, or later unit",
+    "to": "prerequisite, provider, guard, context, or earlier unit"
+  },
+  "units": [
+    {
+      "id": "operation-label-001",
+      "text": "Create a flat Delivery Fee component",
+      "source": {
+        "text": "Create a flat Delivery Fee component",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 1,
+            "column": 1
+          },
+          "end": {
+            "line": 1,
+            "column": 39
+          }
+        }
+      },
+      "operationIds": ["create"]
+    },
+    {
+      "id": "operation-label-002",
+      "text": "There is no Delivery Fee component named \"Sample Flat DF\".",
+      "source": {
+        "text": "There is no Delivery Fee component named \"Sample Flat DF\".",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 5,
+            "column": 1
+          },
+          "end": {
+            "line": 5,
+            "column": 61
+          }
+        }
+      },
+      "operationIds": ["exist"]
+    },
+    {
+      "id": "operation-label-003",
+      "text": "Saving a Delivery Fee component is expected to succeed.",
+      "source": {
+        "text": "Saving a Delivery Fee component is expected to succeed.",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 6,
+            "column": 1
+          },
+          "end": {
+            "line": 6,
+            "column": 58
+          }
+        }
+      },
+      "operationIds": ["save", "succeed"]
+    },
+    {
+      "id": "operation-label-004",
+      "text": "Create a flat Delivery Fee component named \"Sample Flat DF\" with Delivery Fee \"2.50\".",
+      "source": {
+        "text": "Create a flat Delivery Fee component named \"Sample Flat DF\" with Delivery Fee \"2.50\".",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 10,
+            "column": 1
+          },
+          "end": {
+            "line": 10,
+            "column": 88
+          }
+        }
+      },
+      "operationIds": ["create"]
+    },
+    {
+      "id": "operation-label-005",
+      "text": "Confirm that the Delivery Fee component was saved.",
+      "source": {
+        "text": "Confirm that the Delivery Fee component was saved.",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 11,
+            "column": 1
+          },
+          "end": {
+            "line": 11,
+            "column": 53
+          }
+        }
+      },
+      "operationIds": ["confirm", "save"]
+    },
+    {
+      "id": "operation-label-006",
+      "text": "Confirm that the Delivery Fee component list contains \"Sample Flat DF\".",
+      "source": {
+        "text": "Confirm that the Delivery Fee component list contains \"Sample Flat DF\".",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 12,
+            "column": 1
+          },
+          "end": {
+            "line": 12,
+            "column": 74
+          }
+        }
+      },
+      "operationIds": ["confirm", "contain"]
+    },
+    {
+      "id": "operation-label-007",
+      "text": "Open Price Schemes.",
+      "source": {
+        "text": "Open Price Schemes.",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 16,
+            "column": 1
+          },
+          "end": {
+            "line": 16,
+            "column": 22
+          }
+        }
+      },
+      "operationIds": ["open"]
+    },
+    {
+      "id": "operation-label-008",
+      "text": "Choose Components.",
+      "source": {
+        "text": "Choose Components.",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 17,
+            "column": 1
+          },
+          "end": {
+            "line": 17,
+            "column": 21
+          }
+        }
+      },
+      "operationIds": ["choose"]
+    },
+    {
+      "id": "operation-label-009",
+      "text": "Choose Delivery Fee.",
+      "source": {
+        "text": "Choose Delivery Fee.",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 18,
+            "column": 1
+          },
+          "end": {
+            "line": 18,
+            "column": 23
+          }
+        }
+      },
+      "operationIds": ["choose"]
+    },
+    {
+      "id": "operation-label-010",
+      "text": "Create a new component.",
+      "source": {
+        "text": "Create a new component.",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 19,
+            "column": 1
+          },
+          "end": {
+            "line": 19,
+            "column": 26
+          }
+        }
+      },
+      "operationIds": ["create"]
+    },
+    {
+      "id": "operation-label-011",
+      "text": "Field or option",
+      "source": {
+        "text": "Field or option",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 21,
+            "column": 1
+          },
+          "end": {
+            "line": 21,
+            "column": 23
+          }
+        }
+      },
+      "operationIds": []
+    },
+    {
+      "id": "operation-label-012",
+      "text": "Value",
+      "source": {
+        "text": "Value",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 21,
+            "column": 23
+          },
+          "end": {
+            "line": 21,
+            "column": 43
+          }
+        }
+      },
+      "operationIds": []
+    },
+    {
+      "id": "operation-label-013",
+      "text": "Base Component Name",
+      "source": {
+        "text": "Base Component Name",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 23,
+            "column": 1
+          },
+          "end": {
+            "line": 23,
+            "column": 23
+          }
+        }
+      },
+      "operationIds": []
+    },
+    {
+      "id": "operation-label-014",
+      "text": "\"Sample Flat DF\"",
+      "source": {
+        "text": "\"Sample Flat DF\"",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 23,
+            "column": 23
+          },
+          "end": {
+            "line": 23,
+            "column": 43
+          }
+        }
+      },
+      "operationIds": []
+    },
+    {
+      "id": "operation-label-015",
+      "text": "Flat Delivery Fee",
+      "source": {
+        "text": "Flat Delivery Fee",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 24,
+            "column": 1
+          },
+          "end": {
+            "line": 24,
+            "column": 23
+          }
+        }
+      },
+      "operationIds": []
+    },
+    {
+      "id": "operation-label-016",
+      "text": "Checked",
+      "source": {
+        "text": "Checked",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 24,
+            "column": 23
+          },
+          "end": {
+            "line": 24,
+            "column": 43
+          }
+        }
+      },
+      "operationIds": ["check"]
+    },
+    {
+      "id": "operation-label-017",
+      "text": "Delivery Fee",
+      "source": {
+        "text": "Delivery Fee",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 25,
+            "column": 1
+          },
+          "end": {
+            "line": 25,
+            "column": 23
+          }
+        }
+      },
+      "operationIds": []
+    },
+    {
+      "id": "operation-label-018",
+      "text": "\"2.50\"",
+      "source": {
+        "text": "\"2.50\"",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 25,
+            "column": 23
+          },
+          "end": {
+            "line": 25,
+            "column": 43
+          }
+        }
+      },
+      "operationIds": []
+    },
+    {
+      "id": "operation-label-019",
+      "text": "Save the component.",
+      "source": {
+        "text": "Save the component.",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 27,
+            "column": 1
+          },
+          "end": {
+            "line": 27,
+            "column": 22
+          }
+        }
+      },
+      "operationIds": ["save"]
+    },
+    {
+      "id": "operation-label-020",
+      "text": "After the save-comment prompt appears, write \"Testing flat Delivery Fee creation\".",
+      "source": {
+        "text": "After the save-comment prompt appears, write \"Testing flat Delivery Fee creation\".",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 28,
+            "column": 1
+          },
+          "end": {
+            "line": 28,
+            "column": 85
+          }
+        }
+      },
+      "operationIds": ["appear", "write"]
+    },
+    {
+      "id": "operation-label-021",
+      "text": "Save the comment prompt.",
+      "source": {
+        "text": "Save the comment prompt.",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 29,
+            "column": 1
+          },
+          "end": {
+            "line": 29,
+            "column": 27
+          }
+        }
+      },
+      "operationIds": ["save"]
+    },
+    {
+      "id": "operation-label-022",
+      "text": "A saved confirmation appears.",
+      "source": {
+        "text": "A saved confirmation appears.",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 33,
+            "column": 1
+          },
+          "end": {
+            "line": 33,
+            "column": 32
+          }
+        }
+      },
+      "operationIds": ["appear"]
+    },
+    {
+      "id": "operation-label-023",
+      "text": "The Delivery Fee table contains \"Sample Flat DF\".",
+      "source": {
+        "text": "The Delivery Fee table contains \"Sample Flat DF\".",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 34,
+            "column": 1
+          },
+          "end": {
+            "line": 34,
+            "column": 52
+          }
+        }
+      },
+      "operationIds": ["contain"]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "dep-001",
+      "from": "operation-label-008",
+      "to": "operation-label-007",
+      "kind": "after",
+      "note": "navigation: choose Components after opening Price Schemes"
+    },
+    {
+      "id": "dep-002",
+      "from": "operation-label-009",
+      "to": "operation-label-008",
+      "kind": "after",
+      "note": "navigation: choose Delivery Fee after Components"
+    },
+    {
+      "id": "dep-003",
+      "from": "operation-label-010",
+      "to": "operation-label-009",
+      "kind": "after",
+      "note": "create form reached after choosing Delivery Fee"
+    },
+    {
+      "id": "dep-004",
+      "from": "operation-label-019",
+      "to": "operation-label-010",
+      "kind": "after",
+      "note": "save after the component is created/filled"
+    },
+    {
+      "id": "dep-005",
+      "from": "operation-label-010",
+      "to": "operation-label-014",
+      "kind": "uses",
+      "note": "create consumes the name value"
+    },
+    {
+      "id": "dep-006",
+      "from": "operation-label-010",
+      "to": "operation-label-016",
+      "kind": "uses",
+      "note": "create consumes the Flat Delivery Fee checked flag"
+    },
+    {
+      "id": "dep-007",
+      "from": "operation-label-010",
+      "to": "operation-label-018",
+      "kind": "uses",
+      "note": "create consumes the Delivery Fee 2.50 value"
+    },
+    {
+      "id": "dep-008",
+      "from": "operation-label-004",
+      "to": "operation-label-002",
+      "kind": "requires",
+      "note": "creating Sample Flat DF requires it not already existing"
+    },
+    {
+      "id": "dep-009",
+      "from": "operation-label-020",
+      "to": "operation-label-019",
+      "kind": "waitsFor",
+      "note": "write comment waits for the save-comment prompt the save triggers"
+    },
+    {
+      "id": "dep-010",
+      "from": "operation-label-021",
+      "to": "operation-label-020",
+      "kind": "after",
+      "note": "save the prompt after writing the comment"
+    },
+    {
+      "id": "dep-011",
+      "from": "operation-label-005",
+      "to": "operation-label-019",
+      "kind": "after",
+      "note": "assert saved only after the save"
+    },
+    {
+      "id": "dep-012",
+      "from": "operation-label-006",
+      "to": "operation-label-019",
+      "kind": "after",
+      "note": "assert list contains it only after the save persists it"
+    },
+    {
+      "id": "dep-013",
+      "from": "operation-label-022",
+      "to": "operation-label-021",
+      "kind": "after",
+      "note": "saved confirmation appears after the final save"
+    },
+    {
+      "id": "dep-014",
+      "from": "operation-label-023",
+      "to": "operation-label-019",
+      "kind": "after",
+      "note": "table contains it after create+save"
+    },
+    {
+      "id": "dep-015",
+      "from": "operation-label-019",
+      "to": "operation-label-003",
+      "kind": "requires",
+      "note": "BORDERLINE: save's success premised on the 'save expected to succeed' setup"
+    }
+  ]
+}

@@ -1,5 +1,11 @@
 # DPS Natural-Language Scenario Samples
 
+> Historical reference: despite the "latest" filename, this draft predates the current AAW
+> architecture. It still describes generated Gherkin/Cucumber/Playwright artifacts and a Vite-plugin
+> compiler model. Current direction keeps Human Specs as source, derives deterministic Structural
+> Semantic Tree + Term Index + Classification Artifact, and uses in-memory Build-Time Test Projection
+> for normal execution.
+
 | Field | Value |
 |---|---|
 | Version | 0.6 |

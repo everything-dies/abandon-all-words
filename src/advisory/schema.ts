@@ -1,38 +1,22 @@
 import {
   array,
-  exactOptional as optional,
   literal,
   maxValue,
   minValue,
-  nonEmpty,
   number,
+  optional,
   picklist,
   pipe,
   strictObject,
   string,
 } from "valibot";
 
-import { diagnosticSeverities, suggestionKinds } from "./types.js";
+import { nonEmptyString, severity, source } from "../schema/primitives.js";
 
-const text = pipe(string(), nonEmpty());
+import { suggestionKinds } from "./types.js";
+
+const text = nonEmptyString;
 const confidence = pipe(number(), minValue(0), maxValue(1));
-
-const point = strictObject({
-  line: pipe(number(), minValue(1)),
-  column: pipe(number(), minValue(1)),
-  offset: optional(pipe(number(), minValue(0))),
-});
-
-const anchor = strictObject({
-  path: text,
-  start: point,
-  end: point,
-});
-
-const source = strictObject({
-  anchor,
-  text: string(),
-});
 
 const detail = strictObject({
   name: text,
@@ -53,6 +37,8 @@ const suggestion = strictObject({
   source,
   sourceText: string(),
   confidence,
+  operationId: optional(text),
+  termId: optional(text),
   title: text,
   rationale: string(),
   details: array(detail),
@@ -60,7 +46,7 @@ const suggestion = strictObject({
 });
 
 const diagnostic = strictObject({
-  severity: picklist(diagnosticSeverities),
+  severity,
   code: text,
   message: text,
   fragment: string(),

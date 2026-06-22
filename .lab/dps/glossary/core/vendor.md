@@ -2,7 +2,7 @@
 
 The restaurant, store, or business whose pricing setup is being configured or validated.
 
-Aliases: vendor, restaurant, store, partner, merchant
+Aliases: vendor, vendor ID, vendor IDs, restaurant, store, partner, merchant
 
 ## Meaning
 

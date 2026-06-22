@@ -1,26 +1,40 @@
+import { from as classify } from "../classification/from.js";
 import { load as loadConfig } from "../config/load.js";
 import { parse } from "../surface/analyze.js";
 import { discover, read } from "../surface/discover.js";
+import { index } from "../terms/index.js";
+import { sectionize } from "../tree/sectionize.js";
 import { collect } from "../visitors/collect.js";
 
 import type { LoadInput, Project } from "./types.js";
 
 export async function load(input: LoadInput): Promise<Project> {
   const project = await loadConfig(input.config);
-  const specs = await analyze(project.specs);
-  const glossary = await analyze(project.glossary);
+  const specs = await sourceDocuments(project.specs);
+  const glossary = await sourceDocuments(project.glossary);
+  const terms = index({ documents: glossary });
+  const trees = specs.map((document) => sectionize({ document }));
 
   return {
     config: project,
-    glossary,
-    specs,
+    glossary: glossary.map(parse),
+    terms,
+    specs: specs.map(parse),
+    trees,
+    classifications: trees.map((tree) => classify({ tree, terms })),
     visitors: await collect({ roots: project.visitors }),
   };
 }
 
-async function analyze(roots: string[]) {
-  const nested = await Promise.all(roots.map(discover));
-  const documents = await read(nested.flat());
+async function sourceDocuments(roots: string[]) {
+  const nested = await Promise.all(
+    roots.map(async (root) =>
+      read({
+        paths: await discover(root),
+        root,
+      }),
+    ),
+  );
 
-  return documents.map(parse);
+  return nested.flat();
 }

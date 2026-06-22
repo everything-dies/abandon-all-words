@@ -16,14 +16,21 @@
   "types": "./dist/src/index.d.ts",
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "channel:inbox": "node scripts/channel.mjs inbox",
+    "channel:mark-read": "node scripts/channel.mjs mark-read",
+    "channel:watch": "node scripts/channel.mjs watch",
     "check": "npm run build && npm run lint && npm test && npm run format:check",
-    "format": "prettier --write \"*.md\" \"*.json\" \"*.js\" \"src/**/*.ts\" \"test/**/*.ts\" \".idea/**/*.md\" \".lab/**/*.{md,json,jsonc,yml,yaml,mjs}\" \".vscode/**/*.{json,jsonc}\"",
-    "format:check": "prettier --check \"*.md\" \"*.json\" \"*.js\" \"src/**/*.ts\" \"test/**/*.ts\" \".idea/**/*.md\" \".lab/**/*.{md,json,jsonc,yml,yaml,mjs}\" \".vscode/**/*.{json,jsonc}\"",
-    "lint": "eslint \"src/**/*.ts\" \"test/**/*.ts\"",
-    "test": "npm run build && node --test dist/test"
+    "eval:dps": "npm run build && node scripts/evaluate-dps-sample.mjs",
+    "eval:dps:dependencies": "npm run build && node scripts/evaluate-dps-dependencies.mjs",
+    "format": "prettier --write \"*.md\" \"*.json\" \"*.js\" \"docs/**/*.md\" \"src/**/*.ts\" \"test/**/*.ts\" \".idea/**/*.md\" \".lab/**/*.{md,json,jsonc,yml,yaml,mjs,ts}\" \".vscode/**/*.{json,jsonc}\"",
+    "format:check": "prettier --check \"*.md\" \"*.json\" \"*.js\" \"docs/**/*.md\" \"src/**/*.ts\" \"test/**/*.ts\" \".idea/**/*.md\" \".lab/**/*.{md,json,jsonc,yml,yaml,mjs,ts}\" \".vscode/**/*.{json,jsonc}\"",
+    "lint": "eslint \"src/**/*.ts\" \"test/**/*.ts\" \".lab/**/*.ts\"",
+    "test": "npm run build && node --test dist/test",
+    "test:e2i": "AAW_CONFIG=.lab/dps/.aaw/e2i.json playwright test --config=playwright.e2i.config.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.61.0",
     "@types/lodash-es": "^4.17.12",
     "@types/mdast": "^4.0.4",
     "@types/node": "^26.0.0",

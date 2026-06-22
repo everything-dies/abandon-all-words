@@ -1,10 +1,15 @@
 # What this is about
 
-This library is a Vite plugin that transforms human-written Markdown specs into executable testing
-behavior. It uses deterministic source analysis, bounded LLM assistance, and consumer-owned intent
-handlers to convert natural-language testing intentions into browser interactions, mocked network
-behavior, assertions, and diagnostics. It is designed to integrate with surrounding development and
-testing tools, including Playwright and MSW.
+This project is currently a TypeScript library and CLI for turning human-written Markdown specs into
+deterministic, source-backed testing artifacts. The long-term execution path is a library-owned
+runner that registers tests in memory during build or test startup. Vite, Playwright, MSW, and other
+tooling integrations are integration targets, not the identity of the project.
+
+The pipeline starts with deterministic source analysis, glossary indexing, and classification. LLM
+Advisory may help normalize varied human phrasing, but it remains opt-in, untrusted suggestion data
+until deterministic code, visitors, locks, or humans accept it. Consumer-owned handlers decide how
+accepted meaning eventually becomes browser interactions, mocked network behavior, fixture setup,
+assertions, or reports.
 
 The goal is to empower the people who understand the business rules, product specifications, edge
 cases, and expected user behavior most deeply to define usage plans and diverse user journeys
@@ -33,8 +38,10 @@ be read, extended, challenged, and maintained by both humans and AI agents.
 
 Philosophically, this should not be a Gherkin dialect. It is a Markdown-native intent language:
 human documents remain the source of product meaning, deterministic artifacts preserve source
-structure, LLMs help normalize varied human phrasing, and consumer-owned handlers decide how
-accepted intents become Playwright actions, MSW behavior, fixture setup, assertions, or reports.
+structure, the Term Index and deterministic classification provide canonical vocabulary evidence,
+and LLM Advisory can suggest non-authoritative interpretations when enabled. Consumer-owned handlers
+decide how accepted intents become Playwright actions, MSW behavior, fixture setup, assertions, or
+reports.
 
 # Why this exists
 
@@ -85,20 +92,38 @@ about before that knowledge is compressed into implementation-specific test code
 Its purpose is to make human-readable product knowledge directly useful for automated testing.
 Instead of treating documentation as passive text and tests as separate code, the library treats
 Markdown as an executable source of intent. The same document that explains how the application
-should behave can also become the foundation for generated Playwright tests.
+should behave can also become the foundation for in-memory test-runner registrations. Generated
+files may exist as explicit debug, export, or compatibility artifacts, but they should not be
+required in the normal execution path.
 
 The long-term goal is not only to make test creation faster. The deeper goal is to make product
 understanding more explicit, more collaborative, and more verifiable.
 
 # Product thesis
 
-TODO: State the one-sentence thesis for the project.
+AAW lets the people who own product requirements write user-journey tests in plain Markdown, so
+behavior can be verified from the perspective of the people who define it rather than being
+re-encoded only through developer bias.
 
-TODO: Define the core promise in concrete terms: what can a user write, what does the plugin
-generate, and what level of confidence should they gain from the result?
+The core promise is not that every vague sentence becomes a correct test. The promise is that a
+human-readable product flow can become source-backed test behavior when the required product
+vocabulary and technical bindings exist, and that unsupported or ambiguous meaning becomes a clear
+diagnostic instead of a confident guess.
 
-TODO: Define the minimum credible version of this promise. This should be narrow enough to build
-first, but complete enough to prove the concept.
+The one failure mode that voids the promise is a wrong-reason outcome: a test passes or fails
+because AAW misread the prose, not because the application behaved the way the author meant. A false
+pass is worse than no test because it gives developers false confidence. The quality bar for the MVP
+is therefore:
+
+> Does every pass and every fail happen for a reason the human author would recognize?
+
+An honest "this sentence cannot be faithfully tested yet" diagnostic is a successful outcome. A
+silent wrong-reason pass is the critical failure.
+
+The economic bet is binding reuse. AAW should reduce developer load only if occasional
+developer-authored bindings, visitors, resource mappings, and handlers cover many
+stakeholder-authored specs. If developers must hand-bind almost every new term in almost every new
+spec, AAW has added work rather than removed it.
 
 # Usage and first configuration
 
@@ -109,24 +134,30 @@ application:
 yarn add --dev @everything-dies/abandon-all-words
 ```
 
-The consuming application should then expose a script for the workflow it wants to run. For the
-end-to-intent testing workflow, the first proposed script shape is:
+The consuming application should then expose a script for the workflow it wants to run. The current
+experimental CLI uses explicit subcommands. For project loading and advisory smoke testing:
 
 ```json
 {
   "scripts": {
-    "test:e2i": "aaw --config=.aaw/e2i.json"
+    "aaw:project": "aaw project --config .aaw/e2i.json",
+    "aaw:advise": "aaw advise --spec path/to/spec.md --config .aaw/e2i.json"
   }
 }
 ```
 
-The configuration file should start small. At this stage, it only needs to identify where the
-glossary lives and where human-authored specs live:
+The final end-to-intent test workflow may later expose a `test:e2i` script, but that command shape
+depends on the library-owned runner and in-memory test registration work. The current CLI requires a
+subcommand.
+
+The configuration file should start small. In the current loader, it identifies where the glossary,
+human-authored specs, and consumer-owned visitor modules live:
 
 ```json
 {
   "glossary": "some/path/to/customer/business-logic/definitions",
-  "specs": "some/path/to/customer/human-specs"
+  "specs": "some/path/to/customer/human-specs",
+  "visitors": "some/path/to/customer/visitors"
 }
 ```
 
@@ -194,6 +225,102 @@ belong in separate assistive files maintained by developers or agents. For examp
 
 This separation lets the glossary remain safe for nontechnical contributors while still giving the
 system enough structure to build useful retrieval context and intermediate state.
+
+## Deterministic glossary index
+
+The first machine-readable glossary artifact is a deterministic Term Index. It is generated from the
+same Markdown files that humans maintain; it should not require authors to add IDs, frontmatter,
+schema tags, endpoint names, selectors, or implementation bindings.
+
+The index derives concept identity from the file path and first level-one heading. It derives lookup
+vocabulary from:
+
+- the canonical heading, such as `Delivery Fee`;
+- the optional `Aliases:` line, such as `DF`, `delivery cost`, or `Delivery Fee component`;
+- reference Markdown files, such as acronym lists that link `APAC` to `Namespace`;
+- relationship links inside sections such as `Relationships`.
+
+The index may expose entries, aliases, relationships, links, normalized lookup keys, and source
+anchors. These are deterministic facts about the source documents. They are not accepted
+interpretations of a spec sentence yet.
+
+This distinction matters:
+
+- `Delivery Fee` being a glossary entry is a source-backed vocabulary fact.
+- `DF` resolving to `Delivery Fee` through an alias is a deterministic lookup result.
+- `Delivery Fee` being a `Kind of` `Base Component` is a source-backed relationship fact when the
+  glossary contains that linked relationship.
+- A sentence in a spec using `DF` as a setup target, assertion target, UI label, API field, or
+  calculation input is still interpretation work for classification and normalization.
+
+The Term Index should therefore feed later classification, Advisory prompts, retrieval context,
+ambiguity diagnostics, and visitor metadata, but it should not mutate the structural tree or create
+term nodes inside source structure. Terms, values, operations, and relationships discovered inside
+spec statements remain resolution data with provenance, confidence, diagnostics, and review policy.
+
+## Deterministic classification
+
+The first classification artifact should be deterministic and glossary-backed, then extended with
+closed interpretive vocabularies. It scans scenario titles, statement text, and table cells from the
+Structural Semantic Tree against the Term Index and the Operation Vocabulary. It emits candidate
+spans such as `Delivery Fee`, `DF`, `Delivery Fee component`, `open`, `save`, or `resolve`.
+
+Classification does not create new structural nodes and does not produce executable intents. A
+classified span is still candidate resolution data:
+
+- it points to the statement that contained the phrase;
+- it records source-node-relative `start` and `end` offsets;
+- it keeps all exact-span candidate terms or operation meanings when the phrase is ambiguous;
+- it carries deterministic provenance, including which stage created it;
+- it records source and content hashes so later review, caching, locks, and debug artifacts can tell
+  whether the input changed.
+
+This keeps the source tree stable while allowing later stages to ask sharper questions. For example,
+`Delivery Fee` may be a UI label, a business concept, an assertion target, a fixture value, or a
+technical binding hint depending on surrounding verbs, section role, glossary relationships, and
+consumer-provided visitors. Likewise, `save` may be a visible button action, expected operation
+outcome, retry target, or persistence assertion. The deterministic classifier should only say: "this
+phrase may refer to these glossary concepts or operation meanings."
+
+LLM Advisory may compare its own linguistic suggestions against deterministic classification, but it
+should not silently replace the deterministic artifact. The first `evaluation/v0` harness records
+term-span and operation agreement buckets:
+
+- both deterministic classification and LLM Advisory agree;
+- deterministic classification found a candidate and advisory did not;
+- advisory found a candidate and deterministic classification did not;
+- both found candidates but disagree.
+
+Those buckets are only the agreement matrix. They do not prove whether advisory added value, because
+`advisory-only` may be correct or wrong and `conflict` does not identify the winner.
+`evaluation.from` therefore scores both deterministic classification and advisory suggestions
+against human-labeled ground truth. Ground truth may include negative labels with no expected term
+or operation, and predictions outside any labeled source become unlabeled false-positive outcomes.
+Advisory term suggestions use typed `termId` as the only scorable glossary identity; advisory
+operation suggestions use typed `operationId` from the closed Operation Vocabulary. Suggestions
+without typed IDs remain unresolved predictions so they cannot be mistaken for absence or
+correctness. The buckets then become evidence for improving the deterministic parser, glossary
+authoring, advisory prompts, or review policy. They are not permission for the LLM to become the
+canonical AST owner.
+
+Term-span convergence is intentionally bounded. After the first blind ASA sample, the project gets
+at most two additional blind term-span samples. If a fresh sample lands at 95% or higher before
+fixes and exposes no more than one new deterministic failure class, term-span classification is
+converged enough. If both samples expose new classes, only general failure classes should be fixed,
+then deterministic term polishing stops unless a failure invalidates the eval harness itself. The
+2026-06-22 Validator and Vendor Details samples consume that window, so the next thesis-relevant
+work should move to interpretive classification: operation meaning, role, intent direction,
+dependencies, and a capable-model advisory comparison.
+
+Operation meaning is the first interpretive layer. Its vocabulary is closed and provisional.
+`partialGroup` values are used only for near-synonym partial scoring, such as `appear` versus
+`show`. Polarity or direction opposites such as `succeed` versus `fail`, `check` versus `uncheck`,
+and `preserve` versus `replace` must not share a partial group.
+
+A second load-bearing assumption remains separate from LLM value: whether a library-owned entrypoint
+can register Playwright tests in memory from configuration without generated intermediary files. A
+small Playwright integration spike should de-risk that execution path before the runtime layer
+grows.
 
 ## Relationship dialect
 
@@ -312,16 +439,27 @@ surface that conflict as a glossary ambiguity and ask for a human decision.
 
 # Target users and roles
 
-TODO: Describe the primary users who write natural-language test intent.
+The primary author is anyone who can mentally walk a flow and put it into words: product owner,
+product manager, designer, support specialist, QA engineer, domain expert, developer, agent, or a
+permitted end user. Authors should not need Playwright, MSW, TypeScript, selector, endpoint, or
+fixture knowledge to describe expected product behavior.
 
-TODO: Describe the developers or agents who review, debug, and maintain the Build-Time Test
-Projection, Debug Artifacts, visitors, handlers, and resource mappings.
+Specs may describe behavior that does not exist yet. A failing test can be a TDD seed for a ticket,
+as long as the failure is traceable to source meaning and not to a silent misread.
 
-TODO: Describe how product owners, designers, QA engineers, support teams, domain experts, and
-developers each participate in the workflow.
+Developers and implementation-aware agents still own the technical bridge: glossary-adjacent
+bindings, selectors, endpoint descriptions, fixtures, MSW capabilities, resource mappings, visitor
+modules, handlers, wait evaluators, and debug tooling. That work should be occasional and amortized,
+not repeated per spec.
 
-TODO: Identify which users are expected to understand Playwright, MSW, TypeScript, Vite, or project
-internals, and which users should not need that knowledge.
+The workflow should make that boundary visible:
+
+- Non-technical authors describe journeys, product state, business outcomes, failure paths, and
+  assertions in Markdown.
+- Developers connect reusable product vocabulary to concrete application capabilities.
+- QA and product reviewers inspect diagnostics, locks, debug artifacts, and right-reason failures.
+- Agents may draft, challenge, classify, or repair source documents, but deterministic artifacts,
+  locks, and human review decide what becomes executable.
 
 # Core workflow
 
@@ -329,35 +467,38 @@ The happy path should be explicit about where determinism is required and where 
 allowed.
 
 1. A human or agent writes a Markdown Human Spec.
-2. Source discovery finds the spec, inherited context, glossary roots, and assistive technical
-   files.
+2. Source discovery finds the spec, glossary roots, visitor roots, configuration, and assistive
+   technical files. Future configuration inheritance may add inherited context.
 3. Surface Analysis turns the Human Spec into a schema-owned Surface Artifact: headings, paragraphs,
    list items, tables, links, source anchors, and source order.
-4. Fragment extraction derives Source Fragments from the Surface Artifact, separating clean prose
-   content from Markdown formatting while preserving heading context, table nesting, source order,
-   and anchors.
-5. Grammar Analysis derives a Grammar Graph from Source Fragments. This graph may contain sentence,
-   term, value, and operation candidates plus containment, source-order, and local-argument
-   relations. It is not an intent artifact and should not be modeled as Gherkin.
-6. LLM Advisory may inspect bounded Normalizer Input, including the raw Human Spec, selected Surface
-   Artifact structure, Source Fragments, Grammar Graph candidates, source anchors, glossary hints,
-   retrieved context, and vocabulary hints.
-7. LLM Advisory returns Candidate Interpretations, ambiguity explanations, linguistic normalization
-   suggestions, grammar refinements, or candidate intents. These suggestions are advisory data, not
-   the canonical AST.
-8. Intent Normalization resolves Source Fragments and the Grammar Graph into an Intent Artifact
-   using deterministic schema validation, glossary relationships, vocabulary hints, inherited
-   context, candidate interpretations, and consumer resolution rules.
-9. Ambiguity becomes source-anchored diagnostics or Partial Intent Artifacts. The system should not
-   silently guess.
-10. Reviewed choices can be persisted in Intent Locks keyed to source content and source anchors.
-11. Runtime dispatch derives an Execution Projection from the accepted Intent Graph, evaluates
+4. Structural Semantic Tree analysis may rebuild explicit section containment from Markdown heading
+   depth. This phase owns only deterministic source structure: document, section, statement list,
+   statement, table, table row, table cell, and link nodes. Term, value, and operation
+   classifications are resolution data, not structural nodes.
+5. Glossary Indexing turns human-maintained glossary Markdown into a deterministic Term Index:
+   canonical entries, aliases, source links, relationship labels, relationship targets, and lookup
+   keys with source anchors.
+6. Deterministic Classification scans Structural Semantic Tree scenario titles, statements, and
+   table cells against the Term Index and emits source-backed candidate term spans with provenance,
+   input hashes, ambiguity diagnostics, and source-relative offsets.
+7. LLM Advisory may optionally inspect bounded source context, including the raw Human Spec,
+   selected Surface Artifact structure, Structural Semantic Tree statements, Term Index entries,
+   deterministic classifications, source anchors, retrieved context, and vocabulary hints.
+8. LLM Advisory returns Candidate Interpretations, ambiguity explanations, linguistic normalization
+   suggestions, or candidate intents. These suggestions are advisory data, not the canonical AST.
+9. Future Intent Normalization resolves the Structural Semantic Tree, the Term Index, deterministic
+   classifications, optional Advisory Artifacts, and consumer resolution rules into an Intent
+   Artifact using deterministic schema validation.
+10. Ambiguity becomes source-anchored diagnostics or Partial Intent Artifacts. The system should not
+    silently guess.
+11. Reviewed choices can be persisted in Intent Locks keyed to source content and source anchors.
+12. Runtime dispatch derives an Execution Projection from the accepted Intent Graph, evaluates
     dependencies and wait conditions, and invokes consumer-owned Intent Visitors, Intent Handlers,
     resource mappings, and wait evaluators.
-12. DPS-specific handlers decide whether an intent becomes Playwright behavior, MSW manipulation,
+13. DPS-specific handlers decide whether an intent becomes Playwright behavior, MSW manipulation,
     fixture setup, file IO, domain calculation, assertion logic, or an unsupported-intent
     diagnostic.
-13. Failures are reported back against the original source anchors and canonical intents, with
+14. Failures are reported back against the original source anchors and canonical intents, with
     adapter stack traces as supporting detail.
 
 This flow allows LLMs and other Advisory Sources to help at multiple moments without handing them
@@ -492,6 +633,49 @@ interpretations, prior accepted intents, diagnostics helpers, and stage-appropri
 framework can provide helper APIs and orchestration state, but the consumer decides how product
 meaning becomes executable behavior.
 
+## Shared schema primitives
+
+Runtime schemas for source positions, anchors, source references, diagnostic severity, and semantic
+metadata should share one internal primitive layer. Source anchors are the traceability backbone of
+every artifact, so `line`, `column`, `offset`, `path`, and `source.text` must validate consistently
+across intent artifacts, advisory artifacts, tree artifacts, term indexes, locks, diagnostics, and
+future debug artifacts.
+
+Raw validation-library schemas remain internal. Public consumers should receive stable TypeScript
+types and parse/safe-parse helpers, not raw Valibot schemas. Internally, new artifact schemas should
+compose shared primitives instead of copying point, anchor, source, severity, or metadata record
+definitions into every module.
+
+## Stable source identity
+
+Artifact source paths should be stable across machines and checkouts whenever the framework creates
+documents from configured roots. Discovery may use absolute filesystem paths for IO, but the
+`SourceDocument.path` stored in artifacts should be normalized to a portable source path such as
+`glossary/components/delivery-fee.md` or `specs/price-schemes/create-flat.spec.md`.
+
+Stable source paths protect cache keys, debug artifacts, snapshots, replay, relationship resolution,
+and source-anchored diagnostics from machine-specific prefixes such as a user's home directory.
+Direct low-level APIs may still accept an explicit `SourceDocument.path`; in that case the caller
+owns the identity it passes in.
+
+## Advisory egress
+
+LLM Advisory is allowed to inspect spec and glossary content only through an explicit provider
+choice. The default CLI advisory provider should be deterministic and local, such as `mock`, so
+human specs and proprietary business glossary content do not leave the machine by accident.
+
+The default CI path should also stay deterministic: classification, validation, locks, dispatch, and
+`mock` or skipped advisory. Running a real local model in CI is an explicit opt-in mode because it
+has operational cost: model downloads, CPU/RAM pressure, daemon startup, warmup, and runtime
+variation. Teams that need real local advisory in CI should prefer cached or pre-provisioned runner
+images over pulling a model during every job.
+
+Remote providers such as OpenAI are useful, but they should be opt-in and documented. Before remote
+advisory is part of a default CI or shared test path, the framework needs an explicit egress policy,
+bounded payloads, diagnostic-based failure handling, timeout behavior, and a redaction or allowlist
+story. Regardless of provider, Advisory output remains untrusted suggestion data until a
+deterministic stage, visitor, lock, or human decision accepts it.
+
 # Source documents
 
 For the glossary slice, the accepted source format is Markdown.
@@ -524,7 +708,7 @@ Human-authored specs should also be Markdown. The current DPS corpus in `.lab/dp
 as vocabulary pressure, but its Gherkin-like wording should be treated as a draft style to improve,
 not the target authoring model.
 
-Executable statements should be written as Markdown list items:
+Executable statements should usually be written as Markdown list items:
 
 ```md
 # Create a flat Delivery Fee component
@@ -546,7 +730,9 @@ Executable statements should be written as Markdown list items:
 
 The list-item shape is not cosmetic. It preserves stable statement boundaries after Markdown
 formatting, gives each executable sentence a source anchor, and prevents Prettier from merging
-consecutive prose lines into one paragraph.
+consecutive prose lines into one paragraph. The structural tree can also represent paragraph
+sentences as statements, but list items are the safer default for author-maintained executable
+content.
 
 The first authoring model should support two primary shapes:
 
@@ -629,8 +815,10 @@ consumer wants Cucumber output, but non-technical authors should not need to thi
 definitions.
 
 The statement dialect should be vocabulary-driven rather than implementation-driven. The glossary
-defines product terms and relationships; the parser and normalizer resolve each statement into typed
-intent, state, action, assertion, relationship, or operation outcome nodes.
+defines product terms and relationships; the structural tree preserves source statements, and
+deterministic classification first records which glossary terms may be present. Later normalizers
+can resolve each statement into typed intent, state, action, assertion, relationship, or operation
+outcome records.
 
 Intent kinds should classify generic behavior, not proprietary domain concepts. Domain meaning
 travels through typed arguments and payload fields such as UI target descriptions, domain target
@@ -639,10 +827,11 @@ outcomes, relationship labels, and bounded extension metadata.
 
 The source structure can be deeper than a flat list of steps. A paragraph can contain several
 sentences whose meanings depend on earlier sentences, section context, table rows, glossary links,
-or previously introduced entities. Surface Analysis should preserve source structure, Fragment
-extraction should preserve clean source-backed excerpts, and Grammar Analysis should derive a
-candidate graph that can be resolved inside-out. Intent Normalization then decides which source
-meaning becomes setup, action, assertion, capture, wait, unsupported, partial, or ambiguous intent.
+or previously introduced entities. Surface Analysis and the Structural Semantic Tree should preserve
+that source structure. The Term Index and deterministic classification then provide source-backed
+candidate meaning, starting with term spans and later expanding toward values, operations, and
+roles. Future normalization decides which source meaning becomes setup, action, assertion, capture,
+wait, unsupported, partial, or ambiguous intent.
 
 Async behavior should be represented declaratively. A canonical intent may carry dependency metadata
 or schema-bounded `waitFor` conditions, but it should not carry resolved selectors, promises,
@@ -744,7 +933,22 @@ lines or sections through source anchors.
 
 # Public APIs
 
-TODO: Insert the public API surfaces when available.
+Current exported API surfaces include:
+
+- `surface.discover`, `surface.read`, and `surface.parse` for source discovery and Markdown surface
+  parsing.
+- `tree.sectionize` and `tree.structuralKinds` for deterministic structural containment.
+- `terms.index`, `terms.find`, and `terms.scan` for glossary indexing and lookup.
+- `operations.vocabulary`, `operations.find`, and `operations.scan` for the closed operation label
+  space.
+- `classification.from` for deterministic glossary-backed term spans and operation spans over
+  structural nodes.
+- `advisory.from`, `advisory.mock`, `advisory.ollama`, and `advisory.openai` for opt-in advisory
+  providers.
+- `advisory.parse` and `advisory.safeParse` for advisory artifact validation.
+- `intent.parse` and `intent.safeParse` for current intent artifact validation experiments.
+- `config.load` and `runner.load` for current project loading.
+- `visitors.collect` for grouped consumer visitor modules.
 
 Current experimental advisory command:
 
@@ -752,32 +956,67 @@ Current experimental advisory command:
 aaw advise \
   --spec .lab/dps/specs/price-schemes/components/delivery-fee/create-flat.spec.md \
   --config .lab/dps/.aaw/e2i.json \
-  --provider openai \
+  --provider ollama \
   --focus glossary-and-intents
 ```
+
+For local/free experimentation, `--provider ollama` sends the same advisory request to a local
+Ollama server. It defaults to `http://localhost:11434` and `llama3.1`. A consumer can override those
+with `AAW_OLLAMA_BASE_URL`, `AAW_OLLAMA_MODEL`, `--base-url`, or `--model`. The Ollama adapter owns
+the provider metadata stamped into the returned Advisory Artifact; the model text is not trusted to
+identify itself.
+
+Local providers should start with stricter request and response budgets than hosted models. Early
+Ollama smoke testing showed that a full advisory schema plus raw glossary and grammar context can
+reach tens of thousands of prompt tokens and make small local models slow or brittle. The local path
+therefore needs bounded glossary context, bounded suggestion counts, and eventually a compact
+candidate-response schema that the adapter can stamp into the full Advisory Artifact.
 
 The OpenAI provider reads `AAW_OPENAI_API_KEY` or `OPENAI_API_KEY`, uses `AAW_OPENAI_MODEL` when
 provided, and otherwise defaults to the current first OpenAI advisory model configured by the
 library. `--provider mock` runs the same artifact path without network access and is meant only for
 contract tests and offline debugging.
 
-Candidate API surfaces:
+RAG and embeddings should be modeled as context-producing Advisory Sources, not as a new parsing
+authority. The first useful shape is a bounded context pack assembled from glossary fragments and
+developer-maintained assistive material such as REST schemas, endpoint descriptions, selector
+registries, fixture catalogs, MSW capabilities, and reviewed lock history. That context pack can be
+sent to OpenAI, Ollama, or a later provider, and the response must still come back as advisory
+suggestions before deterministic normalization accepts anything.
 
-- Vite plugin API
+Current experimental structural tree API:
+
+```ts
+const artifact = tree.sectionize({
+  document: {
+    path: ".lab/dps/specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+    content,
+  },
+});
+```
+
+`tree.sectionize` returns a `tree/v0` artifact with a `document` root and structural children only.
+It rebuilds heading containment, groups list items and paragraph sentences as statements, preserves
+table row/cell scope, and keeps inline Markdown links as `link` nodes with URL metadata. It does not
+classify terms, values, or operations.
+
+Candidate future API surfaces:
+
 - Configuration object
 - CLI commands
 - Programmatic compiler API
 - Test-runner integration API
+- Vite plugin API if needed
 - MSW integration API
 - LLM provider API
 - Cache API
 - Reporter API
 - Debugging API
 
-The first test-runner integration should be config-driven. A consumer should be able to make a test
-script point at a library-owned runner file and pass a config file. The runner reads the config,
-discovers Human Specs, glossary files, and Visitor Modules, then registers tests in memory with the
-test runner.
+The future test-runner integration should be config-driven. A consumer should be able to make a test
+script point at a library-owned runner file and pass a config file. The runner would read the
+config, discover Human Specs, glossary files, and Visitor Modules, then register tests in memory
+with the test runner.
 
 Example shape:
 
@@ -789,9 +1028,9 @@ Example shape:
 }
 ```
 
-The exact command shape still needs to be verified against Playwright package resolution, but the
-ownership boundary is fixed: consumers should not need to write a local generated spec file or
-manually import every visitor.
+This runner does not exist yet. The exact command shape still needs to be verified against
+Playwright package resolution, but the ownership boundary is fixed: consumers should not need to
+write a local generated spec file or manually import every visitor.
 
 Visitor Modules should use grouped named exports. Each export name is a Visitor Family or a stable
 family alias, and each exported value is an object of named Visitor Functions. Each Visitor Function
@@ -862,14 +1101,17 @@ For each API, capture:
 
 TODO: Insert the system handshakes when available.
 
-Candidate handshakes:
+Current and candidate handshakes:
 
 - Markdown discovery to Surface Analysis
 - Surface Analysis to Surface Artifact schema validation
-- Surface Artifact to Normalizer Input builder
-- Normalizer Input to LLM Advisory
-- LLM Advisory to Candidate Interpretations
-- Surface Artifact and Candidate Interpretations to Intent Normalization
+- Surface Artifact to Structural Semantic Tree
+- Glossary Markdown discovery to Term Index
+- Structural Semantic Tree and Term Index to deterministic Classification Artifact
+- Classification Artifact to span-level diagnostics and future locks
+- Structural Semantic Tree, Term Index, Classification Artifact, and optional Advisory Artifact to
+  future Intent Normalization
+- LLM Advisory to untrusted Advisory Artifact
 - Intent Normalization to Intent Artifact schema validation
 - Intent Artifact to Intent Lock storage
 - Intent Artifact to runtime Intent Dispatcher
@@ -905,9 +1147,12 @@ Candidate boundaries:
 - Markdown parsing
 - Surface Analysis
 - Surface Artifact schema validation
-- Normalizer Input construction
+- Structural Semantic Tree construction
+- Term Index construction
+- Deterministic Classification Artifact construction
+- Future normalization context construction
 - LLM Advisory invocation
-- Candidate Interpretation validation
+- Advisory Artifact validation
 - Intent Normalization
 - Extension Point registry
 - Normalization Visitor orchestration
@@ -1032,13 +1277,13 @@ traverse those directories recursively, load supported module files, collect reg
 them available to the appropriate Visitor Families. Visitor loading should be explicit,
 deterministic, inspectable, and source-configured rather than hidden in a hardcoded import list.
 
-Configuration files should support inheritance. The effective configuration for a source node is
-built by walking from the root toward that node, merging configuration files found along the path,
-and letting nearer declarations override inherited values.
+The current loader reads one configuration file. Each of `glossary`, `specs`, and `visitors` may be
+a string or string array, and relative paths resolve from the configuration file that declared them.
 
-Relative paths should resolve from the configuration file that declared them. This keeps nested
-product areas portable and avoids requiring every local configuration to know the repository root
-layout.
+Future configuration files should support inheritance. The effective configuration for a source node
+would be built by walking from the root toward that node, merging configuration files found along
+the path, and letting nearer declarations override inherited values. This keeps nested product areas
+portable and avoids requiring every local configuration to know the repository root layout.
 
 Candidate options:
 
@@ -1069,14 +1314,14 @@ For the glossary slice, defaults should be conservative:
 - Duplicate headings or aliases across the effective glossary are ambiguity errors unless the
   conflict is explicitly resolved.
 - Technical bindings are not read from glossary Markdown.
-- The effective merged configuration should be printable for debugging.
+- The effective loaded configuration should be printable for debugging.
 
 For the first specs slice, defaults should also be conservative:
 
 - Markdown is the only accepted spec format.
 - Missing specs directory is a configuration error when spec execution is requested.
-- Executable statements are discovered from Markdown list items, not from arbitrary prose
-  paragraphs.
+- Executable statements should usually be authored as Markdown list items, while paragraph sentences
+  remain supported structural statements for prose-heavy specs.
 - Headings, statement text, file paths, and line numbers are preserved as source anchors.
 - Context files and inherited configuration may supply persona, market, namespace, safety, fixture
   policy, and feature-flag defaults.
@@ -1117,7 +1362,7 @@ Generated and hand-written framework code should stay functional by default:
   transformation noisy or fragile. Keep the helper behind small local wrappers if package interop or
   typing details would otherwise leak into domain code.
 - Do not use `aaw` as a prefix for code symbols. Namespacing should come from object paths such as
-  `surface.parse`, `glossary.load`, `visitors.collect`, or `runner.run`.
+  `surface.parse`, `terms.index`, `classification.from`, `visitors.collect`, or `runner.load`.
 - Keep module names and exported object names descriptive enough that method names can stay short.
 - TypeScript `namespace` may be used when it improves static type organization, but runtime module
   contracts should prefer ESM grouped exports and object paths. This keeps dynamic visitor loading
@@ -1165,31 +1410,48 @@ TODO: Define which checks must run without network access or paid model calls.
 
 # MVP scope
 
-TODO: Define the first usable version.
+The MVP should prove two different risks, in order:
 
-For the MVP, decide:
+1. **Normalization-hard, execution-stubbed:** use the Partial Experiment fallback spec to prove the
+   engine can preserve source structure, resolve glossary-backed candidate meaning, surface
+   ambiguity, and produce honest diagnostics for the richest domain prose without needing the DPS
+   UI.
+2. **Execution-real, normalization-easy:** use the flat Delivery Fee journey against a minimal
+   fixture app to prove the Playwright dispatch and binding-reuse story end to end.
 
-- Supported Markdown shape
-- Supported browser actions
-- Supported assertions
-- Supported mock data model
-- Supported Playwright features
-- Whether projection happens at build time, test-load time, or explicitly through a CLI
-- Which Debug Artifacts or export previews are available on request
-- How failures are reported
-- What is intentionally out of scope
+These two specs test different halves of the bet. Partial Experiment validates the domain-resolution
+engine. Flat Delivery Fee validates the stakeholder-facing product promise. Doing only the first
+risks producing a clever normalizer with no product proof; doing only the second risks producing a
+demo that collapses on real domain complexity.
+
+The MVP should define:
+
+- the supported Markdown shapes: sectioned product rules and decision tables first, prose accepted
+  as source but gated by diagnostics and review;
+- the first deterministic classification surface: source-anchored terms and operations across
+  scenario titles, statements, and table header/data cells, then values, roles, intent direction,
+  and dependencies;
+- the first binding reuse target, such as a small DPS pricing vocabulary covering most new pricing
+  specs without new developer work;
+- the first build-time or test-load projection path that registers tests in memory;
+- the first debug artifacts or export previews, explicitly marked as inspection aids;
+- the failure reporting contract, especially source anchors and right-reason diagnostics;
+- what remains intentionally unsupported.
 
 # Non-goals
 
-TODO: Define what this project explicitly will not do.
-
-Candidate non-goals:
-
-- Replacing all hand-written tests
-- Guaranteeing correct tests from vague requirements
-- Supporting every Playwright feature in version one
-- Building a full requirements-management platform
-- Replacing product discovery, QA judgment, or code review
+- AAW will not guess how an application works. It depends on human-supplied product vocabulary,
+  bindings, visitors, resource mappings, and handlers.
+- AAW is not a test runner. It is glue over trusted tools such as Playwright and, later, MSW.
+- AAW is not Gherkin and not mere documentation. It keeps Gherkin's collaboration value but replaces
+  step definitions with deterministic classification, consumer-owned handlers, and optional advisory
+  evidence.
+- AAW will not promise correct tests from vague specs. Under-specified or impossible specs should
+  produce diagnostics, not best-effort executable guesses.
+- AAW will not replace all hand-written tests, product discovery, QA judgment, code review, or
+  accessibility and selector discipline.
+- AAW will not support every Playwright feature in version one.
+- AAW will not become a full requirements-management platform.
 
 # Constraints and assumptions
 
@@ -1197,7 +1459,7 @@ TODO: Capture known constraints.
 
 Candidate constraints:
 
-- Vite as the first integration target
+- Library and CLI first; Vite only if it proves necessary as an integration target
 - Playwright as the first browser automation target
 - MSW as the first network mocking target
 - TypeScript as the implementation language

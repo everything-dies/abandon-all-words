@@ -1,5 +1,9 @@
 # Make Intent Artifacts the Primary Product Output
 
+> Historical reference: this ADR predates the current deterministic-classification proof. Intent
+> Artifacts may still be a future product output, but current implementation work flows through
+> Structural Semantic Tree, Term Index, and Classification Artifact before any accepted intent layer.
+
 The product will treat **Intent Artifacts** as the primary output that consumers handle like action-like normalized instructions. The **Surface Artifact** remains deterministic and source-anchored, but it supports diagnostics, tooling, and normalization rather than acting as the main consumer-facing grammar-query API.
 
 ## Consequences

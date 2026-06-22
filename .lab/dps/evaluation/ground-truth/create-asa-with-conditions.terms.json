@@ -1,0 +1,826 @@
+{
+  "schemaVersion": "ground-truth/v0",
+  "adjudication": {
+    "by": "codex",
+    "notes": "Fresh DPS term-span sample for Automatic Scheme Assignment with vendor filters and time conditions. Labels were authored from the spec and glossary before running classifier or advisory output for this sample. The set includes positive domain terms plus negative quoted literals for assignment names, component names, zone names, and vertical values."
+  },
+  "labels": [
+    {
+      "id": "l01-automatic-scheme-assignment",
+      "kind": "term",
+      "source": {
+        "text": "Automatic Scheme Assignment",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 1,
+            "column": 13
+          },
+          "end": {
+            "line": 1,
+            "column": 40
+          }
+        }
+      },
+      "termIds": ["glossary/assignments/automatic-scheme-assignment.md"]
+    },
+    {
+      "id": "l01-vendor-filters",
+      "kind": "term",
+      "source": {
+        "text": "vendor filters",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 1,
+            "column": 46
+          },
+          "end": {
+            "line": 1,
+            "column": 60
+          }
+        }
+      },
+      "termIds": ["glossary/pricing-logic/vendor-group-filter.md"]
+    },
+    {
+      "id": "l01-time-conditions",
+      "kind": "term",
+      "source": {
+        "text": "time conditions",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 1,
+            "column": 65
+          },
+          "end": {
+            "line": 1,
+            "column": 80
+          }
+        }
+      },
+      "termIds": ["glossary/pricing-logic/time-recurrence.md"]
+    },
+    {
+      "id": "l05-automatic-scheme-assignment",
+      "kind": "term",
+      "source": {
+        "text": "Automatic Scheme Assignment",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 5,
+            "column": 15
+          },
+          "end": {
+            "line": 5,
+            "column": 42
+          }
+        }
+      },
+      "termIds": ["glossary/assignments/automatic-scheme-assignment.md"]
+    },
+    {
+      "id": "l05-asa-name-negative",
+      "kind": "term",
+      "source": {
+        "text": "ASA",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 5,
+            "column": 50
+          },
+          "end": {
+            "line": 5,
+            "column": 53
+          }
+        }
+      },
+      "termIds": []
+    },
+    {
+      "id": "l06-automatic-scheme-assignment",
+      "kind": "term",
+      "source": {
+        "text": "Automatic Scheme Assignment",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 6,
+            "column": 13
+          },
+          "end": {
+            "line": 6,
+            "column": 40
+          }
+        }
+      },
+      "termIds": ["glossary/assignments/automatic-scheme-assignment.md"]
+    },
+    {
+      "id": "l07-delivery-fee-component",
+      "kind": "term",
+      "source": {
+        "text": "Delivery Fee component",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 7,
+            "column": 5
+          },
+          "end": {
+            "line": 7,
+            "column": 27
+          }
+        }
+      },
+      "termIds": ["glossary/components/delivery-fee.md"]
+    },
+    {
+      "id": "l07-distance-df-negative",
+      "kind": "term",
+      "source": {
+        "text": "DF",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 7,
+            "column": 44
+          },
+          "end": {
+            "line": 7,
+            "column": 46
+          }
+        }
+      },
+      "termIds": []
+    },
+    {
+      "id": "l08-minimum-order-value",
+      "kind": "term",
+      "source": {
+        "text": "Minimum Order Value",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 8,
+            "column": 5
+          },
+          "end": {
+            "line": 8,
+            "column": 24
+          }
+        }
+      },
+      "termIds": ["glossary/components/minimum-order-value.md"]
+    },
+    {
+      "id": "l08-component",
+      "kind": "term",
+      "source": {
+        "text": "component",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 8,
+            "column": 25
+          },
+          "end": {
+            "line": 8,
+            "column": 34
+          }
+        }
+      },
+      "termIds": ["glossary/core/component.md"]
+    },
+    {
+      "id": "l08-fleet-delay-negative",
+      "kind": "term",
+      "source": {
+        "text": "Fleet Delay",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 8,
+            "column": 42
+          },
+          "end": {
+            "line": 8,
+            "column": 53
+          }
+        }
+      },
+      "termIds": []
+    },
+    {
+      "id": "l08-fleet-delay-mov-negative",
+      "kind": "term",
+      "source": {
+        "text": "MOV",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 8,
+            "column": 54
+          },
+          "end": {
+            "line": 8,
+            "column": 57
+          }
+        }
+      },
+      "termIds": []
+    },
+    {
+      "id": "l12-automatic-assignments",
+      "kind": "term",
+      "source": {
+        "text": "Automatic Assignments",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 12,
+            "column": 8
+          },
+          "end": {
+            "line": 12,
+            "column": 29
+          }
+        }
+      },
+      "termIds": ["glossary/assignments/automatic-scheme-assignment.md"]
+    },
+    {
+      "id": "l13-assignment",
+      "kind": "term",
+      "source": {
+        "text": "assignment",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 13,
+            "column": 16
+          },
+          "end": {
+            "line": 13,
+            "column": 26
+          }
+        }
+      },
+      "termIds": ["glossary/core/assignment.md"]
+    },
+    {
+      "id": "l13-asa-name-negative",
+      "kind": "term",
+      "source": {
+        "text": "ASA",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 13,
+            "column": 34
+          },
+          "end": {
+            "line": 13,
+            "column": 37
+          }
+        }
+      },
+      "termIds": []
+    },
+    {
+      "id": "l18-vendor-filter",
+      "kind": "term",
+      "source": {
+        "text": "Vendor filter",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 18,
+            "column": 3
+          },
+          "end": {
+            "line": 18,
+            "column": 16
+          }
+        }
+      },
+      "termIds": ["glossary/pricing-logic/vendor-group-filter.md"]
+    },
+    {
+      "id": "l18-zone-names",
+      "kind": "term",
+      "source": {
+        "text": "Zone Names",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 18,
+            "column": 24
+          },
+          "end": {
+            "line": 18,
+            "column": 34
+          }
+        }
+      },
+      "termIds": ["glossary/core/zone.md"]
+    },
+    {
+      "id": "l18-zone-a-negative",
+      "kind": "term",
+      "source": {
+        "text": "Zone",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 18,
+            "column": 56
+          },
+          "end": {
+            "line": 18,
+            "column": 60
+          }
+        }
+      },
+      "termIds": []
+    },
+    {
+      "id": "l19-vendor-filter",
+      "kind": "term",
+      "source": {
+        "text": "Vendor filter",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 19,
+            "column": 3
+          },
+          "end": {
+            "line": 19,
+            "column": 16
+          }
+        }
+      },
+      "termIds": ["glossary/pricing-logic/vendor-group-filter.md"]
+    },
+    {
+      "id": "l19-vertical-type",
+      "kind": "term",
+      "source": {
+        "text": "Vertical Type",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 19,
+            "column": 24
+          },
+          "end": {
+            "line": 19,
+            "column": 37
+          }
+        }
+      },
+      "termIds": ["glossary/core/vertical.md"]
+    },
+    {
+      "id": "l19-restaurants-negative",
+      "kind": "term",
+      "source": {
+        "text": "restaurants",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 19,
+            "column": 56
+          },
+          "end": {
+            "line": 19,
+            "column": 67
+          }
+        }
+      },
+      "termIds": []
+    },
+    {
+      "id": "l20-component",
+      "kind": "term",
+      "source": {
+        "text": "Component",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 20,
+            "column": 3
+          },
+          "end": {
+            "line": 20,
+            "column": 12
+          }
+        }
+      },
+      "termIds": ["glossary/core/component.md"]
+    },
+    {
+      "id": "l20-delivery-fee",
+      "kind": "term",
+      "source": {
+        "text": "Delivery Fee",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 20,
+            "column": 24
+          },
+          "end": {
+            "line": 20,
+            "column": 36
+          }
+        }
+      },
+      "termIds": ["glossary/components/delivery-fee.md"]
+    },
+    {
+      "id": "l20-distance-df-negative",
+      "kind": "term",
+      "source": {
+        "text": "DF",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 20,
+            "column": 56
+          },
+          "end": {
+            "line": 20,
+            "column": 58
+          }
+        }
+      },
+      "termIds": []
+    },
+    {
+      "id": "l21-component",
+      "kind": "term",
+      "source": {
+        "text": "Component",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 21,
+            "column": 3
+          },
+          "end": {
+            "line": 21,
+            "column": 12
+          }
+        }
+      },
+      "termIds": ["glossary/core/component.md"]
+    },
+    {
+      "id": "l21-minimum-order-value",
+      "kind": "term",
+      "source": {
+        "text": "Minimum Order Value",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 21,
+            "column": 24
+          },
+          "end": {
+            "line": 21,
+            "column": 43
+          }
+        }
+      },
+      "termIds": ["glossary/components/minimum-order-value.md"]
+    },
+    {
+      "id": "l21-fleet-delay-negative",
+      "kind": "term",
+      "source": {
+        "text": "Fleet Delay",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 21,
+            "column": 47
+          },
+          "end": {
+            "line": 21,
+            "column": 58
+          }
+        }
+      },
+      "termIds": []
+    },
+    {
+      "id": "l21-fleet-delay-mov-negative",
+      "kind": "term",
+      "source": {
+        "text": "MOV",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 21,
+            "column": 59
+          },
+          "end": {
+            "line": 21,
+            "column": 62
+          }
+        }
+      },
+      "termIds": []
+    },
+    {
+      "id": "l25-assignment",
+      "kind": "term",
+      "source": {
+        "text": "assignment",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 25,
+            "column": 26
+          },
+          "end": {
+            "line": 25,
+            "column": 36
+          }
+        }
+      },
+      "termIds": ["glossary/core/assignment.md"]
+    },
+    {
+      "id": "l29-customer-location",
+      "kind": "term",
+      "source": {
+        "text": "Customer Location",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 29,
+            "column": 3
+          },
+          "end": {
+            "line": 29,
+            "column": 20
+          }
+        }
+      },
+      "termIds": ["glossary/validation/customer-location.md"]
+    },
+    {
+      "id": "l29-location",
+      "kind": "term",
+      "source": {
+        "text": "Location",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 29,
+            "column": 23
+          },
+          "end": {
+            "line": 29,
+            "column": 31
+          }
+        }
+      },
+      "termIds": ["glossary/validation/customer-location.md"]
+    },
+    {
+      "id": "l29-zone-a-negative",
+      "kind": "term",
+      "source": {
+        "text": "Zone",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 29,
+            "column": 37
+          },
+          "end": {
+            "line": 29,
+            "column": 41
+          }
+        }
+      },
+      "termIds": []
+    },
+    {
+      "id": "l30-time-recurrence",
+      "kind": "term",
+      "source": {
+        "text": "Time Recurrence",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 30,
+            "column": 3
+          },
+          "end": {
+            "line": 30,
+            "column": 18
+          }
+        }
+      },
+      "termIds": ["glossary/pricing-logic/time-recurrence.md"]
+    },
+    {
+      "id": "l31-time-recurrence",
+      "kind": "term",
+      "source": {
+        "text": "Time Recurrence",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 31,
+            "column": 3
+          },
+          "end": {
+            "line": 31,
+            "column": 18
+          }
+        }
+      },
+      "termIds": ["glossary/pricing-logic/time-recurrence.md"]
+    },
+    {
+      "id": "l32-time-recurrence",
+      "kind": "term",
+      "source": {
+        "text": "Time Recurrence",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 32,
+            "column": 3
+          },
+          "end": {
+            "line": 32,
+            "column": 18
+          }
+        }
+      },
+      "termIds": ["glossary/pricing-logic/time-recurrence.md"]
+    },
+    {
+      "id": "l33-time-recurrence",
+      "kind": "term",
+      "source": {
+        "text": "Time Recurrence",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 33,
+            "column": 3
+          },
+          "end": {
+            "line": 33,
+            "column": 18
+          }
+        }
+      },
+      "termIds": ["glossary/pricing-logic/time-recurrence.md"]
+    },
+    {
+      "id": "l34-time-recurrence",
+      "kind": "term",
+      "source": {
+        "text": "Time Recurrence",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 34,
+            "column": 3
+          },
+          "end": {
+            "line": 34,
+            "column": 18
+          }
+        }
+      },
+      "termIds": ["glossary/pricing-logic/time-recurrence.md"]
+    },
+    {
+      "id": "l38-assignment",
+      "kind": "term",
+      "source": {
+        "text": "assignment",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 38,
+            "column": 12
+          },
+          "end": {
+            "line": 38,
+            "column": 22
+          }
+        }
+      },
+      "termIds": ["glossary/core/assignment.md"]
+    },
+    {
+      "id": "l40-automatic-scheme-assignment",
+      "kind": "term",
+      "source": {
+        "text": "Automatic Scheme Assignment",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 40,
+            "column": 7
+          },
+          "end": {
+            "line": 40,
+            "column": 34
+          }
+        }
+      },
+      "termIds": ["glossary/assignments/automatic-scheme-assignment.md"]
+    },
+    {
+      "id": "l40-asa-name-negative",
+      "kind": "term",
+      "source": {
+        "text": "ASA",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 40,
+            "column": 50
+          },
+          "end": {
+            "line": 40,
+            "column": 53
+          }
+        }
+      },
+      "termIds": []
+    },
+    {
+      "id": "l41-asa-name-negative",
+      "kind": "term",
+      "source": {
+        "text": "ASA",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 41,
+            "column": 4
+          },
+          "end": {
+            "line": 41,
+            "column": 7
+          }
+        }
+      },
+      "termIds": []
+    },
+    {
+      "id": "l41-vendors",
+      "kind": "term",
+      "source": {
+        "text": "vendors",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 41,
+            "column": 30
+          },
+          "end": {
+            "line": 41,
+            "column": 37
+          }
+        }
+      },
+      "termIds": ["glossary/core/vendor.md"]
+    },
+    {
+      "id": "l41-zone-a-negative",
+      "kind": "term",
+      "source": {
+        "text": "Zone",
+        "anchor": {
+          "path": "specs/assignments/automatic-assignments/create-asa-with-conditions.spec.md",
+          "start": {
+            "line": 41,
+            "column": 42
+          },
+          "end": {
+            "line": 41,
+            "column": 46
+          }
+        }
+      },
+      "termIds": []
+    }
+  ]
+}

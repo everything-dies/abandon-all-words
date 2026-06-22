@@ -1,23 +1,28 @@
 # Usage
 
+> Historical prototype: this command shape predates the current CLI, which requires explicit
+> subcommands such as `aaw project --config ...` or `aaw advise --spec ... --config ...`.
+
 ```shell
 yarn add --dev @everything-dies/abandon-all-words
 ```
 
 And later, on your `package.json`:
+
 ```json
 {
-    "scripts": {
-        "test:e2i": "aaw --config=.aaw/e2i.json"
-    }
+  "scripts": {
+    "test:e2i": "aaw --config=.aaw/e2i.json"
+  }
 }
 ```
 
 And on `.aaw/e2i.json`:
+
 ```json
 {
-    "glossary": "some/path/to/customer/business-logic/definitions",
-    "specs": "some/path/to/customer/human-specs"
+  "glossary": "some/path/to/customer/business-logic/definitions",
+  "specs": "some/path/to/customer/human-specs"
 }
 ```
 

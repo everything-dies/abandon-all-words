@@ -139,5 +139,7 @@ shape would make the spec harder to maintain.
 The two shapes should also compose. A spec may define the business rule and starting point with
 sectioned bullets, then use a decision table for variants or expected resolved values.
 
-Candidate C should remain valid prose, but it needs stronger LLM Advisory, Candidate Dependency
-Edges, diagnostics, and extracted checks before it becomes a safe default for executable specs.
+Candidate C should remain valid prose, but it needs stronger deterministic extraction and
+classification, Candidate Dependency Edges, diagnostics, review locks, and extracted checks before
+it becomes a safe default for executable specs. Optional LLM Advisory can suggest candidates, but it
+should not be the authority that makes prose executable.

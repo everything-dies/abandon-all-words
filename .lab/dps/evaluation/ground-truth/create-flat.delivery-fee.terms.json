@@ -1,0 +1,427 @@
+{
+  "schemaVersion": "ground-truth/v0",
+  "adjudication": {
+    "by": "codex",
+    "notes": "Pilot hand-labeled term-span sample for the flat Delivery Fee spec. Classifier output was inspected before labels were finalized, so use this for apparatus validation and failure-class discovery, not audit-grade model comparison. Labels include positive domain terms, negative spans inside quoted component names, and one quoted comment text negative to expose literal-string false positives."
+  },
+  "labels": [
+    {
+      "id": "l01-delivery-fee-component",
+      "kind": "term",
+      "source": {
+        "text": "Delivery Fee component",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 1,
+            "column": 17
+          },
+          "end": {
+            "line": 1,
+            "column": 39
+          }
+        }
+      },
+      "termIds": ["glossary/components/delivery-fee.md"]
+    },
+    {
+      "id": "l05-delivery-fee-component",
+      "kind": "term",
+      "source": {
+        "text": "Delivery Fee component",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 5,
+            "column": 15
+          },
+          "end": {
+            "line": 5,
+            "column": 37
+          }
+        }
+      },
+      "termIds": ["glossary/components/delivery-fee.md"]
+    },
+    {
+      "id": "l05-sample-flat-df-negative",
+      "kind": "term",
+      "source": {
+        "text": "DF",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 5,
+            "column": 57
+          },
+          "end": {
+            "line": 5,
+            "column": 59
+          }
+        }
+      },
+      "termIds": []
+    },
+    {
+      "id": "l06-delivery-fee-component",
+      "kind": "term",
+      "source": {
+        "text": "Delivery Fee component",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 6,
+            "column": 12
+          },
+          "end": {
+            "line": 6,
+            "column": 34
+          }
+        }
+      },
+      "termIds": ["glossary/components/delivery-fee.md"]
+    },
+    {
+      "id": "l10-delivery-fee-component",
+      "kind": "term",
+      "source": {
+        "text": "Delivery Fee component",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 10,
+            "column": 17
+          },
+          "end": {
+            "line": 10,
+            "column": 39
+          }
+        }
+      },
+      "termIds": ["glossary/components/delivery-fee.md"]
+    },
+    {
+      "id": "l10-sample-flat-df-negative",
+      "kind": "term",
+      "source": {
+        "text": "DF",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 10,
+            "column": 59
+          },
+          "end": {
+            "line": 10,
+            "column": 61
+          }
+        }
+      },
+      "termIds": []
+    },
+    {
+      "id": "l10-delivery-fee-value",
+      "kind": "term",
+      "source": {
+        "text": "Delivery Fee",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 10,
+            "column": 68
+          },
+          "end": {
+            "line": 10,
+            "column": 80
+          }
+        }
+      },
+      "termIds": ["glossary/components/delivery-fee.md"]
+    },
+    {
+      "id": "l11-delivery-fee-component",
+      "kind": "term",
+      "source": {
+        "text": "Delivery Fee component",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 11,
+            "column": 20
+          },
+          "end": {
+            "line": 11,
+            "column": 42
+          }
+        }
+      },
+      "termIds": ["glossary/components/delivery-fee.md"]
+    },
+    {
+      "id": "l12-delivery-fee-component",
+      "kind": "term",
+      "source": {
+        "text": "Delivery Fee component",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 12,
+            "column": 20
+          },
+          "end": {
+            "line": 12,
+            "column": 42
+          }
+        }
+      },
+      "termIds": ["glossary/components/delivery-fee.md"]
+    },
+    {
+      "id": "l12-sample-flat-df-negative",
+      "kind": "term",
+      "source": {
+        "text": "DF",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 12,
+            "column": 70
+          },
+          "end": {
+            "line": 12,
+            "column": 72
+          }
+        }
+      },
+      "termIds": []
+    },
+    {
+      "id": "l16-price-schemes",
+      "kind": "term",
+      "source": {
+        "text": "Price Schemes",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 16,
+            "column": 8
+          },
+          "end": {
+            "line": 16,
+            "column": 21
+          }
+        }
+      },
+      "termIds": ["glossary/core/price-scheme.md"]
+    },
+    {
+      "id": "l17-components",
+      "kind": "term",
+      "source": {
+        "text": "Components",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 17,
+            "column": 10
+          },
+          "end": {
+            "line": 17,
+            "column": 20
+          }
+        }
+      },
+      "termIds": ["glossary/core/component.md"]
+    },
+    {
+      "id": "l18-delivery-fee",
+      "kind": "term",
+      "source": {
+        "text": "Delivery Fee",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 18,
+            "column": 10
+          },
+          "end": {
+            "line": 18,
+            "column": 22
+          }
+        }
+      },
+      "termIds": ["glossary/components/delivery-fee.md"]
+    },
+    {
+      "id": "l19-component",
+      "kind": "term",
+      "source": {
+        "text": "component",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 19,
+            "column": 16
+          },
+          "end": {
+            "line": 19,
+            "column": 25
+          }
+        }
+      },
+      "termIds": ["glossary/core/component.md"]
+    },
+    {
+      "id": "l23-base-component",
+      "kind": "term",
+      "source": {
+        "text": "Base Component",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 23,
+            "column": 3
+          },
+          "end": {
+            "line": 23,
+            "column": 17
+          }
+        }
+      },
+      "termIds": ["glossary/core/base-component.md"]
+    },
+    {
+      "id": "l23-sample-flat-df-negative",
+      "kind": "term",
+      "source": {
+        "text": "DF",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 23,
+            "column": 38
+          },
+          "end": {
+            "line": 23,
+            "column": 40
+          }
+        }
+      },
+      "termIds": []
+    },
+    {
+      "id": "l24-flat-delivery-fee",
+      "kind": "term",
+      "source": {
+        "text": "Delivery Fee",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 24,
+            "column": 8
+          },
+          "end": {
+            "line": 24,
+            "column": 20
+          }
+        }
+      },
+      "termIds": ["glossary/components/delivery-fee.md"]
+    },
+    {
+      "id": "l25-delivery-fee-field",
+      "kind": "term",
+      "source": {
+        "text": "Delivery Fee",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 25,
+            "column": 3
+          },
+          "end": {
+            "line": 25,
+            "column": 15
+          }
+        }
+      },
+      "termIds": ["glossary/components/delivery-fee.md"]
+    },
+    {
+      "id": "l27-component",
+      "kind": "term",
+      "source": {
+        "text": "component",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 27,
+            "column": 12
+          },
+          "end": {
+            "line": 27,
+            "column": 21
+          }
+        }
+      },
+      "termIds": ["glossary/core/component.md"]
+    },
+    {
+      "id": "l28-comment-text-delivery-fee-negative",
+      "kind": "term",
+      "source": {
+        "text": "Delivery Fee",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 28,
+            "column": 62
+          },
+          "end": {
+            "line": 28,
+            "column": 74
+          }
+        }
+      },
+      "termIds": []
+    },
+    {
+      "id": "l34-delivery-fee",
+      "kind": "term",
+      "source": {
+        "text": "Delivery Fee",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 34,
+            "column": 7
+          },
+          "end": {
+            "line": 34,
+            "column": 19
+          }
+        }
+      },
+      "termIds": ["glossary/components/delivery-fee.md"]
+    },
+    {
+      "id": "l34-sample-flat-df-negative",
+      "kind": "term",
+      "source": {
+        "text": "DF",
+        "anchor": {
+          "path": "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+          "start": {
+            "line": 34,
+            "column": 48
+          },
+          "end": {
+            "line": 34,
+            "column": 50
+          }
+        }
+      },
+      "termIds": []
+    }
+  ]
+}

@@ -2,7 +2,10 @@ import { take } from "lodash-es";
 
 import type { SourceFragment } from "../fragments/types.js";
 import type { GrammarEdge, GrammarNode } from "../grammar/types.js";
+import type { OperationDefinition } from "../operations/types.js";
+import { vocabulary as operationVocabulary } from "../operations/vocabulary.js";
 import type { SourceReference } from "../source/types.js";
+import type { TermEntry } from "../terms/types.js";
 
 import type { AdvisoryInput } from "./types.js";
 
@@ -37,7 +40,38 @@ type PromptEdge = {
   to: string;
 };
 
-export function build(input: AdvisoryInput): Prompt {
+type PromptTerm = {
+  id: string;
+  term: string;
+  aliases: string[];
+};
+
+type PromptOperation = {
+  id: string;
+  category: string;
+  forms: readonly string[];
+  partialGroup: string;
+};
+
+type BuildOptions = {
+  alternatives?: number;
+  glossary?: number;
+  operations?: number;
+  suggestions?: number;
+  terms?: number;
+};
+
+type Limits = {
+  alternatives: number;
+  glossary: number;
+  operations: number;
+  suggestions: number;
+  terms: number;
+};
+
+export function build(input: AdvisoryInput, options: BuildOptions = {}): Prompt {
+  const promptLimits = limits(options);
+
   return {
     developer: [
       "You are an advisory linguistic analyst for Abandon All Words.",
@@ -46,13 +80,30 @@ export function build(input: AdvisoryInput): Prompt {
       "Use the deterministic fragments and grammar graph as evidence, but challenge them when prose suggests missing meaning.",
       "Treat Given, When, and Then as ordinary words when they appear, not as required syntax.",
       "Suggest glossary matches, operation meanings, dependency hints, ambiguity, authoring issues, and likely intent directions.",
+      "For term suggestions, select termId only from the provided termIndex ids.",
+      "If no termIndex id matches, omit termId instead of inventing one.",
+      "For operation suggestions, select operationId only from the provided operationVocabulary ids.",
+      "If no operationVocabulary id matches, omit operationId instead of inventing one.",
       "Prefer source-backed suggestions with concise rationale and alternatives.",
+      `Return at most ${String(promptLimits.suggestions)} suggestions.`,
+      `Return at most ${String(promptLimits.alternatives)} alternatives per suggestion.`,
+      "Confidence values must be decimals from 0 to 1; never return percentages.",
     ].join("\n"),
-    user: JSON.stringify(payload(input), null, 2),
+    user: JSON.stringify(payload({ input, limits: promptLimits }), null, 2),
   };
 }
 
-function payload(input: AdvisoryInput) {
+function limits(options: BuildOptions): Limits {
+  return {
+    alternatives: options.alternatives ?? 2,
+    glossary: options.glossary ?? 80,
+    operations: options.operations ?? 80,
+    suggestions: options.suggestions ?? 8,
+    terms: options.terms ?? 120,
+  };
+}
+
+function payload(value: { input: AdvisoryInput; limits: Limits }) {
   return {
     task: "Analyze this Human Spec and return advisory suggestions for later deterministic resolution.",
     constraints: [
@@ -61,18 +112,44 @@ function payload(input: AdvisoryInput) {
       "Do not include selectors, endpoints, Playwright commands, MSW handlers, or runtime resources.",
       "Use fragment ids and grammar node ids from this payload whenever possible.",
       "If a suggestion is not tied to one grammar node, set node to an empty string.",
+      "For term suggestions, set termId only when one of the termIndex ids matches.",
+      "Never create new termId values. Omit termId when unsure.",
+      "For operation suggestions, set operationId only when one of the operationVocabulary ids matches.",
+      "Never create new operationId values. Omit operationId when unsure.",
+      `Return at most ${String(value.limits.suggestions)} suggestions.`,
+      `Return at most ${String(value.limits.alternatives)} alternatives per suggestion.`,
+      "Confidence values must be decimals from 0 to 1; 0.82 is valid, 82 and 82% are invalid.",
     ],
-    focus: input.focus ?? "",
-    source: input.fragments.source,
-    fragments: input.fragments.fragments.map(fragment),
+    focus: value.input.focus ?? "",
+    source: value.input.fragments.source,
+    fragments: value.input.fragments.fragments.map(fragment),
     grammar: {
-      nodes: input.grammar.nodes.map(node),
-      edges: input.grammar.edges.map(edge),
+      nodes: value.input.grammar.nodes.map(node),
+      edges: value.input.grammar.edges.map(edge),
     },
+    termIndex: take(value.input.terms?.entries ?? [], value.limits.terms).map(term),
+    operationVocabulary: take(operationVocabulary, value.limits.operations).map(operation),
     glossary: take(
-      input.glossary.flatMap((artifact) => artifact.fragments.map(fragment)),
-      80,
+      value.input.glossary.flatMap((artifact) => artifact.fragments.map(fragment)),
+      value.limits.glossary,
     ),
+  };
+}
+
+function operation(value: OperationDefinition): PromptOperation {
+  return {
+    id: value.id,
+    category: value.category,
+    forms: value.forms,
+    partialGroup: value.partialGroup,
+  };
+}
+
+function term(value: TermEntry): PromptTerm {
+  return {
+    id: value.id,
+    term: value.term,
+    aliases: value.aliases,
   };
 }
 

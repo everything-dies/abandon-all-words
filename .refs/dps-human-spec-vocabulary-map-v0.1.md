@@ -1,5 +1,11 @@
 # DPS human-spec vocabulary and Gherkin enhancement map v0.1
 
+> Historical reference: this document predates the current AAW architecture. It discusses a
+> Vite-plugin compiler and generated Gherkin/Cucumber/Playwright artifacts. Current direction treats
+> Markdown as the source, uses Structural Semantic Tree + Term Index + deterministic Classification
+> Artifact, and keeps normal test execution in memory; generated files are debug, export, or
+> compatibility artifacts only.
+
 Baseline documents:
 
 - Primary strategy baseline: `ui-test-pipeline-living-strategy-v0.9`

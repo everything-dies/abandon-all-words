@@ -1,48 +1,12 @@
-import {
-  array,
-  custom,
-  exactOptional as optional,
-  integer,
-  literal,
-  minValue,
-  nonEmpty,
-  number,
-  picklist,
-  pipe,
-  strictObject,
-  string,
-} from "valibot";
+import { array, exactOptional as optional, literal, picklist, strictObject, string } from "valibot";
 
-import type { DataRecord } from "../schema/types.js";
+import { dataRecord, nonEmptyString, severity, source } from "../schema/primitives.js";
+import { edgeKinds, groupKinds, kinds, statuses } from "./types.js";
 
-import { isRecord } from "./data.js";
-import { edgeKinds, groupKinds, kinds, severities, statuses } from "./types.js";
-
-const nonEmptyString = pipe(string(), nonEmpty());
-const oneBasedInteger = pipe(number(), integer(), minValue(1));
-const zeroBasedInteger = pipe(number(), integer(), minValue(0));
-const dataRecord = custom<DataRecord>(isRecord, "Expected plain semantic data.");
 const dataRecords = array(dataRecord);
 
-const point = strictObject({
-  line: oneBasedInteger,
-  column: oneBasedInteger,
-  offset: optional(zeroBasedInteger),
-});
-
-const anchor = strictObject({
-  path: nonEmptyString,
-  start: point,
-  end: point,
-});
-
-const source = strictObject({
-  anchor,
-  text: string(),
-});
-
 const diagnostic = strictObject({
-  severity: picklist(severities),
+  severity,
   code: nonEmptyString,
   message: nonEmptyString,
   source: optional(source),

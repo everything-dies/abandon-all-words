@@ -2,7 +2,8 @@
 
 The customer's geographic position used to determine pricing eligibility.
 
-Aliases: Customer Location, longitude and latitude, customer coordinates, location
+Aliases: Customer Location, customer longitude, customer latitude, longitude and latitude, customer
+coordinates, location
 
 ## Meaning
 

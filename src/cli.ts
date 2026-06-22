@@ -3,11 +3,13 @@ import { readFile } from "node:fs/promises";
 
 import { chunk, mapValues } from "lodash-es";
 
-import { advisory, config, fragments, grammar, runner, surface } from "./index.js";
+import { advisory, config, fragments, grammar, runner, surface, terms } from "./index.js";
 import type { FragmentArtifact } from "./fragments/types.js";
 import type { Project } from "./runner/types.js";
+import type { TermIndex } from "./terms/types.js";
 
 type ArgOptions = {
+  baseUrl: string | undefined;
   configPath: string;
   configProvided: boolean;
   focus: string;
@@ -18,6 +20,7 @@ type ArgOptions = {
 };
 
 type ParsedArgs = {
+  baseUrl: string | undefined;
   command: string | undefined;
   configPath: string;
   configProvided: boolean;
@@ -52,17 +55,24 @@ async function runAdvise(args: ParsedArgs): Promise<void> {
   const parsed = surface.parse({ path: args.specPath, content });
   const fragmentArtifact = fragments.from(parsed);
   const grammarArtifact = grammar.analyze(fragmentArtifact);
+  const glossaryInput = await glossary(args);
   const apiKey = advisory.apiKey();
   const provider = advisory.from({
     provider: args.provider,
-    model: args.model ?? advisory.model(),
+    model: args.model ?? advisory.model({ provider: args.provider }),
     ...(apiKey === undefined ? {} : { apiKey }),
+    ...(args.baseUrl === undefined ? {} : { baseUrl: args.baseUrl }),
   });
-  const artifact = await provider.suggest({
+  const result = await provider.suggest({
     fragments: fragmentArtifact,
     grammar: grammarArtifact,
-    glossary: await glossary(args),
+    glossary: glossaryInput.fragments,
+    ...(glossaryInput.terms === undefined ? {} : { terms: glossaryInput.terms }),
     focus: args.focus,
+  });
+  const artifact = advisory.artifact({
+    provider: provider.provider,
+    result,
   });
 
   process.stdout.write(`${JSON.stringify(artifact, null, 2)}\n`);
@@ -70,7 +80,7 @@ async function runAdvise(args: ParsedArgs): Promise<void> {
 
 async function runSurface(args: ParsedArgs): Promise<void> {
   const files = await surface.discover(args.specsRoot);
-  const documents = await surface.read(files);
+  const documents = await surface.read({ paths: files, root: args.specsRoot });
   const artifacts = documents.map(surface.parse);
 
   process.stdout.write(`${JSON.stringify({ artifacts }, null, 2)}\n`);
@@ -85,11 +95,12 @@ async function runProject(args: ParsedArgs): Promise<void> {
 function parseArgs(argv: string[]): ParsedArgs {
   const [command, ...rest] = argv;
   const options = chunk(rest, 2).reduce(parseOption, {
+    baseUrl: undefined,
     configPath: ".aaw/e2i.json",
     configProvided: false,
     focus: "",
     model: undefined,
-    provider: "openai",
+    provider: "mock",
     specPath: "",
     specsRoot: ".",
   });
@@ -104,6 +115,11 @@ function parseOption(options: ArgOptions, pair: string[]): ArgOptions {
   const [name, value] = pair;
 
   switch (name) {
+    case "--base-url":
+      return {
+        ...options,
+        baseUrl: value,
+      };
     case "--config":
       return {
         ...options,
@@ -140,16 +156,31 @@ function parseOption(options: ArgOptions, pair: string[]): ArgOptions {
   }
 }
 
-async function glossary(args: ParsedArgs): Promise<FragmentArtifact[]> {
+async function glossary(args: ParsedArgs): Promise<{
+  fragments: FragmentArtifact[];
+  terms?: TermIndex;
+}> {
   if (!args.configProvided) {
-    return [];
+    return {
+      fragments: [],
+    };
   }
 
   const loaded = await config.load(args.configPath);
-  const nested = await Promise.all(loaded.glossary.map(surface.discover));
-  const documents = await surface.read(nested.flat());
+  const nested = await Promise.all(
+    loaded.glossary.map(async (root) =>
+      surface.read({
+        paths: await surface.discover(root),
+        root,
+      }),
+    ),
+  );
+  const documents = nested.flat();
 
-  return documents.map(surface.parse).map(fragments.from);
+  return {
+    fragments: documents.map(surface.parse).map(fragments.from),
+    terms: terms.index({ documents }),
+  };
 }
 
 function requirePath(value: string, name: string): string {
@@ -175,7 +206,8 @@ function printUsage(): void {
   process.stderr.write(
     [
       "Usage:",
-      "  aaw advise --spec <path-to-markdown-spec> [--config <path-to-config>] [--provider openai|mock] [--model <model>] [--focus <question>]",
+      "  aaw advise --spec <path-to-markdown-spec> [--config <path-to-config>] [--provider mock|ollama|openai] [--model <model>] [--base-url <url>] [--focus <question>]",
+      "    Advisory defaults to --provider mock. Remote providers must be selected explicitly.",
       "  aaw surface --specs <path-to-markdown-specs>",
       "  aaw project --config <path-to-config>",
     ].join("\n"),

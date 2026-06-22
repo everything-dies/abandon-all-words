@@ -3,7 +3,7 @@
 A DPS configuration that applies pricing components to vendors, customers, times, locations, or
 other conditions.
 
-Aliases: assignment, scheme assignment, pricing assignment
+Aliases: assignment, assignment name, scheme assignment, pricing assignment
 
 ## Meaning
 

@@ -1,0 +1,503 @@
+{
+  "schemaVersion": "ground-truth/v0",
+  "adjudication": {
+    "by": "codex",
+    "notes": "Blind term-span sample for the DPS Validator final configuration spec. Labels were authored from the spec and glossary before running classifier or advisory output for this sample. Quoted enum/input values such as Platform Delivery and Cash on Delivery are negative in table Value cells because they should later be handled as values, not term assertions."
+  },
+  "labels": [
+    {
+      "id": "l01-final-pricing-configuration",
+      "kind": "term",
+      "source": {
+        "text": "final pricing configuration",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 1,
+            "column": 13
+          },
+          "end": {
+            "line": 1,
+            "column": 40
+          }
+        }
+      },
+      "termIds": ["glossary/validation/final-configuration.md"]
+    },
+    {
+      "id": "l01-dps-validator",
+      "kind": "term",
+      "source": {
+        "text": "DPS Validator",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 1,
+            "column": 44
+          },
+          "end": {
+            "line": 1,
+            "column": 57
+          }
+        }
+      },
+      "termIds": ["glossary/validation/dps-validator.md"]
+    },
+    {
+      "id": "l05-vendor",
+      "kind": "term",
+      "source": {
+        "text": "Vendor",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 5,
+            "column": 3
+          },
+          "end": {
+            "line": 5,
+            "column": 9
+          }
+        }
+      },
+      "termIds": ["glossary/core/vendor.md"]
+    },
+    {
+      "id": "l05-automatic-scheme-assignment",
+      "kind": "term",
+      "source": {
+        "text": "Automatic Scheme Assignment",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 5,
+            "column": 25
+          },
+          "end": {
+            "line": 5,
+            "column": 52
+          }
+        }
+      },
+      "termIds": ["glossary/assignments/automatic-scheme-assignment.md"]
+    },
+    {
+      "id": "l06-payment-method-fee",
+      "kind": "term",
+      "source": {
+        "text": "Payment Method Fee",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 6,
+            "column": 5
+          },
+          "end": {
+            "line": 6,
+            "column": 23
+          }
+        }
+      },
+      "termIds": ["glossary/components/payment-method-fee.md"]
+    },
+    {
+      "id": "l06-override",
+      "kind": "term",
+      "source": {
+        "text": "override",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 6,
+            "column": 24
+          },
+          "end": {
+            "line": 6,
+            "column": 32
+          }
+        }
+      },
+      "termIds": ["glossary/assignments/component-override.md"]
+    },
+    {
+      "id": "l06-cash-on-delivery",
+      "kind": "term",
+      "source": {
+        "text": "Cash on Delivery",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 6,
+            "column": 44
+          },
+          "end": {
+            "line": 6,
+            "column": 60
+          }
+        }
+      },
+      "termIds": ["glossary/core/payment-method.md"]
+    },
+    {
+      "id": "l07-dps-validator",
+      "kind": "term",
+      "source": {
+        "text": "DPS Validator",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 7,
+            "column": 7
+          },
+          "end": {
+            "line": 7,
+            "column": 20
+          }
+        }
+      },
+      "termIds": ["glossary/validation/dps-validator.md"]
+    },
+    {
+      "id": "l11-validate",
+      "kind": "term",
+      "source": {
+        "text": "Validate",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 11,
+            "column": 8
+          },
+          "end": {
+            "line": 11,
+            "column": 16
+          }
+        }
+      },
+      "termIds": ["glossary/validation/validate.md"]
+    },
+    {
+      "id": "l12-validator",
+      "kind": "term",
+      "source": {
+        "text": "Validator",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 12,
+            "column": 10
+          },
+          "end": {
+            "line": 12,
+            "column": 19
+          }
+        }
+      },
+      "termIds": ["glossary/validation/dps-validator.md"]
+    },
+    {
+      "id": "l16-customer-longitude",
+      "kind": "term",
+      "source": {
+        "text": "Customer longitude",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 16,
+            "column": 3
+          },
+          "end": {
+            "line": 16,
+            "column": 21
+          }
+        }
+      },
+      "termIds": ["glossary/validation/customer-location.md"]
+    },
+    {
+      "id": "l17-customer-latitude",
+      "kind": "term",
+      "source": {
+        "text": "Customer latitude",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 17,
+            "column": 3
+          },
+          "end": {
+            "line": 17,
+            "column": 20
+          }
+        }
+      },
+      "termIds": ["glossary/validation/customer-location.md"]
+    },
+    {
+      "id": "l18-subscriber",
+      "kind": "term",
+      "source": {
+        "text": "Subscriber",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 18,
+            "column": 3
+          },
+          "end": {
+            "line": 18,
+            "column": 13
+          }
+        }
+      },
+      "termIds": ["glossary/core/subscriber.md"]
+    },
+    {
+      "id": "l19-vendor",
+      "kind": "term",
+      "source": {
+        "text": "Vendor",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 19,
+            "column": 3
+          },
+          "end": {
+            "line": 19,
+            "column": 9
+          }
+        }
+      },
+      "termIds": ["glossary/core/vendor.md"]
+    },
+    {
+      "id": "l20-basket-value",
+      "kind": "term",
+      "source": {
+        "text": "Basket Value",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 20,
+            "column": 3
+          },
+          "end": {
+            "line": 20,
+            "column": 15
+          }
+        }
+      },
+      "termIds": ["glossary/components/basket-value.md"]
+    },
+    {
+      "id": "l21-delivery-type",
+      "kind": "term",
+      "source": {
+        "text": "Delivery Type",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 21,
+            "column": 3
+          },
+          "end": {
+            "line": 21,
+            "column": 16
+          }
+        }
+      },
+      "termIds": ["glossary/core/delivery-type.md"]
+    },
+    {
+      "id": "l21-platform-delivery-negative",
+      "kind": "term",
+      "source": {
+        "text": "Platform Delivery",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 21,
+            "column": 25
+          },
+          "end": {
+            "line": 21,
+            "column": 42
+          }
+        }
+      },
+      "termIds": []
+    },
+    {
+      "id": "l22-payment-method",
+      "kind": "term",
+      "source": {
+        "text": "Payment Method",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 22,
+            "column": 3
+          },
+          "end": {
+            "line": 22,
+            "column": 17
+          }
+        }
+      },
+      "termIds": ["glossary/core/payment-method.md"]
+    },
+    {
+      "id": "l22-cash-on-delivery-negative",
+      "kind": "term",
+      "source": {
+        "text": "Cash on Delivery",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 22,
+            "column": 25
+          },
+          "end": {
+            "line": 22,
+            "column": 41
+          }
+        }
+      },
+      "termIds": []
+    },
+    {
+      "id": "l26-final-configuration",
+      "kind": "term",
+      "source": {
+        "text": "final configuration",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 26,
+            "column": 17
+          },
+          "end": {
+            "line": 26,
+            "column": 36
+          }
+        }
+      },
+      "termIds": ["glossary/validation/final-configuration.md"]
+    },
+    {
+      "id": "l30-delivery-fee",
+      "kind": "term",
+      "source": {
+        "text": "Delivery Fee",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 30,
+            "column": 17
+          },
+          "end": {
+            "line": 30,
+            "column": 29
+          }
+        }
+      },
+      "termIds": ["glossary/components/delivery-fee.md"]
+    },
+    {
+      "id": "l31-service-fee",
+      "kind": "term",
+      "source": {
+        "text": "Service Fee",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 31,
+            "column": 17
+          },
+          "end": {
+            "line": 31,
+            "column": 28
+          }
+        }
+      },
+      "termIds": ["glossary/components/service-fee.md"]
+    },
+    {
+      "id": "l32-minimum-order-value",
+      "kind": "term",
+      "source": {
+        "text": "Minimum Order Value",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 32,
+            "column": 17
+          },
+          "end": {
+            "line": 32,
+            "column": 36
+          }
+        }
+      },
+      "termIds": ["glossary/components/minimum-order-value.md"]
+    },
+    {
+      "id": "l33-payment-method-fee",
+      "kind": "term",
+      "source": {
+        "text": "Payment Method Fee",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 33,
+            "column": 17
+          },
+          "end": {
+            "line": 33,
+            "column": 35
+          }
+        }
+      },
+      "termIds": ["glossary/components/payment-method-fee.md"]
+    },
+    {
+      "id": "l34-assignment",
+      "kind": "term",
+      "source": {
+        "text": "assignment",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 34,
+            "column": 21
+          },
+          "end": {
+            "line": 34,
+            "column": 31
+          }
+        }
+      },
+      "termIds": ["glossary/core/assignment.md"]
+    },
+    {
+      "id": "l35-validator",
+      "kind": "term",
+      "source": {
+        "text": "Validator",
+        "anchor": {
+          "path": "specs/validate/validator/calculate-final-configuration.spec.md",
+          "start": {
+            "line": 35,
+            "column": 17
+          },
+          "end": {
+            "line": 35,
+            "column": 26
+          }
+        }
+      },
+      "termIds": ["glossary/validation/dps-validator.md"]
+    }
+  ]
+}
