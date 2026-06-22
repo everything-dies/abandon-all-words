@@ -37,6 +37,7 @@ void test("projects create-flat into one Delivery Fee workflow", async () => {
       "click",
       "assertText",
       "assertText",
+      "click",
       "assertText",
     ],
   );
@@ -115,6 +116,7 @@ void test("resolves execution targets from classified term ids", async () => {
       "click",
       "assertText",
       "assertText",
+      "click",
       "assertText",
     ],
   );
@@ -136,16 +138,22 @@ void test("projects lowered controlled effects through the supplied binding bund
     selector: '[data-testid="delivery-fee-table"]',
     text: "Delivery Fee",
   });
+  assert.equal(
+    (projection?.actions ?? [])
+      .filter(clickAction)
+      .some((action) => action.selector === '[data-testid="choose-delivery-fee"]'),
+    true,
+  );
   assert.deepEqual(projection?.diagnostics, []);
 });
 
-void test("projects lowered effects from ControlFlowEffect IR without reparsing object text", async () => {
+void test("projects lowered effects from ControlFlowEffect IR without reparsing actor or object text", async () => {
   const project = await runner.load({ config: ".lab/dps/.aaw/e2i.json" });
   const artifact = createFlatArtifact(project);
   const node = controlledEffectNode(artifact);
   const [projection] = fromControlFlowEffect({
     binding: createFlatBinding,
-    effect: rewordedEffectObjectText(controlledEffect(node)),
+    effect: rewordedEffectSubjectText(controlledEffect(node)),
     root: project.config.root,
     source: {
       anchor: node.source.anchor,
@@ -156,14 +164,47 @@ void test("projects lowered effects from ControlFlowEffect IR without reparsing 
 
   assert.deepEqual(
     projection?.actions.map((action) => action.kind),
-    ["goto", "assertText"],
+    ["goto", "click", "assertText"],
   );
-  assert.deepEqual(projection?.actions.at(-1), {
+  assert.deepEqual(projection?.actions.at(1), {
+    kind: "click",
+    selector: '[data-testid="choose-delivery-fee"]',
+  });
+  assert.deepEqual(projection?.actions.at(2), {
     kind: "assertText",
     selector: '[data-testid="delivery-fee-table"]',
     text: "Delivery Fee",
   });
   assert.deepEqual(projection?.diagnostics, []);
+});
+
+void test("reports missing effect actor role bindings with source anchors", async () => {
+  const project = await runner.load({ config: ".lab/dps/.aaw/e2i.json" });
+  const [projection] = fromClassification({
+    binding: withoutTermRole({
+      role: "navigation",
+      termId: termIds.automaticSchemeAssignment,
+    }),
+    classification: createFlatArtifact(project),
+    root: project.config.root,
+  });
+  const diagnostic = (projection?.diagnostics ?? []).find(
+    (candidate) =>
+      candidate.code === "execution.binding.term_role_missing" &&
+      candidate.operationId === "provide" &&
+      candidate.termId === termIds.automaticSchemeAssignment,
+  );
+
+  assert.equal(diagnostic?.role, "navigation");
+  assert.equal(
+    diagnostic?.message,
+    `Effect actor "${termIds.automaticSchemeAssignment}" does not provide a "navigation" resource for operation "provide".`,
+  );
+  assert.equal(
+    diagnostic?.anchor.path,
+    "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+  );
+  assert.equal(typeof diagnostic?.anchor.start.line, "number");
 });
 
 void test("resolves selectors from the supplied binding bundle", async () => {
@@ -368,11 +409,29 @@ function controlledEffect(node: ReturnType<typeof controlledEffectNode>): Contro
   return branch.consequent.effect;
 }
 
-function rewordedEffectObjectText(effect: ControlFlowEffect): ControlFlowEffect {
+function rewordedEffectSubjectText(effect: ControlFlowEffect): ControlFlowEffect {
   return {
     ...effect,
+    actor: {
+      ...effect.actor,
+      head:
+        effect.actor.head.kind === "term"
+          ? {
+              ...effect.actor.head,
+              text: "Price Schemes",
+            }
+          : effect.actor.head,
+      text: "unrelated actor prose that should not be parsed",
+    },
     object: {
       ...effect.object,
+      head:
+        effect.object.head.kind === "term"
+          ? {
+              ...effect.object.head,
+              text: "Price Schemes",
+            }
+          : effect.object.head,
       text: "unrelated object prose that should not be parsed",
     },
   };

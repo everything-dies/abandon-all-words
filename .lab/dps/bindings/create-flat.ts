@@ -5,6 +5,7 @@ import {
 } from "../../../src/execution/binding.js";
 
 export const termIds = {
+  automaticSchemeAssignment: "glossary/assignments/automatic-scheme-assignment.md",
   baseComponent: "glossary/core/base-component.md",
   component: "glossary/core/component.md",
   deliveryFee: "glossary/components/delivery-fee.md",
@@ -42,6 +43,11 @@ export const createFlatBinding: BindingBundle = {
   },
   resources: {
     terms: {
+      [termIds.automaticSchemeAssignment]: {
+        // PROVISIONAL ACTOR PROOF: this is not the public meaning of an actor.
+        // It proves that a lowered effect can consume actor identity through the binding.
+        navigation: selectors.chooseDeliveryFee,
+      },
       [termIds.priceScheme]: {
         navigation: selectors.openPriceSchemes,
       },

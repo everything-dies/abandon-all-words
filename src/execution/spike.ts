@@ -219,7 +219,7 @@ export function fromControlFlowEffect(input: ControlFlowEffectProjectionInput): 
       anchor: input.source.anchor,
     },
   };
-  const action = effectAction({
+  const effectActionsList = effectActions({
     binding: input.binding,
     effect: input.effect,
     node,
@@ -234,8 +234,8 @@ export function fromControlFlowEffect(input: ControlFlowEffectProjectionInput): 
       kind: "goto" as const,
       url: fixtureUrl(input.root),
     },
-    action,
-  ].filter(present);
+    ...effectActionsList,
+  ];
 
   return actions.length === 1 && diagnostics.length === 0
     ? []
@@ -507,8 +507,8 @@ function controlFlowEffectActions(input: {
     .filter(statementNode)
     .flatMap((node) =>
       controlFlowEffects(node)
-        .map((effect) =>
-          effectAction({
+        .flatMap((effect) =>
+          effectActions({
             binding: input.binding,
             effect,
             node,
@@ -782,7 +782,25 @@ function affordanceActionDiagnostics(
           );
 }
 
-function effectAction(input: EffectActionInput): SpikeAction | undefined {
+function effectActions(input: EffectActionInput): SpikeAction[] {
+  return [effectActorAction(input), effectObjectAction(input)].filter(present);
+}
+
+function effectActorAction(input: EffectActionInput): SpikeAction | undefined {
+  const termId = effectActorTermId(input.effect);
+  const result =
+    termId === undefined
+      ? undefined
+      : termBinding({
+          binding: input.binding,
+          role: "navigation",
+          termId,
+        });
+
+  return result === undefined ? undefined : clickAction(result.selector);
+}
+
+function effectObjectAction(input: EffectActionInput): SpikeAction | undefined {
   const plan = effectHandler(input);
   const termId = effectObjectTermId(input.effect);
   const result =
@@ -808,26 +826,46 @@ function effectAction(input: EffectActionInput): SpikeAction | undefined {
 }
 
 function effectActionDiagnostics(input: EffectActionInput): ExecutionDiagnostic[] {
+  const actorTermId = effectActorTermId(input.effect);
   const plan = effectHandler(input);
   const termId = effectObjectTermId(input.effect);
+  const actorDiagnostics =
+    actorTermId === undefined
+      ? [missingEffectActorTermDiagnostic(input)]
+      : termBinding({
+            binding: input.binding,
+            role: "navigation",
+            termId: actorTermId,
+          }) === undefined
+        ? [
+            missingEffectActorTermRoleDiagnostic({
+              ...input,
+              role: "navigation",
+              termId: actorTermId,
+            }),
+          ]
+        : [];
 
-  return effectAction(input) !== undefined
-    ? []
-    : plan === undefined
-      ? [missingEffectHandlerDiagnostic(input)]
-      : termId === undefined
-        ? [missingEffectTermDiagnostic(input)]
-        : plan.roles
-            .filter(
-              (role) =>
-                termBinding({
-                  binding: input.binding,
-                  role,
-                  termId,
-                  value: plan.value,
-                }) === undefined,
-            )
-            .map((role) => missingEffectTermRoleDiagnostic({ ...input, role, termId }));
+  return [
+    ...actorDiagnostics,
+    ...(effectObjectAction(input) !== undefined
+      ? []
+      : plan === undefined
+        ? [missingEffectHandlerDiagnostic(input)]
+        : termId === undefined
+          ? [missingEffectTermDiagnostic(input)]
+          : plan.roles
+              .filter(
+                (role) =>
+                  termBinding({
+                    binding: input.binding,
+                    role,
+                    termId,
+                    value: plan.value,
+                  }) === undefined,
+              )
+              .map((role) => missingEffectTermRoleDiagnostic({ ...input, role, termId }))),
+  ];
 }
 
 function effectHandler(input: EffectActionInput): HandlerPlan | undefined {
@@ -840,6 +878,10 @@ function effectHandler(input: EffectActionInput): HandlerPlan | undefined {
 
 function effectObjectTermId(effect: ControlFlowEffect): string | undefined {
   return effect.object.head.kind === "term" ? effect.object.head.termId : undefined;
+}
+
+function effectActorTermId(effect: ControlFlowEffect): string | undefined {
+  return effect.actor.head.kind === "term" ? effect.actor.head.termId : undefined;
 }
 
 function handler(
@@ -978,6 +1020,35 @@ function missingEffectTermDiagnostic(input: EffectActionInput): ExecutionDiagnos
       operationId: input.effect.operation,
     },
     message: `Effect operation "${input.effect.operation}" has no term object to bind.`,
+  });
+}
+
+function missingEffectActorTermDiagnostic(input: EffectActionInput): ExecutionDiagnostic {
+  return diagnostic({
+    code: "execution.binding.term_missing",
+    input: {
+      node: input.node,
+      operationId: input.effect.operation,
+    },
+    message: `Effect operation "${input.effect.operation}" has no term actor to bind.`,
+  });
+}
+
+function missingEffectActorTermRoleDiagnostic(
+  input: EffectActionInput & {
+    role: ResourceRole;
+    termId: string;
+  },
+): ExecutionDiagnostic {
+  return diagnostic({
+    code: "execution.binding.term_role_missing",
+    input: {
+      node: input.node,
+      operationId: input.effect.operation,
+    },
+    message: `Effect actor "${input.termId}" does not provide a "${input.role}" resource for operation "${input.effect.operation}".`,
+    role: input.role,
+    termId: input.termId,
   });
 }
 
