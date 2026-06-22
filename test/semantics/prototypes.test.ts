@@ -474,6 +474,20 @@ void test("prototype lowers controlled If-then prose into control-flow IR", () =
             },
           },
           modality: "can",
+          references: [
+            {
+              antecedent: "condition.predicate.object",
+              antecedentId: "subject:25:37",
+              kind: "anaphora",
+              marker: "that",
+              span: {
+                start: 110,
+                end: 127,
+                text: "that Delivery Fee",
+              },
+              target: "object",
+            },
+          ],
         },
         span: {
           start: 50,
@@ -545,7 +559,7 @@ void test("prototype lowers controlled transitive If conditions through the subj
 
 void test("prototype lowers controlled If conditions through the subject parser", () => {
   const artifact = controlFlow({
-    text: "If the component slot is empty, then the next applicable Automatic Scheme Assignment can provide that Delivery Fee.",
+    text: "If the component slot is empty, then the next applicable Automatic Scheme Assignment can provide Delivery Fee.",
   });
   const [node] = artifact.nodes;
 
@@ -582,7 +596,7 @@ void test("prototype lowers controlled If conditions through the subject parser"
 void test("prototype lowers controlled If state predicate variants", () => {
   const cases = [
     {
-      text: "If the component slot is not empty, then the next applicable Automatic Scheme Assignment can provide that Delivery Fee.",
+      text: "If the component slot is not empty, then the next applicable Automatic Scheme Assignment can provide Delivery Fee.",
       predicate: {
         operator: "state",
         polarity: "isNot",
@@ -590,7 +604,7 @@ void test("prototype lowers controlled If state predicate variants", () => {
       },
     },
     {
-      text: "If the component slot remains selected, then the next applicable Automatic Scheme Assignment can provide that Delivery Fee.",
+      text: "If the component slot remains selected, then the next applicable Automatic Scheme Assignment can provide Delivery Fee.",
       predicate: {
         operator: "state",
         polarity: "is",
@@ -616,19 +630,19 @@ void test("prototype lowers controlled If state predicate variants", () => {
 void test("prototype propagates subject diagnostics from controlled If conditions", () => {
   const cases = [
     {
-      text: "If no empty slot remains, then the next applicable Automatic Scheme Assignment can provide that Delivery Fee.",
+      text: "If no empty slot remains, then the next applicable Automatic Scheme Assignment can provide Delivery Fee.",
       code: "subject.negation.unsupported",
     },
     {
-      text: "If the empty component slot and the Zero Component are visible, then the next applicable Automatic Scheme Assignment can provide that Delivery Fee.",
+      text: "If the empty component slot and the Zero Component are visible, then the next applicable Automatic Scheme Assignment can provide Delivery Fee.",
       code: "subject.conjunction.unsupported",
     },
     {
-      text: "If the component slot is lower than the Partial Experiment slot, then the next applicable Automatic Scheme Assignment can provide that Delivery Fee.",
+      text: "If the component slot is lower than the Partial Experiment slot, then the next applicable Automatic Scheme Assignment can provide Delivery Fee.",
       code: "subject.comparative.unsupported",
     },
     {
-      text: "If the empty Priority Fee slot is visible, then the next applicable Automatic Scheme Assignment can provide that Delivery Fee.",
+      text: "If the empty Priority Fee slot is visible, then the next applicable Automatic Scheme Assignment can provide Delivery Fee.",
       code: "subject.term_slot.unsupported",
     },
   ];
@@ -694,6 +708,22 @@ void test("prototype lowers controlled If consequents through the subject parser
         possible: "one",
       },
     });
+    assert.equal(node.consequent.effect?.object.text, "that Delivery Fee");
+    assert.equal(node.consequent.effect?.object.span.text, "that Delivery Fee");
+    assert.equal(node.condition.predicate?.operator, "transitive");
+    const antecedentId =
+      node.condition.predicate?.operator === "transitive" ? node.condition.predicate.object.id : "";
+
+    assert.deepEqual(node.consequent.effect?.references, [
+      {
+        antecedent: "condition.predicate.object",
+        antecedentId,
+        kind: "anaphora",
+        marker: "that",
+        span: node.consequent.effect.object.span,
+        target: "object",
+      },
+    ]);
     assert.equal(
       node.consequent.text,
       "the next applicable Automatic Scheme Assignment can provide that Delivery Fee",
@@ -702,6 +732,124 @@ void test("prototype lowers controlled If consequents through the subject parser
   }
 
   assert.deepEqual(artifact.diagnostics, []);
+});
+
+void test("prototype resolves consequent anaphora to the condition subject", () => {
+  const artifact = controlFlow({
+    text: "If Delivery Fee is empty, then the next applicable Automatic Scheme Assignment can provide that Delivery Fee.",
+  });
+  const [node] = artifact.nodes;
+
+  assert.ok(node);
+  assert.equal(node.kind, "branch");
+
+  if (node.kind === "branch") {
+    assert.equal(node.consequent.effect?.object.text, "that Delivery Fee");
+    assert.equal(node.consequent.effect?.object.span.text, "that Delivery Fee");
+    assert.deepEqual(node.consequent.effect?.references, [
+      {
+        antecedent: "condition.subject",
+        antecedentId: node.condition.subject?.id,
+        kind: "anaphora",
+        marker: "that",
+        span: node.consequent.effect?.object.span,
+        target: "object",
+      },
+    ]);
+  }
+
+  assert.deepEqual(artifact.diagnostics, []);
+});
+
+void test("prototype resolves consequent anaphora by term id instead of antecedent surface text", () => {
+  const artifact = controlFlow({
+    text: "If the experiment leaves DF empty, then the next applicable Automatic Scheme Assignment can provide that Delivery Fee.",
+  });
+  const [node] = artifact.nodes;
+
+  assert.ok(node);
+  assert.equal(node.kind, "branch");
+
+  if (node.kind === "branch") {
+    assert.equal(node.condition.predicate?.operator, "transitive");
+    assert.equal(
+      node.condition.predicate?.operator === "transitive"
+        ? node.condition.predicate.object.text
+        : "",
+      "DF",
+    );
+    assert.deepEqual(node.consequent.effect?.references, [
+      {
+        antecedent: "condition.predicate.object",
+        antecedentId:
+          node.condition.predicate?.operator === "transitive"
+            ? node.condition.predicate.object.id
+            : "",
+        kind: "anaphora",
+        marker: "that",
+        span: node.consequent.effect?.object.span,
+        target: "object",
+      },
+    ]);
+  }
+
+  assert.deepEqual(artifact.diagnostics, []);
+});
+
+void test("prototype prefers the transitive object antecedent over the condition subject", () => {
+  const artifact = controlFlow({
+    text: "If Delivery Fee leaves Delivery Fee empty, then the next applicable Automatic Scheme Assignment can provide that Delivery Fee.",
+  });
+  const [node] = artifact.nodes;
+
+  assert.ok(node);
+  assert.equal(node.kind, "branch");
+
+  if (node.kind === "branch") {
+    assert.deepEqual(node.consequent.effect?.references, [
+      {
+        antecedent: "condition.predicate.object",
+        antecedentId:
+          node.condition.predicate?.operator === "transitive"
+            ? node.condition.predicate.object.id
+            : "",
+        kind: "anaphora",
+        marker: "that",
+        span: node.consequent.effect?.object.span,
+        target: "object",
+      },
+    ]);
+  }
+
+  assert.deepEqual(artifact.diagnostics, []);
+});
+
+void test("prototype fails loud when consequent anaphora has no condition antecedent", () => {
+  const artifact = controlFlow({
+    text: "If the experiment leaves Delivery Fee empty, then the next applicable Automatic Scheme Assignment can provide that Automatic Scheme Assignment.",
+  });
+  const [node] = artifact.nodes;
+
+  assert.ok(node);
+  assert.equal(node.kind, "branch");
+
+  if (node.kind === "branch") {
+    assert.equal(node.consequent.effect, undefined);
+    assert.deepEqual(
+      node.consequent.diagnostics.map((diagnostic) => diagnostic.code),
+      ["control_flow.anaphora.unresolved"],
+    );
+    assert.equal(
+      node.consequent.diagnostics.at(0)?.message,
+      'Anaphoric subject "that Automatic Scheme Assignment" has no matching antecedent in the branch condition.',
+    );
+    assert.equal(node.consequent.diagnostics.at(0)?.span.text, "that Automatic Scheme Assignment");
+  }
+
+  assert.deepEqual(
+    artifact.diagnostics.map((diagnostic) => diagnostic.code),
+    ["control_flow.anaphora.unresolved"],
+  );
 });
 
 void test("prototype diagnoses unsupported controlled If consequents", () => {

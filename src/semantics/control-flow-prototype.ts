@@ -56,6 +56,16 @@ export type ControlFlowEffect = {
   operation: "provide";
   object: SubjectQuery;
   modality?: ControlFlowEffectModality;
+  references?: ControlFlowReference[];
+};
+
+export type ControlFlowReference = {
+  antecedent: "condition.predicate.object" | "condition.subject";
+  antecedentId: string;
+  kind: "anaphora";
+  marker: "that";
+  span: TextSpan;
+  target: "object";
 };
 
 export type ControlFlowEffectModality = "can" | "should" | "must" | "will";
@@ -120,6 +130,11 @@ type EffectSubjectResult = {
   query?: SubjectQuery;
 };
 
+type EffectReferenceResult = {
+  diagnostics: ControlFlowDiagnostic[];
+  reference?: ControlFlowReference;
+};
+
 type EffectResult = {
   diagnostics: ControlFlowDiagnostic[];
   effect?: ControlFlowEffect;
@@ -143,7 +158,10 @@ export function analyze(input: { text: string }): ControlFlowPrototypeArtifact {
 function ifThenNodes(text: string): BranchNode[] {
   return matches(/\bIf\s+(.+?),\s+then\s+(.+?)(?:\.|$)/giu, text).map((match) => {
     const condition = conditionClause(groupClause({ group: 1, match }));
-    const consequent = consequentClause(groupClause({ group: 2, match }));
+    const consequent = consequentClause({
+      clause: groupClause({ group: 2, match }),
+      condition,
+    });
     const span = spanFor(match);
 
     return {
@@ -157,7 +175,11 @@ function ifThenNodes(text: string): BranchNode[] {
   });
 }
 
-function consequentClause(clause: ControlFlowClause): ControlFlowConsequent {
+function consequentClause(input: {
+  clause: ControlFlowClause;
+  condition: ControlFlowCondition;
+}): ControlFlowConsequent {
+  const clause = input.clause;
   const parts = effectParts(clause);
   const result =
     parts === undefined
@@ -165,6 +187,7 @@ function consequentClause(clause: ControlFlowClause): ControlFlowConsequent {
           diagnostics: [unsupportedEffectDiagnostic(clause)],
         }
       : effectFromParts({
+          condition: input.condition,
           offset: clause.span.start,
           parts,
         });
@@ -340,7 +363,11 @@ function effectParts(clause: ControlFlowClause): EffectParts | undefined {
       };
 }
 
-function effectFromParts(input: { offset: number; parts: EffectParts }): EffectResult {
+function effectFromParts(input: {
+  condition: ControlFlowCondition;
+  offset: number;
+  parts: EffectParts;
+}): EffectResult {
   const actor = effectSubject({
     offset: input.offset,
     span: input.parts.actor,
@@ -349,7 +376,16 @@ function effectFromParts(input: { offset: number; parts: EffectParts }): EffectR
     offset: input.offset,
     span: input.parts.object,
   });
-  const diagnostics = [...actor.diagnostics, ...object.diagnostics];
+  const reference =
+    object.query === undefined
+      ? {
+          diagnostics: [],
+        }
+      : objectReference({
+          condition: input.condition,
+          object: object.query,
+        });
+  const diagnostics = [...actor.diagnostics, ...object.diagnostics, ...reference.diagnostics];
   const hasError = diagnostics.some((diagnostic) => diagnostic.severity === "error");
 
   return actor.query === undefined || object.query === undefined || hasError
@@ -363,8 +399,74 @@ function effectFromParts(input: { offset: number; parts: EffectParts }): EffectR
           operation: input.parts.operation,
           object: object.query,
           ...(input.parts.modality === undefined ? {} : { modality: input.parts.modality }),
+          ...(reference.reference === undefined ? {} : { references: [reference.reference] }),
         },
       };
+}
+
+function objectReference(input: {
+  condition: ControlFlowCondition;
+  object: SubjectQuery;
+}): EffectReferenceResult {
+  return anaphoraMarker(input.object) === undefined
+    ? {
+        diagnostics: [],
+      }
+    : anaphoraReference(input);
+}
+
+function anaphoraReference(input: {
+  condition: ControlFlowCondition;
+  object: SubjectQuery;
+}): EffectReferenceResult {
+  const objectTermId = input.object.head.kind === "term" ? input.object.head.termId : undefined;
+  const antecedent =
+    objectTermId === undefined
+      ? undefined
+      : conditionAntecedents(input.condition).find(
+          (candidate) =>
+            candidate.query.head.kind === "term" && candidate.query.head.termId === objectTermId,
+        );
+
+  return antecedent === undefined
+    ? {
+        diagnostics: [unresolvedAnaphoraDiagnostic(input.object)],
+      }
+    : {
+        diagnostics: [],
+        reference: {
+          antecedent: antecedent.kind,
+          antecedentId: antecedent.query.id,
+          kind: "anaphora",
+          marker: "that",
+          span: input.object.span,
+          target: "object",
+        },
+      };
+}
+
+function conditionAntecedents(condition: ControlFlowCondition): {
+  kind: ControlFlowReference["antecedent"];
+  query: SubjectQuery;
+}[] {
+  return [
+    condition.predicate?.operator === "transitive"
+      ? {
+          kind: "condition.predicate.object" as const,
+          query: condition.predicate.object,
+        }
+      : undefined,
+    condition.subject === undefined
+      ? undefined
+      : {
+          kind: "condition.subject" as const,
+          query: condition.subject,
+        },
+  ].filter((antecedent): antecedent is NonNullable<typeof antecedent> => antecedent !== undefined);
+}
+
+function anaphoraMarker(query: SubjectQuery): "that" | undefined {
+  return /^that\b/iu.test(query.text.trim()) ? "that" : undefined;
 }
 
 function effectSubject(input: { offset: number; span: TextSpan }): EffectSubjectResult {
@@ -542,6 +644,18 @@ function unsupportedEffectDiagnostic(clause: ControlFlowClause): ControlFlowDiag
     code: "control_flow.effect.unsupported",
     message: `Consequent "${clause.text}" does not match supported effect form "<actor> can provide <object>".`,
     span: clause.span,
+  };
+}
+
+function unresolvedAnaphoraDiagnostic(query: SubjectQuery): ControlFlowDiagnostic {
+  return {
+    id: ["control_flow.anaphora.unresolved", String(query.span.start), String(query.span.end)].join(
+      ":",
+    ),
+    severity: "error",
+    code: "control_flow.anaphora.unresolved",
+    message: `Anaphoric subject "${query.text}" has no matching antecedent in the branch condition.`,
+    span: query.span,
   };
 }
 
