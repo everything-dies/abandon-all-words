@@ -40,6 +40,7 @@ type DispatchCandidate = {
   id: string;
   layer: "consumer" | "default";
   moduleId: string;
+  priority?: number; // explicit escape hatch, not part of specificity
   sourceOrder: number;
   match: {
     operation: Specificity<"exact" | "group" | "family" | "any">;
@@ -53,6 +54,9 @@ type DispatchCandidate = {
 
 The concrete axes may change. The important point is that specificity is **structural and named**,
 not a single score.
+
+`priority` is deliberately outside `match`: it is an explicit override policy, not evidence that one
+candidate is semantically more specific.
 
 ## 4. Ordering Rules
 
@@ -98,6 +102,23 @@ Source order is only a local authoring convenience:
 
 This preserves the common "try these guards in order" ergonomics without letting import order decide
 cross-module behavior.
+
+### 4.4 Explicit Override
+
+Some real ambiguities are not ergonomically solved by adding a more specific scope or guard. A
+consumer may genuinely want to say "prefer this candidate" without pretending it is semantically
+more specific.
+
+Use an explicit `priority` / `override` annotation as the sanctioned escape hatch:
+
+- specificity decides first;
+- if candidates are still incomparable, an explicit priority can select one;
+- priorities are only compared among candidates in the same policy layer;
+- equal priority remains ambiguous;
+- explain output must state that an explicit override selected the winner.
+
+This keeps the core metric honest while giving consumers a direct fix for intentional ambiguity. The
+alternative is worse: consumers would contort specificity vectors just to make one candidate win.
 
 ## 5. Specificity Axes
 
@@ -156,6 +177,8 @@ Dispatch should fail loud with source-anchored diagnostics:
 - `dispatch.shadowed`: optional warning when a candidate can never win because another candidate
   always dominates it;
 - `dispatch.default_used`: optional info when a default handler is selected.
+- `dispatch.override_used`: optional info when explicit priority, not structural specificity,
+  selected the winner.
 
 The ambiguity diagnostic should include the competing candidate ids and their specificity vectors.
 
@@ -193,6 +216,12 @@ Before promoting this RFC, run a data-only prototype with snapshot tests:
 - equal-specificity candidates in different modules emit `dispatch.ambiguous`;
 - same-specificity candidates in one declaration list use source order and explain that tie-breaker;
 - `dispatch.shadowed` is reported for an always-dominated candidate.
+- explicit priority resolves an otherwise incomparable pair and explain marks the override;
+- equal priority remains ambiguous;
+- a realistic candidate set reports the ambiguity rate, not just pass/fail. Use at least one
+  project-shaped bundle with generic defaults, project-wide handlers, section-scoped handlers,
+  exact-term overrides, and value/guard-specific handlers. The output should count selected,
+  ambiguous, no-match, and override-used decisions.
 
 No Playwright execution is needed for this prototype.
 
@@ -212,3 +241,18 @@ No Playwright execution is needed for this prototype.
    `project`, `package`, `framework-default`?
 3. Should scope outrank exact subject in any declared situation, or should such cases always be
    incomparable unless a policy says otherwise?
+
+## 11. Current Recommendation For Ergonomics Review
+
+These are Codex + Claude's recommendations, pending Fernando's gate:
+
+1. **Allow source-order tie-breaking inside one declaration list.** It is local, deterministic, and
+   matches the familiar "try these guards in order" authoring model. Across modules, keep ties
+   ambiguous.
+2. **Keep v0 to two layers: `consumer` and `default`.** Named layers such as `project`, `package`,
+   or `framework-default` should wait for a real need.
+3. **Keep scope vs. exact subject incomparable by default.** If a consumer wants scope to win, use
+   explicit priority/override policy; do not bake a universal preference into the metric.
+
+If accepted, the next step is the data-only prototype in §8, including the realistic
+ambiguity-frequency run.
