@@ -3,10 +3,16 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 import { createFlatBinding, termIds } from "../../.lab/dps/bindings/create-flat.js";
-import { createFlat, fromClassification } from "../../src/execution/spike.js";
+import {
+  createFlat,
+  fromClassification,
+  fromControlFlowEffect,
+} from "../../src/execution/spike.js";
 import { classification, runner, tree } from "../../src/index.js";
+import { analyze as controlFlow } from "../../src/semantics/control-flow-prototype.js";
 
 import type { SpikeAction } from "../../src/execution/spike.js";
+import type { ControlFlowEffect } from "../../src/semantics/control-flow-prototype.js";
 import type { BindingBundle, ResourceBundle, ResourceRole } from "../../src/execution/binding.js";
 import type { ClassificationArtifact, SourceDocument } from "../../src/index.js";
 
@@ -29,6 +35,7 @@ void test("projects create-flat into one Delivery Fee workflow", async () => {
       "click",
       "fill",
       "click",
+      "assertText",
       "assertText",
       "assertText",
     ],
@@ -74,6 +81,7 @@ void test("projects edited spec values from classification output", async () => 
   assert.equal(values.includes("Sample Flat DF Edited"), true);
   assert.equal(values.includes("3.75"), true);
   assert.equal(assertions.includes("Sample Flat DF Edited"), true);
+  assert.equal(assertions.includes("Delivery Fee"), true);
 });
 
 void test("resolves execution targets from classified term ids", async () => {
@@ -107,8 +115,55 @@ void test("resolves execution targets from classified term ids", async () => {
       "click",
       "assertText",
       "assertText",
+      "assertText",
     ],
   );
+});
+
+void test("projects lowered controlled effects through the supplied binding bundle", async () => {
+  const project = await runner.load({ config: ".lab/dps/.aaw/e2i.json" });
+  const [projection] = fromClassification({
+    binding: createFlatBinding,
+    classification: createFlatArtifact(project),
+    root: project.config.root,
+  });
+  const effectAssertion = (projection?.actions ?? [])
+    .filter(assertTextAction)
+    .find((action) => action.text === "Delivery Fee");
+
+  assert.deepEqual(effectAssertion, {
+    kind: "assertText",
+    selector: '[data-testid="delivery-fee-table"]',
+    text: "Delivery Fee",
+  });
+  assert.deepEqual(projection?.diagnostics, []);
+});
+
+void test("projects lowered effects from ControlFlowEffect IR without reparsing object text", async () => {
+  const project = await runner.load({ config: ".lab/dps/.aaw/e2i.json" });
+  const artifact = createFlatArtifact(project);
+  const node = controlledEffectNode(artifact);
+  const [projection] = fromControlFlowEffect({
+    binding: createFlatBinding,
+    effect: rewordedEffectObjectText(controlledEffect(node)),
+    root: project.config.root,
+    source: {
+      anchor: node.source.anchor,
+      nodeId: node.id,
+      path: artifact.source.path,
+    },
+  });
+
+  assert.deepEqual(
+    projection?.actions.map((action) => action.kind),
+    ["goto", "assertText"],
+  );
+  assert.deepEqual(projection?.actions.at(-1), {
+    kind: "assertText",
+    selector: '[data-testid="delivery-fee-table"]',
+    text: "Delivery Fee",
+  });
+  assert.deepEqual(projection?.diagnostics, []);
 });
 
 void test("resolves selectors from the supplied binding bundle", async () => {
@@ -185,6 +240,54 @@ void test("reports missing term role bindings with source anchors", async () => 
   assert.equal(typeof diagnostic?.anchor.start.line, "number");
 });
 
+void test("reports missing effect term role bindings with source anchors", async () => {
+  const project = await runner.load({ config: ".lab/dps/.aaw/e2i.json" });
+  const [projection] = fromClassification({
+    binding: withoutTermRole({
+      role: "table",
+      termId: termIds.deliveryFee,
+    }),
+    classification: createFlatArtifact(project),
+    root: project.config.root,
+  });
+  const diagnostic = (projection?.diagnostics ?? []).find(
+    (candidate) =>
+      candidate.code === "execution.binding.term_role_missing" &&
+      candidate.operationId === "provide",
+  );
+
+  assert.equal(diagnostic?.termId, termIds.deliveryFee);
+  assert.equal(diagnostic?.role, "table");
+  assert.equal(
+    diagnostic?.anchor.path,
+    "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+  );
+  assert.equal(typeof diagnostic?.anchor.start.line, "number");
+});
+
+void test("reports missing effect handlers with source anchors", async () => {
+  const project = await runner.load({ config: ".lab/dps/.aaw/e2i.json" });
+  const [projection] = fromClassification({
+    binding: withoutProvideHandler(),
+    classification: createFlatArtifact(project),
+    root: project.config.root,
+  });
+  const diagnostic = (projection?.diagnostics ?? []).find(
+    (candidate) =>
+      candidate.code === "execution.binding.handler_missing" && candidate.operationId === "provide",
+  );
+
+  assert.equal(
+    diagnostic?.message,
+    'No assertion handler is bound for effect operation "provide".',
+  );
+  assert.equal(
+    diagnostic?.anchor.path,
+    "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+  );
+  assert.equal(typeof diagnostic?.anchor.start.line, "number");
+});
+
 void test("reports missing affordance role bindings with source anchors", async () => {
   const project = await runner.load({ config: ".lab/dps/.aaw/e2i.json" });
   const [projection] = fromClassification({
@@ -247,6 +350,34 @@ function createFlatArtifact(
   return artifact;
 }
 
+function controlledEffectNode(artifact: ClassificationArtifact) {
+  const node = artifact.nodes.find((candidate) => /^If\b/u.test(candidate.source.text));
+
+  assert.ok(node);
+
+  return node;
+}
+
+function controlledEffect(node: ReturnType<typeof controlledEffectNode>): ControlFlowEffect {
+  const [branch] = controlFlow({ text: node.source.text }).nodes;
+
+  assert.ok(branch);
+  assert.equal(branch.kind, "branch");
+  assert.ok(branch.consequent.effect);
+
+  return branch.consequent.effect;
+}
+
+function rewordedEffectObjectText(effect: ControlFlowEffect): ControlFlowEffect {
+  return {
+    ...effect,
+    object: {
+      ...effect.object,
+      text: "unrelated object prose that should not be parsed",
+    },
+  };
+}
+
 function overrideBinding(input: ResourceBundle["terms"]): BindingBundle {
   return {
     ...createFlatBinding,
@@ -307,6 +438,20 @@ function withoutAffordanceRole(input: { affordanceId: string; role: ResourceRole
   };
 }
 
+function withoutProvideHandler(): BindingBundle {
+  return {
+    ...createFlatBinding,
+    handlers: {
+      ...createFlatBinding.handlers,
+      assertion: Object.fromEntries(
+        Object.entries(createFlatBinding.handlers.assertion ?? {}).filter(
+          ([operationId]) => operationId !== "provide",
+        ),
+      ),
+    },
+  };
+}
+
 function omitRole(input: {
   role: ResourceRole;
   roles: Partial<Record<ResourceRole, ResourceBundle["terms"][string][ResourceRole]>>;
@@ -328,6 +473,10 @@ function rewordedTargetText(artifact: ClassificationArtifact): ClassificationArt
 }
 
 function reword(text: string): string {
+  if (/^If\b/u.test(text)) {
+    return text;
+  }
+
   return [
     {
       from: "Price Schemes",

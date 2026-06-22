@@ -27,7 +27,19 @@ const selectors = {
 } as const;
 
 export const createFlatBinding: BindingBundle = {
-  handlers: defaultBrowserHandlers,
+  handlers: {
+    ...defaultBrowserHandlers,
+    assertion: {
+      ...defaultBrowserHandlers.assertion,
+      // PROVISIONAL EFFECT PROOF: this is not the public meaning of "provide".
+      // It proves that a lowered effect can dispatch through the consumer binding.
+      provide: {
+        interaction: "assertText",
+        roles: ["table"],
+        value: "Delivery Fee",
+      },
+    },
+  },
   resources: {
     terms: {
       [termIds.priceScheme]: {

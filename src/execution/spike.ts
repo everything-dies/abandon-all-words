@@ -17,6 +17,12 @@ import type {
 } from "../classification/types.js";
 import type { OperationId } from "../operations/types.js";
 import type { Project } from "../runner/types.js";
+import { analyze as controlFlow } from "../semantics/control-flow-prototype.js";
+import type {
+  ControlFlowDiagnostic,
+  ControlFlowEffect,
+  ControlFlowNode,
+} from "../semantics/control-flow-prototype.js";
 import type { SourceAnchor } from "../surface/types.js";
 import type {
   BindingBundle,
@@ -103,6 +109,19 @@ type FieldActionInput = {
   value: ClassifiedNode;
 };
 
+type ExecutionNode = {
+  id: string;
+  source: {
+    anchor: SourceAnchor;
+  };
+};
+
+type EffectActionInput = {
+  binding: BindingBundle;
+  effect: ControlFlowEffect;
+  node: ExecutionNode;
+};
+
 type ClassifiedNodeInput = {
   classification: ClassificationArtifact;
   node: ClassifiedNode;
@@ -159,6 +178,10 @@ export function fromClassification(input: ClassificationProjectionInput): SpikeP
       binding: input.binding,
       classification: input.classification,
     }),
+    ...controlFlowEffectActions({
+      binding: input.binding,
+      classification: input.classification,
+    }),
   ];
 
   return actions.length === 1 && diagnostics.length === 0
@@ -175,6 +198,59 @@ export function fromClassification(input: ClassificationProjectionInput): SpikeP
       ];
 }
 
+export type ControlFlowEffectProjectionInput = {
+  binding: BindingBundle;
+  effect: ControlFlowEffect;
+  root: string;
+  source: {
+    anchor: SourceAnchor;
+    name?: string;
+    nodeId: string;
+    path: string;
+  };
+};
+
+// PROVISIONAL EFFECT PROOF: this exports the narrow lowered-effect seam for tests.
+// It is not the consumer-facing execution API.
+export function fromControlFlowEffect(input: ControlFlowEffectProjectionInput): SpikeProjection[] {
+  const node = {
+    id: input.source.nodeId,
+    source: {
+      anchor: input.source.anchor,
+    },
+  };
+  const action = effectAction({
+    binding: input.binding,
+    effect: input.effect,
+    node,
+  });
+  const diagnostics = effectActionDiagnostics({
+    binding: input.binding,
+    effect: input.effect,
+    node,
+  });
+  const actions = [
+    {
+      kind: "goto" as const,
+      url: fixtureUrl(input.root),
+    },
+    action,
+  ].filter(present);
+
+  return actions.length === 1 && diagnostics.length === 0
+    ? []
+    : [
+        {
+          name: input.source.name ?? "lowered effect drives the Delivery Fee binding",
+          actions,
+          diagnostics,
+          source: {
+            path: input.source.path,
+          },
+        },
+      ];
+}
+
 function projectionDiagnostics(input: ClassificationProjectionInput): ExecutionDiagnostic[] {
   return [
     ...visibleWorkflowDiagnostics({
@@ -182,6 +258,10 @@ function projectionDiagnostics(input: ClassificationProjectionInput): ExecutionD
       classification: input.classification,
     }),
     ...expectedOutcomeDiagnostics({
+      binding: input.binding,
+      classification: input.classification,
+    }),
+    ...controlFlowEffectDiagnostics({
       binding: input.binding,
       classification: input.classification,
     }),
@@ -419,6 +499,61 @@ function expectedOutcomeDiagnostics(input: {
     );
 }
 
+function controlFlowEffectActions(input: {
+  binding: BindingBundle;
+  classification: ClassificationArtifact;
+}): SpikeAction[] {
+  return roleNodes({ classification: input.classification, role: "expected-outcome" })
+    .filter(statementNode)
+    .flatMap((node) =>
+      controlFlowEffects(node)
+        .map((effect) =>
+          effectAction({
+            binding: input.binding,
+            effect,
+            node,
+          }),
+        )
+        .filter(present),
+    );
+}
+
+function controlFlowEffectDiagnostics(input: {
+  binding: BindingBundle;
+  classification: ClassificationArtifact;
+}): ExecutionDiagnostic[] {
+  return roleNodes({ classification: input.classification, role: "expected-outcome" })
+    .filter(statementNode)
+    .flatMap((node) => {
+      const artifact = controlFlow({ text: node.source.text });
+
+      return [
+        ...artifact.diagnostics.map((diagnostic) =>
+          controlFlowDiagnostic({
+            diagnostic,
+            node,
+          }),
+        ),
+        ...artifact.nodes.filter(branchNode).flatMap((branch) =>
+          branch.consequent.effect === undefined
+            ? []
+            : effectActionDiagnostics({
+                binding: input.binding,
+                effect: branch.consequent.effect,
+                node,
+              }),
+        ),
+      ];
+    });
+}
+
+function controlFlowEffects(node: ClassifiedNode): ControlFlowEffect[] {
+  return controlFlow({ text: node.source.text })
+    .nodes.filter(branchNode)
+    .map((branch) => branch.consequent.effect)
+    .filter(present);
+}
+
 function fieldAction(input: FieldActionInput): SpikeAction | undefined {
   return hasOperation({
     classification: input.classification,
@@ -647,6 +782,66 @@ function affordanceActionDiagnostics(
           );
 }
 
+function effectAction(input: EffectActionInput): SpikeAction | undefined {
+  const plan = effectHandler(input);
+  const termId = effectObjectTermId(input.effect);
+  const result =
+    plan === undefined || termId === undefined
+      ? undefined
+      : plan.roles
+          .map((role) =>
+            termBinding({
+              binding: input.binding,
+              role,
+              termId,
+              value: plan.value,
+            }),
+          )
+          .find(present);
+
+  return result === undefined || plan === undefined
+    ? undefined
+    : actionFor({
+        plan,
+        result,
+      });
+}
+
+function effectActionDiagnostics(input: EffectActionInput): ExecutionDiagnostic[] {
+  const plan = effectHandler(input);
+  const termId = effectObjectTermId(input.effect);
+
+  return effectAction(input) !== undefined
+    ? []
+    : plan === undefined
+      ? [missingEffectHandlerDiagnostic(input)]
+      : termId === undefined
+        ? [missingEffectTermDiagnostic(input)]
+        : plan.roles
+            .filter(
+              (role) =>
+                termBinding({
+                  binding: input.binding,
+                  role,
+                  termId,
+                  value: plan.value,
+                }) === undefined,
+            )
+            .map((role) => missingEffectTermRoleDiagnostic({ ...input, role, termId }));
+}
+
+function effectHandler(input: EffectActionInput): HandlerPlan | undefined {
+  return bindingHandler({
+    binding: input.binding,
+    family: "assertion",
+    operationId: input.effect.operation,
+  });
+}
+
+function effectObjectTermId(effect: ControlFlowEffect): string | undefined {
+  return effect.object.head.kind === "term" ? effect.object.head.termId : undefined;
+}
+
 function handler(
   input: StatementActionInput & {
     family: HandlerFamily;
@@ -764,10 +959,72 @@ function missingAffordanceRoleDiagnostic(
   });
 }
 
+function missingEffectHandlerDiagnostic(input: EffectActionInput): ExecutionDiagnostic {
+  return diagnostic({
+    code: "execution.binding.handler_missing",
+    input: {
+      node: input.node,
+      operationId: input.effect.operation,
+    },
+    message: `No assertion handler is bound for effect operation "${input.effect.operation}".`,
+  });
+}
+
+function missingEffectTermDiagnostic(input: EffectActionInput): ExecutionDiagnostic {
+  return diagnostic({
+    code: "execution.binding.term_missing",
+    input: {
+      node: input.node,
+      operationId: input.effect.operation,
+    },
+    message: `Effect operation "${input.effect.operation}" has no term object to bind.`,
+  });
+}
+
+function missingEffectTermRoleDiagnostic(
+  input: EffectActionInput & {
+    role: ResourceRole;
+    termId: string;
+  },
+): ExecutionDiagnostic {
+  return diagnostic({
+    code: "execution.binding.term_role_missing",
+    input: {
+      node: input.node,
+      operationId: input.effect.operation,
+    },
+    message: `Effect object "${input.termId}" does not provide a "${input.role}" resource for operation "${input.effect.operation}".`,
+    role: input.role,
+    termId: input.termId,
+  });
+}
+
+function controlFlowDiagnostic(input: {
+  diagnostic: ControlFlowDiagnostic;
+  node: ClassifiedNode;
+}): ExecutionDiagnostic {
+  return {
+    anchor: input.node.source.anchor,
+    code: input.diagnostic.code,
+    id: [
+      input.diagnostic.code,
+      input.node.id,
+      String(input.diagnostic.span.start),
+      String(input.diagnostic.span.end),
+    ].join(":"),
+    message: input.diagnostic.message,
+    nodeId: input.node.id,
+    severity: input.diagnostic.severity,
+  };
+}
+
 function diagnostic(input: {
   affordanceId?: string | undefined;
   code: string;
-  input: StatementActionInput & { operationId: OperationId };
+  input: {
+    node: ExecutionNode;
+    operationId: OperationId;
+  };
   message: string;
   role?: ResourceRole | undefined;
   termId?: string | undefined;
@@ -871,6 +1128,10 @@ function leadingOperationIds(input: ClassifiedNodeInput): OperationId[] {
 
 function hasOperation(input: ClassifiedNodeInput & { operationId: OperationId }): boolean {
   return operationIds(input).includes(input.operationId);
+}
+
+function branchNode(node: ControlFlowNode): node is Extract<ControlFlowNode, { kind: "branch" }> {
+  return node.kind === "branch";
 }
 
 function rowKey(node: ClassifiedNode): string {

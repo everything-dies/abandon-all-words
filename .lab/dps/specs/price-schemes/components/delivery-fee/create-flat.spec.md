@@ -32,3 +32,5 @@
 
 - A saved confirmation appears.
 - The Delivery Fee table contains "Sample Flat DF".
+- If the experiment leaves Delivery Fee empty, then the next applicable Automatic Scheme Assignment
+  can provide that Delivery Fee.
