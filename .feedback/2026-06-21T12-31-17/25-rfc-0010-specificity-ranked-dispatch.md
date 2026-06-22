@@ -1,6 +1,8 @@
 # RFC-0010: Specificity-Ranked Dispatch
 
-- **Status:** Accepted as direction; prototype gate pending
+- **Status:** **SUPERSEDED — promoted to `docs/rfc/0010-specificity-ranked-dispatch.md`** (Accepted,
+  2026-06-23, after the §8 prototype validated ambiguity rate 1/6). This `.feedback` draft is kept for
+  history; the canonical RFC lives in `docs/rfc/`.
 - **Proposed final location:** `docs/rfc/0010-specificity-ranked-dispatch.md`
 - **Relates to:** RFC-0008 (consumer execution boundary), RFC-0009 (spec-as-program)
 - **Decision owner:** Fernando, because dispatch precedence is a consumer-facing ergonomics surface.
