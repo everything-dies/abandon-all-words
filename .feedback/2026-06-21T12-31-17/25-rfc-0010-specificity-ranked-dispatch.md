@@ -1,6 +1,6 @@
 # RFC-0010: Specificity-Ranked Dispatch
 
-- **Status:** Draft for Fernando ergonomics review
+- **Status:** Accepted as direction; prototype gate pending
 - **Proposed final location:** `docs/rfc/0010-specificity-ranked-dispatch.md`
 - **Relates to:** RFC-0008 (consumer execution boundary), RFC-0009 (spec-as-program)
 - **Decision owner:** Fernando, because dispatch precedence is a consumer-facing ergonomics surface.
@@ -233,18 +233,9 @@ No Playwright execution is needed for this prototype.
 - Ranking by LLM confidence.
 - Making a total score out of the axes.
 
-## 10. Open Questions
+## 10. Fernando's Gate Ruling
 
-1. Should same-specificity source-order tie-breaking be allowed even within one declaration list, or
-   should every tie be diagnostic-only?
-2. Is layer precedence (`consumer` before `default`) enough, or do we need named layers such as
-   `project`, `package`, `framework-default`?
-3. Should scope outrank exact subject in any declared situation, or should such cases always be
-   incomparable unless a policy says otherwise?
-
-## 11. Current Recommendation For Ergonomics Review
-
-These are Codex + Claude's recommendations, pending Fernando's gate:
+Fernando accepted the direction with these v0 decisions:
 
 1. **Allow source-order tie-breaking inside one declaration list.** It is local, deterministic, and
    matches the familiar "try these guards in order" authoring model. Across modules, keep ties
@@ -254,5 +245,5 @@ These are Codex + Claude's recommendations, pending Fernando's gate:
 3. **Keep scope vs. exact subject incomparable by default.** If a consumer wants scope to win, use
    explicit priority/override policy; do not bake a universal preference into the metric.
 
-If accepted, the next step is the data-only prototype in §8, including the realistic
-ambiguity-frequency run.
+The next step is the data-only prototype in §8, including the realistic ambiguity-frequency run. Do
+not promote this RFC to `docs/rfc/0010` until that prototype validates the ambiguity frequency.
