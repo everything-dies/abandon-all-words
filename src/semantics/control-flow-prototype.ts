@@ -46,10 +46,19 @@ export type ControlFlowCondition = ControlFlowClause & {
   predicate?: ControlFlowPredicate;
 };
 
-export type ControlFlowPredicate = {
+export type ControlFlowPredicate = ControlFlowStatePredicate | ControlFlowTransitivePredicate;
+
+export type ControlFlowStatePredicate = {
   operator: "state";
   polarity: "is" | "isNot";
   value?: "active" | "empty" | "explicitZero" | "off" | "on" | "selected";
+};
+
+export type ControlFlowTransitivePredicate = {
+  operator: "transitive";
+  verb: "leave";
+  object: SubjectQuery;
+  complement: ControlFlowStatePredicate;
 };
 
 export type ControlFlowDiagnostic = {
@@ -68,7 +77,21 @@ export type TextSpan = {
 
 type PredicateParts = {
   subject: TextSpan;
-  predicate: ControlFlowPredicate;
+  predicate: PredicateDraft;
+};
+
+type PredicateDraft = ControlFlowStatePredicate | ControlFlowTransitivePredicateDraft;
+
+type ControlFlowTransitivePredicateDraft = {
+  operator: "transitive";
+  verb: "leave";
+  object: TextSpan;
+  complement: ControlFlowStatePredicate;
+};
+
+type PredicateResult = {
+  diagnostics: ControlFlowDiagnostic[];
+  predicate?: ControlFlowPredicate;
 };
 
 export function analyze(input: { text: string }): ControlFlowPrototypeArtifact {
@@ -130,18 +153,32 @@ function conditionClause(clause: ControlFlowClause): ControlFlowCondition {
           offset: subjectOffset,
           query: subject,
         });
-  const diagnostics = blocked.length > 0 ? blocked : subjectDiagnosticsForParts;
+  const predicate =
+    parts === undefined || shiftedSubject === undefined
+      ? undefined
+      : predicateFromParts({
+          offset: clause.span.start,
+          parts,
+        });
+  const diagnostics =
+    blocked.length > 0
+      ? blocked
+      : [...subjectDiagnosticsForParts, ...(predicate?.diagnostics ?? [])];
 
   return {
     text: clause.text,
     span: clause.span,
     diagnostics,
     ...(shiftedSubject === undefined ? {} : { subject: shiftedSubject }),
-    ...(parts === undefined || shiftedSubject === undefined ? {} : { predicate: parts.predicate }),
+    ...(predicate?.predicate === undefined ? {} : { predicate: predicate.predicate }),
   };
 }
 
 function predicateParts(clause: ControlFlowClause): PredicateParts | undefined {
+  return statePredicateParts(clause) ?? transitivePredicateParts(clause);
+}
+
+function statePredicateParts(clause: ControlFlowClause): PredicateParts | undefined {
   const match =
     /^(.*?)\s+(?:is|are|was|were|remains?|stays?)\s+(not\s+)?(active|empty|explicit(?:\s+zero)?|off|on|selected)$/iu.exec(
       clause.text,
@@ -166,12 +203,101 @@ function predicateParts(clause: ControlFlowClause): PredicateParts | undefined {
       };
 }
 
-function predicateValue(value: string): NonNullable<ControlFlowPredicate["value"]> {
+function transitivePredicateParts(clause: ControlFlowClause): PredicateParts | undefined {
+  const match =
+    /^(.*?)\s+(?:leaves?|left)\s+(.+?)\s+(not\s+)?(active|empty|explicit(?:\s+zero)?|off|on|selected)$/iu.exec(
+      clause.text,
+    );
+  const subjectText = match?.[1];
+  const objectText = match?.[2];
+  const stateText = match?.[4];
+  const subjectStart = subjectText === undefined ? -1 : clause.text.indexOf(subjectText);
+  const objectStart =
+    objectText === undefined || subjectText === undefined
+      ? -1
+      : clause.text.indexOf(objectText, subjectStart + subjectText.length);
+
+  return subjectText === undefined ||
+    objectText === undefined ||
+    stateText === undefined ||
+    subjectStart < 0 ||
+    objectStart < 0
+    ? undefined
+    : {
+        subject: {
+          start: subjectStart,
+          end: subjectStart + subjectText.length,
+          text: subjectText,
+        },
+        predicate: {
+          operator: "transitive",
+          verb: "leave",
+          object: {
+            start: objectStart,
+            end: objectStart + objectText.length,
+            text: objectText,
+          },
+          complement: {
+            operator: "state",
+            polarity: match?.[3] === undefined ? "is" : "isNot",
+            value: predicateValue(stateText),
+          },
+        },
+      };
+}
+
+function predicateFromParts(input: { offset: number; parts: PredicateParts }): PredicateResult {
+  return input.parts.predicate.operator === "state"
+    ? {
+        diagnostics: [],
+        predicate: input.parts.predicate,
+      }
+    : transitivePredicateFromDraft({
+        draft: input.parts.predicate,
+        offset: input.offset,
+      });
+}
+
+function transitivePredicateFromDraft(input: {
+  draft: ControlFlowTransitivePredicateDraft;
+  offset: number;
+}): PredicateResult {
+  const objectArtifact = analyzeSubject({ text: input.draft.object.text });
+  const objectOffset = input.offset + input.draft.object.start;
+  const diagnostics = subjectDiagnostics({
+    artifact: objectArtifact,
+    offset: objectOffset,
+  });
+  const [object] = objectArtifact.queries;
+  const shiftedObject =
+    object === undefined
+      ? undefined
+      : shiftSubjectQuery({
+          offset: objectOffset,
+          query: object,
+        });
+
+  return shiftedObject === undefined
+    ? {
+        diagnostics,
+      }
+    : {
+        diagnostics,
+        predicate: {
+          operator: "transitive",
+          verb: input.draft.verb,
+          object: shiftedObject,
+          complement: input.draft.complement,
+        },
+      };
+}
+
+function predicateValue(value: string): NonNullable<ControlFlowStatePredicate["value"]> {
   const normalized = normalize(value).replace(/\s+/gu, " ");
 
   return normalized === "explicit" || normalized === "explicit zero"
     ? "explicitZero"
-    : (normalized as NonNullable<ControlFlowPredicate["value"]>);
+    : (normalized as NonNullable<ControlFlowStatePredicate["value"]>);
 }
 
 function subjectDiagnostics(input: {

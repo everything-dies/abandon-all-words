@@ -108,6 +108,20 @@ const termDefinitions: TermDefinition[] = [
     }),
   },
   {
+    aliases: ["delivery fee", "df", "delivery cost"],
+    head: termHead({
+      termId: "glossary/components/delivery-fee.md",
+      text: "Delivery Fee",
+    }),
+  },
+  {
+    aliases: ["experiment", "pricing experiment", "dps experiment"],
+    head: termHead({
+      termId: "glossary/assignments/experiment.md",
+      text: "Experiment",
+    }),
+  },
+  {
     aliases: ["priority fee"],
     head: termHead({
       termId: "glossary/components/priority-fee.md",

@@ -146,8 +146,9 @@ void test("subject parser normalizes quantified and bare-plural slot subjects", 
         kind: "by",
         target: {
           head: {
-            kind: "implicit",
-            text: "experiment",
+            kind: "term",
+            termId: "glossary/assignments/experiment.md",
+            text: "Experiment",
           },
           modifiers: [],
           filters: [],
@@ -368,6 +369,57 @@ void test("prototype lowers controlled If-then prose into control-flow IR", () =
       condition: {
         text: "the experiment leaves Delivery Fee empty",
         diagnostics: [],
+        subject: {
+          id: "subject:3:17",
+          text: "the experiment",
+          head: {
+            kind: "term",
+            termId: "glossary/assignments/experiment.md",
+            text: "Experiment",
+          },
+          modifiers: [],
+          filters: [],
+          relations: [],
+          cardinality: {
+            required: "one",
+            possible: "one",
+          },
+          span: {
+            start: 3,
+            end: 17,
+            text: "the experiment",
+          },
+        },
+        predicate: {
+          operator: "transitive",
+          verb: "leave",
+          object: {
+            id: "subject:25:37",
+            text: "Delivery Fee",
+            head: {
+              kind: "term",
+              termId: "glossary/components/delivery-fee.md",
+              text: "Delivery Fee",
+            },
+            modifiers: [],
+            filters: [],
+            relations: [],
+            cardinality: {
+              required: "one",
+              possible: "one",
+            },
+            span: {
+              start: 25,
+              end: 37,
+              text: "Delivery Fee",
+            },
+          },
+          complement: {
+            operator: "state",
+            polarity: "is",
+            value: "empty",
+          },
+        },
         span: {
           start: 3,
           end: 43,
@@ -389,6 +441,58 @@ void test("prototype lowers controlled If-then prose into control-flow IR", () =
       },
     },
   ]);
+  assert.deepEqual(artifact.diagnostics, []);
+});
+
+void test("prototype lowers controlled transitive If conditions through the subject parser", () => {
+  const artifact = controlFlow({
+    text: "If the experiment leaves Delivery Fee empty, then the saved confirmation appears.",
+  });
+  const [node] = artifact.nodes;
+
+  assert.ok(node);
+  assert.equal(node.kind, "branch");
+
+  if (node.kind === "branch") {
+    assert.deepEqual(canonical(node.condition.subject), {
+      head: {
+        kind: "term",
+        termId: "glossary/assignments/experiment.md",
+        text: "Experiment",
+      },
+      modifiers: [],
+      filters: [],
+      relations: [],
+      cardinality: {
+        required: "one",
+        possible: "one",
+      },
+    });
+    assert.equal(node.condition.predicate?.operator, "transitive");
+
+    if (node.condition.predicate?.operator === "transitive") {
+      assert.deepEqual(canonical(node.condition.predicate.object), {
+        head: {
+          kind: "term",
+          termId: "glossary/components/delivery-fee.md",
+          text: "Delivery Fee",
+        },
+        modifiers: [],
+        filters: [],
+        relations: [],
+        cardinality: {
+          required: "one",
+          possible: "one",
+        },
+      });
+      assert.deepEqual(node.condition.predicate.complement, {
+        operator: "state",
+        polarity: "is",
+        value: "empty",
+      });
+    }
+  }
+
   assert.deepEqual(artifact.diagnostics, []);
 });
 
