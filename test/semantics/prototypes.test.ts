@@ -428,6 +428,53 @@ void test("prototype lowers controlled If-then prose into control-flow IR", () =
       },
       consequent: {
         text: "the next applicable Automatic Scheme Assignment can provide that Delivery Fee",
+        diagnostics: [],
+        effect: {
+          actor: {
+            id: "subject:50:97",
+            text: "the next applicable Automatic Scheme Assignment",
+            head: {
+              kind: "term",
+              termId: "glossary/assignments/automatic-scheme-assignment.md",
+              text: "Automatic Scheme Assignment",
+            },
+            modifiers: [],
+            filters: [],
+            relations: [],
+            cardinality: {
+              required: "one",
+              possible: "one",
+            },
+            span: {
+              start: 50,
+              end: 97,
+              text: "the next applicable Automatic Scheme Assignment",
+            },
+          },
+          operation: "provide",
+          object: {
+            id: "subject:110:127",
+            text: "that Delivery Fee",
+            head: {
+              kind: "term",
+              termId: "glossary/components/delivery-fee.md",
+              text: "Delivery Fee",
+            },
+            modifiers: [],
+            filters: [],
+            relations: [],
+            cardinality: {
+              required: "one",
+              possible: "one",
+            },
+            span: {
+              start: 110,
+              end: 127,
+              text: "that Delivery Fee",
+            },
+          },
+          modality: "can",
+        },
         span: {
           start: 50,
           end: 127,
@@ -446,7 +493,7 @@ void test("prototype lowers controlled If-then prose into control-flow IR", () =
 
 void test("prototype lowers controlled transitive If conditions through the subject parser", () => {
   const artifact = controlFlow({
-    text: "If the experiment leaves Delivery Fee empty, then the saved confirmation appears.",
+    text: "If the experiment leaves Delivery Fee empty, then the next applicable Automatic Scheme Assignment can provide that Delivery Fee.",
   });
   const [node] = artifact.nodes;
 
@@ -498,7 +545,7 @@ void test("prototype lowers controlled transitive If conditions through the subj
 
 void test("prototype lowers controlled If conditions through the subject parser", () => {
   const artifact = controlFlow({
-    text: "If the component slot is empty, then the saved confirmation appears.",
+    text: "If the component slot is empty, then the next applicable Automatic Scheme Assignment can provide that Delivery Fee.",
   });
   const [node] = artifact.nodes;
 
@@ -535,7 +582,7 @@ void test("prototype lowers controlled If conditions through the subject parser"
 void test("prototype lowers controlled If state predicate variants", () => {
   const cases = [
     {
-      text: "If the component slot is not empty, then the saved confirmation appears.",
+      text: "If the component slot is not empty, then the next applicable Automatic Scheme Assignment can provide that Delivery Fee.",
       predicate: {
         operator: "state",
         polarity: "isNot",
@@ -543,7 +590,7 @@ void test("prototype lowers controlled If state predicate variants", () => {
       },
     },
     {
-      text: "If the component slot remains selected, then the saved confirmation appears.",
+      text: "If the component slot remains selected, then the next applicable Automatic Scheme Assignment can provide that Delivery Fee.",
       predicate: {
         operator: "state",
         polarity: "is",
@@ -569,19 +616,19 @@ void test("prototype lowers controlled If state predicate variants", () => {
 void test("prototype propagates subject diagnostics from controlled If conditions", () => {
   const cases = [
     {
-      text: "If no empty slot remains, then the saved confirmation appears.",
+      text: "If no empty slot remains, then the next applicable Automatic Scheme Assignment can provide that Delivery Fee.",
       code: "subject.negation.unsupported",
     },
     {
-      text: "If the empty component slot and the Zero Component are visible, then the saved confirmation appears.",
+      text: "If the empty component slot and the Zero Component are visible, then the next applicable Automatic Scheme Assignment can provide that Delivery Fee.",
       code: "subject.conjunction.unsupported",
     },
     {
-      text: "If the component slot is lower than the Partial Experiment slot, then the saved confirmation appears.",
+      text: "If the component slot is lower than the Partial Experiment slot, then the next applicable Automatic Scheme Assignment can provide that Delivery Fee.",
       code: "subject.comparative.unsupported",
     },
     {
-      text: "If the empty Priority Fee slot is visible, then the saved confirmation appears.",
+      text: "If the empty Priority Fee slot is visible, then the next applicable Automatic Scheme Assignment can provide that Delivery Fee.",
       code: "subject.term_slot.unsupported",
     },
   ];
@@ -603,6 +650,117 @@ void test("prototype propagates subject diagnostics from controlled If condition
   );
   assert.deepEqual(
     conditionDiagnosticCodes,
+    cases.map((input) => [input.code]),
+  );
+});
+
+void test("prototype lowers controlled If consequents through the subject parser", () => {
+  const artifact = controlFlow({
+    text: "If the experiment leaves Delivery Fee empty, then the next applicable Automatic Scheme Assignment can provide that Delivery Fee.",
+  });
+  const [node] = artifact.nodes;
+
+  assert.ok(node);
+  assert.equal(node.kind, "branch");
+
+  if (node.kind === "branch") {
+    assert.deepEqual(canonical(node.consequent.effect?.actor), {
+      head: {
+        kind: "term",
+        termId: "glossary/assignments/automatic-scheme-assignment.md",
+        text: "Automatic Scheme Assignment",
+      },
+      modifiers: [],
+      filters: [],
+      relations: [],
+      cardinality: {
+        required: "one",
+        possible: "one",
+      },
+    });
+    assert.equal(node.consequent.effect?.operation, "provide");
+    assert.equal(node.consequent.effect?.modality, "can");
+    assert.deepEqual(canonical(node.consequent.effect?.object), {
+      head: {
+        kind: "term",
+        termId: "glossary/components/delivery-fee.md",
+        text: "Delivery Fee",
+      },
+      modifiers: [],
+      filters: [],
+      relations: [],
+      cardinality: {
+        required: "one",
+        possible: "one",
+      },
+    });
+    assert.equal(
+      node.consequent.text,
+      "the next applicable Automatic Scheme Assignment can provide that Delivery Fee",
+    );
+    assert.deepEqual(node.consequent.diagnostics, []);
+  }
+
+  assert.deepEqual(artifact.diagnostics, []);
+});
+
+void test("prototype diagnoses unsupported controlled If consequents", () => {
+  const artifact = controlFlow({
+    text: "If the component slot is empty, then the saved confirmation appears.",
+  });
+  const [node] = artifact.nodes;
+
+  assert.ok(node);
+  assert.equal(node.kind, "branch");
+
+  if (node.kind === "branch") {
+    assert.equal(node.consequent.effect, undefined);
+    assert.deepEqual(
+      node.consequent.diagnostics.map((diagnostic) => diagnostic.code),
+      ["control_flow.effect.unsupported"],
+    );
+    assert.equal(node.consequent.text, "the saved confirmation appears");
+  }
+
+  assert.deepEqual(
+    artifact.diagnostics.map((diagnostic) => diagnostic.code),
+    ["control_flow.effect.unsupported"],
+  );
+});
+
+void test("prototype propagates subject diagnostics from controlled If consequent effects", () => {
+  const cases = [
+    {
+      text: "If the experiment leaves Delivery Fee empty, then no empty slot can provide Delivery Fee.",
+      code: "subject.negation.unsupported",
+    },
+    {
+      text: "If the experiment leaves Delivery Fee empty, then Automatic Scheme Assignment can provide no empty slot.",
+      code: "subject.negation.unsupported",
+    },
+  ];
+  const artifacts = cases.map((input) => controlFlow({ text: input.text }));
+  const consequentDiagnosticCodes = artifacts.map((artifact) => {
+    const [node] = artifact.nodes;
+
+    assert.ok(node);
+    assert.equal(node.kind, "branch");
+
+    if (node.kind === "branch") {
+      assert.equal(node.consequent.effect, undefined);
+
+      return node.consequent.diagnostics.map((diagnostic) => diagnostic.code);
+    }
+
+    return [];
+  });
+
+  assert.deepEqual(
+    artifacts.map((artifact) => artifact.diagnostics.map((diagnostic) => diagnostic.code)),
+    cases.map((input) => [input.code]),
+  );
+  assert.deepEqual(
+    consequentDiagnosticCodes,
     cases.map((input) => [input.code]),
   );
 });

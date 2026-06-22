@@ -17,7 +17,7 @@ export type BranchNode = {
   kind: "branch";
   operator: "ifThen";
   condition: ControlFlowCondition;
-  consequent: ControlFlowClause;
+  consequent: ControlFlowConsequent;
   span: TextSpan;
 };
 
@@ -45,6 +45,20 @@ export type ControlFlowCondition = ControlFlowClause & {
   subject?: SubjectQuery;
   predicate?: ControlFlowPredicate;
 };
+
+export type ControlFlowConsequent = ControlFlowClause & {
+  diagnostics: ControlFlowDiagnostic[];
+  effect?: ControlFlowEffect;
+};
+
+export type ControlFlowEffect = {
+  actor: SubjectQuery;
+  operation: "provide";
+  object: SubjectQuery;
+  modality?: ControlFlowEffectModality;
+};
+
+export type ControlFlowEffectModality = "can" | "should" | "must" | "will";
 
 export type ControlFlowPredicate = ControlFlowStatePredicate | ControlFlowTransitivePredicate;
 
@@ -94,6 +108,23 @@ type PredicateResult = {
   predicate?: ControlFlowPredicate;
 };
 
+type EffectParts = {
+  actor: TextSpan;
+  object: TextSpan;
+  operation: ControlFlowEffect["operation"];
+  modality?: ControlFlowEffectModality;
+};
+
+type EffectSubjectResult = {
+  diagnostics: ControlFlowDiagnostic[];
+  query?: SubjectQuery;
+};
+
+type EffectResult = {
+  diagnostics: ControlFlowDiagnostic[];
+  effect?: ControlFlowEffect;
+};
+
 export function analyze(input: { text: string }): ControlFlowPrototypeArtifact {
   const nodes = [...ifThenNodes(input.text), ...withinNodes(input.text)];
   const diagnostics =
@@ -112,7 +143,7 @@ export function analyze(input: { text: string }): ControlFlowPrototypeArtifact {
 function ifThenNodes(text: string): BranchNode[] {
   return matches(/\bIf\s+(.+?),\s+then\s+(.+?)(?:\.|$)/giu, text).map((match) => {
     const condition = conditionClause(groupClause({ group: 1, match }));
-    const consequent = groupClause({ group: 2, match });
+    const consequent = consequentClause(groupClause({ group: 2, match }));
     const span = spanFor(match);
 
     return {
@@ -124,6 +155,26 @@ function ifThenNodes(text: string): BranchNode[] {
       span,
     };
   });
+}
+
+function consequentClause(clause: ControlFlowClause): ControlFlowConsequent {
+  const parts = effectParts(clause);
+  const result =
+    parts === undefined
+      ? {
+          diagnostics: [unsupportedEffectDiagnostic(clause)],
+        }
+      : effectFromParts({
+          offset: clause.span.start,
+          parts,
+        });
+
+  return {
+    text: clause.text,
+    span: clause.span,
+    diagnostics: result.diagnostics,
+    ...(result.effect === undefined ? {} : { effect: result.effect }),
+  };
 }
 
 function conditionClause(clause: ControlFlowClause): ControlFlowCondition {
@@ -258,6 +309,86 @@ function predicateFromParts(input: { offset: number; parts: PredicateParts }): P
       });
 }
 
+function effectParts(clause: ControlFlowClause): EffectParts | undefined {
+  const match = /^(.*?)\s+(?:(can|should|must|will)\s+)?provides?\s+(.+)$/iu.exec(clause.text);
+  const actorText = match?.[1];
+  const modalityText = match?.[2];
+  const objectText = match?.[3];
+  const actorStart = actorText === undefined ? -1 : clause.text.indexOf(actorText);
+  const objectStart =
+    actorText === undefined || objectText === undefined
+      ? -1
+      : clause.text.indexOf(objectText, actorStart + actorText.length);
+
+  return actorText === undefined || objectText === undefined || actorStart < 0 || objectStart < 0
+    ? undefined
+    : {
+        actor: {
+          start: actorStart,
+          end: actorStart + actorText.length,
+          text: actorText,
+        },
+        object: {
+          start: objectStart,
+          end: objectStart + objectText.length,
+          text: objectText,
+        },
+        operation: "provide",
+        ...(modalityText === undefined
+          ? {}
+          : { modality: modalityText as ControlFlowEffectModality }),
+      };
+}
+
+function effectFromParts(input: { offset: number; parts: EffectParts }): EffectResult {
+  const actor = effectSubject({
+    offset: input.offset,
+    span: input.parts.actor,
+  });
+  const object = effectSubject({
+    offset: input.offset,
+    span: input.parts.object,
+  });
+  const diagnostics = [...actor.diagnostics, ...object.diagnostics];
+  const hasError = diagnostics.some((diagnostic) => diagnostic.severity === "error");
+
+  return actor.query === undefined || object.query === undefined || hasError
+    ? {
+        diagnostics,
+      }
+    : {
+        diagnostics,
+        effect: {
+          actor: actor.query,
+          operation: input.parts.operation,
+          object: object.query,
+          ...(input.parts.modality === undefined ? {} : { modality: input.parts.modality }),
+        },
+      };
+}
+
+function effectSubject(input: { offset: number; span: TextSpan }): EffectSubjectResult {
+  const artifact = analyzeSubject({ text: input.span.text });
+  const offset = input.offset + input.span.start;
+  const diagnostics = subjectDiagnostics({
+    artifact,
+    offset,
+  });
+  const [query] = artifact.queries;
+
+  return query === undefined
+    ? {
+        diagnostics,
+      }
+    : {
+        diagnostics,
+        query: shiftSubjectQuery({
+          offset,
+          query,
+        }),
+      };
+}
+
 function transitivePredicateFromDraft(input: {
   draft: ControlFlowTransitivePredicateDraft;
   offset: number;
@@ -352,7 +483,9 @@ function shiftSpan(input: { offset: number; span: TextSpan }): TextSpan {
 }
 
 function controlFlowNodeDiagnostics(node: ControlFlowNode): ControlFlowDiagnostic[] {
-  return node.kind === "branch" ? node.condition.diagnostics : [];
+  return node.kind === "branch"
+    ? [...node.condition.diagnostics, ...node.consequent.diagnostics]
+    : [];
 }
 
 function withinNodes(text: string): WithinNode[] {
@@ -396,6 +529,20 @@ function diagnosticsFor(text: string): ControlFlowDiagnostic[] {
         message: `Control-flow word "${word}" was found, but it does not match a supported controlled-NL form.`,
         span: fullSpan(text),
       }));
+}
+
+function unsupportedEffectDiagnostic(clause: ControlFlowClause): ControlFlowDiagnostic {
+  return {
+    id: [
+      "control_flow.effect.unsupported",
+      String(clause.span.start),
+      String(clause.span.end),
+    ].join(":"),
+    severity: "error",
+    code: "control_flow.effect.unsupported",
+    message: `Consequent "${clause.text}" does not match supported effect form "<actor> can provide <object>".`,
+    span: clause.span,
+  };
 }
 
 function startsWithIf(text: string): boolean {

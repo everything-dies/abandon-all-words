@@ -115,6 +115,13 @@ const termDefinitions: TermDefinition[] = [
     }),
   },
   {
+    aliases: ["asa", "automatic assignment", "automatic scheme assignment"],
+    head: termHead({
+      termId: "glossary/assignments/automatic-scheme-assignment.md",
+      text: "Automatic Scheme Assignment",
+    }),
+  },
+  {
     aliases: ["experiment", "pricing experiment", "dps experiment"],
     head: termHead({
       termId: "glossary/assignments/experiment.md",
