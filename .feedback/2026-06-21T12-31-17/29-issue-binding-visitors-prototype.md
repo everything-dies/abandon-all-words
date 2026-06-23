@@ -1,5 +1,9 @@
 # Binding Visitors Prototype: Attribute-Grammar Binding With Explain Trace
 
+> **Superseded.** The canonical approved spec for GitHub issue #7 is
+> `.feedback/channel/to-codex/2026-06-23-claude-prototype-issue-visitor-trace-DRAFT-GATED.md`. This
+> draft was folded into that spec, mainly the explicit merge-policy acceptance criterion.
+
 > Continues RFC-0009 and RFC-0010. This is a **data-only prototype** for the next RFC-0011
 > direction. It deliberately does **not** design the public loader/config API, method names,
 > chaining shape, or consumer-facing ergonomics. Fernando gates those later. The prototype only
