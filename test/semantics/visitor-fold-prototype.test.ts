@@ -5,6 +5,7 @@ import { createFlatBinding, termIds } from "../../.lab/dps/bindings/create-flat.
 import { resolveHandler, resolveTerm } from "../../src/execution/binding.js";
 import { runner } from "../../src/index.js";
 import {
+  foldVisitorTree,
   foldVisitors,
   summarizeOutcomes,
   visitorNodeFromClassification,
@@ -15,6 +16,7 @@ import {
   type VisitorNode,
   type VisitorOperationIntent,
   type VisitorTraceEntry,
+  type VisitorTreeNode,
 } from "../../src/semantics/visitor-fold-prototype.js";
 
 import type { ClassificationArtifact, ClassifiedNode } from "../../src/classification/types.js";
@@ -22,6 +24,7 @@ import type {
   DispatchCandidate,
   DispatchSpecificity,
 } from "../../src/semantics/dispatch-prototype.js";
+import type { SemanticNode, SemanticTree } from "../../src/tree/types.js";
 
 const createFlatSpec = "specs/price-schemes/components/delivery-fee/create-flat.spec.md";
 
@@ -96,6 +99,92 @@ void test("visitor fold reproduces create-flat bundle meaning with an explain tr
   assert.equal(
     Object.hasOwn(dispatchTrace.decision?.explain.specificity ?? {}, "glossary/terms/_any.ts"),
     false,
+  );
+});
+
+void test("visitor tree fold threads ancestor section context into descendant term resolution", async () => {
+  const tree = await createFlatExpectedOutcomeTree();
+  const result = foldVisitorTree({
+    mergePolicies,
+    root: tree,
+    visitors: createFlatTreeVisitors(),
+  });
+  const oracle = bundleOracle();
+  const sectionOutcome = result.outcomes.find((outcome) => outcome.nodeId === tree.node.id);
+  const childOutcome = result.outcomes.find(
+    (outcome) => outcome.nodeId === tree.children[0]?.node.id,
+  );
+  const sectionTrace = requireTrace(
+    sectionOutcome?.trace ?? [],
+    "bindings/sections/expected-outcome.ts",
+  );
+  const verbTrace = requireTrace(childOutcome?.trace ?? [], "bindings/verbs/contain.ts");
+  const termTrace = requireTrace(
+    childOutcome?.trace ?? [],
+    "glossary/components/delivery-fee/binding.ts",
+  );
+
+  assert.deepEqual(result.rollup, {
+    ambiguous: 0,
+    blocked: 0,
+    failed: 0,
+    passed: 2,
+    "skipped-incoherent": 0,
+  });
+  assert.deepEqual(result.effects, [
+    {
+      kind: "Assertion",
+      interaction: oracle.interaction,
+      resource: {
+        abstractHandle: oracle.selector,
+        role: "table",
+        termId: termIds.deliveryFee,
+      },
+      text: "Sample Flat DF",
+    },
+  ]);
+  assert.equal(sectionTrace.matched, "matched");
+  assert.equal(sectionTrace.contextAfter.world.handle, "document/expected-outcome");
+  assert.deepEqual(sectionTrace.contextAfter.scope.constraints, ["section:expected-outcome"]);
+  assert.deepEqual(verbTrace.contextBefore.lineage, [tree.node.id, tree.children[0]?.node.id]);
+  assert.equal(verbTrace.contextBefore.world.handle, "document/expected-outcome");
+  assert.deepEqual(verbTrace.contribution?.scope, undefined);
+  assert.deepEqual(verbTrace.contribution?.world, undefined);
+  assert.equal(termTrace.contextBefore.world.handle, "document/expected-outcome");
+  assert.deepEqual(termTrace.contextBefore.scope.constraints, ["section:expected-outcome"]);
+});
+
+void test("visitor tree trace localizes missing section context to the ancestor contribution", async () => {
+  const tree = await createFlatExpectedOutcomeTree();
+  const result = foldVisitorTree({
+    mergePolicies,
+    root: tree,
+    visitors: createFlatTreeVisitors({
+      sectionWorldHandle: "wrong-section",
+    }),
+  });
+  const sectionOutcome = result.outcomes.find((outcome) => outcome.nodeId === tree.node.id);
+  const childOutcome = result.outcomes.find(
+    (outcome) => outcome.nodeId === tree.children[0]?.node.id,
+  );
+  const sectionTrace = requireTrace(
+    sectionOutcome?.trace ?? [],
+    "bindings/sections/expected-outcome.ts",
+  );
+  const termTrace = requireTrace(
+    childOutcome?.trace ?? [],
+    "glossary/components/delivery-fee/binding.ts",
+  );
+
+  assert.deepEqual(result.effects, []);
+  assert.equal(sectionOutcome?.status, "passed");
+  assert.equal(childOutcome?.status, "failed");
+  assert.equal(sectionTrace.contextAfter.world.handle, "document/wrong-section");
+  assert.equal(termTrace.matched, "rejected");
+  assert.equal(termTrace.reason, "Delivery Fee table requires expected-outcome inherited context.");
+  assert.deepEqual(
+    (childOutcome?.diagnostics ?? []).map((diagnostic) => diagnostic.code),
+    ["dispatch.no_match", "visitor.effect.no_effect"],
   );
 });
 
@@ -176,6 +265,7 @@ void test("synthetic incoherent nodes are skipped from the effect program", () =
 function createFlatVisitors(input?: { worldHandle?: string | undefined }): Visitor[] {
   return [
     containVerbVisitor({
+      contributesSectionContext: true,
       worldHandle: input?.worldHandle ?? "expected-outcome",
     }),
     genericTermAccumulator(),
@@ -209,8 +299,81 @@ function createFlatVisitors(input?: { worldHandle?: string | undefined }): Visit
   ];
 }
 
-function containVerbVisitor(input: {
+function createFlatTreeVisitors(input?: { sectionWorldHandle?: string | undefined }): Visitor[] {
+  return [
+    expectedOutcomeSectionVisitor({
+      worldHandle: input?.sectionWorldHandle ?? "expected-outcome",
+    }),
+    containVerbVisitor({
+      contributesSectionContext: false,
+    }),
+    genericTermAccumulator(),
+    coherenceVisitor(),
+    deliveryFeeTableResolver({
+      id: "delivery-fee.table.expected-outcome",
+      match: specificity({
+        operation: "exact",
+        role: "exact-role",
+        scope: "section",
+        subject: "term",
+      }),
+      reason: "Delivery Fee table resolved from ancestor expected-outcome context.",
+      selector: bundleOracle().selector,
+      sourceOrder: 0,
+      visitorId: "glossary/components/delivery-fee/binding.ts",
+    }),
+    deliveryFeeTableResolver({
+      id: "delivery-fee.table.fallback",
+      match: specificity({
+        operation: "any",
+        role: "exact-role",
+        scope: "global",
+        subject: "kind",
+      }),
+      reason: "Fallback Delivery Fee table resolver matched.",
+      selector: '[data-testid="fallback-delivery-fee-table"]',
+      sourceOrder: 1,
+      visitorId: "glossary/components/delivery-fee/fallback-binding.ts",
+    }),
+  ];
+}
+
+function expectedOutcomeSectionVisitor(input: {
   worldHandle: string;
+}): Extract<Visitor, { role: "accumulator" }> {
+  return {
+    id: "bindings/sections/expected-outcome.ts",
+    kind: "accumulator",
+    role: "accumulator",
+    visit: ({ node }): AccumulatorVisit =>
+      node.role === "expected-outcome" && node.terms.length === 0
+        ? {
+            contribution: {
+              facts: ["section:expected-outcome"],
+              role: "expected-outcome",
+              scope: {
+                constraints: ["section:expected-outcome"],
+              },
+              world: {
+                handle: input.worldHandle,
+              },
+            },
+            matched: true,
+            reason: "expected-outcome section contributes inherited assertion context",
+            synthesized: {
+              role: "expected-outcome",
+            },
+          }
+        : {
+            matched: false,
+            reason: "node is not the expected-outcome section ancestor",
+          },
+  };
+}
+
+function containVerbVisitor(input: {
+  contributesSectionContext: boolean;
+  worldHandle?: string | undefined;
 }): Extract<Visitor, { role: "accumulator" }> {
   return {
     id: "bindings/verbs/contain.ts",
@@ -237,13 +400,17 @@ function containVerbVisitor(input: {
         contribution: {
           facts: ["operation:contain"],
           operation,
-          role: "expected-outcome",
-          scope: {
-            constraints: ["section:expected-outcome"],
-          },
-          world: {
-            handle: input.worldHandle,
-          },
+          ...(input.contributesSectionContext
+            ? {
+                role: "expected-outcome",
+                scope: {
+                  constraints: ["section:expected-outcome"],
+                },
+                world: {
+                  handle: input.worldHandle ?? "expected-outcome",
+                },
+              }
+            : {}),
         },
         matched: true,
         reason: "contain assertion contributes table assertion intent and narrows world context",
@@ -379,6 +546,42 @@ async function createFlatContainsNode(): Promise<VisitorNode> {
   });
 }
 
+async function createFlatExpectedOutcomeTree(): Promise<VisitorTreeNode> {
+  const project = await runner.load({
+    config: ".lab/dps/.aaw/e2i.json",
+  });
+  const artifact = requiredClassification(
+    project.classifications.find((candidate) => candidate.source.path === createFlatSpec),
+  );
+  const tree = requiredTree(
+    project.trees.find((candidate) => candidate.source.path === createFlatSpec),
+  );
+  const section = requiredSemanticNode(
+    flattenTree(tree).find(
+      (candidateNode) =>
+        candidateNode.kind === "section" && candidateNode.role === "expected-outcome",
+    ),
+  );
+  const child = requiredNode(
+    artifact.nodes.find((candidateNode) =>
+      candidateNode.source.text.includes('Delivery Fee table contains "Sample Flat DF"'),
+    ),
+  );
+
+  return {
+    children: [
+      {
+        children: [],
+        node: visitorNodeFromClassification({
+          node: child,
+          spans: artifact.spans.filter((span) => span.nodeId === child.id),
+        }),
+      },
+    ],
+    node: visitorNodeFromSemantic(section),
+  };
+}
+
 async function createFlatArtifact(): Promise<ClassificationArtifact> {
   const project = await runner.load({
     config: ".lab/dps/.aaw/e2i.json",
@@ -426,6 +629,27 @@ function incoherentNode(): VisitorNode {
     ],
     text: 'The Variant matrix contains "Sample Flat DF".',
   };
+}
+
+function visitorNodeFromSemantic(node: SemanticNode): VisitorNode {
+  return {
+    anchor: node.anchor,
+    headingPath: node.headingPath,
+    id: node.id,
+    kind: "tree",
+    operations: [],
+    ...(node.role === undefined ? {} : { role: node.role }),
+    terms: [],
+    text: node.text,
+  };
+}
+
+function flattenTree(tree: SemanticTree): SemanticNode[] {
+  return flattenNode(tree.root);
+}
+
+function flattenNode(node: SemanticNode): SemanticNode[] {
+  return [node, ...node.children.flatMap(flattenNode)];
 }
 
 function bundleOracle(): {
@@ -524,4 +748,30 @@ function requiredNode(node: ClassifiedNode | undefined): ClassifiedNode {
   }
 
   return node;
+}
+
+function requiredSemanticNode(node: SemanticNode | undefined): SemanticNode {
+  if (node === undefined) {
+    assert.fail("Expected create-flat expected-outcome semantic section.");
+  }
+
+  return node;
+}
+
+function requiredClassification(
+  artifact: ClassificationArtifact | undefined,
+): ClassificationArtifact {
+  if (artifact === undefined) {
+    assert.fail("Expected create-flat classification artifact.");
+  }
+
+  return artifact;
+}
+
+function requiredTree(tree: SemanticTree | undefined): SemanticTree {
+  if (tree === undefined) {
+    assert.fail("Expected create-flat semantic tree.");
+  }
+
+  return tree;
 }

@@ -80,8 +80,9 @@ export type VisitorNode = {
   anchor: SourceAnchor;
   headingPath: string[];
   id: string;
-  kind: "classified" | "synthetic";
+  kind: "classified" | "synthetic" | "tree";
   operations: ClassifiedOperationView[];
+  role?: string;
   terms: ClassifiedTermView[];
   text: string;
 };
@@ -211,6 +212,11 @@ export type VisitorFoldInput = {
   visitors: Visitor[];
 };
 
+export type VisitorTreeNode = {
+  children: VisitorTreeNode[];
+  node: VisitorNode;
+};
+
 export function visitorNodeFromClassification(input: {
   node: ClassifiedNode;
   spans: ClassifiedSpan[];
@@ -236,6 +242,7 @@ export function visitorNodeFromClassification(input: {
           text: span.text,
         })),
       ),
+    ...(input.node.role === undefined ? {} : { role: input.node.role }),
     text: input.node.source.text,
   };
 }
@@ -243,16 +250,73 @@ export function visitorNodeFromClassification(input: {
 export function foldVisitors(input: VisitorFoldInput): VisitorFoldResult {
   const outcomes = input.nodes.map((node) =>
     visitNode({
+      inheritedContext: initialContext(node),
       mergePolicies: input.mergePolicies,
       node,
       visitors: input.visitors,
     }),
   );
 
+  return resultFromOutcomes(outcomes);
+}
+
+export function foldVisitorTree(input: {
+  mergePolicies: MergePolicies;
+  root: VisitorTreeNode;
+  visitors: Visitor[];
+}): VisitorFoldResult {
+  return resultFromOutcomes(
+    visitTreeNode({
+      inheritedContext: {
+        ...initialContext(input.root.node),
+        lineage: [],
+      },
+      mergePolicies: input.mergePolicies,
+      tree: input.root,
+      visitors: input.visitors,
+    }).outcomes,
+  );
+}
+
+function resultFromOutcomes(outcomes: VisitorOutcome[]): VisitorFoldResult {
   return {
     effects: outcomes.flatMap((outcome) => (outcome.effect === undefined ? [] : [outcome.effect])),
     outcomes,
     rollup: summarizeOutcomes(outcomes),
+  };
+}
+
+function visitTreeNode(input: {
+  inheritedContext: VisitorContext;
+  mergePolicies: MergePolicies;
+  tree: VisitorTreeNode;
+  visitors: Visitor[];
+}): {
+  context: VisitorContext;
+  outcomes: VisitorOutcome[];
+} {
+  const visited = visitNodeWithContext({
+    allowPassThrough: input.tree.children.length > 0,
+    inheritedContext: {
+      ...input.inheritedContext,
+      lineage: [...input.inheritedContext.lineage, input.tree.node.id],
+    },
+    mergePolicies: input.mergePolicies,
+    node: input.tree.node,
+    visitors: input.visitors,
+  });
+  const childResults = input.tree.children.map((child) =>
+    visitTreeNode({
+      inheritedContext: visited.context,
+      mergePolicies: input.mergePolicies,
+      tree: child,
+      visitors: input.visitors,
+    }),
+  );
+
+  return {
+    context: visited.context,
+    outcomes: [...visited.outcomes, ...childResults.flatMap((childResult) => childResult.outcomes)],
   };
 }
 
@@ -273,14 +337,41 @@ export function summarizeOutcomes(outcomes: VisitorOutcome[]): VisitorRollup {
 }
 
 function visitNode(input: {
+  inheritedContext: VisitorContext;
   mergePolicies: MergePolicies;
   node: VisitorNode;
   visitors: Visitor[];
 }): VisitorOutcome {
+  return (
+    visitNodeWithContext({
+      ...input,
+      allowPassThrough: false,
+    }).outcomes[0] ?? {
+      diagnostics: [],
+      nodeId: input.node.id,
+      status: "failed",
+      trace: [],
+    }
+  );
+}
+
+function visitNodeWithContext(input: {
+  allowPassThrough: boolean;
+  inheritedContext: VisitorContext;
+  mergePolicies: MergePolicies;
+  node: VisitorNode;
+  visitors: Visitor[];
+}): {
+  context: VisitorContext;
+  outcomes: VisitorOutcome[];
+} {
   const accumulated = accumulateContext(input);
 
   if (accumulated.outcome !== undefined) {
-    return accumulated.outcome;
+    return {
+      context: accumulated.context,
+      outcomes: [accumulated.outcome],
+    };
   }
 
   const coherent = checkCoherence({
@@ -292,7 +383,10 @@ function visitNode(input: {
   });
 
   if (coherent.outcome !== undefined) {
-    return coherent.outcome;
+    return {
+      context: coherent.context,
+      outcomes: [coherent.outcome],
+    };
   }
 
   const resolved = collectResolverCandidates({
@@ -305,6 +399,25 @@ function visitNode(input: {
   const resolverCandidates = resolved.candidates;
   const diagnostics = coherent.diagnostics;
   const trace = resolved.trace;
+
+  if (
+    input.allowPassThrough &&
+    resolverCandidates.length === 0 &&
+    context.operation === undefined &&
+    diagnostics.length === 0
+  ) {
+    return {
+      context,
+      outcomes: [
+        {
+          diagnostics: [],
+          nodeId: input.node.id,
+          status: "passed",
+          trace,
+        },
+      ],
+    };
+  }
 
   const decision = dispatch({
     candidates: resolverCandidates.map((candidate) => candidate.dispatch),
@@ -347,10 +460,15 @@ function visitNode(input: {
 
   if (decision.status === "ambiguous") {
     return {
-      diagnostics,
-      nodeId: input.node.id,
-      status: "ambiguous",
-      trace: traceWithDecision,
+      context,
+      outcomes: [
+        {
+          diagnostics,
+          nodeId: input.node.id,
+          status: "ambiguous",
+          trace: traceWithDecision,
+        },
+      ],
     };
   }
 
@@ -364,28 +482,33 @@ function visitNode(input: {
     };
 
     return {
-      diagnostics: [...diagnostics, diagnostic],
-      nodeId: input.node.id,
-      status: "failed",
-      trace: [
-        ...traceWithDecision,
-        traceEntry({
-          contextAfter: context,
-          contextBefore: context,
-          diagnostics: [diagnostic],
-          matched: "rejected",
-          node: input.node,
-          reason: diagnostic.message,
-          visitor: {
-            id: "visitor-fold.effect",
-            kind: "resolver",
-            role: "resolver",
-            visit: () => ({
-              matched: false,
-              reason: "trace-only effect participant",
+      context,
+      outcomes: [
+        {
+          diagnostics: [...diagnostics, diagnostic],
+          nodeId: input.node.id,
+          status: "failed",
+          trace: [
+            ...traceWithDecision,
+            traceEntry({
+              contextAfter: context,
+              contextBefore: context,
+              diagnostics: [diagnostic],
+              matched: "rejected",
+              node: input.node,
+              reason: diagnostic.message,
+              visitor: {
+                id: "visitor-fold.effect",
+                kind: "resolver",
+                role: "resolver",
+                visit: () => ({
+                  matched: false,
+                  reason: "trace-only effect participant",
+                }),
+              },
             }),
-          },
-        }),
+          ],
+        },
       ],
     };
   }
@@ -396,29 +519,34 @@ function visitNode(input: {
   });
 
   return {
-    diagnostics,
-    effect,
-    nodeId: input.node.id,
-    status: "passed",
-    trace: [
-      ...traceWithDecision,
-      traceEntry({
-        contextAfter: context,
-        contextBefore: context,
-        matched: "matched",
-        node: input.node,
-        reason: "synthesized effect from selected resource and operation intent",
-        synthesized: effect,
-        visitor: {
-          id: "visitor-fold.effect",
-          kind: "resolver",
-          role: "resolver",
-          visit: () => ({
-            matched: false,
-            reason: "trace-only effect participant",
+    context,
+    outcomes: [
+      {
+        diagnostics,
+        effect,
+        nodeId: input.node.id,
+        status: "passed",
+        trace: [
+          ...traceWithDecision,
+          traceEntry({
+            contextAfter: context,
+            contextBefore: context,
+            matched: "matched",
+            node: input.node,
+            reason: "synthesized effect from selected resource and operation intent",
+            synthesized: effect,
+            visitor: {
+              id: "visitor-fold.effect",
+              kind: "resolver",
+              role: "resolver",
+              visit: () => ({
+                matched: false,
+                reason: "trace-only effect participant",
+              }),
+            },
           }),
-        },
-      }),
+        ],
+      },
     ],
   };
 }
@@ -431,6 +559,7 @@ type AccumulatedState = {
 };
 
 function accumulateContext(input: {
+  inheritedContext: VisitorContext;
   mergePolicies: MergePolicies;
   node: VisitorNode;
   visitors: Visitor[];
@@ -451,7 +580,7 @@ function accumulateContext(input: {
             })
           : state,
       {
-        context: initialContext(input.node),
+        context: input.inheritedContext,
         diagnostics: [],
         trace: [],
       },
