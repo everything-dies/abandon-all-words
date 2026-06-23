@@ -7,7 +7,9 @@ import {
   affordance as affordanceBinding,
   affordances,
   handler as bindingHandler,
-  term as termBinding,
+  resolveAffordance,
+  resolveHandler,
+  resolveTerm,
 } from "./binding.js";
 import type {
   ClassificationArtifact,
@@ -31,6 +33,11 @@ import type {
   HandlerPlan,
   ResourceRole,
 } from "./binding.js";
+import type {
+  DispatchDecision,
+  DispatchDiagnostic,
+  DispatchSpecificity,
+} from "../semantics/dispatch-prototype.js";
 
 export type SpikeAction =
   | {
@@ -71,9 +78,11 @@ export type ExecutionDiagnostic = {
   code: string;
   message: string;
   anchor: SourceAnchor;
+  candidateIds?: string[];
   nodeId: string;
   operationId?: OperationId;
   role?: ResourceRole;
+  specificity?: Record<string, DispatchSpecificity>;
   termId?: string;
   affordanceId?: string;
 };
@@ -655,13 +664,15 @@ function termAction(
       ? undefined
       : termIds(input)
           .flatMap((termId) =>
-            plan.roles.map((role) =>
-              termBinding({
-                binding: input.binding,
-                role,
-                termId,
-                value: input.value,
-              }),
+            plan.roles.map(
+              (role) =>
+                resolveTerm({
+                  binding: input.binding,
+                  operationId: input.operationId,
+                  role,
+                  termId,
+                  value: input.value,
+                }).value,
             ),
           )
           .find(present);
@@ -682,28 +693,51 @@ function termActionDiagnostics(
     value?: string | undefined;
   },
 ): ExecutionDiagnostic[] {
-  const plan = handler(input);
+  const planResolution = resolveHandler(input);
+  const plan = planResolution.value;
   const ids = termIds(input);
+  const handlerDispatchDiagnostics = dispatchExecutionDiagnostics({
+    decision: planResolution.decision,
+    input,
+  });
+  const termResolutions =
+    plan === undefined
+      ? []
+      : ids.flatMap((termId) =>
+          plan.roles.map((role) => ({
+            resolution: resolveTerm({
+              binding: input.binding,
+              operationId: input.operationId,
+              role,
+              termId,
+              value: input.value,
+            }),
+            role,
+            termId,
+          })),
+        );
+  const termDispatchDiagnostics = termResolutions.flatMap((entry) =>
+    dispatchExecutionDiagnostics({
+      decision: entry.resolution.decision,
+      input,
+    }),
+  );
 
   return termAction(input) !== undefined
     ? []
-    : plan === undefined
-      ? [missingHandlerDiagnostic(input)]
-      : ids.length === 0
-        ? [missingTermDiagnostic(input)]
-        : ids.flatMap((termId) =>
-            plan.roles
-              .filter(
-                (role) =>
-                  termBinding({
-                    binding: input.binding,
-                    role,
-                    termId,
-                    value: input.value,
-                  }) === undefined,
-              )
-              .map((role) => missingTermRoleDiagnostic({ ...input, role, termId })),
-          );
+    : handlerDispatchDiagnostics.length > 0
+      ? handlerDispatchDiagnostics
+      : termDispatchDiagnostics.length > 0
+        ? termDispatchDiagnostics
+        : plan === undefined
+          ? [missingHandlerDiagnostic(input)]
+          : ids.length === 0
+            ? [missingTermDiagnostic(input)]
+            : termResolutions
+                .filter((entry) => entry.resolution.value === undefined)
+                .map((entry) =>
+                  missingTermRoleDiagnostic({ ...input, role: entry.role, termId: entry.termId }),
+                );
 }
 
 function affordanceAction(
@@ -717,21 +751,17 @@ function affordanceAction(
   const result =
     plan === undefined
       ? undefined
-      : affordances({
-          binding: input.binding,
-          text: input.node.source.text,
-        })
-          .flatMap((candidate) =>
-            plan.roles.map((role) =>
-              affordanceBinding({
-                affordanceId: candidate.id,
-                binding: input.binding,
-                role,
-                value: input.value,
-              }),
-            ),
+      : plan.roles
+          .map((role) =>
+            resolveAffordance({
+              binding: input.binding,
+              operationId: input.operationId,
+              role,
+              text: input.node.source.text,
+              value: input.value,
+            }),
           )
-          .find(present);
+          .find((resolution) => resolution.value !== undefined)?.value;
 
   return result === undefined || plan === undefined
     ? undefined
@@ -749,37 +779,65 @@ function affordanceActionDiagnostics(
     value?: string | undefined;
   },
 ): ExecutionDiagnostic[] {
-  const plan = handler(input);
+  const planResolution = resolveHandler(input);
+  const plan = planResolution.value;
   const candidates = affordances({
     binding: input.binding,
     text: input.node.source.text,
   });
+  const handlerDispatchDiagnostics = dispatchExecutionDiagnostics({
+    decision: planResolution.decision,
+    input,
+  });
+  const affordanceResolutions =
+    plan === undefined
+      ? []
+      : plan.roles.map((role) => ({
+          resolution: resolveAffordance({
+            binding: input.binding,
+            operationId: input.operationId,
+            role,
+            text: input.node.source.text,
+            value: input.value,
+          }),
+          role,
+        }));
+  const affordanceDispatchDiagnostics = affordanceResolutions.flatMap((entry) =>
+    dispatchExecutionDiagnostics({
+      decision: entry.resolution.decision,
+      input,
+    }),
+  );
 
   return affordanceAction(input) !== undefined
     ? []
-    : plan === undefined
-      ? [missingHandlerDiagnostic(input)]
-      : candidates.length === 0
-        ? [missingAffordanceDiagnostic(input)]
-        : candidates.flatMap((candidate) =>
-            plan.roles
-              .filter(
-                (role) =>
-                  affordanceBinding({
-                    affordanceId: candidate.id,
-                    binding: input.binding,
-                    role,
-                    value: input.value,
-                  }) === undefined,
-              )
-              .map((role) =>
-                missingAffordanceRoleDiagnostic({
-                  ...input,
-                  affordanceId: candidate.id,
-                  role,
-                }),
-              ),
-          );
+    : handlerDispatchDiagnostics.length > 0
+      ? handlerDispatchDiagnostics
+      : affordanceDispatchDiagnostics.length > 0
+        ? affordanceDispatchDiagnostics
+        : plan === undefined
+          ? [missingHandlerDiagnostic(input)]
+          : candidates.length === 0
+            ? [missingAffordanceDiagnostic(input)]
+            : candidates.flatMap((candidate) =>
+                plan.roles
+                  .filter(
+                    (role) =>
+                      affordanceBinding({
+                        affordanceId: candidate.id,
+                        binding: input.binding,
+                        role,
+                        value: input.value,
+                      }) === undefined,
+                  )
+                  .map((role) =>
+                    missingAffordanceRoleDiagnostic({
+                      ...input,
+                      affordanceId: candidate.id,
+                      role,
+                    }),
+                  ),
+              );
 }
 
 function effectActions(input: EffectActionInput): SpikeAction[] {
@@ -791,11 +849,12 @@ function effectActorAction(input: EffectActionInput): SpikeAction | undefined {
   const result =
     termId === undefined
       ? undefined
-      : termBinding({
+      : resolveTerm({
           binding: input.binding,
+          operationId: input.effect.operation,
           role: "navigation",
           termId,
-        });
+        }).value;
 
   return result === undefined ? undefined : clickAction(result.selector);
 }
@@ -807,13 +866,15 @@ function effectObjectAction(input: EffectActionInput): SpikeAction | undefined {
     plan === undefined || termId === undefined
       ? undefined
       : plan.roles
-          .map((role) =>
-            termBinding({
-              binding: input.binding,
-              role,
-              termId,
-              value: plan.value,
-            }),
+          .map(
+            (role) =>
+              resolveTerm({
+                binding: input.binding,
+                operationId: input.effect.operation,
+                role,
+                termId,
+                value: plan.value,
+              }).value,
           )
           .find(present);
 
@@ -827,53 +888,102 @@ function effectObjectAction(input: EffectActionInput): SpikeAction | undefined {
 
 function effectActionDiagnostics(input: EffectActionInput): ExecutionDiagnostic[] {
   const actorTermId = effectActorTermId(input.effect);
-  const plan = effectHandler(input);
+  const planResolution = resolveHandler({
+    binding: input.binding,
+    family: "assertion",
+    operationId: input.effect.operation,
+  });
+  const plan = planResolution.value;
   const termId = effectObjectTermId(input.effect);
+  const actorResolution =
+    actorTermId === undefined
+      ? undefined
+      : resolveTerm({
+          binding: input.binding,
+          operationId: input.effect.operation,
+          role: "navigation",
+          termId: actorTermId,
+        });
+  const handlerDispatchDiagnostics = dispatchExecutionDiagnostics({
+    decision: planResolution.decision,
+    input: {
+      node: input.node,
+      operationId: input.effect.operation,
+    },
+  });
+  const actorDispatchDiagnostics =
+    actorResolution === undefined
+      ? []
+      : dispatchExecutionDiagnostics({
+          decision: actorResolution.decision,
+          input: {
+            node: input.node,
+            operationId: input.effect.operation,
+          },
+        });
+  const objectResolutions =
+    plan === undefined || termId === undefined
+      ? []
+      : plan.roles.map((role) => ({
+          resolution: resolveTerm({
+            binding: input.binding,
+            operationId: input.effect.operation,
+            role,
+            termId,
+            value: plan.value,
+          }),
+          role,
+        }));
+  const objectDispatchDiagnostics = objectResolutions.flatMap((entry) =>
+    dispatchExecutionDiagnostics({
+      decision: entry.resolution.decision,
+      input: {
+        node: input.node,
+        operationId: input.effect.operation,
+      },
+    }),
+  );
   const actorDiagnostics =
     actorTermId === undefined
       ? [missingEffectActorTermDiagnostic(input)]
-      : termBinding({
-            binding: input.binding,
-            role: "navigation",
-            termId: actorTermId,
-          }) === undefined
-        ? [
-            missingEffectActorTermRoleDiagnostic({
-              ...input,
-              role: "navigation",
-              termId: actorTermId,
-            }),
-          ]
-        : [];
+      : actorDispatchDiagnostics.length > 0
+        ? actorDispatchDiagnostics
+        : actorResolution?.value === undefined
+          ? [
+              missingEffectActorTermRoleDiagnostic({
+                ...input,
+                role: "navigation",
+                termId: actorTermId,
+              }),
+            ]
+          : [];
 
   return [
     ...actorDiagnostics,
     ...(effectObjectAction(input) !== undefined
       ? []
-      : plan === undefined
-        ? [missingEffectHandlerDiagnostic(input)]
-        : termId === undefined
-          ? [missingEffectTermDiagnostic(input)]
-          : plan.roles
-              .filter(
-                (role) =>
-                  termBinding({
-                    binding: input.binding,
-                    role,
-                    termId,
-                    value: plan.value,
-                  }) === undefined,
-              )
-              .map((role) => missingEffectTermRoleDiagnostic({ ...input, role, termId }))),
+      : handlerDispatchDiagnostics.length > 0
+        ? handlerDispatchDiagnostics
+        : objectDispatchDiagnostics.length > 0
+          ? objectDispatchDiagnostics
+          : plan === undefined
+            ? [missingEffectHandlerDiagnostic(input)]
+            : termId === undefined
+              ? [missingEffectTermDiagnostic(input)]
+              : objectResolutions
+                  .filter((entry) => entry.resolution.value === undefined)
+                  .map((entry) =>
+                    missingEffectTermRoleDiagnostic({ ...input, role: entry.role, termId }),
+                  )),
   ];
 }
 
 function effectHandler(input: EffectActionInput): HandlerPlan | undefined {
-  return bindingHandler({
+  return resolveHandler({
     binding: input.binding,
     family: "assertion",
     operationId: input.effect.operation,
-  });
+  }).value;
 }
 
 function effectObjectTermId(effect: ControlFlowEffect): string | undefined {
@@ -896,6 +1006,39 @@ function handler(
     family: input.family,
     operationId: input.operationId,
     value: input.value,
+  });
+}
+
+function dispatchExecutionDiagnostics(input: {
+  decision: DispatchDecision;
+  input: {
+    node: ExecutionNode;
+    operationId: OperationId;
+  };
+}): ExecutionDiagnostic[] {
+  return input.decision.diagnostics
+    .filter((diagnostic) => diagnostic.code === "dispatch.ambiguous")
+    .map((diagnostic) =>
+      diagnosticFromDispatch({
+        diagnostic,
+        input: input.input,
+      }),
+    );
+}
+
+function diagnosticFromDispatch(input: {
+  diagnostic: DispatchDiagnostic;
+  input: {
+    node: ExecutionNode;
+    operationId: OperationId;
+  };
+}): ExecutionDiagnostic {
+  return diagnostic({
+    candidateIds: input.diagnostic.candidateIds,
+    code: input.diagnostic.code,
+    input: input.input,
+    message: input.diagnostic.message,
+    specificity: input.diagnostic.specificity,
   });
 }
 
@@ -1091,6 +1234,7 @@ function controlFlowDiagnostic(input: {
 
 function diagnostic(input: {
   affordanceId?: string | undefined;
+  candidateIds?: string[] | undefined;
   code: string;
   input: {
     node: ExecutionNode;
@@ -1098,10 +1242,12 @@ function diagnostic(input: {
   };
   message: string;
   role?: ResourceRole | undefined;
+  specificity?: Record<string, DispatchSpecificity> | undefined;
   termId?: string | undefined;
 }): ExecutionDiagnostic {
   return {
     anchor: input.input.node.source.anchor,
+    ...(input.candidateIds === undefined ? {} : { candidateIds: input.candidateIds }),
     code: input.code,
     id: [
       input.code,
@@ -1119,6 +1265,7 @@ function diagnostic(input: {
     severity: "error",
     ...(input.affordanceId === undefined ? {} : { affordanceId: input.affordanceId }),
     ...(input.role === undefined ? {} : { role: input.role }),
+    ...(input.specificity === undefined ? {} : { specificity: input.specificity }),
     ...(input.termId === undefined ? {} : { termId: input.termId }),
   };
 }

@@ -352,6 +352,48 @@ void test("reports missing affordance role bindings with source anchors", async 
   assert.equal(typeof diagnostic?.anchor.start.line, "number");
 });
 
+void test("reports dispatch ambiguity for competing affordance bindings with source anchors", async () => {
+  const project = await runner.load({ config: ".lab/dps/.aaw/e2i.json" });
+  const [projection] = fromClassification({
+    binding: withAmbiguousSavedConfirmationAffordance(),
+    classification: createFlatArtifact(project),
+    root: project.config.root,
+  });
+  const diagnostic = (projection?.diagnostics ?? []).find(
+    (candidate) => candidate.code === "dispatch.ambiguous",
+  );
+
+  assert.deepEqual(diagnostic?.candidateIds, [
+    "consumer.affordance.savedConfirmation.status",
+    "consumer.affordance.savedConfirmationScoped.status",
+  ]);
+  assert.equal(
+    diagnostic?.anchor.path,
+    "specs/price-schemes/components/delivery-fee/create-flat.spec.md",
+  );
+  assert.equal(typeof diagnostic?.anchor.start.line, "number");
+  assert.deepEqual(diagnostic?.specificity, {
+    "consumer.affordance.savedConfirmation.status": {
+      guard: {
+        level: "any",
+      },
+      operation: "exact",
+      role: "exact-role",
+      scope: "global",
+      subject: "term",
+    },
+    "consumer.affordance.savedConfirmationScoped.status": {
+      guard: {
+        level: "any",
+      },
+      operation: "exact",
+      role: "exact-role",
+      scope: "section",
+      subject: "kind",
+    },
+  });
+});
+
 function fillAction(action: SpikeAction): action is Extract<SpikeAction, { kind: "fill" }> {
   return action.kind === "fill";
 }
@@ -507,6 +549,53 @@ function withoutProvideHandler(): BindingBundle {
           ([operationId]) => operationId !== "provide",
         ),
       ),
+    },
+  };
+}
+
+function withAmbiguousSavedConfirmationAffordance(): BindingBundle {
+  const savedConfirmation = createFlatBinding.resources.affordances["savedConfirmation"];
+
+  assert.ok(savedConfirmation);
+
+  return {
+    ...createFlatBinding,
+    __dispatch: {
+      affordances: {
+        savedConfirmation: {
+          status: {
+            match: {
+              scope: "global",
+              subject: "term",
+            },
+          },
+        },
+        savedConfirmationScoped: {
+          status: {
+            match: {
+              scope: "section",
+              subject: "kind",
+            },
+          },
+        },
+      },
+    },
+    resources: {
+      ...createFlatBinding.resources,
+      affordances: {
+        ...createFlatBinding.resources.affordances,
+        savedConfirmationScoped: {
+          phrases: ["saved confirmation"],
+          resources: {
+            status: {
+              selector: {
+                kind: "testId",
+                value: "saved-confirmation-scoped",
+              },
+            },
+          },
+        },
+      },
     },
   };
 }
