@@ -146,3 +146,30 @@ needs the same owned modeling work.)
 grammar with the tail constructions (conditionals, multi-clause segmentation, value-lists, copular/
 passive predicates, negation variants — mostly deterministic rules) and re-measure. Whatever *resists*
 cheap rules is the genuine, narrow heavy-tier residual.
+
+### Can cheap rules cover the tail? (`tail-d.mjs`, measured)
+
+`parse-extended.mjs` (D) adds **three** deterministic constructions (conditionals, multi-clause
+segmentation, value-lists) — no ML, no bridge. On the same 92-probe tail:
+
+| parser | tail score |
+|---|---|
+| A from-scratch | 68% |
+| B + frames | 68% |
+| C bridged spaCy | 72% |
+| **D + 3 cheap tail rules** | **82%** |
+
+Three cheap rules take the tail to **82% — 10 points above the bridge** — fully fixing multi-clause
+(44→100%) and value-lists (60→100%), partially fixing conditionals (0→33%). The *untouched* groups
+(temporal, negation, quantities, passive, table-row) each have similarly cheap fixes, so the remaining
+headroom is more owned grammar, not ML.
+
+### Conclusion of the prototype arc (evidence-backed)
+
+An **owned deterministic grammar** (from-scratch + verb frames + construction rules) is the engine:
+it beats the bridge on the **core register** (98–100% vs 96%) *and* on the **tail** (82%+ vs 72%),
+while staying in-process, fast, and fully auditable. The bridge's only genuine niche is **morphology**
+(lemmas), which a tiny in-process lemmatizer covers — *not* a reason to ship a parser bridge. The deep
+typed AST is feasible, and the right engine for it is the cheap owned one. Next step is no longer a
+prototype question — it's promoting this into a real, tested grammar in `src/` (schema + parser +
+ratified gold), construction by construction.
