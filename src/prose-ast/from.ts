@@ -82,6 +82,8 @@ const lemmatizer: Record<string, string> = {
   appears: "appear",
   contains: "contain",
   exists: "exist",
+  opening: "open",
+  returning: "return",
   saving: "save",
 };
 
@@ -767,12 +769,12 @@ function tokenSpanFromNode(node: ProseAstNode): ProseAstSpan {
 }
 
 function lemma(text: string): string {
-  return lemmatizer[text] ?? text;
+  return lemmatizer[text] ?? gerundLemma(text) ?? text;
 }
 
 function gerundModality(state: ParserState): boolean {
   return (
-    state.tokens[0]?.lower === "saving" &&
+    gerundToken(state.tokens[0]) &&
     state.tokens.some(
       (token, index) =>
         token.lower === "is" &&
@@ -780,6 +782,14 @@ function gerundModality(state: ParserState): boolean {
         state.tokens[index + 2]?.lower === "to",
     )
   );
+}
+
+function gerundToken(token: Token | undefined): boolean {
+  return token?.kind === "word" && token.lower.endsWith("ing") && token.lower.length > 3;
+}
+
+function gerundLemma(text: string): string | undefined {
+  return text.endsWith("ing") && text.length > 4 ? text.slice(0, -3) : undefined;
 }
 
 function mapper(input: {
