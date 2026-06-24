@@ -1,6 +1,6 @@
 # Step 02 — Foundations research
 
-**Goal:** find the foundations for a deep, typed, grammaticality-aware parse — answering two
+**Goal:** find the foundations for a deep, typed, grammaticality-aware parse — answering the
 questions raised by [step 01](../01-current-state/):
 
 1. **Where does the category system come from?** What are the academic *specs of English* — the
@@ -10,6 +10,9 @@ questions raised by [step 01](../01-current-state/):
    that emit this kind of laser-detailed structure, and how do they fit a TypeScript codebase?
 3. **How do we build it, in what language, under a strict audit?** Can other languages / WASM
    "bridges" assist; is a from-scratch TypeScript build sane; where do LLMs fit?
+4. **What architecture guarantees the one non-negotiable — AST precision?** How do best-of-breed
+   foreign analyzers (bridged as data) and the owned engine combine so the generated AST is
+   reliable; and how is that precision measured?
 
 **Documents**
 
@@ -20,11 +23,37 @@ questions raised by [step 01](../01-current-state/):
 - [`tooling.md`](tooling.md) — the *software*: the running parsers and toolkits that produce this
   categorization (ERG/ACE, depccg/Boxer, GF, spaCy/Stanza, SRL/coref/AMR/DRS specialists), the
   LLM grammar-constrained "big door," and the TypeScript-vs-Python integration reality.
-- [`build-and-integration-strategy.md`](build-and-integration-strategy.md) — the *build decision*:
-  the four polyglot/WASM bridge mechanisms, the sanity of a from-scratch TypeScript build, and
-  where LLMs fit — all scored against the strict-audit bar that the library's soul demands.
+- [`build-and-integration-strategy.md`](build-and-integration-strategy.md) — the *build mechanisms*:
+  the four polyglot/WASM bridges, the sanity of a from-scratch TypeScript build, and where LLMs fit.
+  (Its priority framing is corrected by the next doc.)
+- [`architecture-and-precision.md`](architecture-and-precision.md) — the *decided architecture*:
+  best-of-breed foreign analyzers bridged (WASM/ONNX) as stand-off **data** layers fused by an owned
+  TS engine; the bridgeability matrix; and **precision as the supreme non-negotiable**, made
+  measurable against gold treebanks.
 
 **Open decision (becomes step `03-…/`):** pick the *shape* of tree that matches the picture in
 Fernando's head by hand-deriving one sentence three ways — CCG vs HPSG/AVM vs UD — on a sentence
 today's tagger gets wrong (e.g. *"Select 'Conversion' as the Experiment Objective"*). That fork
 also selects the tooling lane in `tooling.md §F`.
+
+## Appendix - Codex grilling comments (2026-06-24)
+
+> [!IMPORTANT]
+> The shape decision needs a rubric before the comparison. Suggested rubric: can it preserve source
+> spans, express grammatical roles, carry attributes, expose typed edges, represent ambiguity,
+> produce diagnostics, validate deterministically, and feed normalization visitors without smuggling
+> execution meaning into the parse?
+
+> [!WARNING]
+> "Formal English" is too broad for the first build. The build target should be the AAW Human Spec
+> register: terse setup/action/assertion prose, Markdown structure, tables, glossary terms, quoted
+> values, and controlled control-flow phrases. That subset is still hard enough.
+
+> [!NOTE]
+> Step 02 does the literature/tooling survey well. The next discussion should stop surveying and
+> start falsifying: pick the smallest set of sentences that would prove a proposed tree shape either
+> carries the binding grammar or does not.
+
+> [!TIP]
+> Define "not in scope for the parse" explicitly. Candidate meaning, accepted intent, concrete
+> selectors/endpoints, fulfillment strategy, and runtime effects belong downstream.

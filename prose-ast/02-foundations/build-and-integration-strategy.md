@@ -5,6 +5,15 @@
 > Fernando raised: **can other languages assist us (WebAssembly, "bridges")? How sane is writing
 > this from scratch in TypeScript? Where do LLMs fit?** — all judged against the governing
 > requirement: this is the **library's soul, so it must sit on a very strict audit.**
+>
+> **⚠️ Priority correction (see [`architecture-and-precision.md`](architecture-and-precision.md)).**
+> Fernando later clarified the ordering: **precision of the generated AST is the supreme
+> non-negotiable**, performance is second, and "audit" governs the *owned engine* — it is **not** a
+> veto on consuming best-of-breed foreign analyzers as bridged runtime data. So §0's "auditability
+> first" and §6's "foreign parsers = dev-time oracles only" are **superseded**: best-in-class
+> analyzers with Rust/C/ONNX cores are endorsed as **in-process, bridged data producers**. Read this
+> doc for the *mechanisms* (the four bridges, from-scratch sanity, LLM placement); read
+> `architecture-and-precision.md` for the *decided architecture and priority*.
 
 ## 0. The governing criterion — auditability first
 
@@ -186,3 +195,31 @@ So the terms are recognizable next time:
 - tree-sitter: https://tree-sitter.github.io/tree-sitter/ · web-tree-sitter: https://www.npmjs.com/package/web-tree-sitter
 - GF: https://www.grammaticalframework.org/ · embedding grammars: https://inariksit.github.io/gf/2019/12/12/embedding-grammars.html
 - Effect-TS (the codebase runtime): https://effect.website/
+
+## Appendix - Codex grilling comments (2026-06-24)
+
+> [!IMPORTANT]
+> The recommendation is directionally strong, but "controlled grammar" has to become a written
+> contract before implementation. List the supported sentence families, unsupported sentence
+> families, expected diagnostics, and exact expansion policy. That contract is the audit surface.
+
+> [!WARNING]
+> From-scratch TypeScript is sane only if the scope stays controlled. The danger is not the parser
+> engine; it is quietly accepting arbitrary English and then backfilling heuristics until the owned
+> grammar becomes another opaque tagger.
+
+> [!NOTE]
+> Rust/WASM improves some correctness and sandboxing properties, but it also creates a two-language
+> maintenance story. Choose it only if specific invariants need Rust's type/memory model. Otherwise
+> TypeScript-native keeps the audit closer to the existing Effect-TS codebase.
+
+> [!TIP]
+> The clean pipeline shape to protect is: Markdown source -> `surface/v0` -> `tree/v0` -> grammatical
+> parse candidates -> deterministic type/shape validation -> candidate interpretations ->
+> normalization visitors. LLMs and foreign parsers can propose candidates at the boundary, but no
+> advisory output should mutate canonical artifacts directly.
+
+> [!CAUTION]
+> If the LLM fallback returns a typed tree that sits outside the controlled grammar, validation
+> should fail with a diagnostic rather than normalizing it into accepted meaning. Otherwise the
+> fallback becomes the real parser by pressure from edge cases.
