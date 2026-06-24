@@ -7,7 +7,19 @@ export class WorldService extends Context.Tag("aaw.execution.WorldService")<
 
 export type ActionResult = {
   description: string;
+  nextWorld?: World | undefined;
+  status?: ActionStatus | undefined;
+  steps?: readonly ActionStep[] | undefined;
   trace: string[];
+};
+
+export type ActionStatus = "passed" | "skipped";
+
+export type ActionStep = {
+  description: string;
+  kind: "action" | "query";
+  order: number;
+  trace?: readonly string[] | undefined;
 };
 
 export type BindingError = {

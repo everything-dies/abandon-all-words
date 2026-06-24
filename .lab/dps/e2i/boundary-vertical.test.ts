@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { runBoundaryVertical } from "../bindings/boundary-vertical.js";
+import { runBoundaryThread, runBoundaryVertical } from "../bindings/boundary-vertical.js";
 
 test("boundary vertical resolves a consumer-owned selector through the core Playwright world", async ({
   page,
@@ -8,4 +8,36 @@ test("boundary vertical resolves a consumer-owned selector through the core Play
   const result = await runBoundaryVertical({ page });
 
   expect(result.description).toBe('Delivery Fee.as("container").shows("Delivery Fee")');
+});
+
+test("sentence fold threads a referent forward and records a guarded skip", async ({ page }) => {
+  const result = await runBoundaryThread({ page });
+
+  expect(result.rollup).toEqual({
+    ambiguous: 0,
+    blocked: 0,
+    failed: 0,
+    passed: 2,
+    skipped: 1,
+  });
+  expect(result.effects.map((effect) => effect.description)).toEqual([
+    "establish Delivery Fee referent",
+    'Delivery Fee.as("container").shows("Delivery Fee")',
+  ]);
+  expect(result.outcomes.map((outcome) => outcome.status)).toEqual(["passed", "passed", "skipped"]);
+  expect(result.outcomes[1]?.trace).toContain(
+    "driver: locator(\"[data-testid='delivery-fee-table']\")",
+  );
+});
+
+test("sentence fold fails loud when the establishing sentence is removed", async ({ page }) => {
+  const result = await runBoundaryThread({
+    includeEstablishingSentence: false,
+    page,
+  });
+
+  expect(result.rollup.failed).toBe(1);
+  expect(result.rollup.skipped).toBe(1);
+  expect(result.outcomes[0]?.status).toBe("failed");
+  expect(result.outcomes[0]?.diagnostics[0]?.code).toBe("world.referent.missing");
 });
