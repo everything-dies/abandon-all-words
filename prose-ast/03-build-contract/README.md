@@ -33,5 +33,5 @@ construction resists this shape, we revisit.
 - **Roles:** Claude drafts/owns the schema + gold + roadmap and reviews; Codex implements in `src/`
   under the schema contract; Fernando gates the schema shape.
 
-**Status:** schema is **draft, awaiting Fernando's sign-off.** No `src/` work dispatched to Codex until
-the schema shape is gated.
+**Status:** schema **signed off (2026-06-24)** with the recommended answers; **Slice 1 dispatched to
+Codex with the GO.** Claude owns the ratified gold (`gold/`); Codex implements in `src/`.

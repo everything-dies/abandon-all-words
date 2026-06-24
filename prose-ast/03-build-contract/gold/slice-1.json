@@ -1,0 +1,985 @@
+{
+  "schemaVersion": "prose-ast/v0",
+  "slice": 1,
+  "ratifiedBy": "Claude",
+  "date": "2026-06-24",
+  "note": "Ratified exact-node gold: every node carries kind/text/span/attrs/edges; spans round-trip to source. Match semantics: kind + edge rel + attrs + span equality (text derives from span).",
+  "sentences": [
+    {
+      "text": "Open Experiments.",
+      "expected": {
+        "kind": "Statement",
+        "text": "Open Experiments.",
+        "span": {
+          "start": 0,
+          "end": 17
+        },
+        "attrs": {},
+        "edges": [
+          {
+            "rel": "clause",
+            "node": {
+              "kind": "ImperativeClause",
+              "text": "Open Experiments",
+              "span": {
+                "start": 0,
+                "end": 16
+              },
+              "attrs": {
+                "mood": "imperative",
+                "illocution": "act",
+                "verb": "open"
+              },
+              "edges": [
+                {
+                  "rel": "verb",
+                  "node": {
+                    "kind": "Verb",
+                    "text": "Open",
+                    "span": {
+                      "start": 0,
+                      "end": 4
+                    },
+                    "attrs": {
+                      "lemma": "open"
+                    }
+                  }
+                },
+                {
+                  "rel": "object",
+                  "node": {
+                    "kind": "NounPhrase",
+                    "text": "Experiments",
+                    "span": {
+                      "start": 5,
+                      "end": 16
+                    },
+                    "attrs": {},
+                    "edges": [
+                      {
+                        "rel": "head",
+                        "node": {
+                          "kind": "Noun",
+                          "text": "Experiments",
+                          "span": {
+                            "start": 5,
+                            "end": 16
+                          },
+                          "attrs": {
+                            "lemma": "experiments"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "text": "Choose Standard Experiments.",
+      "expected": {
+        "kind": "Statement",
+        "text": "Choose Standard Experiments.",
+        "span": {
+          "start": 0,
+          "end": 28
+        },
+        "attrs": {},
+        "edges": [
+          {
+            "rel": "clause",
+            "node": {
+              "kind": "ImperativeClause",
+              "text": "Choose Standard Experiments",
+              "span": {
+                "start": 0,
+                "end": 27
+              },
+              "attrs": {
+                "mood": "imperative",
+                "illocution": "act",
+                "verb": "choose"
+              },
+              "edges": [
+                {
+                  "rel": "verb",
+                  "node": {
+                    "kind": "Verb",
+                    "text": "Choose",
+                    "span": {
+                      "start": 0,
+                      "end": 6
+                    },
+                    "attrs": {
+                      "lemma": "choose"
+                    }
+                  }
+                },
+                {
+                  "rel": "object",
+                  "node": {
+                    "kind": "NounPhrase",
+                    "text": "Standard Experiments",
+                    "span": {
+                      "start": 7,
+                      "end": 27
+                    },
+                    "attrs": {},
+                    "edges": [
+                      {
+                        "rel": "head",
+                        "node": {
+                          "kind": "Noun",
+                          "text": "Standard Experiments",
+                          "span": {
+                            "start": 7,
+                            "end": 27
+                          },
+                          "attrs": {
+                            "lemma": "standard experiments"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "text": "Activate the experiment.",
+      "expected": {
+        "kind": "Statement",
+        "text": "Activate the experiment.",
+        "span": {
+          "start": 0,
+          "end": 24
+        },
+        "attrs": {},
+        "edges": [
+          {
+            "rel": "clause",
+            "node": {
+              "kind": "ImperativeClause",
+              "text": "Activate the experiment",
+              "span": {
+                "start": 0,
+                "end": 23
+              },
+              "attrs": {
+                "mood": "imperative",
+                "illocution": "act",
+                "verb": "activate"
+              },
+              "edges": [
+                {
+                  "rel": "verb",
+                  "node": {
+                    "kind": "Verb",
+                    "text": "Activate",
+                    "span": {
+                      "start": 0,
+                      "end": 8
+                    },
+                    "attrs": {
+                      "lemma": "activate"
+                    }
+                  }
+                },
+                {
+                  "rel": "object",
+                  "node": {
+                    "kind": "NounPhrase",
+                    "text": "the experiment",
+                    "span": {
+                      "start": 9,
+                      "end": 23
+                    },
+                    "attrs": {
+                      "reference": "anaphoric"
+                    },
+                    "edges": [
+                      {
+                        "rel": "determiner",
+                        "node": {
+                          "kind": "Determiner",
+                          "text": "the",
+                          "span": {
+                            "start": 9,
+                            "end": 12
+                          },
+                          "attrs": {
+                            "lemma": "the",
+                            "definite": true,
+                            "negative": false
+                          }
+                        }
+                      },
+                      {
+                        "rel": "head",
+                        "node": {
+                          "kind": "Noun",
+                          "text": "experiment",
+                          "span": {
+                            "start": 13,
+                            "end": 23
+                          },
+                          "attrs": {
+                            "lemma": "experiment"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "text": "Save the experiment.",
+      "expected": {
+        "kind": "Statement",
+        "text": "Save the experiment.",
+        "span": {
+          "start": 0,
+          "end": 20
+        },
+        "attrs": {},
+        "edges": [
+          {
+            "rel": "clause",
+            "node": {
+              "kind": "ImperativeClause",
+              "text": "Save the experiment",
+              "span": {
+                "start": 0,
+                "end": 19
+              },
+              "attrs": {
+                "mood": "imperative",
+                "illocution": "act",
+                "verb": "save"
+              },
+              "edges": [
+                {
+                  "rel": "verb",
+                  "node": {
+                    "kind": "Verb",
+                    "text": "Save",
+                    "span": {
+                      "start": 0,
+                      "end": 4
+                    },
+                    "attrs": {
+                      "lemma": "save"
+                    }
+                  }
+                },
+                {
+                  "rel": "object",
+                  "node": {
+                    "kind": "NounPhrase",
+                    "text": "the experiment",
+                    "span": {
+                      "start": 5,
+                      "end": 19
+                    },
+                    "attrs": {
+                      "reference": "anaphoric"
+                    },
+                    "edges": [
+                      {
+                        "rel": "determiner",
+                        "node": {
+                          "kind": "Determiner",
+                          "text": "the",
+                          "span": {
+                            "start": 5,
+                            "end": 8
+                          },
+                          "attrs": {
+                            "lemma": "the",
+                            "definite": true,
+                            "negative": false
+                          }
+                        }
+                      },
+                      {
+                        "rel": "head",
+                        "node": {
+                          "kind": "Noun",
+                          "text": "experiment",
+                          "span": {
+                            "start": 9,
+                            "end": 19
+                          },
+                          "attrs": {
+                            "lemma": "experiment"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "text": "Set Experiment Hypothesis to \"Lower Delivery Fee improves conversion\".",
+      "expected": {
+        "kind": "Statement",
+        "text": "Set Experiment Hypothesis to \"Lower Delivery Fee improves conversion\".",
+        "span": {
+          "start": 0,
+          "end": 70
+        },
+        "attrs": {},
+        "edges": [
+          {
+            "rel": "clause",
+            "node": {
+              "kind": "ImperativeClause",
+              "text": "Set Experiment Hypothesis to \"Lower Delivery Fee improves conversion\"",
+              "span": {
+                "start": 0,
+                "end": 69
+              },
+              "attrs": {
+                "mood": "imperative",
+                "illocution": "act",
+                "verb": "set"
+              },
+              "edges": [
+                {
+                  "rel": "verb",
+                  "node": {
+                    "kind": "Verb",
+                    "text": "Set",
+                    "span": {
+                      "start": 0,
+                      "end": 3
+                    },
+                    "attrs": {
+                      "lemma": "set"
+                    }
+                  }
+                },
+                {
+                  "rel": "object",
+                  "node": {
+                    "kind": "NounPhrase",
+                    "text": "Experiment Hypothesis",
+                    "span": {
+                      "start": 4,
+                      "end": 25
+                    },
+                    "attrs": {},
+                    "edges": [
+                      {
+                        "rel": "head",
+                        "node": {
+                          "kind": "Noun",
+                          "text": "Experiment Hypothesis",
+                          "span": {
+                            "start": 4,
+                            "end": 25
+                          },
+                          "attrs": {
+                            "lemma": "experiment hypothesis"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "rel": "target",
+                  "node": {
+                    "kind": "PrepositionalPhrase",
+                    "text": "to \"Lower Delivery Fee improves conversion\"",
+                    "span": {
+                      "start": 26,
+                      "end": 69
+                    },
+                    "attrs": {
+                      "prep": "to"
+                    },
+                    "edges": [
+                      {
+                        "rel": "head",
+                        "node": {
+                          "kind": "Preposition",
+                          "text": "to",
+                          "span": {
+                            "start": 26,
+                            "end": 28
+                          },
+                          "attrs": {
+                            "lemma": "to"
+                          }
+                        }
+                      },
+                      {
+                        "rel": "object",
+                        "node": {
+                          "kind": "QuotedValue",
+                          "text": "\"Lower Delivery Fee improves conversion\"",
+                          "span": {
+                            "start": 29,
+                            "end": 69
+                          },
+                          "attrs": {
+                            "value": "Lower Delivery Fee improves conversion",
+                            "quoted": true
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "text": "Set Number of Variations to \"1\".",
+      "expected": {
+        "kind": "Statement",
+        "text": "Set Number of Variations to \"1\".",
+        "span": {
+          "start": 0,
+          "end": 32
+        },
+        "attrs": {},
+        "edges": [
+          {
+            "rel": "clause",
+            "node": {
+              "kind": "ImperativeClause",
+              "text": "Set Number of Variations to \"1\"",
+              "span": {
+                "start": 0,
+                "end": 31
+              },
+              "attrs": {
+                "mood": "imperative",
+                "illocution": "act",
+                "verb": "set"
+              },
+              "edges": [
+                {
+                  "rel": "verb",
+                  "node": {
+                    "kind": "Verb",
+                    "text": "Set",
+                    "span": {
+                      "start": 0,
+                      "end": 3
+                    },
+                    "attrs": {
+                      "lemma": "set"
+                    }
+                  }
+                },
+                {
+                  "rel": "object",
+                  "node": {
+                    "kind": "NounPhrase",
+                    "text": "Number of Variations",
+                    "span": {
+                      "start": 4,
+                      "end": 24
+                    },
+                    "attrs": {},
+                    "edges": [
+                      {
+                        "rel": "head",
+                        "node": {
+                          "kind": "Noun",
+                          "text": "Number",
+                          "span": {
+                            "start": 4,
+                            "end": 10
+                          },
+                          "attrs": {
+                            "lemma": "number"
+                          }
+                        }
+                      },
+                      {
+                        "rel": "modifier",
+                        "node": {
+                          "kind": "PrepositionalPhrase",
+                          "text": "of Variations",
+                          "span": {
+                            "start": 11,
+                            "end": 24
+                          },
+                          "attrs": {
+                            "prep": "of"
+                          },
+                          "edges": [
+                            {
+                              "rel": "head",
+                              "node": {
+                                "kind": "Preposition",
+                                "text": "of",
+                                "span": {
+                                  "start": 11,
+                                  "end": 13
+                                },
+                                "attrs": {
+                                  "lemma": "of"
+                                }
+                              }
+                            },
+                            {
+                              "rel": "object",
+                              "node": {
+                                "kind": "NounPhrase",
+                                "text": "Variations",
+                                "span": {
+                                  "start": 14,
+                                  "end": 24
+                                },
+                                "attrs": {},
+                                "edges": [
+                                  {
+                                    "rel": "head",
+                                    "node": {
+                                      "kind": "Noun",
+                                      "text": "Variations",
+                                      "span": {
+                                        "start": 14,
+                                        "end": 24
+                                      },
+                                      "attrs": {
+                                        "lemma": "variations"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "rel": "target",
+                  "node": {
+                    "kind": "PrepositionalPhrase",
+                    "text": "to \"1\"",
+                    "span": {
+                      "start": 25,
+                      "end": 31
+                    },
+                    "attrs": {
+                      "prep": "to"
+                    },
+                    "edges": [
+                      {
+                        "rel": "head",
+                        "node": {
+                          "kind": "Preposition",
+                          "text": "to",
+                          "span": {
+                            "start": 25,
+                            "end": 27
+                          },
+                          "attrs": {
+                            "lemma": "to"
+                          }
+                        }
+                      },
+                      {
+                        "rel": "object",
+                        "node": {
+                          "kind": "QuotedValue",
+                          "text": "\"1\"",
+                          "span": {
+                            "start": 28,
+                            "end": 31
+                          },
+                          "attrs": {
+                            "value": "1",
+                            "quoted": true
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "text": "Select \"Conversion\" as the Experiment Objective.",
+      "expected": {
+        "kind": "Statement",
+        "text": "Select \"Conversion\" as the Experiment Objective.",
+        "span": {
+          "start": 0,
+          "end": 48
+        },
+        "attrs": {},
+        "edges": [
+          {
+            "rel": "clause",
+            "node": {
+              "kind": "ImperativeClause",
+              "text": "Select \"Conversion\" as the Experiment Objective",
+              "span": {
+                "start": 0,
+                "end": 47
+              },
+              "attrs": {
+                "mood": "imperative",
+                "illocution": "act",
+                "verb": "select"
+              },
+              "edges": [
+                {
+                  "rel": "verb",
+                  "node": {
+                    "kind": "Verb",
+                    "text": "Select",
+                    "span": {
+                      "start": 0,
+                      "end": 6
+                    },
+                    "attrs": {
+                      "lemma": "select"
+                    }
+                  }
+                },
+                {
+                  "rel": "object",
+                  "node": {
+                    "kind": "QuotedValue",
+                    "text": "\"Conversion\"",
+                    "span": {
+                      "start": 7,
+                      "end": 19
+                    },
+                    "attrs": {
+                      "value": "Conversion",
+                      "quoted": true
+                    }
+                  }
+                },
+                {
+                  "rel": "focus",
+                  "node": {
+                    "kind": "PrepositionalPhrase",
+                    "text": "as the Experiment Objective",
+                    "span": {
+                      "start": 20,
+                      "end": 47
+                    },
+                    "attrs": {
+                      "prep": "as"
+                    },
+                    "edges": [
+                      {
+                        "rel": "head",
+                        "node": {
+                          "kind": "Preposition",
+                          "text": "as",
+                          "span": {
+                            "start": 20,
+                            "end": 22
+                          },
+                          "attrs": {
+                            "lemma": "as"
+                          }
+                        }
+                      },
+                      {
+                        "rel": "object",
+                        "node": {
+                          "kind": "NounPhrase",
+                          "text": "the Experiment Objective",
+                          "span": {
+                            "start": 23,
+                            "end": 47
+                          },
+                          "attrs": {
+                            "reference": "anaphoric"
+                          },
+                          "edges": [
+                            {
+                              "rel": "determiner",
+                              "node": {
+                                "kind": "Determiner",
+                                "text": "the",
+                                "span": {
+                                  "start": 23,
+                                  "end": 26
+                                },
+                                "attrs": {
+                                  "lemma": "the",
+                                  "definite": true,
+                                  "negative": false
+                                }
+                              }
+                            },
+                            {
+                              "rel": "head",
+                              "node": {
+                                "kind": "Noun",
+                                "text": "Experiment Objective",
+                                "span": {
+                                  "start": 27,
+                                  "end": 47
+                                },
+                                "attrs": {
+                                  "lemma": "experiment objective"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "text": "Select Zone \"Zone A\".",
+      "expected": {
+        "kind": "Statement",
+        "text": "Select Zone \"Zone A\".",
+        "span": {
+          "start": 0,
+          "end": 21
+        },
+        "attrs": {},
+        "edges": [
+          {
+            "rel": "clause",
+            "node": {
+              "kind": "ImperativeClause",
+              "text": "Select Zone \"Zone A\"",
+              "span": {
+                "start": 0,
+                "end": 20
+              },
+              "attrs": {
+                "mood": "imperative",
+                "illocution": "act",
+                "verb": "select"
+              },
+              "edges": [
+                {
+                  "rel": "verb",
+                  "node": {
+                    "kind": "Verb",
+                    "text": "Select",
+                    "span": {
+                      "start": 0,
+                      "end": 6
+                    },
+                    "attrs": {
+                      "lemma": "select"
+                    }
+                  }
+                },
+                {
+                  "rel": "object",
+                  "node": {
+                    "kind": "NounPhrase",
+                    "text": "Zone",
+                    "span": {
+                      "start": 7,
+                      "end": 11
+                    },
+                    "attrs": {},
+                    "edges": [
+                      {
+                        "rel": "head",
+                        "node": {
+                          "kind": "Noun",
+                          "text": "Zone",
+                          "span": {
+                            "start": 7,
+                            "end": 11
+                          },
+                          "attrs": {
+                            "lemma": "zone"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "rel": "value",
+                  "node": {
+                    "kind": "QuotedValue",
+                    "text": "\"Zone A\"",
+                    "span": {
+                      "start": 12,
+                      "end": 20
+                    },
+                    "attrs": {
+                      "value": "Zone A",
+                      "quoted": true
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "text": "Return to the list.",
+      "expected": {
+        "kind": "Statement",
+        "text": "Return to the list.",
+        "span": {
+          "start": 0,
+          "end": 19
+        },
+        "attrs": {},
+        "edges": [
+          {
+            "rel": "clause",
+            "node": {
+              "kind": "ImperativeClause",
+              "text": "Return to the list",
+              "span": {
+                "start": 0,
+                "end": 18
+              },
+              "attrs": {
+                "mood": "imperative",
+                "illocution": "act",
+                "verb": "return"
+              },
+              "edges": [
+                {
+                  "rel": "verb",
+                  "node": {
+                    "kind": "Verb",
+                    "text": "Return",
+                    "span": {
+                      "start": 0,
+                      "end": 6
+                    },
+                    "attrs": {
+                      "lemma": "return"
+                    }
+                  }
+                },
+                {
+                  "rel": "target",
+                  "node": {
+                    "kind": "PrepositionalPhrase",
+                    "text": "to the list",
+                    "span": {
+                      "start": 7,
+                      "end": 18
+                    },
+                    "attrs": {
+                      "prep": "to"
+                    },
+                    "edges": [
+                      {
+                        "rel": "head",
+                        "node": {
+                          "kind": "Preposition",
+                          "text": "to",
+                          "span": {
+                            "start": 7,
+                            "end": 9
+                          },
+                          "attrs": {
+                            "lemma": "to"
+                          }
+                        }
+                      },
+                      {
+                        "rel": "object",
+                        "node": {
+                          "kind": "NounPhrase",
+                          "text": "the list",
+                          "span": {
+                            "start": 10,
+                            "end": 18
+                          },
+                          "attrs": {
+                            "reference": "anaphoric"
+                          },
+                          "edges": [
+                            {
+                              "rel": "determiner",
+                              "node": {
+                                "kind": "Determiner",
+                                "text": "the",
+                                "span": {
+                                  "start": 10,
+                                  "end": 13
+                                },
+                                "attrs": {
+                                  "lemma": "the",
+                                  "definite": true,
+                                  "negative": false
+                                }
+                              }
+                            },
+                            {
+                              "rel": "head",
+                              "node": {
+                                "kind": "Noun",
+                                "text": "list",
+                                "span": {
+                                  "start": 14,
+                                  "end": 18
+                                },
+                                "attrs": {
+                                  "lemma": "list"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

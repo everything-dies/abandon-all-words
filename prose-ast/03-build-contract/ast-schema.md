@@ -1,7 +1,7 @@
-# prose-ast AST schema — v0 (DRAFT, awaiting sign-off)
+# prose-ast AST schema — v0 (signed off 2026-06-24)
 
-> **This is a consumer-facing surface. Fernando gates its shape before it locks.** It is the contract
-> Codex implements *into*; changes route through Claude. Formalized from the validated prototype
+> **Signed off by Fernando (2026-06-24) — "fine moving on with the recommendations."** This is the
+> consumer-facing surface Codex implements *into*; changes route through Claude. Formalized from the validated prototype
 > (`prose-ast/prototype/`), where this shape scored 98–100% on the core register and 82% on the tail.
 
 ## The node envelope
@@ -76,13 +76,11 @@ the inline-code bug was fixed in `a638f3f`. Every node must round-trip: `source.
 4. Unmodeled input ⇒ `diagnostics` + lowered `confidence`, **never** a silently-wrong node.
 5. `schemaVersion` is stamped; changes to kinds/rels/attrs are versioned and gated.
 
-## Open questions for Fernando (the sign-off)
+## Resolved (signed off 2026-06-24 — Fernando approved the recommendations)
 
-1. **`confidence` + `provenance` on every node** — keep them mandatory (my recommendation, for
-   fail-loud + the future seam), or defer until a non-grammar producer exists?
-2. **`illocution: query` reserved now** — yes (cheap, signals the third-kind direction) or omit until
-   we model queries?
-3. **Node-kind granularity** — are separate `ExistencePredicate`/`AppearPredicate`/`ContainPredicate`
-   right, or one `Predicate` kind with a `lemma`? (Prototype used separate; either works.)
-4. **Naming** — `prose-ast/v0` as the schema id and `kind`/`rel`/`attrs` vocabulary: any terms that
-   read wrong to you before they lock?
+1. **`confidence` + `provenance` mandatory on every node** — YES (fail-loud + the future seam).
+2. **`illocution: query` reserved now** — YES (signals the third kind; cheap).
+3. **Predicate granularity** — separate `ExistencePredicate` / `AppearPredicate` / `ContainPredicate`.
+4. **Vocabulary / `prose-ast/v0` id** — adopted as-is; no terms flagged.
+
+**Schema v0 is locked.** Future changes are versioned and gated.
