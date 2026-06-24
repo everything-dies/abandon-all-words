@@ -5,6 +5,21 @@ Each slice is a **vertical tracer bullet**: a working parser increment in `src/`
 Order is by value and dependency; each builds on the last. Prototype scores (against draft/ratified
 gold) shown as the target to match or beat.
 
+## Contract details (refinements adopted from Codex, 2026-06-24)
+
+- **Ratified gold = exact typed nodes + source spans.** The production gold pins the *expected
+  `ASTNode` structure* (kinds, role edges, attrs) **and exact document spans (round-trip)** — not the
+  prototype's fact-strings, and explicitly **not** the spike scorers' `augmentFacts` string
+  heuristics. The acceptance gate must not depend on scorer-side string matching. (`prototype/gold.json`
+  is the assertion-shaped seed; productionize it to exact-node+span expectations.)
+- **Verb frames are lexicon *data*, not parser branches.** A declarative table `verb → { prep → role }`
+  (`set → {to: target}`, `select → {as: focus}`, `return → {to: target}`, …) that the parser consumes.
+  This keeps the load-bearing frames inspectable and extensible without touching parser control flow.
+- **First slice is consolidated** (per Codex): Slices 0+1+2 below ship as **one** coherent vertical —
+  skeleton + core imperatives + frames + the tiny lemmatizer — then the tail is added one construction
+  at a time, ordered by measured impact: **value-lists → multi-clause → conditionals → temporal →
+  passive/copular → table-row.**
+
 ## Slice 0 — skeleton & schema
 Markdown → statements (reuse `tree.sectionize`) → parser → `prose-ast/v0` AST → serialize. Wires the
 [schema](ast-schema.md), the coordinate-map (document spans), `diagnostics`/`confidence`/`provenance`.
