@@ -3,10 +3,11 @@
 > Companion to [`build-and-integration-strategy.md`](build-and-integration-strategy.md), **refining
 > its priority order** per Fernando's clarification. Two corrections drive this doc:
 >
-> 1. **Precision of the generated AST is the supreme, non-negotiable criterion.** If the AST is not
->    reliable, the library is garbage. Performance is second. "Audit every dependency" is **not** the
->    gate — auditability applies to the *owned engine* (the soul), not as a veto on best-of-breed
->    data producers.
+> 1. **Precision *and* performance are co-equal, first-class non-negotiables.** If the AST is not
+>    reliable, the library is garbage; if it is too expensive to compute, it has no appeal — the
+>    target use is batch-analyzing **hundreds to thousands of documents**, so per-document cost is a
+>    hard gate, not a nicety (§4). "Audit every dependency" is **not** the gate — auditability applies
+>    to the *owned engine* (the soul), not a veto on best-of-breed data producers.
 > 2. **Fernando owns the engine, not necessarily the linguistic analysis.** Best-in-class foreign
 >    tools that are simply the best at their narrow game (tokenize, categorize, calculate, parse
 >    strings) should be **bridged (e.g. via WASM) and consumed as *data*** in TS-land, which then
@@ -105,15 +106,40 @@ measured**, never assumed. Five mechanisms:
 5. **Regression-gated.** Precision metrics are CI gates; the [`01-current-state`](../01-current-state/)
    baseline table is the first regression target — it must get *richer and correct*, provably.
 
-## 4. Performance — design it in now (greenfield)
+## 4. Performance — a first-class gate at scale (hundreds–thousands of documents)
 
-- **In-process WASM beats a sidecar** on latency and deployment (no IPC hop, no separate runtime,
-  one artifact). The cold-start cost is model *load/deserialize* (seconds for an ONNX graph) — paid
-  once and cached, not per-parse.
-- **Prefer Rust/C/ONNX cores** precisely because they bridge in-process; this is why the matrix in
-  §2 is also a performance ranking.
-- **Layer caching + incrementality.** Stand-off layers are independently cacheable by content hash;
-  tree-sitter-style incremental reparse is available for the structural skeleton.
+The intended use is **batch analysis of hundreds to thousands of documents per run**, so the metric
+is **throughput (docs/sec)** and the dominating cost is **per-document**. If the deep AST is too
+expensive to compute, the library has no appeal no matter how precise it is. Six levers, designed in
+from the start:
+
+1. **Tiered computation — the decisive lever.** A **cheap deterministic hot path** (tokenize +
+   Markdown structure + controlled-grammar parse, all in-process, sub-millisecond to low-millisecond
+   per document, **zero model inference**) clears the bulk of the AAW Human Spec register. Expensive
+   neural/LLM layers are a **cost-gated fallback**, invoked *only* on ambiguity, out-of-grammar
+   input, or an explicit deep query. A controlled register rarely needs the heavy tier — so most
+   documents never pay for it.
+2. **Batch amortization.** Model *load/deserialize* (the seconds-scale ONNX cost) is **one-time per
+   run, not per document**; per-inference latency and batching dominate at scale. Batch sentences
+   across documents to fill GPU/WASM-SIMD throughput.
+3. **Parallelism.** Batch work is embarrassingly parallel — `worker_threads`, a Rust core with
+   rayon, or WASM in workers — giving near-linear scaling across cores.
+4. **Model economy.** When the heavy tier *is* needed, prefer quantized (`q8`/`q4`) or distilled
+   models and WebGPU where available; pick the **smallest model that clears the precision gate**.
+5. **LLM strictly off the hot path.** Per-call latency and cost make LLM-per-document at
+   thousands-scale a non-starter; the LLM "big door" is offline/bootstrap/rare-fallback only.
+6. **Caching + incrementality.** Stand-off layers are independently cacheable by content hash;
+   unchanged documents are skipped; tree-sitter-style incremental reparse covers the structural
+   skeleton. In-process WASM (no IPC hop, no sidecar runtime) is also why the §2 bridgeability matrix
+   doubles as a performance ranking.
+
+**A performance budget is a CI gate, co-equal with the precision gate** (§3): a target ms/document
+(or docs/sec) on the deterministic path, plus a cap on the heavy-tier invocation rate.
+
+**Convergence worth noting:** performance-at-scale *reinforces* the controlled-register direction
+(the Codex grilling's `[!WARNING]`). The same narrow register that makes the parse precise and
+auditable also makes it **cheap** — the heavy best-of-breed tier exists for coverage *beyond* the
+register, gated by cost. Precision, performance, and auditability point the same way.
 
 ## 5. What to prototype first (proving precision + the bridge early)
 

@@ -10,9 +10,10 @@ questions raised by [step 01](../01-current-state/):
    that emit this kind of laser-detailed structure, and how do they fit a TypeScript codebase?
 3. **How do we build it, in what language, under a strict audit?** Can other languages / WASM
    "bridges" assist; is a from-scratch TypeScript build sane; where do LLMs fit?
-4. **What architecture guarantees the one non-negotiable — AST precision?** How do best-of-breed
-   foreign analyzers (bridged as data) and the owned engine combine so the generated AST is
-   reliable; and how is that precision measured?
+4. **What architecture meets the non-negotiables — AST precision *and* per-document cost?** How do
+   best-of-breed foreign analyzers (bridged as data) and the owned engine combine so the AST is
+   reliable *and* cheap enough to batch-analyze hundreds–thousands of documents; and how are
+   precision and throughput measured?
 
 **Documents**
 
@@ -28,8 +29,9 @@ questions raised by [step 01](../01-current-state/):
   (Its priority framing is corrected by the next doc.)
 - [`architecture-and-precision.md`](architecture-and-precision.md) — the *decided architecture*:
   best-of-breed foreign analyzers bridged (WASM/ONNX) as stand-off **data** layers fused by an owned
-  TS engine; the bridgeability matrix; and **precision as the supreme non-negotiable**, made
-  measurable against gold treebanks.
+  TS engine; the bridgeability matrix; and **precision and performance as co-equal non-negotiables**
+  (batch scale: hundreds–thousands of docs), made measurable against gold treebanks and a throughput
+  budget — via a cheap deterministic hot path with a cost-gated heavy tier.
 
 **Open decision (becomes step `03-…/`):** pick the *shape* of tree that matches the picture in
 Fernando's head by hand-deriving one sentence three ways — CCG vs HPSG/AVM vs UD — on a sentence

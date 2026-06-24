@@ -94,7 +94,7 @@ Each step is a self-contained folder with its own `README.md`.
 |---|---|
 | `README.md` | this charter — request, understanding, ambition, conventions |
 | [`01-current-state/`](01-current-state/) | **Step 01** — the measured baseline: what AAW's parser produces today ([`the-gap.md`](01-current-state/the-gap.md)) + reproducible [`examples/`](01-current-state/examples/) |
-| [`02-foundations/`](02-foundations/) | **Step 02** — research: where the category system comes from (formal grammars of English), the software that can produce it, the build/bridge mechanisms, and the **precision-first architecture** (best-of-breed analyzers bridged as data into an owned engine). See the [step README](02-foundations/) for its four documents. |
+| [`02-foundations/`](02-foundations/) | **Step 02** — research: where the category system comes from (formal grammars of English), the software that can produce it, the build/bridge mechanisms, and the **precision- and performance-first architecture** (best-of-breed analyzers bridged as data into an owned engine; a cheap deterministic hot path with a cost-gated heavy tier, for batch-analyzing hundreds–thousands of documents). See the [step README](02-foundations/) for its four documents. |
 
 > Open question parked at the top of the backlog (see
 > [`02-foundations/formal-english-landscape.md` §G](02-foundations/formal-english-landscape.md)):

@@ -7,8 +7,9 @@
 > requirement: this is the **library's soul, so it must sit on a very strict audit.**
 >
 > **⚠️ Priority correction (see [`architecture-and-precision.md`](architecture-and-precision.md)).**
-> Fernando later clarified the ordering: **precision of the generated AST is the supreme
-> non-negotiable**, performance is second, and "audit" governs the *owned engine* — it is **not** a
+> Fernando later clarified the ordering: **precision and performance are co-equal, first-class
+> non-negotiables** (the target is batch-analyzing hundreds–thousands of documents), and "audit"
+> governs the *owned engine* — it is **not** a
 > veto on consuming best-of-breed foreign analyzers as bridged runtime data. So §0's "auditability
 > first" and §6's "foreign parsers = dev-time oracles only" are **superseded**: best-in-class
 > analyzers with Rust/C/ONNX cores are endorsed as **in-process, bridged data producers**. Read this
