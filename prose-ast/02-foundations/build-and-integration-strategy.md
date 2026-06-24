@@ -216,8 +216,9 @@ So the terms are recognizable next time:
 > [!TIP]
 > The clean pipeline shape to protect is: Markdown source -> `surface/v0` -> `tree/v0` -> grammatical
 > parse candidates -> deterministic type/shape validation -> candidate interpretations ->
-> normalization visitors. LLMs and foreign parsers can propose candidates at the boundary, but no
-> advisory output should mutate canonical artifacts directly.
+> normalization visitors. Bridged foreign analyzers may produce stand-off data layers inside that
+> pipeline, but no analyzer output should become canonical until the owned fusion engine has
+> validated, typed, anchored, and confidence-marked it.
 
 > [!CAUTION]
 > If the LLM fallback returns a typed tree that sits outside the controlled grammar, validation

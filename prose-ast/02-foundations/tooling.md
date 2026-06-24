@@ -171,9 +171,10 @@ can be handed to a constrained decoder, which is also the cleanest fit for our T
 ## Appendix - Codex grilling comments (2026-06-24)
 
 > [!IMPORTANT]
-> Separate "tool as oracle" from "tool as shipped core" in every option. ERG, depccg, spaCy, Stanza,
-> SRL, AMR, and LLM parsers can be valuable comparison tools, but accepting one as the runtime core
-> would reopen the audit and supply-chain problem already called out in ADR-0003.
+> Separate "tool as data producer" from "tool as AST authority" in every option. ERG, depccg,
+> spaCy, Stanza, SRL, AMR, and LLM parsers can be valuable annotation producers or comparison
+> oracles, including in-process when bridged cleanly, but the owned TS fusion/type/precision gate
+> must remain the component that decides the canonical AST shape.
 
 > [!WARNING]
 > Grammar-constrained decoding guarantees that the model emits a well-formed tree, not that it emits
