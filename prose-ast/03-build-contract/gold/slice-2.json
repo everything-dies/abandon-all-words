@@ -1,0 +1,576 @@
+{
+  "schemaVersion": "prose-ast/v0",
+  "slice": 2,
+  "ratifiedBy": "Claude",
+  "date": "2026-06-24",
+  "note": "Existence & assertion. Single Predicate kind (family+lemma); lemmas are CLEAN (lemmatized) -> Slice 2 includes the tiny in-process lemmatizer. Exact nodes + spans; spans round-trip to source. Match = kind+rel+attrs+span.",
+  "sentences": [
+    {
+      "text": "There is no Standard Experiment named \"DF Elasticity AB Test\".",
+      "expected": {
+        "kind": "Statement",
+        "text": "There is no Standard Experiment named \"DF Elasticity AB Test\".",
+        "span": {
+          "start": 0,
+          "end": 62
+        },
+        "attrs": {},
+        "edges": [
+          {
+            "rel": "clause",
+            "node": {
+              "kind": "ExistentialClause",
+              "text": "no Standard Experiment named \"DF Elasticity AB Test\"",
+              "span": {
+                "start": 9,
+                "end": 61
+              },
+              "attrs": {
+                "mood": "declarative",
+                "illocution": "assert",
+                "existence": true,
+                "polarity": "negative"
+              },
+              "edges": [
+                {
+                  "rel": "subject",
+                  "node": {
+                    "kind": "NounPhrase",
+                    "text": "no Standard Experiment named \"DF Elasticity AB Test\"",
+                    "span": {
+                      "start": 9,
+                      "end": 61
+                    },
+                    "attrs": {
+                      "polarity": "negative"
+                    },
+                    "edges": [
+                      {
+                        "rel": "determiner",
+                        "node": {
+                          "kind": "Determiner",
+                          "text": "no",
+                          "span": {
+                            "start": 9,
+                            "end": 11
+                          },
+                          "attrs": {
+                            "lemma": "no",
+                            "definite": false,
+                            "negative": true
+                          }
+                        }
+                      },
+                      {
+                        "rel": "head",
+                        "node": {
+                          "kind": "Noun",
+                          "text": "Standard Experiment",
+                          "span": {
+                            "start": 12,
+                            "end": 31
+                          },
+                          "attrs": {
+                            "lemma": "standard experiment"
+                          }
+                        }
+                      },
+                      {
+                        "rel": "naming",
+                        "node": {
+                          "kind": "NamingModifier",
+                          "text": "\"DF Elasticity AB Test\"",
+                          "span": {
+                            "start": 38,
+                            "end": 61
+                          },
+                          "attrs": {
+                            "lemma": "named"
+                          },
+                          "edges": [
+                            {
+                              "rel": "value",
+                              "node": {
+                                "kind": "QuotedValue",
+                                "text": "\"DF Elasticity AB Test\"",
+                                "span": {
+                                  "start": 38,
+                                  "end": 61
+                                },
+                                "attrs": {
+                                  "value": "DF Elasticity AB Test",
+                                  "quoted": true
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "text": "A Delivery Fee component named \"Control DF\" exists.",
+      "expected": {
+        "kind": "Statement",
+        "text": "A Delivery Fee component named \"Control DF\" exists.",
+        "span": {
+          "start": 0,
+          "end": 51
+        },
+        "attrs": {},
+        "edges": [
+          {
+            "rel": "clause",
+            "node": {
+              "kind": "DeclarativeClause",
+              "text": "A Delivery Fee component named \"Control DF\" exists",
+              "span": {
+                "start": 0,
+                "end": 50
+              },
+              "attrs": {
+                "mood": "declarative",
+                "illocution": "assert",
+                "existence": true
+              },
+              "edges": [
+                {
+                  "rel": "subject",
+                  "node": {
+                    "kind": "NounPhrase",
+                    "text": "A Delivery Fee component named \"Control DF\"",
+                    "span": {
+                      "start": 0,
+                      "end": 43
+                    },
+                    "attrs": {},
+                    "edges": [
+                      {
+                        "rel": "determiner",
+                        "node": {
+                          "kind": "Determiner",
+                          "text": "A",
+                          "span": {
+                            "start": 0,
+                            "end": 1
+                          },
+                          "attrs": {
+                            "lemma": "a",
+                            "definite": false,
+                            "negative": false
+                          }
+                        }
+                      },
+                      {
+                        "rel": "head",
+                        "node": {
+                          "kind": "Noun",
+                          "text": "Delivery Fee component",
+                          "span": {
+                            "start": 2,
+                            "end": 24
+                          },
+                          "attrs": {
+                            "lemma": "delivery fee component"
+                          }
+                        }
+                      },
+                      {
+                        "rel": "naming",
+                        "node": {
+                          "kind": "NamingModifier",
+                          "text": "\"Control DF\"",
+                          "span": {
+                            "start": 31,
+                            "end": 43
+                          },
+                          "attrs": {
+                            "lemma": "named"
+                          },
+                          "edges": [
+                            {
+                              "rel": "value",
+                              "node": {
+                                "kind": "QuotedValue",
+                                "text": "\"Control DF\"",
+                                "span": {
+                                  "start": 31,
+                                  "end": 43
+                                },
+                                "attrs": {
+                                  "value": "Control DF",
+                                  "quoted": true
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "rel": "predicate",
+                  "node": {
+                    "kind": "Predicate",
+                    "text": "exists",
+                    "span": {
+                      "start": 44,
+                      "end": 50
+                    },
+                    "attrs": {
+                      "family": "existence",
+                      "lemma": "exist"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "text": "A saved confirmation appears.",
+      "expected": {
+        "kind": "Statement",
+        "text": "A saved confirmation appears.",
+        "span": {
+          "start": 0,
+          "end": 29
+        },
+        "attrs": {},
+        "edges": [
+          {
+            "rel": "clause",
+            "node": {
+              "kind": "DeclarativeClause",
+              "text": "A saved confirmation appears",
+              "span": {
+                "start": 0,
+                "end": 28
+              },
+              "attrs": {
+                "mood": "declarative",
+                "illocution": "assert"
+              },
+              "edges": [
+                {
+                  "rel": "subject",
+                  "node": {
+                    "kind": "NounPhrase",
+                    "text": "A saved confirmation",
+                    "span": {
+                      "start": 0,
+                      "end": 20
+                    },
+                    "attrs": {},
+                    "edges": [
+                      {
+                        "rel": "determiner",
+                        "node": {
+                          "kind": "Determiner",
+                          "text": "A",
+                          "span": {
+                            "start": 0,
+                            "end": 1
+                          },
+                          "attrs": {
+                            "lemma": "a",
+                            "definite": false,
+                            "negative": false
+                          }
+                        }
+                      },
+                      {
+                        "rel": "head",
+                        "node": {
+                          "kind": "Noun",
+                          "text": "saved confirmation",
+                          "span": {
+                            "start": 2,
+                            "end": 20
+                          },
+                          "attrs": {
+                            "lemma": "saved confirmation"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "rel": "predicate",
+                  "node": {
+                    "kind": "Predicate",
+                    "text": "appears",
+                    "span": {
+                      "start": 21,
+                      "end": 28
+                    },
+                    "attrs": {
+                      "family": "appear",
+                      "lemma": "appear"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "text": "The Standard Experiment list contains \"DF Elasticity AB Test\".",
+      "expected": {
+        "kind": "Statement",
+        "text": "The Standard Experiment list contains \"DF Elasticity AB Test\".",
+        "span": {
+          "start": 0,
+          "end": 62
+        },
+        "attrs": {},
+        "edges": [
+          {
+            "rel": "clause",
+            "node": {
+              "kind": "DeclarativeClause",
+              "text": "The Standard Experiment list contains \"DF Elasticity AB Test\"",
+              "span": {
+                "start": 0,
+                "end": 61
+              },
+              "attrs": {
+                "mood": "declarative",
+                "illocution": "assert"
+              },
+              "edges": [
+                {
+                  "rel": "subject",
+                  "node": {
+                    "kind": "NounPhrase",
+                    "text": "The Standard Experiment list",
+                    "span": {
+                      "start": 0,
+                      "end": 28
+                    },
+                    "attrs": {
+                      "reference": "anaphoric"
+                    },
+                    "edges": [
+                      {
+                        "rel": "determiner",
+                        "node": {
+                          "kind": "Determiner",
+                          "text": "The",
+                          "span": {
+                            "start": 0,
+                            "end": 3
+                          },
+                          "attrs": {
+                            "lemma": "the",
+                            "definite": true,
+                            "negative": false
+                          }
+                        }
+                      },
+                      {
+                        "rel": "head",
+                        "node": {
+                          "kind": "Noun",
+                          "text": "Standard Experiment list",
+                          "span": {
+                            "start": 4,
+                            "end": 28
+                          },
+                          "attrs": {
+                            "lemma": "standard experiment list"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "rel": "predicate",
+                  "node": {
+                    "kind": "Predicate",
+                    "text": "contains",
+                    "span": {
+                      "start": 29,
+                      "end": 37
+                    },
+                    "attrs": {
+                      "family": "contain",
+                      "lemma": "contain"
+                    }
+                  }
+                },
+                {
+                  "rel": "object",
+                  "node": {
+                    "kind": "QuotedValue",
+                    "text": "\"DF Elasticity AB Test\"",
+                    "span": {
+                      "start": 38,
+                      "end": 61
+                    },
+                    "attrs": {
+                      "value": "DF Elasticity AB Test",
+                      "quoted": true
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "text": "Saving a Standard Experiment is expected to succeed.",
+      "expected": {
+        "kind": "Statement",
+        "text": "Saving a Standard Experiment is expected to succeed.",
+        "span": {
+          "start": 0,
+          "end": 52
+        },
+        "attrs": {},
+        "edges": [
+          {
+            "rel": "clause",
+            "node": {
+              "kind": "DeclarativeClause",
+              "text": "Saving a Standard Experiment is expected to succeed",
+              "span": {
+                "start": 0,
+                "end": 51
+              },
+              "attrs": {
+                "mood": "declarative",
+                "illocution": "assert"
+              },
+              "edges": [
+                {
+                  "rel": "subject",
+                  "node": {
+                    "kind": "GerundClause",
+                    "text": "Saving a Standard Experiment",
+                    "span": {
+                      "start": 0,
+                      "end": 28
+                    },
+                    "attrs": {
+                      "form": "gerund",
+                      "verb": "save"
+                    },
+                    "edges": [
+                      {
+                        "rel": "verb",
+                        "node": {
+                          "kind": "Verb",
+                          "text": "Saving",
+                          "span": {
+                            "start": 0,
+                            "end": 6
+                          },
+                          "attrs": {
+                            "lemma": "save"
+                          }
+                        }
+                      },
+                      {
+                        "rel": "object",
+                        "node": {
+                          "kind": "NounPhrase",
+                          "text": "a Standard Experiment",
+                          "span": {
+                            "start": 7,
+                            "end": 28
+                          },
+                          "attrs": {},
+                          "edges": [
+                            {
+                              "rel": "determiner",
+                              "node": {
+                                "kind": "Determiner",
+                                "text": "a",
+                                "span": {
+                                  "start": 7,
+                                  "end": 8
+                                },
+                                "attrs": {
+                                  "lemma": "a",
+                                  "definite": false,
+                                  "negative": false
+                                }
+                              }
+                            },
+                            {
+                              "rel": "head",
+                              "node": {
+                                "kind": "Noun",
+                                "text": "Standard Experiment",
+                                "span": {
+                                  "start": 9,
+                                  "end": 28
+                                },
+                                "attrs": {
+                                  "lemma": "standard experiment"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "rel": "modality",
+                  "node": {
+                    "kind": "Modality",
+                    "text": "succeed",
+                    "span": {
+                      "start": 44,
+                      "end": 51
+                    },
+                    "attrs": {
+                      "modality": "expected",
+                      "lemma": "expected",
+                      "outcome": "succeed"
+                    },
+                    "edges": [
+                      {
+                        "rel": "outcome",
+                        "node": {
+                          "kind": "Verb",
+                          "text": "succeed",
+                          "span": {
+                            "start": 44,
+                            "end": 51
+                          },
+                          "attrs": {
+                            "lemma": "succeed"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
