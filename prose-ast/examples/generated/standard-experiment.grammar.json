@@ -1,0 +1,4845 @@
+{
+  "schemaVersion": "grammar/v0",
+  "fragments": [
+    {
+      "id": "heading-1",
+      "kind": "heading",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 1,
+            "column": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "column": 49,
+            "offset": 48
+          }
+        },
+        "text": "Create a Standard Experiment with two variants"
+      },
+      "text": "Create a Standard Experiment with two variants",
+      "headingPath": [
+        "Create a Standard Experiment with two variants"
+      ],
+      "role": "create-a-standard-experiment-with-two-variants",
+      "ordinal": 1
+    },
+    {
+      "id": "heading-2",
+      "kind": "heading",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 3,
+            "column": 1,
+            "offset": 50
+          },
+          "end": {
+            "line": 3,
+            "column": 18,
+            "offset": 67
+          }
+        },
+        "text": "Starting point"
+      },
+      "text": "Starting point",
+      "headingPath": [
+        "Create a Standard Experiment with two variants",
+        "Starting point"
+      ],
+      "role": "starting-point",
+      "ordinal": 2
+    },
+    {
+      "id": "listItem-1",
+      "kind": "listItem",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 5,
+            "column": 1,
+            "offset": 69
+          },
+          "end": {
+            "line": 5,
+            "column": 65,
+            "offset": 133
+          }
+        },
+        "text": "There is no Standard Experiment named \"DF Elasticity AB Test\"."
+      },
+      "text": "There is no Standard Experiment named \"DF Elasticity AB Test\".",
+      "headingPath": [
+        "Create a Standard Experiment with two variants",
+        "Starting point"
+      ],
+      "role": "starting-point",
+      "meta": {
+        "ordered": false
+      },
+      "ordinal": 3
+    },
+    {
+      "id": "listItem-2",
+      "kind": "listItem",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 6,
+            "column": 1,
+            "offset": 134
+          },
+          "end": {
+            "line": 6,
+            "column": 55,
+            "offset": 188
+          }
+        },
+        "text": "Saving a Standard Experiment is expected to succeed."
+      },
+      "text": "Saving a Standard Experiment is expected to succeed.",
+      "headingPath": [
+        "Create a Standard Experiment with two variants",
+        "Starting point"
+      ],
+      "role": "starting-point",
+      "meta": {
+        "ordered": false
+      },
+      "ordinal": 4
+    },
+    {
+      "id": "listItem-3",
+      "kind": "listItem",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 7,
+            "column": 1,
+            "offset": 189
+          },
+          "end": {
+            "line": 7,
+            "column": 54,
+            "offset": 242
+          }
+        },
+        "text": "A Delivery Fee component named \"Control DF\" exists."
+      },
+      "text": "A Delivery Fee component named \"Control DF\" exists.",
+      "headingPath": [
+        "Create a Standard Experiment with two variants",
+        "Starting point"
+      ],
+      "role": "starting-point",
+      "meta": {
+        "ordered": false
+      },
+      "ordinal": 5
+    },
+    {
+      "id": "listItem-4",
+      "kind": "listItem",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 8,
+            "column": 1,
+            "offset": 243
+          },
+          "end": {
+            "line": 8,
+            "column": 54,
+            "offset": 296
+          }
+        },
+        "text": "A Delivery Fee component named \"Variant DF\" exists."
+      },
+      "text": "A Delivery Fee component named \"Variant DF\" exists.",
+      "headingPath": [
+        "Create a Standard Experiment with two variants",
+        "Starting point"
+      ],
+      "role": "starting-point",
+      "meta": {
+        "ordered": false
+      },
+      "ordinal": 6
+    },
+    {
+      "id": "heading-3",
+      "kind": "heading",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 10,
+            "column": 1,
+            "offset": 298
+          },
+          "end": {
+            "line": 10,
+            "column": 28,
+            "offset": 325
+          }
+        },
+        "text": "Experiment configuration"
+      },
+      "text": "Experiment configuration",
+      "headingPath": [
+        "Create a Standard Experiment with two variants",
+        "Experiment configuration"
+      ],
+      "role": "experiment-configuration",
+      "ordinal": 7
+    },
+    {
+      "id": "listItem-5",
+      "kind": "listItem",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 12,
+            "column": 1,
+            "offset": 327
+          },
+          "end": {
+            "line": 12,
+            "column": 20,
+            "offset": 346
+          }
+        },
+        "text": "Open Experiments."
+      },
+      "text": "Open Experiments.",
+      "headingPath": [
+        "Create a Standard Experiment with two variants",
+        "Experiment configuration"
+      ],
+      "role": "experiment-configuration",
+      "meta": {
+        "ordered": false
+      },
+      "ordinal": 8
+    },
+    {
+      "id": "listItem-6",
+      "kind": "listItem",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 13,
+            "column": 1,
+            "offset": 347
+          },
+          "end": {
+            "line": 13,
+            "column": 31,
+            "offset": 377
+          }
+        },
+        "text": "Choose Standard Experiments."
+      },
+      "text": "Choose Standard Experiments.",
+      "headingPath": [
+        "Create a Standard Experiment with two variants",
+        "Experiment configuration"
+      ],
+      "role": "experiment-configuration",
+      "meta": {
+        "ordered": false
+      },
+      "ordinal": 9
+    },
+    {
+      "id": "listItem-7",
+      "kind": "listItem",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 14,
+            "column": 1,
+            "offset": 378
+          },
+          "end": {
+            "line": 14,
+            "column": 57,
+            "offset": 434
+          }
+        },
+        "text": "Create a new experiment named \"DF Elasticity AB Test\"."
+      },
+      "text": "Create a new experiment named \"DF Elasticity AB Test\".",
+      "headingPath": [
+        "Create a Standard Experiment with two variants",
+        "Experiment configuration"
+      ],
+      "role": "experiment-configuration",
+      "meta": {
+        "ordered": false
+      },
+      "ordinal": 10
+    },
+    {
+      "id": "listItem-8",
+      "kind": "listItem",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 15,
+            "column": 1,
+            "offset": 435
+          },
+          "end": {
+            "line": 15,
+            "column": 73,
+            "offset": 507
+          }
+        },
+        "text": "Set Experiment Hypothesis to \"Lower Delivery Fee improves conversion\"."
+      },
+      "text": "Set Experiment Hypothesis to \"Lower Delivery Fee improves conversion\".",
+      "headingPath": [
+        "Create a Standard Experiment with two variants",
+        "Experiment configuration"
+      ],
+      "role": "experiment-configuration",
+      "meta": {
+        "ordered": false
+      },
+      "ordinal": 11
+    },
+    {
+      "id": "listItem-9",
+      "kind": "listItem",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 16,
+            "column": 1,
+            "offset": 508
+          },
+          "end": {
+            "line": 16,
+            "column": 51,
+            "offset": 558
+          }
+        },
+        "text": "Select \"Conversion\" as the Experiment Objective."
+      },
+      "text": "Select \"Conversion\" as the Experiment Objective.",
+      "headingPath": [
+        "Create a Standard Experiment with two variants",
+        "Experiment configuration"
+      ],
+      "role": "experiment-configuration",
+      "meta": {
+        "ordered": false
+      },
+      "ordinal": 12
+    },
+    {
+      "id": "listItem-10",
+      "kind": "listItem",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 17,
+            "column": 1,
+            "offset": 559
+          },
+          "end": {
+            "line": 17,
+            "column": 18,
+            "offset": 576
+          }
+        },
+        "text": "Select AB Test."
+      },
+      "text": "Select AB Test.",
+      "headingPath": [
+        "Create a Standard Experiment with two variants",
+        "Experiment configuration"
+      ],
+      "role": "experiment-configuration",
+      "meta": {
+        "ordered": false
+      },
+      "ordinal": 13
+    },
+    {
+      "id": "listItem-11",
+      "kind": "listItem",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 18,
+            "column": 1,
+            "offset": 577
+          },
+          "end": {
+            "line": 18,
+            "column": 24,
+            "offset": 600
+          }
+        },
+        "text": "Select Zone \"Zone A\"."
+      },
+      "text": "Select Zone \"Zone A\".",
+      "headingPath": [
+        "Create a Standard Experiment with two variants",
+        "Experiment configuration"
+      ],
+      "role": "experiment-configuration",
+      "meta": {
+        "ordered": false
+      },
+      "ordinal": 14
+    },
+    {
+      "id": "listItem-12",
+      "kind": "listItem",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 19,
+            "column": 1,
+            "offset": 601
+          },
+          "end": {
+            "line": 19,
+            "column": 35,
+            "offset": 635
+          }
+        },
+        "text": "Set Number of Variations to \"1\"."
+      },
+      "text": "Set Number of Variations to \"1\".",
+      "headingPath": [
+        "Create a Standard Experiment with two variants",
+        "Experiment configuration"
+      ],
+      "role": "experiment-configuration",
+      "meta": {
+        "ordered": false
+      },
+      "ordinal": 15
+    },
+    {
+      "id": "listItem-13",
+      "kind": "listItem",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 20,
+            "column": 1,
+            "offset": 636
+          },
+          "end": {
+            "line": 20,
+            "column": 39,
+            "offset": 674
+          }
+        },
+        "text": "Set Total Participant Share to \"20\"."
+      },
+      "text": "Set Total Participant Share to \"20\".",
+      "headingPath": [
+        "Create a Standard Experiment with two variants",
+        "Experiment configuration"
+      ],
+      "role": "experiment-configuration",
+      "meta": {
+        "ordered": false
+      },
+      "ordinal": 16
+    },
+    {
+      "id": "listItem-14",
+      "kind": "listItem",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 21,
+            "column": 1,
+            "offset": 675
+          },
+          "end": {
+            "line": 21,
+            "column": 56,
+            "offset": 730
+          }
+        },
+        "text": "Add a vendor filter for Vendor IDs including \"10040\"."
+      },
+      "text": "Add a vendor filter for Vendor IDs including \"10040\".",
+      "headingPath": [
+        "Create a Standard Experiment with two variants",
+        "Experiment configuration"
+      ],
+      "role": "experiment-configuration",
+      "meta": {
+        "ordered": false
+      },
+      "ordinal": 17
+    },
+    {
+      "id": "listItem-15",
+      "kind": "listItem",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 22,
+            "column": 1,
+            "offset": 731
+          },
+          "end": {
+            "line": 22,
+            "column": 30,
+            "offset": 760
+          }
+        },
+        "text": "Add Target Group if needed."
+      },
+      "text": "Add Target Group if needed.",
+      "headingPath": [
+        "Create a Standard Experiment with two variants",
+        "Experiment configuration"
+      ],
+      "role": "experiment-configuration",
+      "meta": {
+        "ordered": false
+      },
+      "ordinal": 18
+    },
+    {
+      "id": "listItem-16",
+      "kind": "listItem",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 23,
+            "column": 1,
+            "offset": 761
+          },
+          "end": {
+            "line": 23,
+            "column": 27,
+            "offset": 787
+          }
+        },
+        "text": "Activate the experiment."
+      },
+      "text": "Activate the experiment.",
+      "headingPath": [
+        "Create a Standard Experiment with two variants",
+        "Experiment configuration"
+      ],
+      "role": "experiment-configuration",
+      "meta": {
+        "ordered": false
+      },
+      "ordinal": 19
+    },
+    {
+      "id": "heading-4",
+      "kind": "heading",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 25,
+            "column": 1,
+            "offset": 789
+          },
+          "end": {
+            "line": 25,
+            "column": 15,
+            "offset": 803
+          }
+        },
+        "text": "Save result"
+      },
+      "text": "Save result",
+      "headingPath": [
+        "Create a Standard Experiment with two variants",
+        "Save result"
+      ],
+      "role": "save-result",
+      "ordinal": 20
+    },
+    {
+      "id": "listItem-17",
+      "kind": "listItem",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 27,
+            "column": 1,
+            "offset": 805
+          },
+          "end": {
+            "line": 27,
+            "column": 23,
+            "offset": 827
+          }
+        },
+        "text": "Save the experiment."
+      },
+      "text": "Save the experiment.",
+      "headingPath": [
+        "Create a Standard Experiment with two variants",
+        "Save result"
+      ],
+      "role": "save-result",
+      "meta": {
+        "ordered": false
+      },
+      "ordinal": 21
+    },
+    {
+      "id": "listItem-18",
+      "kind": "listItem",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 28,
+            "column": 1,
+            "offset": 828
+          },
+          "end": {
+            "line": 28,
+            "column": 32,
+            "offset": 859
+          }
+        },
+        "text": "A saved confirmation appears."
+      },
+      "text": "A saved confirmation appears.",
+      "headingPath": [
+        "Create a Standard Experiment with two variants",
+        "Save result"
+      ],
+      "role": "save-result",
+      "meta": {
+        "ordered": false
+      },
+      "ordinal": 22
+    },
+    {
+      "id": "listItem-19",
+      "kind": "listItem",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 29,
+            "column": 1,
+            "offset": 860
+          },
+          "end": {
+            "line": 29,
+            "column": 65,
+            "offset": 924
+          }
+        },
+        "text": "The Standard Experiment list contains \"DF Elasticity AB Test\"."
+      },
+      "text": "The Standard Experiment list contains \"DF Elasticity AB Test\".",
+      "headingPath": [
+        "Create a Standard Experiment with two variants",
+        "Save result"
+      ],
+      "role": "save-result",
+      "meta": {
+        "ordered": false
+      },
+      "ordinal": 23
+    }
+  ],
+  "nodes": [
+    {
+      "id": "grammar:heading-1",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 1,
+            "column": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "column": 49,
+            "offset": 48
+          }
+        },
+        "text": "Create a Standard Experiment with two variants"
+      },
+      "text": "Create a Standard Experiment with two variants",
+      "fragment": "heading-1",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "heading",
+        "headingPath": [
+          "Create a Standard Experiment with two variants"
+        ],
+        "ordinal": 1,
+        "role": "create-a-standard-experiment-with-two-variants"
+      }
+    },
+    {
+      "id": "heading-1:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 1,
+            "column": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "column": 49,
+            "offset": 48
+          }
+        },
+        "text": "Create a Standard Experiment with two variants"
+      },
+      "text": "Create a Standard Experiment with two variants",
+      "fragment": "heading-1",
+      "parent": "grammar:heading-1",
+      "resolve": "phrase"
+    },
+    {
+      "id": "heading-1:sentence-1:operation-1",
+      "kind": "operation",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 1,
+            "column": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "column": 49,
+            "offset": 48
+          }
+        },
+        "text": "Create"
+      },
+      "text": "Create",
+      "fragment": "heading-1",
+      "parent": "heading-1:sentence-1",
+      "resolve": "operation",
+      "meta": {
+        "lemma": "create"
+      }
+    },
+    {
+      "id": "heading-1:sentence-1:term-2",
+      "kind": "term",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 1,
+            "column": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "column": 49,
+            "offset": 48
+          }
+        },
+        "text": "Standard Experiment"
+      },
+      "text": "Standard Experiment",
+      "fragment": "heading-1",
+      "parent": "heading-1:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "words": [
+          "Standard",
+          "Experiment"
+        ]
+      }
+    },
+    {
+      "id": "grammar:heading-2",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 3,
+            "column": 1,
+            "offset": 50
+          },
+          "end": {
+            "line": 3,
+            "column": 18,
+            "offset": 67
+          }
+        },
+        "text": "Starting point"
+      },
+      "text": "Starting point",
+      "fragment": "heading-2",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "heading",
+        "headingPath": [
+          "Create a Standard Experiment with two variants",
+          "Starting point"
+        ],
+        "ordinal": 2,
+        "role": "starting-point"
+      }
+    },
+    {
+      "id": "heading-2:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 3,
+            "column": 1,
+            "offset": 50
+          },
+          "end": {
+            "line": 3,
+            "column": 18,
+            "offset": 67
+          }
+        },
+        "text": "Starting point"
+      },
+      "text": "Starting point",
+      "fragment": "heading-2",
+      "parent": "grammar:heading-2",
+      "resolve": "phrase"
+    },
+    {
+      "id": "grammar:listItem-1",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 5,
+            "column": 1,
+            "offset": 69
+          },
+          "end": {
+            "line": 5,
+            "column": 65,
+            "offset": 133
+          }
+        },
+        "text": "There is no Standard Experiment named \"DF Elasticity AB Test\"."
+      },
+      "text": "There is no Standard Experiment named \"DF Elasticity AB Test\".",
+      "fragment": "listItem-1",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "listItem",
+        "headingPath": [
+          "Create a Standard Experiment with two variants",
+          "Starting point"
+        ],
+        "ordinal": 3,
+        "role": "starting-point"
+      }
+    },
+    {
+      "id": "listItem-1:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 5,
+            "column": 1,
+            "offset": 69
+          },
+          "end": {
+            "line": 5,
+            "column": 65,
+            "offset": 133
+          }
+        },
+        "text": "There is no Standard Experiment named \"DF Elasticity AB Test\"."
+      },
+      "text": "There is no Standard Experiment named \"DF Elasticity AB Test\".",
+      "fragment": "listItem-1",
+      "parent": "grammar:listItem-1",
+      "resolve": "phrase"
+    },
+    {
+      "id": "listItem-1:sentence-1:term-1",
+      "kind": "term",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 5,
+            "column": 1,
+            "offset": 69
+          },
+          "end": {
+            "line": 5,
+            "column": 65,
+            "offset": 133
+          }
+        },
+        "text": "Standard Experiment"
+      },
+      "text": "Standard Experiment",
+      "fragment": "listItem-1",
+      "parent": "listItem-1:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "words": [
+          "Standard",
+          "Experiment"
+        ]
+      }
+    },
+    {
+      "id": "listItem-1:sentence-1:term-2",
+      "kind": "term",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 5,
+            "column": 1,
+            "offset": 69
+          },
+          "end": {
+            "line": 5,
+            "column": 65,
+            "offset": 133
+          }
+        },
+        "text": "DF Elasticity AB Test"
+      },
+      "text": "DF Elasticity AB Test",
+      "fragment": "listItem-1",
+      "parent": "listItem-1:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "words": [
+          "DF",
+          "Elasticity",
+          "AB",
+          "Test"
+        ]
+      }
+    },
+    {
+      "id": "listItem-1:sentence-1:value-3",
+      "kind": "value",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 5,
+            "column": 1,
+            "offset": 69
+          },
+          "end": {
+            "line": 5,
+            "column": 65,
+            "offset": 133
+          }
+        },
+        "text": "DF Elasticity AB Test"
+      },
+      "text": "DF Elasticity AB Test",
+      "fragment": "listItem-1",
+      "parent": "listItem-1:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "quoted": true
+      }
+    },
+    {
+      "id": "grammar:listItem-2",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 6,
+            "column": 1,
+            "offset": 134
+          },
+          "end": {
+            "line": 6,
+            "column": 55,
+            "offset": 188
+          }
+        },
+        "text": "Saving a Standard Experiment is expected to succeed."
+      },
+      "text": "Saving a Standard Experiment is expected to succeed.",
+      "fragment": "listItem-2",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "listItem",
+        "headingPath": [
+          "Create a Standard Experiment with two variants",
+          "Starting point"
+        ],
+        "ordinal": 4,
+        "role": "starting-point"
+      }
+    },
+    {
+      "id": "listItem-2:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 6,
+            "column": 1,
+            "offset": 134
+          },
+          "end": {
+            "line": 6,
+            "column": 55,
+            "offset": 188
+          }
+        },
+        "text": "Saving a Standard Experiment is expected to succeed."
+      },
+      "text": "Saving a Standard Experiment is expected to succeed.",
+      "fragment": "listItem-2",
+      "parent": "grammar:listItem-2",
+      "resolve": "phrase"
+    },
+    {
+      "id": "listItem-2:sentence-1:operation-1",
+      "kind": "operation",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 6,
+            "column": 1,
+            "offset": 134
+          },
+          "end": {
+            "line": 6,
+            "column": 55,
+            "offset": 188
+          }
+        },
+        "text": "Saving"
+      },
+      "text": "Saving",
+      "fragment": "listItem-2",
+      "parent": "listItem-2:sentence-1",
+      "resolve": "operation",
+      "meta": {
+        "lemma": "save"
+      }
+    },
+    {
+      "id": "listItem-2:sentence-1:term-2",
+      "kind": "term",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 6,
+            "column": 1,
+            "offset": 134
+          },
+          "end": {
+            "line": 6,
+            "column": 55,
+            "offset": 188
+          }
+        },
+        "text": "Standard Experiment"
+      },
+      "text": "Standard Experiment",
+      "fragment": "listItem-2",
+      "parent": "listItem-2:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "words": [
+          "Standard",
+          "Experiment"
+        ]
+      }
+    },
+    {
+      "id": "grammar:listItem-3",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 7,
+            "column": 1,
+            "offset": 189
+          },
+          "end": {
+            "line": 7,
+            "column": 54,
+            "offset": 242
+          }
+        },
+        "text": "A Delivery Fee component named \"Control DF\" exists."
+      },
+      "text": "A Delivery Fee component named \"Control DF\" exists.",
+      "fragment": "listItem-3",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "listItem",
+        "headingPath": [
+          "Create a Standard Experiment with two variants",
+          "Starting point"
+        ],
+        "ordinal": 5,
+        "role": "starting-point"
+      }
+    },
+    {
+      "id": "listItem-3:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 7,
+            "column": 1,
+            "offset": 189
+          },
+          "end": {
+            "line": 7,
+            "column": 54,
+            "offset": 242
+          }
+        },
+        "text": "A Delivery Fee component named \"Control DF\" exists."
+      },
+      "text": "A Delivery Fee component named \"Control DF\" exists.",
+      "fragment": "listItem-3",
+      "parent": "grammar:listItem-3",
+      "resolve": "phrase"
+    },
+    {
+      "id": "listItem-3:sentence-1:term-1",
+      "kind": "term",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 7,
+            "column": 1,
+            "offset": 189
+          },
+          "end": {
+            "line": 7,
+            "column": 54,
+            "offset": 242
+          }
+        },
+        "text": "A Delivery Fee"
+      },
+      "text": "A Delivery Fee",
+      "fragment": "listItem-3",
+      "parent": "listItem-3:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "words": [
+          "A",
+          "Delivery",
+          "Fee"
+        ]
+      }
+    },
+    {
+      "id": "listItem-3:sentence-1:term-2",
+      "kind": "term",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 7,
+            "column": 1,
+            "offset": 189
+          },
+          "end": {
+            "line": 7,
+            "column": 54,
+            "offset": 242
+          }
+        },
+        "text": "Control DF"
+      },
+      "text": "Control DF",
+      "fragment": "listItem-3",
+      "parent": "listItem-3:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "words": [
+          "Control",
+          "DF"
+        ]
+      }
+    },
+    {
+      "id": "listItem-3:sentence-1:value-3",
+      "kind": "value",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 7,
+            "column": 1,
+            "offset": 189
+          },
+          "end": {
+            "line": 7,
+            "column": 54,
+            "offset": 242
+          }
+        },
+        "text": "Control DF"
+      },
+      "text": "Control DF",
+      "fragment": "listItem-3",
+      "parent": "listItem-3:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "quoted": true
+      }
+    },
+    {
+      "id": "grammar:listItem-4",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 8,
+            "column": 1,
+            "offset": 243
+          },
+          "end": {
+            "line": 8,
+            "column": 54,
+            "offset": 296
+          }
+        },
+        "text": "A Delivery Fee component named \"Variant DF\" exists."
+      },
+      "text": "A Delivery Fee component named \"Variant DF\" exists.",
+      "fragment": "listItem-4",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "listItem",
+        "headingPath": [
+          "Create a Standard Experiment with two variants",
+          "Starting point"
+        ],
+        "ordinal": 6,
+        "role": "starting-point"
+      }
+    },
+    {
+      "id": "listItem-4:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 8,
+            "column": 1,
+            "offset": 243
+          },
+          "end": {
+            "line": 8,
+            "column": 54,
+            "offset": 296
+          }
+        },
+        "text": "A Delivery Fee component named \"Variant DF\" exists."
+      },
+      "text": "A Delivery Fee component named \"Variant DF\" exists.",
+      "fragment": "listItem-4",
+      "parent": "grammar:listItem-4",
+      "resolve": "phrase"
+    },
+    {
+      "id": "listItem-4:sentence-1:term-1",
+      "kind": "term",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 8,
+            "column": 1,
+            "offset": 243
+          },
+          "end": {
+            "line": 8,
+            "column": 54,
+            "offset": 296
+          }
+        },
+        "text": "A Delivery Fee"
+      },
+      "text": "A Delivery Fee",
+      "fragment": "listItem-4",
+      "parent": "listItem-4:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "words": [
+          "A",
+          "Delivery",
+          "Fee"
+        ]
+      }
+    },
+    {
+      "id": "listItem-4:sentence-1:term-2",
+      "kind": "term",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 8,
+            "column": 1,
+            "offset": 243
+          },
+          "end": {
+            "line": 8,
+            "column": 54,
+            "offset": 296
+          }
+        },
+        "text": "Variant DF"
+      },
+      "text": "Variant DF",
+      "fragment": "listItem-4",
+      "parent": "listItem-4:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "words": [
+          "Variant",
+          "DF"
+        ]
+      }
+    },
+    {
+      "id": "listItem-4:sentence-1:value-3",
+      "kind": "value",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 8,
+            "column": 1,
+            "offset": 243
+          },
+          "end": {
+            "line": 8,
+            "column": 54,
+            "offset": 296
+          }
+        },
+        "text": "Variant DF"
+      },
+      "text": "Variant DF",
+      "fragment": "listItem-4",
+      "parent": "listItem-4:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "quoted": true
+      }
+    },
+    {
+      "id": "grammar:heading-3",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 10,
+            "column": 1,
+            "offset": 298
+          },
+          "end": {
+            "line": 10,
+            "column": 28,
+            "offset": 325
+          }
+        },
+        "text": "Experiment configuration"
+      },
+      "text": "Experiment configuration",
+      "fragment": "heading-3",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "heading",
+        "headingPath": [
+          "Create a Standard Experiment with two variants",
+          "Experiment configuration"
+        ],
+        "ordinal": 7,
+        "role": "experiment-configuration"
+      }
+    },
+    {
+      "id": "heading-3:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 10,
+            "column": 1,
+            "offset": 298
+          },
+          "end": {
+            "line": 10,
+            "column": 28,
+            "offset": 325
+          }
+        },
+        "text": "Experiment configuration"
+      },
+      "text": "Experiment configuration",
+      "fragment": "heading-3",
+      "parent": "grammar:heading-3",
+      "resolve": "phrase"
+    },
+    {
+      "id": "grammar:listItem-5",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 12,
+            "column": 1,
+            "offset": 327
+          },
+          "end": {
+            "line": 12,
+            "column": 20,
+            "offset": 346
+          }
+        },
+        "text": "Open Experiments."
+      },
+      "text": "Open Experiments.",
+      "fragment": "listItem-5",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "listItem",
+        "headingPath": [
+          "Create a Standard Experiment with two variants",
+          "Experiment configuration"
+        ],
+        "ordinal": 8,
+        "role": "experiment-configuration"
+      }
+    },
+    {
+      "id": "listItem-5:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 12,
+            "column": 1,
+            "offset": 327
+          },
+          "end": {
+            "line": 12,
+            "column": 20,
+            "offset": 346
+          }
+        },
+        "text": "Open Experiments."
+      },
+      "text": "Open Experiments.",
+      "fragment": "listItem-5",
+      "parent": "grammar:listItem-5",
+      "resolve": "phrase"
+    },
+    {
+      "id": "listItem-5:sentence-1:operation-1",
+      "kind": "operation",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 12,
+            "column": 1,
+            "offset": 327
+          },
+          "end": {
+            "line": 12,
+            "column": 20,
+            "offset": 346
+          }
+        },
+        "text": "Open"
+      },
+      "text": "Open",
+      "fragment": "listItem-5",
+      "parent": "listItem-5:sentence-1",
+      "resolve": "operation",
+      "meta": {
+        "lemma": "open"
+      }
+    },
+    {
+      "id": "grammar:listItem-6",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 13,
+            "column": 1,
+            "offset": 347
+          },
+          "end": {
+            "line": 13,
+            "column": 31,
+            "offset": 377
+          }
+        },
+        "text": "Choose Standard Experiments."
+      },
+      "text": "Choose Standard Experiments.",
+      "fragment": "listItem-6",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "listItem",
+        "headingPath": [
+          "Create a Standard Experiment with two variants",
+          "Experiment configuration"
+        ],
+        "ordinal": 9,
+        "role": "experiment-configuration"
+      }
+    },
+    {
+      "id": "listItem-6:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 13,
+            "column": 1,
+            "offset": 347
+          },
+          "end": {
+            "line": 13,
+            "column": 31,
+            "offset": 377
+          }
+        },
+        "text": "Choose Standard Experiments."
+      },
+      "text": "Choose Standard Experiments.",
+      "fragment": "listItem-6",
+      "parent": "grammar:listItem-6",
+      "resolve": "phrase"
+    },
+    {
+      "id": "listItem-6:sentence-1:operation-1",
+      "kind": "operation",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 13,
+            "column": 1,
+            "offset": 347
+          },
+          "end": {
+            "line": 13,
+            "column": 31,
+            "offset": 377
+          }
+        },
+        "text": "Choose"
+      },
+      "text": "Choose",
+      "fragment": "listItem-6",
+      "parent": "listItem-6:sentence-1",
+      "resolve": "operation",
+      "meta": {
+        "lemma": "choose"
+      }
+    },
+    {
+      "id": "grammar:listItem-7",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 14,
+            "column": 1,
+            "offset": 378
+          },
+          "end": {
+            "line": 14,
+            "column": 57,
+            "offset": 434
+          }
+        },
+        "text": "Create a new experiment named \"DF Elasticity AB Test\"."
+      },
+      "text": "Create a new experiment named \"DF Elasticity AB Test\".",
+      "fragment": "listItem-7",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "listItem",
+        "headingPath": [
+          "Create a Standard Experiment with two variants",
+          "Experiment configuration"
+        ],
+        "ordinal": 10,
+        "role": "experiment-configuration"
+      }
+    },
+    {
+      "id": "listItem-7:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 14,
+            "column": 1,
+            "offset": 378
+          },
+          "end": {
+            "line": 14,
+            "column": 57,
+            "offset": 434
+          }
+        },
+        "text": "Create a new experiment named \"DF Elasticity AB Test\"."
+      },
+      "text": "Create a new experiment named \"DF Elasticity AB Test\".",
+      "fragment": "listItem-7",
+      "parent": "grammar:listItem-7",
+      "resolve": "phrase"
+    },
+    {
+      "id": "listItem-7:sentence-1:operation-1",
+      "kind": "operation",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 14,
+            "column": 1,
+            "offset": 378
+          },
+          "end": {
+            "line": 14,
+            "column": 57,
+            "offset": 434
+          }
+        },
+        "text": "Create"
+      },
+      "text": "Create",
+      "fragment": "listItem-7",
+      "parent": "listItem-7:sentence-1",
+      "resolve": "operation",
+      "meta": {
+        "lemma": "create"
+      }
+    },
+    {
+      "id": "listItem-7:sentence-1:term-2",
+      "kind": "term",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 14,
+            "column": 1,
+            "offset": 378
+          },
+          "end": {
+            "line": 14,
+            "column": 57,
+            "offset": 434
+          }
+        },
+        "text": "DF Elasticity AB Test"
+      },
+      "text": "DF Elasticity AB Test",
+      "fragment": "listItem-7",
+      "parent": "listItem-7:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "words": [
+          "DF",
+          "Elasticity",
+          "AB",
+          "Test"
+        ]
+      }
+    },
+    {
+      "id": "listItem-7:sentence-1:value-3",
+      "kind": "value",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 14,
+            "column": 1,
+            "offset": 378
+          },
+          "end": {
+            "line": 14,
+            "column": 57,
+            "offset": 434
+          }
+        },
+        "text": "DF Elasticity AB Test"
+      },
+      "text": "DF Elasticity AB Test",
+      "fragment": "listItem-7",
+      "parent": "listItem-7:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "quoted": true
+      }
+    },
+    {
+      "id": "grammar:listItem-8",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 15,
+            "column": 1,
+            "offset": 435
+          },
+          "end": {
+            "line": 15,
+            "column": 73,
+            "offset": 507
+          }
+        },
+        "text": "Set Experiment Hypothesis to \"Lower Delivery Fee improves conversion\"."
+      },
+      "text": "Set Experiment Hypothesis to \"Lower Delivery Fee improves conversion\".",
+      "fragment": "listItem-8",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "listItem",
+        "headingPath": [
+          "Create a Standard Experiment with two variants",
+          "Experiment configuration"
+        ],
+        "ordinal": 11,
+        "role": "experiment-configuration"
+      }
+    },
+    {
+      "id": "listItem-8:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 15,
+            "column": 1,
+            "offset": 435
+          },
+          "end": {
+            "line": 15,
+            "column": 73,
+            "offset": 507
+          }
+        },
+        "text": "Set Experiment Hypothesis to \"Lower Delivery Fee improves conversion\"."
+      },
+      "text": "Set Experiment Hypothesis to \"Lower Delivery Fee improves conversion\".",
+      "fragment": "listItem-8",
+      "parent": "grammar:listItem-8",
+      "resolve": "phrase"
+    },
+    {
+      "id": "listItem-8:sentence-1:operation-1",
+      "kind": "operation",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 15,
+            "column": 1,
+            "offset": 435
+          },
+          "end": {
+            "line": 15,
+            "column": 73,
+            "offset": 507
+          }
+        },
+        "text": "Set"
+      },
+      "text": "Set",
+      "fragment": "listItem-8",
+      "parent": "listItem-8:sentence-1",
+      "resolve": "operation",
+      "meta": {
+        "lemma": "set"
+      }
+    },
+    {
+      "id": "listItem-8:sentence-1:term-2",
+      "kind": "term",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 15,
+            "column": 1,
+            "offset": 435
+          },
+          "end": {
+            "line": 15,
+            "column": 73,
+            "offset": 507
+          }
+        },
+        "text": "Lower Delivery Fee"
+      },
+      "text": "Lower Delivery Fee",
+      "fragment": "listItem-8",
+      "parent": "listItem-8:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "words": [
+          "Lower",
+          "Delivery",
+          "Fee"
+        ]
+      }
+    },
+    {
+      "id": "listItem-8:sentence-1:value-3",
+      "kind": "value",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 15,
+            "column": 1,
+            "offset": 435
+          },
+          "end": {
+            "line": 15,
+            "column": 73,
+            "offset": 507
+          }
+        },
+        "text": "Lower Delivery Fee improves conversion"
+      },
+      "text": "Lower Delivery Fee improves conversion",
+      "fragment": "listItem-8",
+      "parent": "listItem-8:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "quoted": true
+      }
+    },
+    {
+      "id": "grammar:listItem-9",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 16,
+            "column": 1,
+            "offset": 508
+          },
+          "end": {
+            "line": 16,
+            "column": 51,
+            "offset": 558
+          }
+        },
+        "text": "Select \"Conversion\" as the Experiment Objective."
+      },
+      "text": "Select \"Conversion\" as the Experiment Objective.",
+      "fragment": "listItem-9",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "listItem",
+        "headingPath": [
+          "Create a Standard Experiment with two variants",
+          "Experiment configuration"
+        ],
+        "ordinal": 12,
+        "role": "experiment-configuration"
+      }
+    },
+    {
+      "id": "listItem-9:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 16,
+            "column": 1,
+            "offset": 508
+          },
+          "end": {
+            "line": 16,
+            "column": 51,
+            "offset": 558
+          }
+        },
+        "text": "Select \"Conversion\" as the Experiment Objective."
+      },
+      "text": "Select \"Conversion\" as the Experiment Objective.",
+      "fragment": "listItem-9",
+      "parent": "grammar:listItem-9",
+      "resolve": "phrase"
+    },
+    {
+      "id": "listItem-9:sentence-1:term-1",
+      "kind": "term",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 16,
+            "column": 1,
+            "offset": 508
+          },
+          "end": {
+            "line": 16,
+            "column": 51,
+            "offset": 558
+          }
+        },
+        "text": "Experiment Objective"
+      },
+      "text": "Experiment Objective",
+      "fragment": "listItem-9",
+      "parent": "listItem-9:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "words": [
+          "Experiment",
+          "Objective"
+        ]
+      }
+    },
+    {
+      "id": "listItem-9:sentence-1:value-2",
+      "kind": "value",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 16,
+            "column": 1,
+            "offset": 508
+          },
+          "end": {
+            "line": 16,
+            "column": 51,
+            "offset": 558
+          }
+        },
+        "text": "Conversion"
+      },
+      "text": "Conversion",
+      "fragment": "listItem-9",
+      "parent": "listItem-9:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "quoted": true
+      }
+    },
+    {
+      "id": "grammar:listItem-10",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 17,
+            "column": 1,
+            "offset": 559
+          },
+          "end": {
+            "line": 17,
+            "column": 18,
+            "offset": 576
+          }
+        },
+        "text": "Select AB Test."
+      },
+      "text": "Select AB Test.",
+      "fragment": "listItem-10",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "listItem",
+        "headingPath": [
+          "Create a Standard Experiment with two variants",
+          "Experiment configuration"
+        ],
+        "ordinal": 13,
+        "role": "experiment-configuration"
+      }
+    },
+    {
+      "id": "listItem-10:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 17,
+            "column": 1,
+            "offset": 559
+          },
+          "end": {
+            "line": 17,
+            "column": 18,
+            "offset": 576
+          }
+        },
+        "text": "Select AB Test."
+      },
+      "text": "Select AB Test.",
+      "fragment": "listItem-10",
+      "parent": "grammar:listItem-10",
+      "resolve": "phrase"
+    },
+    {
+      "id": "listItem-10:sentence-1:term-1",
+      "kind": "term",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 17,
+            "column": 1,
+            "offset": 559
+          },
+          "end": {
+            "line": 17,
+            "column": 18,
+            "offset": 576
+          }
+        },
+        "text": "Select AB Test"
+      },
+      "text": "Select AB Test",
+      "fragment": "listItem-10",
+      "parent": "listItem-10:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "words": [
+          "Select",
+          "AB",
+          "Test"
+        ]
+      }
+    },
+    {
+      "id": "grammar:listItem-11",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 18,
+            "column": 1,
+            "offset": 577
+          },
+          "end": {
+            "line": 18,
+            "column": 24,
+            "offset": 600
+          }
+        },
+        "text": "Select Zone \"Zone A\"."
+      },
+      "text": "Select Zone \"Zone A\".",
+      "fragment": "listItem-11",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "listItem",
+        "headingPath": [
+          "Create a Standard Experiment with two variants",
+          "Experiment configuration"
+        ],
+        "ordinal": 14,
+        "role": "experiment-configuration"
+      }
+    },
+    {
+      "id": "listItem-11:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 18,
+            "column": 1,
+            "offset": 577
+          },
+          "end": {
+            "line": 18,
+            "column": 24,
+            "offset": 600
+          }
+        },
+        "text": "Select Zone \"Zone A\"."
+      },
+      "text": "Select Zone \"Zone A\".",
+      "fragment": "listItem-11",
+      "parent": "grammar:listItem-11",
+      "resolve": "phrase"
+    },
+    {
+      "id": "listItem-11:sentence-1:term-1",
+      "kind": "term",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 18,
+            "column": 1,
+            "offset": 577
+          },
+          "end": {
+            "line": 18,
+            "column": 24,
+            "offset": 600
+          }
+        },
+        "text": "Select Zone"
+      },
+      "text": "Select Zone",
+      "fragment": "listItem-11",
+      "parent": "listItem-11:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "words": [
+          "Select",
+          "Zone"
+        ]
+      }
+    },
+    {
+      "id": "listItem-11:sentence-1:term-2",
+      "kind": "term",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 18,
+            "column": 1,
+            "offset": 577
+          },
+          "end": {
+            "line": 18,
+            "column": 24,
+            "offset": 600
+          }
+        },
+        "text": "Zone A"
+      },
+      "text": "Zone A",
+      "fragment": "listItem-11",
+      "parent": "listItem-11:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "words": [
+          "Zone",
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "listItem-11:sentence-1:value-3",
+      "kind": "value",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 18,
+            "column": 1,
+            "offset": 577
+          },
+          "end": {
+            "line": 18,
+            "column": 24,
+            "offset": 600
+          }
+        },
+        "text": "Zone A"
+      },
+      "text": "Zone A",
+      "fragment": "listItem-11",
+      "parent": "listItem-11:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "quoted": true
+      }
+    },
+    {
+      "id": "grammar:listItem-12",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 19,
+            "column": 1,
+            "offset": 601
+          },
+          "end": {
+            "line": 19,
+            "column": 35,
+            "offset": 635
+          }
+        },
+        "text": "Set Number of Variations to \"1\"."
+      },
+      "text": "Set Number of Variations to \"1\".",
+      "fragment": "listItem-12",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "listItem",
+        "headingPath": [
+          "Create a Standard Experiment with two variants",
+          "Experiment configuration"
+        ],
+        "ordinal": 15,
+        "role": "experiment-configuration"
+      }
+    },
+    {
+      "id": "listItem-12:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 19,
+            "column": 1,
+            "offset": 601
+          },
+          "end": {
+            "line": 19,
+            "column": 35,
+            "offset": 635
+          }
+        },
+        "text": "Set Number of Variations to \"1\"."
+      },
+      "text": "Set Number of Variations to \"1\".",
+      "fragment": "listItem-12",
+      "parent": "grammar:listItem-12",
+      "resolve": "phrase"
+    },
+    {
+      "id": "listItem-12:sentence-1:operation-1",
+      "kind": "operation",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 19,
+            "column": 1,
+            "offset": 601
+          },
+          "end": {
+            "line": 19,
+            "column": 35,
+            "offset": 635
+          }
+        },
+        "text": "Set"
+      },
+      "text": "Set",
+      "fragment": "listItem-12",
+      "parent": "listItem-12:sentence-1",
+      "resolve": "operation",
+      "meta": {
+        "lemma": "set"
+      }
+    },
+    {
+      "id": "listItem-12:sentence-1:value-2",
+      "kind": "value",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 19,
+            "column": 1,
+            "offset": 601
+          },
+          "end": {
+            "line": 19,
+            "column": 35,
+            "offset": 635
+          }
+        },
+        "text": "1"
+      },
+      "text": "1",
+      "fragment": "listItem-12",
+      "parent": "listItem-12:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "quoted": true
+      }
+    },
+    {
+      "id": "grammar:listItem-13",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 20,
+            "column": 1,
+            "offset": 636
+          },
+          "end": {
+            "line": 20,
+            "column": 39,
+            "offset": 674
+          }
+        },
+        "text": "Set Total Participant Share to \"20\"."
+      },
+      "text": "Set Total Participant Share to \"20\".",
+      "fragment": "listItem-13",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "listItem",
+        "headingPath": [
+          "Create a Standard Experiment with two variants",
+          "Experiment configuration"
+        ],
+        "ordinal": 16,
+        "role": "experiment-configuration"
+      }
+    },
+    {
+      "id": "listItem-13:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 20,
+            "column": 1,
+            "offset": 636
+          },
+          "end": {
+            "line": 20,
+            "column": 39,
+            "offset": 674
+          }
+        },
+        "text": "Set Total Participant Share to \"20\"."
+      },
+      "text": "Set Total Participant Share to \"20\".",
+      "fragment": "listItem-13",
+      "parent": "grammar:listItem-13",
+      "resolve": "phrase"
+    },
+    {
+      "id": "listItem-13:sentence-1:operation-1",
+      "kind": "operation",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 20,
+            "column": 1,
+            "offset": 636
+          },
+          "end": {
+            "line": 20,
+            "column": 39,
+            "offset": 674
+          }
+        },
+        "text": "Set"
+      },
+      "text": "Set",
+      "fragment": "listItem-13",
+      "parent": "listItem-13:sentence-1",
+      "resolve": "operation",
+      "meta": {
+        "lemma": "set"
+      }
+    },
+    {
+      "id": "listItem-13:sentence-1:value-2",
+      "kind": "value",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 20,
+            "column": 1,
+            "offset": 636
+          },
+          "end": {
+            "line": 20,
+            "column": 39,
+            "offset": 674
+          }
+        },
+        "text": "20"
+      },
+      "text": "20",
+      "fragment": "listItem-13",
+      "parent": "listItem-13:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "quoted": true
+      }
+    },
+    {
+      "id": "grammar:listItem-14",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 21,
+            "column": 1,
+            "offset": 675
+          },
+          "end": {
+            "line": 21,
+            "column": 56,
+            "offset": 730
+          }
+        },
+        "text": "Add a vendor filter for Vendor IDs including \"10040\"."
+      },
+      "text": "Add a vendor filter for Vendor IDs including \"10040\".",
+      "fragment": "listItem-14",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "listItem",
+        "headingPath": [
+          "Create a Standard Experiment with two variants",
+          "Experiment configuration"
+        ],
+        "ordinal": 17,
+        "role": "experiment-configuration"
+      }
+    },
+    {
+      "id": "listItem-14:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 21,
+            "column": 1,
+            "offset": 675
+          },
+          "end": {
+            "line": 21,
+            "column": 56,
+            "offset": 730
+          }
+        },
+        "text": "Add a vendor filter for Vendor IDs including \"10040\"."
+      },
+      "text": "Add a vendor filter for Vendor IDs including \"10040\".",
+      "fragment": "listItem-14",
+      "parent": "grammar:listItem-14",
+      "resolve": "phrase"
+    },
+    {
+      "id": "listItem-14:sentence-1:term-1",
+      "kind": "term",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 21,
+            "column": 1,
+            "offset": 675
+          },
+          "end": {
+            "line": 21,
+            "column": 56,
+            "offset": 730
+          }
+        },
+        "text": "Vendor IDs"
+      },
+      "text": "Vendor IDs",
+      "fragment": "listItem-14",
+      "parent": "listItem-14:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "words": [
+          "Vendor",
+          "IDs"
+        ]
+      }
+    },
+    {
+      "id": "listItem-14:sentence-1:value-2",
+      "kind": "value",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 21,
+            "column": 1,
+            "offset": 675
+          },
+          "end": {
+            "line": 21,
+            "column": 56,
+            "offset": 730
+          }
+        },
+        "text": "10040"
+      },
+      "text": "10040",
+      "fragment": "listItem-14",
+      "parent": "listItem-14:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "quoted": true
+      }
+    },
+    {
+      "id": "grammar:listItem-15",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 22,
+            "column": 1,
+            "offset": 731
+          },
+          "end": {
+            "line": 22,
+            "column": 30,
+            "offset": 760
+          }
+        },
+        "text": "Add Target Group if needed."
+      },
+      "text": "Add Target Group if needed.",
+      "fragment": "listItem-15",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "listItem",
+        "headingPath": [
+          "Create a Standard Experiment with two variants",
+          "Experiment configuration"
+        ],
+        "ordinal": 18,
+        "role": "experiment-configuration"
+      }
+    },
+    {
+      "id": "listItem-15:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 22,
+            "column": 1,
+            "offset": 731
+          },
+          "end": {
+            "line": 22,
+            "column": 30,
+            "offset": 760
+          }
+        },
+        "text": "Add Target Group if needed."
+      },
+      "text": "Add Target Group if needed.",
+      "fragment": "listItem-15",
+      "parent": "grammar:listItem-15",
+      "resolve": "phrase"
+    },
+    {
+      "id": "listItem-15:sentence-1:term-1",
+      "kind": "term",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 22,
+            "column": 1,
+            "offset": 731
+          },
+          "end": {
+            "line": 22,
+            "column": 30,
+            "offset": 760
+          }
+        },
+        "text": "Add Target Group"
+      },
+      "text": "Add Target Group",
+      "fragment": "listItem-15",
+      "parent": "listItem-15:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "words": [
+          "Add",
+          "Target",
+          "Group"
+        ]
+      }
+    },
+    {
+      "id": "grammar:listItem-16",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 23,
+            "column": 1,
+            "offset": 761
+          },
+          "end": {
+            "line": 23,
+            "column": 27,
+            "offset": 787
+          }
+        },
+        "text": "Activate the experiment."
+      },
+      "text": "Activate the experiment.",
+      "fragment": "listItem-16",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "listItem",
+        "headingPath": [
+          "Create a Standard Experiment with two variants",
+          "Experiment configuration"
+        ],
+        "ordinal": 19,
+        "role": "experiment-configuration"
+      }
+    },
+    {
+      "id": "listItem-16:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 23,
+            "column": 1,
+            "offset": 761
+          },
+          "end": {
+            "line": 23,
+            "column": 27,
+            "offset": 787
+          }
+        },
+        "text": "Activate the experiment."
+      },
+      "text": "Activate the experiment.",
+      "fragment": "listItem-16",
+      "parent": "grammar:listItem-16",
+      "resolve": "phrase"
+    },
+    {
+      "id": "grammar:heading-4",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 25,
+            "column": 1,
+            "offset": 789
+          },
+          "end": {
+            "line": 25,
+            "column": 15,
+            "offset": 803
+          }
+        },
+        "text": "Save result"
+      },
+      "text": "Save result",
+      "fragment": "heading-4",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "heading",
+        "headingPath": [
+          "Create a Standard Experiment with two variants",
+          "Save result"
+        ],
+        "ordinal": 20,
+        "role": "save-result"
+      }
+    },
+    {
+      "id": "heading-4:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 25,
+            "column": 1,
+            "offset": 789
+          },
+          "end": {
+            "line": 25,
+            "column": 15,
+            "offset": 803
+          }
+        },
+        "text": "Save result"
+      },
+      "text": "Save result",
+      "fragment": "heading-4",
+      "parent": "grammar:heading-4",
+      "resolve": "phrase"
+    },
+    {
+      "id": "heading-4:sentence-1:operation-1",
+      "kind": "operation",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 25,
+            "column": 1,
+            "offset": 789
+          },
+          "end": {
+            "line": 25,
+            "column": 15,
+            "offset": 803
+          }
+        },
+        "text": "Save"
+      },
+      "text": "Save",
+      "fragment": "heading-4",
+      "parent": "heading-4:sentence-1",
+      "resolve": "operation",
+      "meta": {
+        "lemma": "save"
+      }
+    },
+    {
+      "id": "grammar:listItem-17",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 27,
+            "column": 1,
+            "offset": 805
+          },
+          "end": {
+            "line": 27,
+            "column": 23,
+            "offset": 827
+          }
+        },
+        "text": "Save the experiment."
+      },
+      "text": "Save the experiment.",
+      "fragment": "listItem-17",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "listItem",
+        "headingPath": [
+          "Create a Standard Experiment with two variants",
+          "Save result"
+        ],
+        "ordinal": 21,
+        "role": "save-result"
+      }
+    },
+    {
+      "id": "listItem-17:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 27,
+            "column": 1,
+            "offset": 805
+          },
+          "end": {
+            "line": 27,
+            "column": 23,
+            "offset": 827
+          }
+        },
+        "text": "Save the experiment."
+      },
+      "text": "Save the experiment.",
+      "fragment": "listItem-17",
+      "parent": "grammar:listItem-17",
+      "resolve": "phrase"
+    },
+    {
+      "id": "listItem-17:sentence-1:operation-1",
+      "kind": "operation",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 27,
+            "column": 1,
+            "offset": 805
+          },
+          "end": {
+            "line": 27,
+            "column": 23,
+            "offset": 827
+          }
+        },
+        "text": "Save"
+      },
+      "text": "Save",
+      "fragment": "listItem-17",
+      "parent": "listItem-17:sentence-1",
+      "resolve": "operation",
+      "meta": {
+        "lemma": "save"
+      }
+    },
+    {
+      "id": "grammar:listItem-18",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 28,
+            "column": 1,
+            "offset": 828
+          },
+          "end": {
+            "line": 28,
+            "column": 32,
+            "offset": 859
+          }
+        },
+        "text": "A saved confirmation appears."
+      },
+      "text": "A saved confirmation appears.",
+      "fragment": "listItem-18",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "listItem",
+        "headingPath": [
+          "Create a Standard Experiment with two variants",
+          "Save result"
+        ],
+        "ordinal": 22,
+        "role": "save-result"
+      }
+    },
+    {
+      "id": "listItem-18:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 28,
+            "column": 1,
+            "offset": 828
+          },
+          "end": {
+            "line": 28,
+            "column": 32,
+            "offset": 859
+          }
+        },
+        "text": "A saved confirmation appears."
+      },
+      "text": "A saved confirmation appears.",
+      "fragment": "listItem-18",
+      "parent": "grammar:listItem-18",
+      "resolve": "phrase"
+    },
+    {
+      "id": "listItem-18:sentence-1:operation-1",
+      "kind": "operation",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 28,
+            "column": 1,
+            "offset": 828
+          },
+          "end": {
+            "line": 28,
+            "column": 32,
+            "offset": 859
+          }
+        },
+        "text": "appears"
+      },
+      "text": "appears",
+      "fragment": "listItem-18",
+      "parent": "listItem-18:sentence-1",
+      "resolve": "operation",
+      "meta": {
+        "lemma": "appear"
+      }
+    },
+    {
+      "id": "listItem-18:sentence-1:operation-2",
+      "kind": "operation",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 28,
+            "column": 1,
+            "offset": 828
+          },
+          "end": {
+            "line": 28,
+            "column": 32,
+            "offset": 859
+          }
+        },
+        "text": "saved"
+      },
+      "text": "saved",
+      "fragment": "listItem-18",
+      "parent": "listItem-18:sentence-1",
+      "resolve": "operation",
+      "meta": {
+        "lemma": "save"
+      }
+    },
+    {
+      "id": "grammar:listItem-19",
+      "kind": "fragment",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 29,
+            "column": 1,
+            "offset": 860
+          },
+          "end": {
+            "line": 29,
+            "column": 65,
+            "offset": 924
+          }
+        },
+        "text": "The Standard Experiment list contains \"DF Elasticity AB Test\"."
+      },
+      "text": "The Standard Experiment list contains \"DF Elasticity AB Test\".",
+      "fragment": "listItem-19",
+      "resolve": "fragment",
+      "meta": {
+        "fragmentKind": "listItem",
+        "headingPath": [
+          "Create a Standard Experiment with two variants",
+          "Save result"
+        ],
+        "ordinal": 23,
+        "role": "save-result"
+      }
+    },
+    {
+      "id": "listItem-19:sentence-1",
+      "kind": "sentence",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 29,
+            "column": 1,
+            "offset": 860
+          },
+          "end": {
+            "line": 29,
+            "column": 65,
+            "offset": 924
+          }
+        },
+        "text": "The Standard Experiment list contains \"DF Elasticity AB Test\"."
+      },
+      "text": "The Standard Experiment list contains \"DF Elasticity AB Test\".",
+      "fragment": "listItem-19",
+      "parent": "grammar:listItem-19",
+      "resolve": "phrase"
+    },
+    {
+      "id": "listItem-19:sentence-1:operation-1",
+      "kind": "operation",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 29,
+            "column": 1,
+            "offset": 860
+          },
+          "end": {
+            "line": 29,
+            "column": 65,
+            "offset": 924
+          }
+        },
+        "text": "contains"
+      },
+      "text": "contains",
+      "fragment": "listItem-19",
+      "parent": "listItem-19:sentence-1",
+      "resolve": "operation",
+      "meta": {
+        "lemma": "contain"
+      }
+    },
+    {
+      "id": "listItem-19:sentence-1:term-2",
+      "kind": "term",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 29,
+            "column": 1,
+            "offset": 860
+          },
+          "end": {
+            "line": 29,
+            "column": 65,
+            "offset": 924
+          }
+        },
+        "text": "The Standard Experiment"
+      },
+      "text": "The Standard Experiment",
+      "fragment": "listItem-19",
+      "parent": "listItem-19:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "words": [
+          "The",
+          "Standard",
+          "Experiment"
+        ]
+      }
+    },
+    {
+      "id": "listItem-19:sentence-1:term-3",
+      "kind": "term",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 29,
+            "column": 1,
+            "offset": 860
+          },
+          "end": {
+            "line": 29,
+            "column": 65,
+            "offset": 924
+          }
+        },
+        "text": "DF Elasticity AB Test"
+      },
+      "text": "DF Elasticity AB Test",
+      "fragment": "listItem-19",
+      "parent": "listItem-19:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "words": [
+          "DF",
+          "Elasticity",
+          "AB",
+          "Test"
+        ]
+      }
+    },
+    {
+      "id": "listItem-19:sentence-1:value-4",
+      "kind": "value",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 29,
+            "column": 1,
+            "offset": 860
+          },
+          "end": {
+            "line": 29,
+            "column": 65,
+            "offset": 924
+          }
+        },
+        "text": "DF Elasticity AB Test"
+      },
+      "text": "DF Elasticity AB Test",
+      "fragment": "listItem-19",
+      "parent": "listItem-19:sentence-1",
+      "resolve": "leaf",
+      "meta": {
+        "quoted": true
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "grammar:heading-1:contains:heading-1:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 1,
+            "column": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "column": 49,
+            "offset": 48
+          }
+        },
+        "text": "Create a Standard Experiment with two variants"
+      },
+      "from": "grammar:heading-1",
+      "to": "heading-1:sentence-1"
+    },
+    {
+      "id": "heading-1:sentence-1:contains:heading-1:sentence-1:operation-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 1,
+            "column": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "column": 49,
+            "offset": 48
+          }
+        },
+        "text": "Create"
+      },
+      "from": "heading-1:sentence-1",
+      "to": "heading-1:sentence-1:operation-1"
+    },
+    {
+      "id": "heading-1:sentence-1:contains:heading-1:sentence-1:term-2",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 1,
+            "column": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "column": 49,
+            "offset": 48
+          }
+        },
+        "text": "Standard Experiment"
+      },
+      "from": "heading-1:sentence-1",
+      "to": "heading-1:sentence-1:term-2"
+    },
+    {
+      "id": "heading-1:sentence-1:operation-1:argument:heading-1:sentence-1:term-2",
+      "kind": "argument",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 1,
+            "column": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "column": 49,
+            "offset": 48
+          }
+        },
+        "text": "Create"
+      },
+      "from": "heading-1:sentence-1:operation-1",
+      "to": "heading-1:sentence-1:term-2"
+    },
+    {
+      "id": "grammar:heading-2:contains:heading-2:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 3,
+            "column": 1,
+            "offset": 50
+          },
+          "end": {
+            "line": 3,
+            "column": 18,
+            "offset": 67
+          }
+        },
+        "text": "Starting point"
+      },
+      "from": "grammar:heading-2",
+      "to": "heading-2:sentence-1"
+    },
+    {
+      "id": "grammar:listItem-1:contains:listItem-1:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 5,
+            "column": 1,
+            "offset": 69
+          },
+          "end": {
+            "line": 5,
+            "column": 65,
+            "offset": 133
+          }
+        },
+        "text": "There is no Standard Experiment named \"DF Elasticity AB Test\"."
+      },
+      "from": "grammar:listItem-1",
+      "to": "listItem-1:sentence-1"
+    },
+    {
+      "id": "listItem-1:sentence-1:contains:listItem-1:sentence-1:term-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 5,
+            "column": 1,
+            "offset": 69
+          },
+          "end": {
+            "line": 5,
+            "column": 65,
+            "offset": 133
+          }
+        },
+        "text": "Standard Experiment"
+      },
+      "from": "listItem-1:sentence-1",
+      "to": "listItem-1:sentence-1:term-1"
+    },
+    {
+      "id": "listItem-1:sentence-1:contains:listItem-1:sentence-1:term-2",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 5,
+            "column": 1,
+            "offset": 69
+          },
+          "end": {
+            "line": 5,
+            "column": 65,
+            "offset": 133
+          }
+        },
+        "text": "DF Elasticity AB Test"
+      },
+      "from": "listItem-1:sentence-1",
+      "to": "listItem-1:sentence-1:term-2"
+    },
+    {
+      "id": "listItem-1:sentence-1:contains:listItem-1:sentence-1:value-3",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 5,
+            "column": 1,
+            "offset": 69
+          },
+          "end": {
+            "line": 5,
+            "column": 65,
+            "offset": 133
+          }
+        },
+        "text": "DF Elasticity AB Test"
+      },
+      "from": "listItem-1:sentence-1",
+      "to": "listItem-1:sentence-1:value-3"
+    },
+    {
+      "id": "grammar:listItem-2:contains:listItem-2:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 6,
+            "column": 1,
+            "offset": 134
+          },
+          "end": {
+            "line": 6,
+            "column": 55,
+            "offset": 188
+          }
+        },
+        "text": "Saving a Standard Experiment is expected to succeed."
+      },
+      "from": "grammar:listItem-2",
+      "to": "listItem-2:sentence-1"
+    },
+    {
+      "id": "listItem-2:sentence-1:contains:listItem-2:sentence-1:operation-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 6,
+            "column": 1,
+            "offset": 134
+          },
+          "end": {
+            "line": 6,
+            "column": 55,
+            "offset": 188
+          }
+        },
+        "text": "Saving"
+      },
+      "from": "listItem-2:sentence-1",
+      "to": "listItem-2:sentence-1:operation-1"
+    },
+    {
+      "id": "listItem-2:sentence-1:contains:listItem-2:sentence-1:term-2",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 6,
+            "column": 1,
+            "offset": 134
+          },
+          "end": {
+            "line": 6,
+            "column": 55,
+            "offset": 188
+          }
+        },
+        "text": "Standard Experiment"
+      },
+      "from": "listItem-2:sentence-1",
+      "to": "listItem-2:sentence-1:term-2"
+    },
+    {
+      "id": "listItem-2:sentence-1:operation-1:argument:listItem-2:sentence-1:term-2",
+      "kind": "argument",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 6,
+            "column": 1,
+            "offset": 134
+          },
+          "end": {
+            "line": 6,
+            "column": 55,
+            "offset": 188
+          }
+        },
+        "text": "Saving"
+      },
+      "from": "listItem-2:sentence-1:operation-1",
+      "to": "listItem-2:sentence-1:term-2"
+    },
+    {
+      "id": "grammar:listItem-3:contains:listItem-3:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 7,
+            "column": 1,
+            "offset": 189
+          },
+          "end": {
+            "line": 7,
+            "column": 54,
+            "offset": 242
+          }
+        },
+        "text": "A Delivery Fee component named \"Control DF\" exists."
+      },
+      "from": "grammar:listItem-3",
+      "to": "listItem-3:sentence-1"
+    },
+    {
+      "id": "listItem-3:sentence-1:contains:listItem-3:sentence-1:term-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 7,
+            "column": 1,
+            "offset": 189
+          },
+          "end": {
+            "line": 7,
+            "column": 54,
+            "offset": 242
+          }
+        },
+        "text": "A Delivery Fee"
+      },
+      "from": "listItem-3:sentence-1",
+      "to": "listItem-3:sentence-1:term-1"
+    },
+    {
+      "id": "listItem-3:sentence-1:contains:listItem-3:sentence-1:term-2",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 7,
+            "column": 1,
+            "offset": 189
+          },
+          "end": {
+            "line": 7,
+            "column": 54,
+            "offset": 242
+          }
+        },
+        "text": "Control DF"
+      },
+      "from": "listItem-3:sentence-1",
+      "to": "listItem-3:sentence-1:term-2"
+    },
+    {
+      "id": "listItem-3:sentence-1:contains:listItem-3:sentence-1:value-3",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 7,
+            "column": 1,
+            "offset": 189
+          },
+          "end": {
+            "line": 7,
+            "column": 54,
+            "offset": 242
+          }
+        },
+        "text": "Control DF"
+      },
+      "from": "listItem-3:sentence-1",
+      "to": "listItem-3:sentence-1:value-3"
+    },
+    {
+      "id": "grammar:listItem-4:contains:listItem-4:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 8,
+            "column": 1,
+            "offset": 243
+          },
+          "end": {
+            "line": 8,
+            "column": 54,
+            "offset": 296
+          }
+        },
+        "text": "A Delivery Fee component named \"Variant DF\" exists."
+      },
+      "from": "grammar:listItem-4",
+      "to": "listItem-4:sentence-1"
+    },
+    {
+      "id": "listItem-4:sentence-1:contains:listItem-4:sentence-1:term-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 8,
+            "column": 1,
+            "offset": 243
+          },
+          "end": {
+            "line": 8,
+            "column": 54,
+            "offset": 296
+          }
+        },
+        "text": "A Delivery Fee"
+      },
+      "from": "listItem-4:sentence-1",
+      "to": "listItem-4:sentence-1:term-1"
+    },
+    {
+      "id": "listItem-4:sentence-1:contains:listItem-4:sentence-1:term-2",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 8,
+            "column": 1,
+            "offset": 243
+          },
+          "end": {
+            "line": 8,
+            "column": 54,
+            "offset": 296
+          }
+        },
+        "text": "Variant DF"
+      },
+      "from": "listItem-4:sentence-1",
+      "to": "listItem-4:sentence-1:term-2"
+    },
+    {
+      "id": "listItem-4:sentence-1:contains:listItem-4:sentence-1:value-3",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 8,
+            "column": 1,
+            "offset": 243
+          },
+          "end": {
+            "line": 8,
+            "column": 54,
+            "offset": 296
+          }
+        },
+        "text": "Variant DF"
+      },
+      "from": "listItem-4:sentence-1",
+      "to": "listItem-4:sentence-1:value-3"
+    },
+    {
+      "id": "grammar:heading-3:contains:heading-3:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 10,
+            "column": 1,
+            "offset": 298
+          },
+          "end": {
+            "line": 10,
+            "column": 28,
+            "offset": 325
+          }
+        },
+        "text": "Experiment configuration"
+      },
+      "from": "grammar:heading-3",
+      "to": "heading-3:sentence-1"
+    },
+    {
+      "id": "grammar:listItem-5:contains:listItem-5:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 12,
+            "column": 1,
+            "offset": 327
+          },
+          "end": {
+            "line": 12,
+            "column": 20,
+            "offset": 346
+          }
+        },
+        "text": "Open Experiments."
+      },
+      "from": "grammar:listItem-5",
+      "to": "listItem-5:sentence-1"
+    },
+    {
+      "id": "listItem-5:sentence-1:contains:listItem-5:sentence-1:operation-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 12,
+            "column": 1,
+            "offset": 327
+          },
+          "end": {
+            "line": 12,
+            "column": 20,
+            "offset": 346
+          }
+        },
+        "text": "Open"
+      },
+      "from": "listItem-5:sentence-1",
+      "to": "listItem-5:sentence-1:operation-1"
+    },
+    {
+      "id": "grammar:listItem-6:contains:listItem-6:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 13,
+            "column": 1,
+            "offset": 347
+          },
+          "end": {
+            "line": 13,
+            "column": 31,
+            "offset": 377
+          }
+        },
+        "text": "Choose Standard Experiments."
+      },
+      "from": "grammar:listItem-6",
+      "to": "listItem-6:sentence-1"
+    },
+    {
+      "id": "listItem-6:sentence-1:contains:listItem-6:sentence-1:operation-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 13,
+            "column": 1,
+            "offset": 347
+          },
+          "end": {
+            "line": 13,
+            "column": 31,
+            "offset": 377
+          }
+        },
+        "text": "Choose"
+      },
+      "from": "listItem-6:sentence-1",
+      "to": "listItem-6:sentence-1:operation-1"
+    },
+    {
+      "id": "grammar:listItem-7:contains:listItem-7:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 14,
+            "column": 1,
+            "offset": 378
+          },
+          "end": {
+            "line": 14,
+            "column": 57,
+            "offset": 434
+          }
+        },
+        "text": "Create a new experiment named \"DF Elasticity AB Test\"."
+      },
+      "from": "grammar:listItem-7",
+      "to": "listItem-7:sentence-1"
+    },
+    {
+      "id": "listItem-7:sentence-1:contains:listItem-7:sentence-1:operation-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 14,
+            "column": 1,
+            "offset": 378
+          },
+          "end": {
+            "line": 14,
+            "column": 57,
+            "offset": 434
+          }
+        },
+        "text": "Create"
+      },
+      "from": "listItem-7:sentence-1",
+      "to": "listItem-7:sentence-1:operation-1"
+    },
+    {
+      "id": "listItem-7:sentence-1:contains:listItem-7:sentence-1:term-2",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 14,
+            "column": 1,
+            "offset": 378
+          },
+          "end": {
+            "line": 14,
+            "column": 57,
+            "offset": 434
+          }
+        },
+        "text": "DF Elasticity AB Test"
+      },
+      "from": "listItem-7:sentence-1",
+      "to": "listItem-7:sentence-1:term-2"
+    },
+    {
+      "id": "listItem-7:sentence-1:contains:listItem-7:sentence-1:value-3",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 14,
+            "column": 1,
+            "offset": 378
+          },
+          "end": {
+            "line": 14,
+            "column": 57,
+            "offset": 434
+          }
+        },
+        "text": "DF Elasticity AB Test"
+      },
+      "from": "listItem-7:sentence-1",
+      "to": "listItem-7:sentence-1:value-3"
+    },
+    {
+      "id": "listItem-7:sentence-1:operation-1:argument:listItem-7:sentence-1:term-2",
+      "kind": "argument",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 14,
+            "column": 1,
+            "offset": 378
+          },
+          "end": {
+            "line": 14,
+            "column": 57,
+            "offset": 434
+          }
+        },
+        "text": "Create"
+      },
+      "from": "listItem-7:sentence-1:operation-1",
+      "to": "listItem-7:sentence-1:term-2"
+    },
+    {
+      "id": "listItem-7:sentence-1:operation-1:argument:listItem-7:sentence-1:value-3",
+      "kind": "argument",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 14,
+            "column": 1,
+            "offset": 378
+          },
+          "end": {
+            "line": 14,
+            "column": 57,
+            "offset": 434
+          }
+        },
+        "text": "Create"
+      },
+      "from": "listItem-7:sentence-1:operation-1",
+      "to": "listItem-7:sentence-1:value-3"
+    },
+    {
+      "id": "grammar:listItem-8:contains:listItem-8:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 15,
+            "column": 1,
+            "offset": 435
+          },
+          "end": {
+            "line": 15,
+            "column": 73,
+            "offset": 507
+          }
+        },
+        "text": "Set Experiment Hypothesis to \"Lower Delivery Fee improves conversion\"."
+      },
+      "from": "grammar:listItem-8",
+      "to": "listItem-8:sentence-1"
+    },
+    {
+      "id": "listItem-8:sentence-1:contains:listItem-8:sentence-1:operation-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 15,
+            "column": 1,
+            "offset": 435
+          },
+          "end": {
+            "line": 15,
+            "column": 73,
+            "offset": 507
+          }
+        },
+        "text": "Set"
+      },
+      "from": "listItem-8:sentence-1",
+      "to": "listItem-8:sentence-1:operation-1"
+    },
+    {
+      "id": "listItem-8:sentence-1:contains:listItem-8:sentence-1:term-2",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 15,
+            "column": 1,
+            "offset": 435
+          },
+          "end": {
+            "line": 15,
+            "column": 73,
+            "offset": 507
+          }
+        },
+        "text": "Lower Delivery Fee"
+      },
+      "from": "listItem-8:sentence-1",
+      "to": "listItem-8:sentence-1:term-2"
+    },
+    {
+      "id": "listItem-8:sentence-1:contains:listItem-8:sentence-1:value-3",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 15,
+            "column": 1,
+            "offset": 435
+          },
+          "end": {
+            "line": 15,
+            "column": 73,
+            "offset": 507
+          }
+        },
+        "text": "Lower Delivery Fee improves conversion"
+      },
+      "from": "listItem-8:sentence-1",
+      "to": "listItem-8:sentence-1:value-3"
+    },
+    {
+      "id": "listItem-8:sentence-1:operation-1:argument:listItem-8:sentence-1:term-2",
+      "kind": "argument",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 15,
+            "column": 1,
+            "offset": 435
+          },
+          "end": {
+            "line": 15,
+            "column": 73,
+            "offset": 507
+          }
+        },
+        "text": "Set"
+      },
+      "from": "listItem-8:sentence-1:operation-1",
+      "to": "listItem-8:sentence-1:term-2"
+    },
+    {
+      "id": "listItem-8:sentence-1:operation-1:argument:listItem-8:sentence-1:value-3",
+      "kind": "argument",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 15,
+            "column": 1,
+            "offset": 435
+          },
+          "end": {
+            "line": 15,
+            "column": 73,
+            "offset": 507
+          }
+        },
+        "text": "Set"
+      },
+      "from": "listItem-8:sentence-1:operation-1",
+      "to": "listItem-8:sentence-1:value-3"
+    },
+    {
+      "id": "grammar:listItem-9:contains:listItem-9:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 16,
+            "column": 1,
+            "offset": 508
+          },
+          "end": {
+            "line": 16,
+            "column": 51,
+            "offset": 558
+          }
+        },
+        "text": "Select \"Conversion\" as the Experiment Objective."
+      },
+      "from": "grammar:listItem-9",
+      "to": "listItem-9:sentence-1"
+    },
+    {
+      "id": "listItem-9:sentence-1:contains:listItem-9:sentence-1:term-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 16,
+            "column": 1,
+            "offset": 508
+          },
+          "end": {
+            "line": 16,
+            "column": 51,
+            "offset": 558
+          }
+        },
+        "text": "Experiment Objective"
+      },
+      "from": "listItem-9:sentence-1",
+      "to": "listItem-9:sentence-1:term-1"
+    },
+    {
+      "id": "listItem-9:sentence-1:contains:listItem-9:sentence-1:value-2",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 16,
+            "column": 1,
+            "offset": 508
+          },
+          "end": {
+            "line": 16,
+            "column": 51,
+            "offset": 558
+          }
+        },
+        "text": "Conversion"
+      },
+      "from": "listItem-9:sentence-1",
+      "to": "listItem-9:sentence-1:value-2"
+    },
+    {
+      "id": "grammar:listItem-10:contains:listItem-10:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 17,
+            "column": 1,
+            "offset": 559
+          },
+          "end": {
+            "line": 17,
+            "column": 18,
+            "offset": 576
+          }
+        },
+        "text": "Select AB Test."
+      },
+      "from": "grammar:listItem-10",
+      "to": "listItem-10:sentence-1"
+    },
+    {
+      "id": "listItem-10:sentence-1:contains:listItem-10:sentence-1:term-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 17,
+            "column": 1,
+            "offset": 559
+          },
+          "end": {
+            "line": 17,
+            "column": 18,
+            "offset": 576
+          }
+        },
+        "text": "Select AB Test"
+      },
+      "from": "listItem-10:sentence-1",
+      "to": "listItem-10:sentence-1:term-1"
+    },
+    {
+      "id": "grammar:listItem-11:contains:listItem-11:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 18,
+            "column": 1,
+            "offset": 577
+          },
+          "end": {
+            "line": 18,
+            "column": 24,
+            "offset": 600
+          }
+        },
+        "text": "Select Zone \"Zone A\"."
+      },
+      "from": "grammar:listItem-11",
+      "to": "listItem-11:sentence-1"
+    },
+    {
+      "id": "listItem-11:sentence-1:contains:listItem-11:sentence-1:term-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 18,
+            "column": 1,
+            "offset": 577
+          },
+          "end": {
+            "line": 18,
+            "column": 24,
+            "offset": 600
+          }
+        },
+        "text": "Select Zone"
+      },
+      "from": "listItem-11:sentence-1",
+      "to": "listItem-11:sentence-1:term-1"
+    },
+    {
+      "id": "listItem-11:sentence-1:contains:listItem-11:sentence-1:term-2",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 18,
+            "column": 1,
+            "offset": 577
+          },
+          "end": {
+            "line": 18,
+            "column": 24,
+            "offset": 600
+          }
+        },
+        "text": "Zone A"
+      },
+      "from": "listItem-11:sentence-1",
+      "to": "listItem-11:sentence-1:term-2"
+    },
+    {
+      "id": "listItem-11:sentence-1:contains:listItem-11:sentence-1:value-3",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 18,
+            "column": 1,
+            "offset": 577
+          },
+          "end": {
+            "line": 18,
+            "column": 24,
+            "offset": 600
+          }
+        },
+        "text": "Zone A"
+      },
+      "from": "listItem-11:sentence-1",
+      "to": "listItem-11:sentence-1:value-3"
+    },
+    {
+      "id": "grammar:listItem-12:contains:listItem-12:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 19,
+            "column": 1,
+            "offset": 601
+          },
+          "end": {
+            "line": 19,
+            "column": 35,
+            "offset": 635
+          }
+        },
+        "text": "Set Number of Variations to \"1\"."
+      },
+      "from": "grammar:listItem-12",
+      "to": "listItem-12:sentence-1"
+    },
+    {
+      "id": "listItem-12:sentence-1:contains:listItem-12:sentence-1:operation-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 19,
+            "column": 1,
+            "offset": 601
+          },
+          "end": {
+            "line": 19,
+            "column": 35,
+            "offset": 635
+          }
+        },
+        "text": "Set"
+      },
+      "from": "listItem-12:sentence-1",
+      "to": "listItem-12:sentence-1:operation-1"
+    },
+    {
+      "id": "listItem-12:sentence-1:contains:listItem-12:sentence-1:value-2",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 19,
+            "column": 1,
+            "offset": 601
+          },
+          "end": {
+            "line": 19,
+            "column": 35,
+            "offset": 635
+          }
+        },
+        "text": "1"
+      },
+      "from": "listItem-12:sentence-1",
+      "to": "listItem-12:sentence-1:value-2"
+    },
+    {
+      "id": "listItem-12:sentence-1:operation-1:argument:listItem-12:sentence-1:value-2",
+      "kind": "argument",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 19,
+            "column": 1,
+            "offset": 601
+          },
+          "end": {
+            "line": 19,
+            "column": 35,
+            "offset": 635
+          }
+        },
+        "text": "Set"
+      },
+      "from": "listItem-12:sentence-1:operation-1",
+      "to": "listItem-12:sentence-1:value-2"
+    },
+    {
+      "id": "grammar:listItem-13:contains:listItem-13:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 20,
+            "column": 1,
+            "offset": 636
+          },
+          "end": {
+            "line": 20,
+            "column": 39,
+            "offset": 674
+          }
+        },
+        "text": "Set Total Participant Share to \"20\"."
+      },
+      "from": "grammar:listItem-13",
+      "to": "listItem-13:sentence-1"
+    },
+    {
+      "id": "listItem-13:sentence-1:contains:listItem-13:sentence-1:operation-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 20,
+            "column": 1,
+            "offset": 636
+          },
+          "end": {
+            "line": 20,
+            "column": 39,
+            "offset": 674
+          }
+        },
+        "text": "Set"
+      },
+      "from": "listItem-13:sentence-1",
+      "to": "listItem-13:sentence-1:operation-1"
+    },
+    {
+      "id": "listItem-13:sentence-1:contains:listItem-13:sentence-1:value-2",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 20,
+            "column": 1,
+            "offset": 636
+          },
+          "end": {
+            "line": 20,
+            "column": 39,
+            "offset": 674
+          }
+        },
+        "text": "20"
+      },
+      "from": "listItem-13:sentence-1",
+      "to": "listItem-13:sentence-1:value-2"
+    },
+    {
+      "id": "listItem-13:sentence-1:operation-1:argument:listItem-13:sentence-1:value-2",
+      "kind": "argument",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 20,
+            "column": 1,
+            "offset": 636
+          },
+          "end": {
+            "line": 20,
+            "column": 39,
+            "offset": 674
+          }
+        },
+        "text": "Set"
+      },
+      "from": "listItem-13:sentence-1:operation-1",
+      "to": "listItem-13:sentence-1:value-2"
+    },
+    {
+      "id": "grammar:listItem-14:contains:listItem-14:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 21,
+            "column": 1,
+            "offset": 675
+          },
+          "end": {
+            "line": 21,
+            "column": 56,
+            "offset": 730
+          }
+        },
+        "text": "Add a vendor filter for Vendor IDs including \"10040\"."
+      },
+      "from": "grammar:listItem-14",
+      "to": "listItem-14:sentence-1"
+    },
+    {
+      "id": "listItem-14:sentence-1:contains:listItem-14:sentence-1:term-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 21,
+            "column": 1,
+            "offset": 675
+          },
+          "end": {
+            "line": 21,
+            "column": 56,
+            "offset": 730
+          }
+        },
+        "text": "Vendor IDs"
+      },
+      "from": "listItem-14:sentence-1",
+      "to": "listItem-14:sentence-1:term-1"
+    },
+    {
+      "id": "listItem-14:sentence-1:contains:listItem-14:sentence-1:value-2",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 21,
+            "column": 1,
+            "offset": 675
+          },
+          "end": {
+            "line": 21,
+            "column": 56,
+            "offset": 730
+          }
+        },
+        "text": "10040"
+      },
+      "from": "listItem-14:sentence-1",
+      "to": "listItem-14:sentence-1:value-2"
+    },
+    {
+      "id": "grammar:listItem-15:contains:listItem-15:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 22,
+            "column": 1,
+            "offset": 731
+          },
+          "end": {
+            "line": 22,
+            "column": 30,
+            "offset": 760
+          }
+        },
+        "text": "Add Target Group if needed."
+      },
+      "from": "grammar:listItem-15",
+      "to": "listItem-15:sentence-1"
+    },
+    {
+      "id": "listItem-15:sentence-1:contains:listItem-15:sentence-1:term-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 22,
+            "column": 1,
+            "offset": 731
+          },
+          "end": {
+            "line": 22,
+            "column": 30,
+            "offset": 760
+          }
+        },
+        "text": "Add Target Group"
+      },
+      "from": "listItem-15:sentence-1",
+      "to": "listItem-15:sentence-1:term-1"
+    },
+    {
+      "id": "grammar:listItem-16:contains:listItem-16:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 23,
+            "column": 1,
+            "offset": 761
+          },
+          "end": {
+            "line": 23,
+            "column": 27,
+            "offset": 787
+          }
+        },
+        "text": "Activate the experiment."
+      },
+      "from": "grammar:listItem-16",
+      "to": "listItem-16:sentence-1"
+    },
+    {
+      "id": "grammar:heading-4:contains:heading-4:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 25,
+            "column": 1,
+            "offset": 789
+          },
+          "end": {
+            "line": 25,
+            "column": 15,
+            "offset": 803
+          }
+        },
+        "text": "Save result"
+      },
+      "from": "grammar:heading-4",
+      "to": "heading-4:sentence-1"
+    },
+    {
+      "id": "heading-4:sentence-1:contains:heading-4:sentence-1:operation-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 25,
+            "column": 1,
+            "offset": 789
+          },
+          "end": {
+            "line": 25,
+            "column": 15,
+            "offset": 803
+          }
+        },
+        "text": "Save"
+      },
+      "from": "heading-4:sentence-1",
+      "to": "heading-4:sentence-1:operation-1"
+    },
+    {
+      "id": "grammar:listItem-17:contains:listItem-17:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 27,
+            "column": 1,
+            "offset": 805
+          },
+          "end": {
+            "line": 27,
+            "column": 23,
+            "offset": 827
+          }
+        },
+        "text": "Save the experiment."
+      },
+      "from": "grammar:listItem-17",
+      "to": "listItem-17:sentence-1"
+    },
+    {
+      "id": "listItem-17:sentence-1:contains:listItem-17:sentence-1:operation-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 27,
+            "column": 1,
+            "offset": 805
+          },
+          "end": {
+            "line": 27,
+            "column": 23,
+            "offset": 827
+          }
+        },
+        "text": "Save"
+      },
+      "from": "listItem-17:sentence-1",
+      "to": "listItem-17:sentence-1:operation-1"
+    },
+    {
+      "id": "grammar:listItem-18:contains:listItem-18:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 28,
+            "column": 1,
+            "offset": 828
+          },
+          "end": {
+            "line": 28,
+            "column": 32,
+            "offset": 859
+          }
+        },
+        "text": "A saved confirmation appears."
+      },
+      "from": "grammar:listItem-18",
+      "to": "listItem-18:sentence-1"
+    },
+    {
+      "id": "listItem-18:sentence-1:contains:listItem-18:sentence-1:operation-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 28,
+            "column": 1,
+            "offset": 828
+          },
+          "end": {
+            "line": 28,
+            "column": 32,
+            "offset": 859
+          }
+        },
+        "text": "appears"
+      },
+      "from": "listItem-18:sentence-1",
+      "to": "listItem-18:sentence-1:operation-1"
+    },
+    {
+      "id": "listItem-18:sentence-1:contains:listItem-18:sentence-1:operation-2",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 28,
+            "column": 1,
+            "offset": 828
+          },
+          "end": {
+            "line": 28,
+            "column": 32,
+            "offset": 859
+          }
+        },
+        "text": "saved"
+      },
+      "from": "listItem-18:sentence-1",
+      "to": "listItem-18:sentence-1:operation-2"
+    },
+    {
+      "id": "grammar:listItem-19:contains:listItem-19:sentence-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 29,
+            "column": 1,
+            "offset": 860
+          },
+          "end": {
+            "line": 29,
+            "column": 65,
+            "offset": 924
+          }
+        },
+        "text": "The Standard Experiment list contains \"DF Elasticity AB Test\"."
+      },
+      "from": "grammar:listItem-19",
+      "to": "listItem-19:sentence-1"
+    },
+    {
+      "id": "listItem-19:sentence-1:contains:listItem-19:sentence-1:operation-1",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 29,
+            "column": 1,
+            "offset": 860
+          },
+          "end": {
+            "line": 29,
+            "column": 65,
+            "offset": 924
+          }
+        },
+        "text": "contains"
+      },
+      "from": "listItem-19:sentence-1",
+      "to": "listItem-19:sentence-1:operation-1"
+    },
+    {
+      "id": "listItem-19:sentence-1:contains:listItem-19:sentence-1:term-2",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 29,
+            "column": 1,
+            "offset": 860
+          },
+          "end": {
+            "line": 29,
+            "column": 65,
+            "offset": 924
+          }
+        },
+        "text": "The Standard Experiment"
+      },
+      "from": "listItem-19:sentence-1",
+      "to": "listItem-19:sentence-1:term-2"
+    },
+    {
+      "id": "listItem-19:sentence-1:contains:listItem-19:sentence-1:term-3",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 29,
+            "column": 1,
+            "offset": 860
+          },
+          "end": {
+            "line": 29,
+            "column": 65,
+            "offset": 924
+          }
+        },
+        "text": "DF Elasticity AB Test"
+      },
+      "from": "listItem-19:sentence-1",
+      "to": "listItem-19:sentence-1:term-3"
+    },
+    {
+      "id": "listItem-19:sentence-1:contains:listItem-19:sentence-1:value-4",
+      "kind": "contains",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 29,
+            "column": 1,
+            "offset": 860
+          },
+          "end": {
+            "line": 29,
+            "column": 65,
+            "offset": 924
+          }
+        },
+        "text": "DF Elasticity AB Test"
+      },
+      "from": "listItem-19:sentence-1",
+      "to": "listItem-19:sentence-1:value-4"
+    },
+    {
+      "id": "listItem-19:sentence-1:operation-1:argument:listItem-19:sentence-1:term-2",
+      "kind": "argument",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 29,
+            "column": 1,
+            "offset": 860
+          },
+          "end": {
+            "line": 29,
+            "column": 65,
+            "offset": 924
+          }
+        },
+        "text": "contains"
+      },
+      "from": "listItem-19:sentence-1:operation-1",
+      "to": "listItem-19:sentence-1:term-2"
+    },
+    {
+      "id": "listItem-19:sentence-1:operation-1:argument:listItem-19:sentence-1:term-3",
+      "kind": "argument",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 29,
+            "column": 1,
+            "offset": 860
+          },
+          "end": {
+            "line": 29,
+            "column": 65,
+            "offset": 924
+          }
+        },
+        "text": "contains"
+      },
+      "from": "listItem-19:sentence-1:operation-1",
+      "to": "listItem-19:sentence-1:term-3"
+    },
+    {
+      "id": "listItem-19:sentence-1:operation-1:argument:listItem-19:sentence-1:value-4",
+      "kind": "argument",
+      "source": {
+        "anchor": {
+          "path": "standard-experiment.spec.md",
+          "start": {
+            "line": 29,
+            "column": 1,
+            "offset": 860
+          },
+          "end": {
+            "line": 29,
+            "column": 65,
+            "offset": 924
+          }
+        },
+        "text": "contains"
+      },
+      "from": "listItem-19:sentence-1:operation-1",
+      "to": "listItem-19:sentence-1:value-4"
+    }
+  ]
+}

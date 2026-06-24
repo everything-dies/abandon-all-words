@@ -1,0 +1,4 @@
+# Regenerable via `node prose-ast/examples/dump-current-ast.mjs`.
+# Keep only the grammar layer (the "AST") as checked-in evidence; ignore the bulky rest.
+*.json
+!standard-experiment.grammar.json
