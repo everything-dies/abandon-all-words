@@ -118,3 +118,31 @@ and does not prove:** it confirms frames are *robust across structural variety o
 (constructions *outside* these templates: new verbs, new clause types). That lexical/construction
 coverage is exactly Codex's register-tail map. **Volume within the known register: conclusion holds.
 Volume of the unknown tail: still open.**
+
+### Tail: does the bridge actually help? (`tail-c.mjs`, measured)
+
+Codex's register-tail map (`.lab/spikes/prose-ast-register-tail/`) found the cheap path plateaus at
+**68%** on a broader 92-probe tail (A = B — frames don't help, since the failures aren't attachment),
+and concluded "the heavy tier earns its keep." But it **never scored the bridge on the tail.**
+`tail-c.mjs` does, with the same fact scoring:
+
+| parser | tail score |
+|---|---|
+| A from-scratch | 63/92 (68%) |
+| B from-scratch + frames | 63/92 (68%) |
+| **C bridged spaCy fusion** | **66/92 (72%)** |
+
+**The bridge barely helps: +4 points, and it fails the same hard constructions** — conditionals
+**0%** (A/B/C), multi-clause **44%** (A/B/C), value-lists **60%** (A/B/C). C's only gains are narrow:
+temporal adverbials (63→75%) and table-row phrasing (63→88%). The reason: the tail failures need
+**new schema node types + parsing logic** (`ConditionalClause`, clause segmentation, value-list
+handling) that *neither* the cheap parser *nor* the current fusion provides. **The tail is a
+coverage/modeling problem** — required whether you extend cheap rules or use the bridge — **not an
+ML-tier justification.** (Fair caveat: spaCy's *raw* dependency parse carries clause-segmentation
+evidence a *future* fusion could exploit for multi-clause/conditionals — but that's unrealized and
+needs the same owned modeling work.)
+
+**So the decisive next experiment is the opposite of "adopt the heavy tier":** extend the owned cheap
+grammar with the tail constructions (conditionals, multi-clause segmentation, value-lists, copular/
+passive predicates, negation variants — mostly deterministic rules) and re-measure. Whatever *resists*
+cheap rules is the genuine, narrow heavy-tier residual.
