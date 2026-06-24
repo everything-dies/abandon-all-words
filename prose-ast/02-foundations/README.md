@@ -37,25 +37,3 @@ questions raised by [step 01](../01-current-state/):
 Fernando's head by hand-deriving one sentence three ways — CCG vs HPSG/AVM vs UD — on a sentence
 today's tagger gets wrong (e.g. *"Select 'Conversion' as the Experiment Objective"*). That fork
 also selects the tooling lane in `tooling.md §F`.
-
-## Appendix - Codex grilling comments (2026-06-24)
-
-> [!IMPORTANT]
-> The shape decision needs a rubric before the comparison. Suggested rubric: can it preserve source
-> spans, express grammatical roles, carry attributes, expose typed edges, represent ambiguity,
-> produce diagnostics, validate deterministically, and feed normalization visitors without smuggling
-> execution meaning into the parse?
-
-> [!WARNING]
-> "Formal English" is too broad for the first build. The build target should be the AAW Human Spec
-> register: terse setup/action/assertion prose, Markdown structure, tables, glossary terms, quoted
-> values, and controlled control-flow phrases. That subset is still hard enough.
-
-> [!NOTE]
-> Step 02 does the literature/tooling survey well. The next discussion should stop surveying and
-> start falsifying: pick the smallest set of sentences that would prove a proposed tree shape either
-> carries the binding grammar or does not.
-
-> [!TIP]
-> Define "not in scope for the parse" explicitly. Candidate meaning, accepted intent, concrete
-> selectors/endpoints, fulfillment strategy, and runtime effects belong downstream.

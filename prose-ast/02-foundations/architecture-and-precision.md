@@ -137,7 +137,7 @@ from the start:
 (or docs/sec) on the deterministic path, plus a cap on the heavy-tier invocation rate.
 
 **Convergence worth noting:** performance-at-scale *reinforces* the controlled-register direction
-(the Codex grilling's `[!WARNING]`). The same narrow register that makes the parse precise and
+(narrowing the build target to the AAW Human Spec register). The same narrow register that makes the parse precise and
 auditable also makes it **cheap** — the heavy best-of-breed tier exists for coverage *beyond* the
 register, gated by cost. Precision, performance, and auditability point the same way.
 
@@ -156,34 +156,3 @@ decides the *fusion target*, this proves the *machinery*.
 - Architecture: Apache UIMA https://uima.apache.org/ · CoreNLP pipelines https://stanfordnlp.github.io/CoreNLP/pipelines.html · Meaning banking https://arxiv.org/abs/2005.13421
 - Bridges: HF tokenizers (Rust, WASM) https://github.com/huggingface/tokenizers · tokenizers→WASM writeup https://blog.mithrilsecurity.io/porting-tokenizers-to-wasm/ · onnxruntime-node https://onnxruntime.ai/ · transformers.js https://huggingface.co/docs/transformers.js/index · lindera https://crates.io/crates/lindera · rust-bert https://github.com/guillaume-be/rust-bert · finalfusion https://lib.rs/crates/finalfusion · ACE (C) https://sweaglesw.org/linguistics/ace/ · Emscripten https://emscripten.org/ · WASI SDK https://github.com/WebAssembly/wasi-sdk · GF embedding https://www.grammaticalframework.org/
 - Precision: Universal Dependencies https://universaldependencies.org/ · Smatch (Cai & Knight 2013) https://aclanthology.org/P13-2131/ · DeepBank/Redwoods (DELPH-IN) https://delph-in.github.io/docs/home/Home/ · Parallel Meaning Bank https://pmb.let.rug.nl/ · CCGbank https://aclanthology.org/J07-3004/
-
-## Appendix - Codex grilling comments (2026-06-24)
-
-> [!IMPORTANT]
-> "Precision" needs an AAW-local definition in addition to public treebank metrics. UD LAS, CCGbank
-> F1, EDM, and Smatch measure upstream linguistic layers; they do not directly measure whether the
-> fused AST answers AAW binding questions correctly. Add a hand-labeled AAW gold set for mood,
-> polarity, modality, guard scope, verb/value/role attachment, source anchors, ambiguity, and
-> diagnostics.
-
-> [!WARNING]
-> Avoid "guarantee precision" as product language. Bridged analyzers and ONNX models are still
-> statistical or externally authored components. The guarantee can be: the owned engine rejects,
-> flags, or lowers confidence when evidence conflicts or fails to type-check. Silent confidence is
-> the failure mode.
-
-> [!NOTE]
-> Stand-off annotation only works if the coordinate system is nailed down first. Markdown source
-> spans, normalized text spans, token offsets, quoted strings, table cells, and heading/list context
-> all need a stable mapping. Otherwise the best analyzer layers will not compose reliably.
-
-> [!TIP]
-> The first spike should include more than one sentence. Keep `Select "Conversion" as the Experiment
-> Objective`, but add one negation/naming sentence and one guard/anaphora sentence. One sentence can
-> prove the bridge runs; three sentences start proving the architecture survives the real AAW
-> register.
-
-> [!CAUTION]
-> Every bridged data producer needs a contract: version, model/hash, license, size, cold-start cost,
-> deterministic settings, output schema, confidence semantics, and failure behavior. Otherwise the
-> fusion engine will inherit hidden instability from its inputs.

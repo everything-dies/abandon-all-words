@@ -101,30 +101,3 @@ Each step is a self-contained folder with its own `README.md`.
 > **which formalism's *shape* of tree matches the picture in Fernando's head** — categorial (CCG),
 > feature-structure (HPSG/AVM), or dependency (UD) — decided by hand-deriving one sentence three
 > ways. That comparison becomes **step `03-…/`**.
-
-## Appendix - Codex grilling comments (2026-06-24)
-
-> [!IMPORTANT]
-> Freeze the layer boundary before choosing a formalism. The repo glossary already distinguishes
-> `Surface Artifact`, `Semantic Tree`, `Classification Artifact`, the older `Grammar Graph`, and
-> `Intent Normalization`. This initiative currently says "parser" and "AST" broadly enough that it
-> could accidentally try to replace all of them. The requirement should say whether prose-ast is:
-> (1) a successor to `grammar/v0`, (2) an enrichment beside deterministic classification, or (3) the
-> future input to normalization visitors.
-
-> [!WARNING]
-> "Deep and total" is the soul, but it is not yet an acceptance criterion. Without a bounded target,
-> the project can drift into "parse all English." Define the minimum AAW-complete depth first:
-> mood, polarity, modality, quantifier/determiner, verb, subject, object/value, preposition, guard,
-> reference, source anchor, and typed relation edges. Anything beyond that can be staged.
-
-> [!NOTE]
-> The standalone "AST instead of grep" ambition is a separate product promise, not just a better
-> parser. It needs a query model, stable node ids, span preservation, diff behavior, and a story for
-> ambiguous parses. Keep it in view, but do not let it dominate the AAW acceptance gate.
-
-> [!TIP]
-> Step 03 should produce a concrete artifact sketch, not only prose comparison. For the same
-> sentence, show the node/edge JSON shape, source spans, diagnostics, and the downstream binding
-> questions it can answer. The useful question is not "which theory is elegant?" but "which shape
-> lets a normalization visitor explain itself better than today's table?"

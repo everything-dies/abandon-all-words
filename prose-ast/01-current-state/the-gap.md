@@ -110,26 +110,3 @@ disambiguated, and ordering edges present.
 
 → Next: [`formal-english-landscape.md`](../02-foundations/formal-english-landscape.md) — where the category
 system and the grammaticality rules should come from.
-
-## Appendix - Codex grilling comments (2026-06-24)
-
-> [!WARNING]
-> The capture table appears to omit `Set Total Participant Share to "20".`, which is present in
-> `examples/standard-experiment.spec.md` and in the checked-in generated grammar JSON. That makes
-> the totals harder to audit. Either add the missing row or generate the table from the artifact.
-
-> [!IMPORTANT]
-> Split the diagnosis into "source structure" and "grammar." Headings being read as actions is a
-> failure of `grammar.analyze` consuming fragments too naively, not proof that Markdown structure is
-> unavailable. `surface/v0` and `tree/v0` already know these are headings and sections.
-
-> [!NOTE]
-> "No `follows` edges" is a useful symptom, but source order already exists elsewhere in the
-> pipeline. The missing requirement is stronger: the grammar layer needs typed procedural and
-> semantic relation candidates with provenance, not merely a linked list of sentences.
-
-> [!TIP]
-> Use this sentence as an acceptance probe: `Select "Conversion" as the Experiment Objective.` A
-> useful parse should answer all of these without interpretation: imperative mood, verb head
-> `Select`, quoted value `Conversion`, preposition `as`, role/focus target `Experiment Objective`,
-> source spans for each part, and a typed relation saying how the value attaches to the target.
