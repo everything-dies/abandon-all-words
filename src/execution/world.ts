@@ -1,0 +1,97 @@
+import { Context, Effect } from "effect";
+
+export class WorldService extends Context.Tag("aaw.execution.WorldService")<
+  WorldService,
+  World
+>() {}
+
+export type ActionResult = {
+  description: string;
+  trace: string[];
+};
+
+export type BindingError = {
+  code: string;
+  message: string;
+  trace: string[];
+};
+
+export type Denotation = {
+  as: (role: string) => Effect.Effect<Target, BindingError, WorldService>;
+  head: string;
+};
+
+export type Literal = {
+  value: string;
+};
+
+export type RoleTarget = {
+  selector: string;
+};
+
+export type Target = {
+  shows: (value: Literal) => Effect.Effect<ActionResult, BindingError, WorldService>;
+};
+
+export type TermBinding = {
+  head: string;
+  roles: Readonly<Record<string, RoleTarget | undefined>>;
+};
+
+export type World = {
+  target: (input: { head: string; role: string; target: RoleTarget }) => Target;
+  trace: string[];
+};
+
+// PROVISIONAL INTERNAL PRIMITIVE: not exported from src/index.ts.
+export const $ = WorldService;
+
+// PROVISIONAL INTERNAL PRIMITIVE: not exported from src/index.ts.
+export function binding(input: TermBinding): Effect.Effect<Denotation, never, WorldService> {
+  return present(() => ({
+    as: (role) =>
+      Effect.flatMap($, (world) => {
+        const target = input.roles[role];
+
+        return target === undefined
+          ? fail({
+              code: "world.role.unbound",
+              message: `${input.head} has no "${role}" role binding.`,
+              trace: world.trace,
+            })
+          : Effect.succeed(
+              world.target({
+                head: input.head,
+                role,
+                target,
+              }),
+            );
+      }),
+    head: input.head,
+  }));
+}
+
+export function fail(input: {
+  code: string;
+  message: string;
+  trace: string[];
+}): Effect.Effect<never, BindingError> {
+  return Effect.fail(input);
+}
+
+export function literal(value: string): Effect.Effect<Literal> {
+  return Effect.succeed({ value });
+}
+
+// PROVISIONAL INTERNAL PRIMITIVE: not exported from src/index.ts.
+export function present<A>(resolve: (world: World) => A): Effect.Effect<A, never, WorldService> {
+  return Effect.map($, resolve);
+}
+
+// PROVISIONAL INTERNAL PRIMITIVE: not exported from src/index.ts.
+export function provide<A, E, R>(
+  program: Effect.Effect<A, E, R>,
+  world: World,
+): Effect.Effect<A, E, Exclude<R, WorldService>> {
+  return Effect.provideService(program, WorldService, world);
+}
