@@ -8,6 +8,8 @@ import { loadConsumerConfig } from "../../../src/config/consumer-loader.js";
 import { mswNetwork } from "../../../src/execution/msw-network.js";
 import { playwrightWorld } from "../../../src/execution/playwright-world.js";
 import { applySentenceMergePolicies, foldSentences } from "../../../src/execution/sentence-fold.js";
+import { from as reportFrom, type Report } from "../../../src/report/from.js";
+import { terminal as renderTerminalReport } from "../../../src/report/render.js";
 import {
   $,
   binding,
@@ -175,6 +177,35 @@ export async function runMswSeededBoundaryThread(input: {
       ],
       settle: ({ world }) => settleBoundaryWorld(world),
     }),
+  };
+}
+
+export async function runMswSeededBoundaryReport(input: { page: Page }): Promise<{
+  failed: Report;
+  failedText: string;
+  passed: Report;
+  passedText: string;
+}> {
+  const passed = await runMswSeededBoundaryThread({ page: input.page });
+  const failed = await runMswSeededBoundaryThread({
+    includeSeed: false,
+    page: input.page,
+  });
+
+  const passedReport = reportFrom({
+    program: passed.result,
+    specId: "create-flat/msw-seeded",
+  });
+  const failedReport = reportFrom({
+    program: failed.result,
+    specId: "create-flat/msw-seed-missing",
+  });
+
+  return {
+    failed: failedReport,
+    failedText: renderTerminalReport(failedReport),
+    passed: passedReport,
+    passedText: renderTerminalReport(passedReport),
   };
 }
 
@@ -435,9 +466,9 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
 
   try {
     const page = await browser.newPage();
-    const result = await runBoundaryVertical({ page });
+    const result = await runMswSeededBoundaryReport({ page });
 
-    console.log(render(result));
+    console.log([result.passedText, result.failedText].join("\n\n---\n\n"));
   } finally {
     await browser.close();
   }
@@ -445,13 +476,4 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
 
 function fixtureUrl(): string {
   return pathToFileURL(path.resolve(".lab/dps/fixtures/create-flat.html")).href;
-}
-
-function render(result: ActionResult): string {
-  return [
-    "# boundary vertical",
-    `effect: ${result.description}`,
-    "trace:",
-    ...result.trace.map((entry) => `  - ${entry}`),
-  ].join("\n");
 }

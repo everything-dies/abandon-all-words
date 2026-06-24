@@ -4,6 +4,7 @@ import {
   runBoundaryThread,
   runBoundaryVertical,
   runConfiguredBoundaryThread,
+  runMswSeededBoundaryReport,
   runMswSeededBoundaryThread,
 } from "../bindings/boundary-vertical.js";
 
@@ -116,4 +117,42 @@ test("configured MSW thread fails loud when the seed sentence is absent", async 
   expect(result.outcomes[0]?.diagnostics[0]?.code).toBe("execution.dependency.blocked");
   expect(result.outcomes[0]?.blockedBy).toEqual(["msw-seed-delivery-fee"]);
   expect(result.outcomes[1]?.blockedBy).toEqual(["load-delivery-fees"]);
+});
+
+test("configured MSW run renders a terminal report with owner-routed diagnostics", async ({
+  page,
+}) => {
+  const report = await runMswSeededBoundaryReport({ page });
+
+  expect(report.passed.rollup).toEqual({
+    ambiguous: 0,
+    blocked: 0,
+    failed: 0,
+    passed: 3,
+    skipped: 0,
+  });
+  expect(report.passed.specs[0]?.outcomes[0]?.traceDelta).toContain(
+    "driver: register MSW handlers through Playwright routing",
+  );
+  expect(report.passedText).toContain("# AAW Report");
+  expect(report.passedText).toContain("spec: create-flat/msw-seeded");
+  expect(report.passedText).toContain("Starting point/msw-seed-delivery-fee: passed");
+  expect(report.passedText).toContain("trace delta:");
+
+  expect(report.failed.rollup).toEqual({
+    ambiguous: 0,
+    blocked: 2,
+    failed: 0,
+    passed: 0,
+    skipped: 0,
+  });
+  expect(report.failed.diagnostics.dev.map((diagnostic) => diagnostic.code)).toEqual([
+    "execution.dependency.blocked",
+    "execution.dependency.blocked",
+  ]);
+  expect(report.failedText).toContain("diagnostics:");
+  expect(report.failedText).toContain("dev: 2");
+  expect(report.failedText).toContain(
+    "dev/execution.dependency.blocked: Blocked by unresolved dependency: msw-seed-delivery-fee.",
+  );
 });

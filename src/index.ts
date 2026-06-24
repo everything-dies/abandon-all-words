@@ -51,6 +51,8 @@ import { sectionize } from "./tree/sectionize.js";
 import { structuralKinds } from "./tree/types.js";
 import { load as loadRunner } from "./runner/load.js";
 import { collect } from "./visitors/collect.js";
+import { from as reportFrom, run as reportRun } from "./report/from.js";
+import { terminal as reportTerminal } from "./report/render.js";
 
 export const config = {
   defineConfig,
@@ -131,6 +133,12 @@ export const runner = {
   load: loadRunner,
 };
 
+export const report = {
+  from: reportFrom,
+  renderTerminal: reportTerminal,
+  run: reportRun,
+};
+
 export const terms = {
   find: findTerm,
   index: indexTerms,
@@ -150,6 +158,15 @@ export type {
   PublicConfig,
   PublicConfigInput,
 } from "./config/define.js";
+export type {
+  Report,
+  ReportDiagnostic,
+  ReportDiagnosticOwner,
+  ReportEffect,
+  ReportInput,
+  ReportOutcome,
+  ReportSpec,
+} from "./report/from.js";
 export type {
   ClassifiedSpan,
   ClassifiedNode,
