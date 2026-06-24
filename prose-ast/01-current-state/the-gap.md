@@ -1,6 +1,6 @@
 # 01 — The current state, and the gap to the north star
 
-> Companion to the [README](README.md). This doc grounds the initiative in *what AAW's parser
+> Companion to the [README](../README.md). This doc grounds the initiative in *what AAW's parser
 > actually produces today* (2026-06-24), with reproducible evidence, and names precisely how far
 > it is from the deep typed tree described in the charter.
 
@@ -35,7 +35,7 @@ To reproduce everything in this doc:
 
 ```bash
 npm run build
-node prose-ast/examples/dump-current-ast.mjs   # writes examples/generated/*.json
+node prose-ast/01-current-state/examples/dump-current-ast.mjs   # writes examples/generated/*.json
 ```
 
 The checked-in output is [`examples/generated/standard-experiment.grammar.json`](examples/generated/standard-experiment.grammar.json).
@@ -108,5 +108,5 @@ claims progress, it should regenerate `examples/generated/` and show the same ta
 polarity / modality / prepositions / guards / roles appearing as typed nodes, proper-names
 disambiguated, and ordering edges present.
 
-→ Next: [`02-formal-english-landscape.md`](02-formal-english-landscape.md) — where the category
+→ Next: [`formal-english-landscape.md`](../02-foundations/formal-english-landscape.md) — where the category
 system and the grammaticality rules should come from.

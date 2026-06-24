@@ -1,6 +1,6 @@
 # 02 — The formal-English landscape: where the category system comes from
 
-> Companion to the [README](README.md) and [`01`](01-current-state-the-gap.md). This is the
+> Companion to the [README](../README.md) and [`01`](../01-current-state/the-gap.md). This is the
 > academic survey Fernando asked for: *"what is the closest we have for specs for the English
 > language"* — formalisms that categorise prose deeply, type it, and decide grammaticality
 > ("how a verb combines with specific types of words, in a specific order, otherwise … not

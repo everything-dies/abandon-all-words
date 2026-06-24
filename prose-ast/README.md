@@ -6,7 +6,7 @@
 > grounded tree* — written so that a person or an LLM with **zero prior context** can pick it
 > up, understand the ambition legitimately, and continue it.
 
-If you are an LLM or a collaborator joining cold: **read this README, then `01-current-state-the-gap.md`, then `02-formal-english-landscape.md`, in that order.** Everything is self-contained and cites its sources.
+If you are an LLM or a collaborator joining cold: **read this README, then the step folders in order — [`01-current-state/`](01-current-state/), then [`02-foundations/`](02-foundations/).** Each step has its own `README.md`. Everything is self-contained and cites its sources.
 
 ---
 
@@ -79,21 +79,25 @@ This is deliberately **two things at once**, and the docs keep both in view:
 - **Cite the literature.** Whenever a doc invokes an existing concept or abstraction, it links the
   primary source (paper, book, or canonical project). This is a standing rule for every doc added
   here — newcomers should be able to follow every idea back to its origin.
-- **Numbered, append-only docs.** New findings/designs slot in as `03-…`, `04-…`. We don't rewrite
-  history; we add and supersede explicitly.
+- **Each step is a folder.** Every step of the work gets its own numbered sub-folder (`01-…/`,
+  `02-…/`, …) with its own `README.md` and documents, so a step is a self-contained unit. New steps
+  slot in as `03-…/`, `04-…/`; we don't rewrite history — we add and supersede explicitly.
 - **Reproducible evidence.** Claims about "the current parser does X" ship with a runnable script
-  and a checked-in artifact (see `examples/`).
+  and a checked-in artifact (see `01-current-state/examples/`).
 - **Committed & pushed as we go**, so the record is shareable at every step.
 
 ## 6. Index
 
-| Doc | What it is |
+Each step is a self-contained folder with its own `README.md`.
+
+| Path | What it is |
 |---|---|
 | `README.md` | this charter — request, understanding, ambition, conventions |
-| [`01-current-state-the-gap.md`](01-current-state-the-gap.md) | what AAW's parser produces today, with evidence, and the precise gap to the north star |
-| [`02-formal-english-landscape.md`](02-formal-english-landscape.md) | the academic survey: the closest things we have to a *spec of English*, mapped to this initiative, fully cited |
-| [`examples/`](examples/) | the north-star prompt, a reproduction script, and the checked-in AST it produces today |
+| [`01-current-state/`](01-current-state/) | **Step 01** — the measured baseline: what AAW's parser produces today ([`the-gap.md`](01-current-state/the-gap.md)) + reproducible [`examples/`](01-current-state/examples/) |
+| [`02-foundations/`](02-foundations/) | **Step 02** — research: the academic [`formal-english-landscape.md`](02-foundations/formal-english-landscape.md) (*where* the category system comes from) and [`tooling.md`](02-foundations/tooling.md) (the *software* that can produce it) |
 
-> Open question parked at the top of the backlog (see `02 §Recommendation`): **which formalism's
-> *shape* of tree matches the picture in Fernando's head** — categorial (CCG), feature-structure
-> (HPSG/AVM), or dependency (UD) — decided by hand-deriving one sentence three ways.
+> Open question parked at the top of the backlog (see
+> [`02-foundations/formal-english-landscape.md` §G](02-foundations/formal-english-landscape.md)):
+> **which formalism's *shape* of tree matches the picture in Fernando's head** — categorial (CCG),
+> feature-structure (HPSG/AVM), or dependency (UD) — decided by hand-deriving one sentence three
+> ways. That comparison becomes **step `03-…/`**.

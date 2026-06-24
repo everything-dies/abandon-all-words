@@ -1,15 +1,15 @@
 // Reproduces "the AST AAW produces today" for the north-star prompt.
 //
 //   npm run build           # compile src/ -> dist/
-//   node prose-ast/examples/dump-current-ast.mjs
+//   node prose-ast/01-current-state/examples/dump-current-ast.mjs
 //
 // Writes four JSON layers to ./generated/ next to this script. The one called "the AST" in
-// 01-current-state-the-gap.md is the grammar layer (schemaVersion "grammar/v0").
+// the-gap.md (step 01) is the grammar layer (schemaVersion "grammar/v0").
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { surface, fragments, grammar, tree } from "../../dist/src/index.js";
+import { surface, fragments, grammar, tree } from "../../../dist/src/index.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const outDir = join(here, "generated");
