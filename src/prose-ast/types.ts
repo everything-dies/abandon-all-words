@@ -115,6 +115,7 @@ export type ParseDocumentInput = SourceDocument;
 export type ParseMappedStatementInput = {
   path: string;
   source: string;
+  sourceSpan?: ProseAstSpan | undefined;
   text: string;
   textMap?: SourcePoint[] | undefined;
 };

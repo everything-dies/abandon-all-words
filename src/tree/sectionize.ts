@@ -199,8 +199,8 @@ function section(input: { node: Heading; state: WalkState }): WalkState {
 function statementList(input: { node: List; state: WalkState }): SemanticNode {
   const inherited = context(input.state);
   const anchor = anchorFor({ node: input.node, sourcePath: input.state.sourcePath });
-  const children = input.node.children.map((item, index) =>
-    listStatement({
+  const children = input.node.children.flatMap((item, index) =>
+    listStatements({
       context: inherited,
       index,
       item,
@@ -218,13 +218,45 @@ function statementList(input: { node: List; state: WalkState }): SemanticNode {
   });
 }
 
+function listStatements(input: {
+  context: NodeContext;
+  index: number;
+  item: ListItem;
+}): SemanticNode[] {
+  const ownItem = withoutNestedLists(input.item);
+  const ownRendered = render(ownItem);
+  const own =
+    ownRendered.text.length === 0
+      ? []
+      : [
+          listStatement({
+            ...input,
+            item: ownItem,
+          }),
+        ];
+  const nested = input.item.children.filter(listNode).flatMap((list) =>
+    list.children.flatMap((item, index) =>
+      listStatements({
+        context: input.context,
+        index,
+        item,
+      }),
+    ),
+  );
+
+  return [...own, ...nested];
+}
+
 function listStatement(input: {
   context: NodeContext;
   index: number;
   item: ListItem;
 }): SemanticNode {
-  const anchor = anchorFor({ node: input.item, sourcePath: input.context.sourcePath });
   const rendered = render(input.item);
+  const anchor = renderedAnchor({
+    anchor: anchorFor({ node: input.item, sourcePath: input.context.sourcePath }),
+    rendered,
+  });
 
   return node({
     anchor,
@@ -240,6 +272,13 @@ function listStatement(input: {
     text: rendered.text,
     textMap: rendered.points,
   });
+}
+
+function withoutNestedLists(item: ListItem): ListItem {
+  return {
+    ...item,
+    children: item.children.filter((child) => !listNode(child)),
+  };
 }
 
 function paragraphList(input: { node: Paragraph; state: WalkState }): SemanticNode {
@@ -362,9 +401,12 @@ function tableRow(input: TableRowInput): SemanticNode {
 }
 
 function tableCell(input: TableCellInput): SemanticNode {
-  const anchor = anchorFor({ node: input.cell, sourcePath: input.context.sourcePath });
   const column = input.columns[input.cellIndex] ?? `Column ${String(input.cellIndex + 1)}`;
   const rendered = render(input.cell);
+  const anchor = renderedAnchor({
+    anchor: anchorFor({ node: input.cell, sourcePath: input.context.sourcePath }),
+    rendered,
+  });
 
   return node({
     anchor,
@@ -557,6 +599,10 @@ function sourceText(content: string): string {
 
 function children(node: Nodes): Nodes[] {
   return "children" in node && Array.isArray(node.children) ? (node.children as Nodes[]) : [];
+}
+
+function listNode(node: Nodes): node is List {
+  return node.type === "list";
 }
 
 function documentAnchor(document: SectionizeInput["document"]): SourceAnchor {

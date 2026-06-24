@@ -32,11 +32,17 @@ type ParserState = {
   source: string;
   text: string;
   tokens: Token[];
-  mapSpan: (span: ProseAstSpan) => ProseAstSpan;
+  mapSpan: (span: ProseAstSpan) => MappedSpan;
+};
+
+type MappedSpan = {
+  span: ProseAstSpan;
+  sourceRanges?: ProseAstSpan[] | undefined;
 };
 
 const grammarConfidence = 1;
 const failLoudConfidence = 0.25;
+const renderedSpans = new WeakMap<ProseAstNode, ProseAstSpan>();
 
 const verbs = new Set(["open", "choose", "activate", "save", "set", "select", "return"]);
 const determiners = new Set(["a", "an", "the", "no"]);
@@ -79,6 +85,7 @@ export function fromDocument(input: ParseDocumentInput): ProseAstDocument {
     parseMappedStatement({
       path: input.path,
       source: input.content,
+      sourceSpan: spanFromAnchor(statement),
       text: statement.text,
       textMap: statement.textMap,
     }),
@@ -95,7 +102,12 @@ export function fromDocument(input: ParseDocumentInput): ProseAstDocument {
 }
 
 export function parseMappedStatement(input: ParseMappedStatementInput): ProseAst {
-  const mapSpan = mapper(input.textMap);
+  const mapSpan = mapper({
+    rendered: input.text,
+    source: input.source,
+    sourceSpan: input.sourceSpan,
+    textMap: input.textMap,
+  });
   const statement = parseRenderedStatement({
     index: 0,
     mapSpan,
@@ -124,8 +136,8 @@ function parseRenderedStatement(state: ParserState): ProseAstNode {
     diagnostics: [],
     edges: [],
     kind: "Statement",
-    source: state.source,
-    span: state.mapSpan({ start, end }),
+    state,
+    renderedSpan: { start, end },
   });
   const clauseEnd = text.endsWith(".") ? end - 1 : end;
   const clauseState = {
@@ -175,8 +187,8 @@ function parseImperativeClause(state: ParserState): ProseAstNode {
         diagnostics: [],
         edges: [],
         kind: "Verb",
-        source: state.source,
-        span: absoluteSpan(state, tokenSpan(verbToken)),
+        state,
+        renderedSpan: tokenSpan(verbToken),
       }),
     ),
   ];
@@ -218,8 +230,8 @@ function parseImperativeClause(state: ParserState): ProseAstNode {
     diagnostics,
     edges,
     kind: "ImperativeClause",
-    source: state.source,
-    span: spanFromEdges(edges),
+    state,
+    renderedSpan: renderedSpanFromEdges(edges),
   });
 }
 
@@ -249,8 +261,8 @@ function parseNounPhrase(
           diagnostics: [],
           edges: [],
           kind: "Determiner",
-          source: state.source,
-          span: absoluteSpan(state, tokenSpan(taken)),
+          state,
+          renderedSpan: tokenSpan(taken),
         }),
       ),
     );
@@ -272,8 +284,8 @@ function parseNounPhrase(
           diagnostics: [],
           edges: [],
           kind: "Noun",
-          source: state.source,
-          span: absoluteSpan(state, { start: headStart.start, end: headEnd.end }),
+          state,
+          renderedSpan: { start: headStart.start, end: headEnd.end },
         }),
       ),
     );
@@ -287,8 +299,8 @@ function parseNounPhrase(
     diagnostics: [],
     edges,
     kind: "NounPhrase",
-    source: state.source,
-    span: spanFromEdges(edges),
+    state,
+    renderedSpan: renderedSpanFromEdges(edges),
   });
 }
 
@@ -308,8 +320,8 @@ function parsePrepositionalPhrase(
         diagnostics: [],
         edges: [],
         kind: "Preposition",
-        source: state.source,
-        span: absoluteSpan(state, tokenSpan(prep)),
+        state,
+        renderedSpan: tokenSpan(prep),
       }),
     ),
   ];
@@ -329,8 +341,8 @@ function parsePrepositionalPhrase(
     diagnostics: [],
     edges,
     kind: "PrepositionalPhrase",
-    source: state.source,
-    span: spanFromEdges(edges),
+    state,
+    renderedSpan: renderedSpanFromEdges(edges),
   });
 }
 
@@ -388,8 +400,8 @@ function quotedValue(state: ParserState, token: Token): ProseAstNode {
     diagnostics: [],
     edges: [],
     kind: "QuotedValue",
-    source: state.source,
-    span: absoluteSpan(state, tokenSpan(token)),
+    state,
+    renderedSpan: tokenSpan(token),
   });
 }
 
@@ -399,19 +411,25 @@ function node(input: {
   diagnostics: ProseAstDiagnostic[];
   edges: ProseAstEdge[];
   kind: ProseAstNodeKind;
-  source: string;
-  span: ProseAstSpan;
+  renderedSpan: ProseAstSpan;
+  state: ParserState;
 }): ProseAstNode {
-  return {
+  const mapped = input.state.mapSpan(input.renderedSpan);
+  const result: ProseAstNode = {
     kind: input.kind,
-    text: input.source.slice(input.span.start, input.span.end),
-    span: input.span,
+    text: input.state.text.slice(input.renderedSpan.start, input.renderedSpan.end),
+    span: mapped.span,
+    ...(mapped.sourceRanges === undefined ? {} : { sourceRanges: mapped.sourceRanges }),
     attrs: input.attrs,
     edges: input.edges,
     diagnostics: input.diagnostics,
     confidence: input.confidence,
     provenance: "grammar",
   };
+
+  renderedSpans.set(result, input.renderedSpan);
+
+  return result;
 }
 
 function unsupportedClause(state: ParserState, text: string): ProseAstNode {
@@ -421,8 +439,8 @@ function unsupportedClause(state: ParserState, text: string): ProseAstNode {
     diagnostics: [unsupportedDiagnostic(text)],
     edges: [],
     kind: "ImperativeClause",
-    source: state.source,
-    span: state.mapSpan({ start: 0, end: text.length }),
+    state,
+    renderedSpan: { start: 0, end: text.length },
   });
 }
 
@@ -463,14 +481,10 @@ function isModifierPrep(token: Token, stopPreps: ReadonlySet<string>): boolean {
   return prepositions.has(token.lower) && !stopPreps.has(token.lower);
 }
 
-function absoluteSpan(state: ParserState, span: ProseAstSpan): ProseAstSpan {
-  return state.mapSpan(span);
-}
-
-function spanFromEdges(edges: ProseAstEdge[]): ProseAstSpan {
+function renderedSpanFromEdges(edges: ProseAstEdge[]): ProseAstSpan {
   const spans = edges
-    .map((item) => item.node.span)
-    .filter((span): span is ProseAstSpan => span !== null);
+    .map((item) => renderedSpans.get(item.node))
+    .filter((span): span is ProseAstSpan => span !== undefined);
   const first = spans[0];
 
   if (first === undefined) {
@@ -490,22 +504,52 @@ function tokenSpan(token: Token): ProseAstSpan {
   return { start: token.start, end: token.end };
 }
 
-function mapper(textMap: SourcePoint[] | undefined): (span: ProseAstSpan) => ProseAstSpan {
-  if (textMap === undefined) {
-    return (span) => span;
+function mapper(input: {
+  rendered: string;
+  source: string;
+  sourceSpan?: ProseAstSpan | undefined;
+  textMap?: SourcePoint[] | undefined;
+}): (span: ProseAstSpan) => MappedSpan {
+  if (input.textMap === undefined) {
+    return (span) => ({ span });
   }
 
   return (span) => {
-    const start = textMap[span.start]?.offset;
-    const endLast = textMap[span.end - 1]?.offset;
+    const points = input.textMap?.slice(span.start, span.end) ?? [];
+    const offsets = points
+      .map((point) => point.offset)
+      .filter((offset): offset is number => offset !== undefined);
 
-    if (start === undefined || endLast === undefined) {
-      return span;
+    if (offsets.length !== span.end - span.start || offsets.length === 0) {
+      return { span };
     }
 
+    const previous = input.textMap?.[span.start - 1]?.offset;
+    const next = input.textMap?.[span.end]?.offset;
+    const first = Math.min(...offsets);
+    const last = Math.max(...offsets);
+    const start =
+      previous === undefined
+        ? span.start === 0
+          ? (input.sourceSpan?.start ?? first)
+          : first
+        : Math.min(first, previous + 1);
+    const end =
+      next === undefined
+        ? span.end === input.rendered.length
+          ? (input.sourceSpan?.end ?? last + 1)
+          : last + 1
+        : Math.max(last + 1, next);
+    const rendered = input.rendered.slice(span.start, span.end);
+    const enclosure = { start, end };
+    const sourceRanges = offsets.map((offset) => ({
+      start: offset,
+      end: offset + 1,
+    }));
+
     return {
-      start,
-      end: endLast + 1,
+      span: enclosure,
+      ...(input.source.slice(start, end) === rendered ? {} : { sourceRanges }),
     };
   };
 }
@@ -544,9 +588,16 @@ function tokenKind(text: string): TokenKind {
 
 function statementNodes(node: SemanticNode): SemanticNode[] {
   return [
-    ...(node.kind === "statement" ? [node] : []),
+    ...(node.kind === "statement" || node.kind === "tableCell" ? [node] : []),
     ...node.children.flatMap((child) => statementNodes(child)),
   ];
+}
+
+function spanFromAnchor(node: SemanticNode): ProseAstSpan | undefined {
+  const start = node.anchor.start.offset;
+  const end = node.anchor.end.offset;
+
+  return start === undefined || end === undefined ? undefined : { start, end };
 }
 
 function peek(state: ParserState): Token | undefined {
