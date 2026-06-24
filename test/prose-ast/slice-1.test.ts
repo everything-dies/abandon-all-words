@@ -78,6 +78,7 @@ void test("fails loud for unsupported Slice-1 clause forms", () => {
   assert.equal(ast.root.kind, "Statement");
   assert.equal(ast.root.confidence < 1, true);
   assert.equal(ast.root.diagnostics.length, 1);
+  assert.equal(ast.root.diagnostics[0]?.code, "prose-ast.unsupported-clause-form");
   assert.match(ast.root.diagnostics[0]?.message ?? "", /Unsupported Slice 1 clause form/u);
   assert.deepEqual(ast.root.edges, []);
 });
@@ -92,7 +93,7 @@ function project(node: ProseAstNode): GoldNode {
   const projected: GoldNode = {
     kind: node.kind,
     text: node.text,
-    span: node.span,
+    span: requireSpan(node),
     attrs: node.attrs,
   };
 
@@ -118,7 +119,9 @@ function assertEnvelope(ast: ProseAst): void {
 
 function assertRoundTrip(ast: ProseAst, source: string): void {
   descendants(ast.root).forEach((node) => {
-    assert.equal(source.slice(node.span.start, node.span.end), node.text, node.text);
+    const span = requireSpan(node);
+
+    assert.equal(source.slice(span.start, span.end), node.text, node.text);
   });
 }
 
@@ -140,4 +143,12 @@ function requireNode(node: ProseAstNode | undefined, message: string): ProseAstN
   }
 
   return node;
+}
+
+function requireSpan(node: ProseAstNode): { start: number; end: number } {
+  if (node.span === null) {
+    assert.fail(`Expected ${node.kind} ${node.text} to have a Slice-1 span.`);
+  }
+
+  return node.span;
 }

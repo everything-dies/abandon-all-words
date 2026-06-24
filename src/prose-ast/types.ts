@@ -23,9 +23,7 @@ export const nodeKinds = [
   "NamingModifier",
   "Modality",
   "Guard",
-  "ExistencePredicate",
-  "AppearPredicate",
-  "ContainPredicate",
+  "Predicate",
 ] as const;
 
 export const edgeRels = [
@@ -68,7 +66,9 @@ export type ProseAstAttrs = Record<string, DataValue>;
 
 export type ProseAstDiagnostic = {
   severity: ProseAstDiagnosticSeverity;
+  code: string;
   message: string;
+  span?: ProseAstSpan | undefined;
 };
 
 export type ProseAstEdge = {
@@ -79,7 +79,8 @@ export type ProseAstEdge = {
 export type ProseAstNode = {
   kind: ProseAstNodeKind;
   text: string;
-  span: ProseAstSpan;
+  span: ProseAstSpan | null;
+  sourceRanges?: ProseAstSpan[] | undefined;
   attrs: ProseAstAttrs;
   edges: ProseAstEdge[];
   diagnostics: ProseAstDiagnostic[];

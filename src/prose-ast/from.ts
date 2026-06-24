@@ -203,6 +203,7 @@ function parseImperativeClause(state: ParserState): ProseAstNode {
       : [
           {
             severity: "warn" as const,
+            code: "prose-ast.unsupported-tail",
             message: `Unsupported Slice 1 tail near "${state.text.slice(extra.start)}".`,
           },
         ];
@@ -436,6 +437,7 @@ function failLoud(node: ProseAstNode, ...diagnostics: ProseAstDiagnostic[]): Pro
 function unsupportedDiagnostic(text: string): ProseAstDiagnostic {
   return {
     severity: "warn",
+    code: "prose-ast.unsupported-clause-form",
     message: `Unsupported Slice 1 clause form: "${text}".`,
   };
 }
@@ -466,7 +468,9 @@ function absoluteSpan(state: ParserState, span: ProseAstSpan): ProseAstSpan {
 }
 
 function spanFromEdges(edges: ProseAstEdge[]): ProseAstSpan {
-  const spans = edges.map((item) => item.node.span);
+  const spans = edges
+    .map((item) => item.node.span)
+    .filter((span): span is ProseAstSpan => span !== null);
   const first = spans[0];
 
   if (first === undefined) {
