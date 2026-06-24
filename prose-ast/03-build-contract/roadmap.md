@@ -39,8 +39,9 @@ frame prep, incl. nested PPs. This is the attachment fix. **Gate:** the `Set …
 gold (prototype: 98–100%, beats bridge).
 
 ## Slice 3 — existence & assertion
-`ExistentialClause` (±`no`, `named`), `DeclarativeClause` with `Exists/Appear/Contain` predicates,
-`GerundClause` subject + `Modality` (expected→succeed). **Gate:** the assertion gold.
+`ExistentialClause` (±`no`, `named`), `DeclarativeClause` with a single `Predicate` node
+(`family ∈ {existence, appear, contain}` + `lemma`), `GerundClause` subject + `Modality`
+(expected→succeed). **Gate:** the assertion gold.
 
 ## Slice 4 — naming, adjuncts, guards
 `create … named "X"`, `add … for … including …` (noun adjuncts stay under the object — the

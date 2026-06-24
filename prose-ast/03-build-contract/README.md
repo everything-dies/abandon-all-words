@@ -33,7 +33,7 @@ construction resists this shape, we revisit.
 - **Roles:** Claude drafts/owns the schema + gold + roadmap and reviews; Codex implements in `src/`
   under the schema contract; Fernando gates the schema shape.
 
-**Status:** schema mostly settled, but a concurrent Codex schema-gate review caught a coordinate-
-invariant bug (fixed) + two design calls — **predicate granularity** and **frame roles** — that touch
-the consumer surface. **The Slice-1 GO is paused** pending Fernando's two rulings. Clear fixes are
-applied to the schema; Slice 1 resumes (gold re-ratified if frame roles change) once they settle.
+**Status:** schema **v0 settled (2026-06-24)** — Fernando ruled the two re-opened calls (one
+`Predicate` kind; surface-faithful frame roles), and the coordinate-invariant bug is fixed.
+**Slice-1 GO re-issued** (gold unchanged; gate rescoped to leaf round-trip + `sourceRanges`). Claude
+owns the ratified gold (`gold/`); Codex implements in `src/`, coordinate seam (Slice 0) first.

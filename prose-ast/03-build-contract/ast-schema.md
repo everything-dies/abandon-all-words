@@ -1,10 +1,9 @@
-# prose-ast AST schema — v0 (mostly settled; two calls re-opened after Codex review, 2026-06-24)
+# prose-ast AST schema — v0 (settled 2026-06-24)
 
-> **Status:** Fernando approved the recommendations (2026-06-24); a concurrent Codex schema-gate review
-> then caught a real coordinate-invariant bug + two design calls worth his ruling. The clear fixes are
-> applied below; **two items are re-opened for Fernando** (predicate granularity, frame roles) and the
-> Slice-1 GO is **paused** until they settle. Consumer-facing surface; changes route through Claude.
-> Formalized from the validated prototype (`prose-ast/prototype/`).
+> **Status: v0 settled.** Fernando approved the recommendations; a concurrent Codex schema-gate review
+> then caught a coordinate-invariant bug (fixed) + two design calls, now ruled by Fernando — **one
+> `Predicate` kind** and **surface-faithful frame roles**. **Slice-1 GO re-issued.** Consumer-facing
+> surface; changes route through Claude. Formalized from the validated prototype (`prose-ast/prototype/`).
 
 ## The node envelope
 
@@ -42,7 +41,7 @@ Two fields beyond the prototype, both required by the foundations:
 | clauses | `ImperativeClause` · `DeclarativeClause` · `ExistentialClause` · `ConditionalClause` · `TemporalClause` · `GerundClause` |
 | phrases | `NounPhrase` · `PrepositionalPhrase` |
 | leaves | `Verb` · `Noun` · `Determiner` · `Cardinal` · `Preposition` · `QuotedValue` · `NamingModifier` · `Modality` · `Guard` |
-| predicates | `ExistencePredicate` · `AppearPredicate` · `ContainPredicate` |
+| predicate | `Predicate` (`attrs.family ∈ {existence, appear, contain, …}` + `attrs.lemma`) |
 
 New constructions add kinds **through a gated change**, not ad hoc.
 
@@ -54,6 +53,12 @@ New constructions add kinds **through a gated change**, not ad hoc.
 
 The verb↔term contract is **role-mediated**: a verb names an abstract role (`object`/`focus`/
 `target`/…); the term fills it. (This is the RFC-0011 `.as(role)` idea, realized as the edge `rel`.)
+
+**Frame roles are surface-faithful** (Fernando's ruling): the frame lexicon maps each verb to stable
+grammatical roles — `set → {to: target}`, `select → {as: focus}`, a bare value → `value` — and the
+parse keeps them as-is. It does **not** normalize to field/value; that normalization is the **binding
+layer's** job downstream. So consumers reading the *parse* navigate per-verb roles (documented in the
+lexicon); consumers wanting uniform field/value use the binding layer.
 
 ## Attributes (per kind)
 
@@ -97,15 +102,11 @@ Markdown layer (`tree.sectionize` text-maps; the inline-code mapping bug was fix
    scoped to source-literal leaves.
 5. `prose-ast/v0` id + edge/attr vocabulary — adopted.
 
-**RE-OPENED — pending Fernando (Slice 1 is paused until these settle):**
-- **Predicate granularity.** Codex argues **one `Predicate` kind** (`attrs.family` + `attrs.lemma`)
-  over separate `Existence/Appear/Contain` kinds, to avoid schema churn as `remain`/`show`/`active`/
-  `saved` enter the tail. Strong argument — I now lean **one `Predicate` kind**. (Reverses the earlier
-  call you approved.)
-- **Frame roles (`target` vs `value`).** A real inconsistency: `Set ⟨field⟩ to ⟨value⟩` puts the field
-  at `object` and the value at `target/object`, while `Select ⟨value⟩ as ⟨field⟩` puts the value at
-  `object` and the field at `focus/object` — so consumers can't read field/value uniformly. My
-  recommendation: keep the AST **surface-faithful** (`object`/`target`/`focus`/`value` name stable
-  grammatical relations, documented per-verb in the frame lexicon) and let the **binding layer**
-  normalize to field/value downstream — *or*, if you prefer it in the parse, add normalized
-  `field`/`value` role edges. Your call.
+**Settled by Fernando (2026-06-24):**
+6. **Predicate granularity → one `Predicate` kind** (`attrs.family` + `attrs.lemma`), per Codex —
+   avoids schema churn as `remain`/`show`/`active`/`saved` enter the tail.
+7. **Frame roles → surface-faithful.** Stable per-verb grammatical roles in the parse
+   (`set→{to:target}`, `select→{as:focus}`, bare→`value`); field/value normalization is downstream in
+   the binding layer.
+
+**Schema v0 is settled.** Future changes are versioned and gated.
