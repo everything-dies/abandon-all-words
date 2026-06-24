@@ -3,7 +3,7 @@
   "slice": 2,
   "ratifiedBy": "Claude",
   "date": "2026-06-24",
-  "note": "Existence & assertion. Single Predicate kind (family+lemma); lemmas are CLEAN (lemmatized) -> Slice 2 includes the tiny in-process lemmatizer. Exact nodes + spans; spans round-trip to source. Match = kind+rel+attrs+span.",
+  "note": "Existence & assertion. Single Predicate kind (family+lemma). Lemmas are CLEAN (tiny lemmatizer). THREE gerund sentences (saving/opening/returning) deliberately force a GENERAL -ing gerund detector, not a literal match. Exact nodes + spans; spans round-trip. Match = kind+rel+attrs+span.",
   "sentences": [
     {
       "text": "There is no Standard Experiment named \"DF Elasticity AB Test\".",
@@ -557,6 +557,286 @@
                           "span": {
                             "start": 44,
                             "end": 51
+                          },
+                          "attrs": {
+                            "lemma": "succeed"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "text": "Opening the price scheme is expected to succeed.",
+      "expected": {
+        "kind": "Statement",
+        "text": "Opening the price scheme is expected to succeed.",
+        "span": {
+          "start": 0,
+          "end": 48
+        },
+        "attrs": {},
+        "edges": [
+          {
+            "rel": "clause",
+            "node": {
+              "kind": "DeclarativeClause",
+              "text": "Opening the price scheme is expected to succeed",
+              "span": {
+                "start": 0,
+                "end": 47
+              },
+              "attrs": {
+                "mood": "declarative",
+                "illocution": "assert"
+              },
+              "edges": [
+                {
+                  "rel": "subject",
+                  "node": {
+                    "kind": "GerundClause",
+                    "text": "Opening the price scheme",
+                    "span": {
+                      "start": 0,
+                      "end": 24
+                    },
+                    "attrs": {
+                      "form": "gerund",
+                      "verb": "open"
+                    },
+                    "edges": [
+                      {
+                        "rel": "verb",
+                        "node": {
+                          "kind": "Verb",
+                          "text": "Opening",
+                          "span": {
+                            "start": 0,
+                            "end": 7
+                          },
+                          "attrs": {
+                            "lemma": "open"
+                          }
+                        }
+                      },
+                      {
+                        "rel": "object",
+                        "node": {
+                          "kind": "NounPhrase",
+                          "text": "the price scheme",
+                          "span": {
+                            "start": 8,
+                            "end": 24
+                          },
+                          "attrs": {
+                            "reference": "anaphoric"
+                          },
+                          "edges": [
+                            {
+                              "rel": "determiner",
+                              "node": {
+                                "kind": "Determiner",
+                                "text": "the",
+                                "span": {
+                                  "start": 8,
+                                  "end": 11
+                                },
+                                "attrs": {
+                                  "lemma": "the",
+                                  "definite": true,
+                                  "negative": false
+                                }
+                              }
+                            },
+                            {
+                              "rel": "head",
+                              "node": {
+                                "kind": "Noun",
+                                "text": "price scheme",
+                                "span": {
+                                  "start": 12,
+                                  "end": 24
+                                },
+                                "attrs": {
+                                  "lemma": "price scheme"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "rel": "modality",
+                  "node": {
+                    "kind": "Modality",
+                    "text": "succeed",
+                    "span": {
+                      "start": 40,
+                      "end": 47
+                    },
+                    "attrs": {
+                      "modality": "expected",
+                      "lemma": "expected",
+                      "outcome": "succeed"
+                    },
+                    "edges": [
+                      {
+                        "rel": "outcome",
+                        "node": {
+                          "kind": "Verb",
+                          "text": "succeed",
+                          "span": {
+                            "start": 40,
+                            "end": 47
+                          },
+                          "attrs": {
+                            "lemma": "succeed"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "text": "Returning the report is expected to succeed.",
+      "expected": {
+        "kind": "Statement",
+        "text": "Returning the report is expected to succeed.",
+        "span": {
+          "start": 0,
+          "end": 44
+        },
+        "attrs": {},
+        "edges": [
+          {
+            "rel": "clause",
+            "node": {
+              "kind": "DeclarativeClause",
+              "text": "Returning the report is expected to succeed",
+              "span": {
+                "start": 0,
+                "end": 43
+              },
+              "attrs": {
+                "mood": "declarative",
+                "illocution": "assert"
+              },
+              "edges": [
+                {
+                  "rel": "subject",
+                  "node": {
+                    "kind": "GerundClause",
+                    "text": "Returning the report",
+                    "span": {
+                      "start": 0,
+                      "end": 20
+                    },
+                    "attrs": {
+                      "form": "gerund",
+                      "verb": "return"
+                    },
+                    "edges": [
+                      {
+                        "rel": "verb",
+                        "node": {
+                          "kind": "Verb",
+                          "text": "Returning",
+                          "span": {
+                            "start": 0,
+                            "end": 9
+                          },
+                          "attrs": {
+                            "lemma": "return"
+                          }
+                        }
+                      },
+                      {
+                        "rel": "object",
+                        "node": {
+                          "kind": "NounPhrase",
+                          "text": "the report",
+                          "span": {
+                            "start": 10,
+                            "end": 20
+                          },
+                          "attrs": {
+                            "reference": "anaphoric"
+                          },
+                          "edges": [
+                            {
+                              "rel": "determiner",
+                              "node": {
+                                "kind": "Determiner",
+                                "text": "the",
+                                "span": {
+                                  "start": 10,
+                                  "end": 13
+                                },
+                                "attrs": {
+                                  "lemma": "the",
+                                  "definite": true,
+                                  "negative": false
+                                }
+                              }
+                            },
+                            {
+                              "rel": "head",
+                              "node": {
+                                "kind": "Noun",
+                                "text": "report",
+                                "span": {
+                                  "start": 14,
+                                  "end": 20
+                                },
+                                "attrs": {
+                                  "lemma": "report"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "rel": "modality",
+                  "node": {
+                    "kind": "Modality",
+                    "text": "succeed",
+                    "span": {
+                      "start": 36,
+                      "end": 43
+                    },
+                    "attrs": {
+                      "modality": "expected",
+                      "lemma": "expected",
+                      "outcome": "succeed"
+                    },
+                    "edges": [
+                      {
+                        "rel": "outcome",
+                        "node": {
+                          "kind": "Verb",
+                          "text": "succeed",
+                          "span": {
+                            "start": 36,
+                            "end": 43
                           },
                           "attrs": {
                             "lemma": "succeed"
