@@ -96,3 +96,25 @@ input the bridge does **not** earn its keep; its role narrows to (a) the residua
 lemmatizer could cover without a full parser bridge. A sharper conclusion than "bridge everything":
 **frames + a lemmatizer may be the entire hot path.** Caveat: 15 sentences on one gold — the tail map
 is what tells us whether frames *scale*.
+
+### Volume check (`volume.mjs`, 240 generated sentences)
+
+15 curated sentences is too thin to claim "frames beat the bridge." `volume.mjs` generates a larger,
+structurally-varied corpus *within the register* (same known verbs; far more variety in **nesting
+depth, determiners, multiword nouns**) with **template-derived gold** — ground truth from the
+generator, never from a parser, so it's not biased toward A, B, or C.
+
+| parser | score (240 sentences) |
+|---|---|
+| A from-scratch | 532/586 (91%) |
+| **B from-scratch + frames** | **586/586 (100%)** |
+| C bridged spaCy fusion | 573/586 (98%) |
+
+The conclusion **holds and strengthens**: B generalizes across the structural variety with no
+regressions; A's only systematic failure stays the `set … to` attachment; C trails at 98% (a fusion
+bug on positive existentials, `There is a X named Y` — surfaced *by* the volume run). **What this does
+and does not prove:** it confirms frames are *robust across structural variety of the register's
+**known** constructions* (they did not overfit the 15) — it does **not** test the register's **tail**
+(constructions *outside* these templates: new verbs, new clause types). That lexical/construction
+coverage is exactly Codex's register-tail map. **Volume within the known register: conclusion holds.
+Volume of the unknown tail: still open.**
