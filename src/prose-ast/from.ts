@@ -46,6 +46,14 @@ const renderedSpans = new WeakMap<ProseAstNode, ProseAstSpan>();
 
 const verbs = new Set(["open", "choose", "activate", "save", "set", "select", "return"]);
 const determiners = new Set(["a", "an", "the", "no"]);
+const nounMarkers = new Set(["named"]);
+const predicateFamilies: Record<string, string> = {
+  appears: "appear",
+  contains: "contain",
+  exists: "existence",
+};
+const predicateWords = new Set(Object.keys(predicateFamilies));
+const unsupportedAssertionMarkers = new Set(["eventually", "should"]);
 const prepositions = new Set([
   "as",
   "for",
@@ -69,6 +77,12 @@ const frameLexicon: Record<string, Partial<Record<string, ProseAstEdgeRel>>> = {
   set: {
     to: "target",
   },
+};
+const lemmatizer: Record<string, string> = {
+  appears: "appear",
+  contains: "contain",
+  exists: "exist",
+  saving: "save",
 };
 
 export function parseStatement(input: ParseStatementInput): ProseAst {
@@ -146,17 +160,24 @@ function parseRenderedStatement(state: ParserState): ProseAstNode {
   };
   const first = peek(clauseState);
 
-  if (first === undefined || !verbs.has(first.lower)) {
+  if (first === undefined) {
     return failLoud(baseStatement, unsupportedDiagnostic(text));
   }
 
-  const clause = parseImperativeClause(clauseState);
+  const clause = verbs.has(first.lower)
+    ? parseImperativeClause(clauseState)
+    : parseDeclarativeClause(clauseState);
 
   if (clause.diagnostics.length > 0) {
+    const edges =
+      clause.edges.length === 0 && clause.kind === "ImperativeClause"
+        ? []
+        : [edge("clause", clause)];
+
     return failLoud(
       {
         ...baseStatement,
-        edges: [edge("clause", clause)],
+        edges,
       },
       ...clause.diagnostics,
     );
@@ -235,9 +256,207 @@ function parseImperativeClause(state: ParserState): ProseAstNode {
   });
 }
 
+function parseDeclarativeClause(state: ParserState): ProseAstNode {
+  const first = peek(state);
+
+  if (state.tokens.some((token) => unsupportedAssertionMarkers.has(token.lower))) {
+    return unsupportedClause(state, state.text.trim());
+  }
+
+  if (first?.lower === "there") {
+    return parseExistentialClause(state);
+  }
+
+  if (gerundModality(state)) {
+    return parseGerundModalityClause(state);
+  }
+
+  const predicate = state.tokens.find((token) => predicateWords.has(token.lower));
+
+  if (predicate !== undefined) {
+    return parsePredicateClause(state);
+  }
+
+  return unsupportedClause(state, state.text.trim());
+}
+
+function parseExistentialClause(state: ParserState): ProseAstNode {
+  const there = take(state);
+  const be = take(state);
+
+  if (there?.lower !== "there" || be?.lower !== "is") {
+    return unsupportedClause(state, state.text.trim());
+  }
+
+  const subject = parseNounPhrase(state, { stopPreps: new Set(), stopWords: new Set() });
+  const attrs: ProseAstAttrs = {
+    mood: "declarative",
+    illocution: "assert",
+    existence: true,
+  };
+
+  if (subject.attrs["polarity"] === "negative") {
+    attrs["polarity"] = "negative";
+  }
+
+  return node({
+    attrs,
+    confidence: grammarConfidence,
+    diagnostics: [],
+    edges: [edge("subject", subject)],
+    kind: "ExistentialClause",
+    state,
+    renderedSpan: renderedSpanFromEdges([edge("subject", subject)]),
+  });
+}
+
+function parsePredicateClause(state: ParserState): ProseAstNode {
+  const subject = parseNounPhrase(state, {
+    stopPreps: new Set(),
+    stopWords: predicateWords,
+  });
+  const predicate = take(state);
+
+  const family = predicate === undefined ? undefined : predicateFamilies[predicate.lower];
+
+  if (predicate === undefined || family === undefined) {
+    return unsupportedClause(state, state.text.trim());
+  }
+
+  const edges: ProseAstEdge[] = [
+    edge("subject", subject),
+    edge(
+      "predicate",
+      node({
+        attrs: {
+          family,
+          lemma: lemma(predicate.lower),
+        },
+        confidence: grammarConfidence,
+        diagnostics: [],
+        edges: [],
+        kind: "Predicate",
+        state,
+        renderedSpan: tokenSpan(predicate),
+      }),
+    ),
+  ];
+  const attrs: ProseAstAttrs = {
+    mood: "declarative",
+    illocution: "assert",
+  };
+
+  if (family === "existence") {
+    attrs["existence"] = true;
+  }
+
+  if (family === "contain" && peek(state)?.kind === "quoted") {
+    edges.push(edge("object", quotedValue(state, takeRequired(state, "quoted value"))));
+  }
+
+  return node({
+    attrs,
+    confidence: grammarConfidence,
+    diagnostics: [],
+    edges,
+    kind: "DeclarativeClause",
+    state,
+    renderedSpan: renderedSpanFromEdges(edges),
+  });
+}
+
+function parseGerundModalityClause(state: ParserState): ProseAstNode {
+  const subject = parseGerundClause(state);
+  const be = take(state);
+  const modality = take(state);
+  const marker = take(state);
+  const outcome = take(state);
+
+  if (
+    be?.lower !== "is" ||
+    modality?.lower !== "expected" ||
+    marker?.lower !== "to" ||
+    outcome === undefined
+  ) {
+    return unsupportedClause(state, state.text.trim());
+  }
+
+  const outcomeVerb = node({
+    attrs: {
+      lemma: lemma(outcome.lower),
+    },
+    confidence: grammarConfidence,
+    diagnostics: [],
+    edges: [],
+    kind: "Verb",
+    state,
+    renderedSpan: tokenSpan(outcome),
+  });
+  const modalityNode = node({
+    attrs: {
+      modality: modality.lower,
+      lemma: modality.lower,
+      outcome: lemma(outcome.lower),
+    },
+    confidence: grammarConfidence,
+    diagnostics: [],
+    edges: [edge("outcome", outcomeVerb)],
+    kind: "Modality",
+    state,
+    renderedSpan: tokenSpan(outcome),
+  });
+  const edges = [edge("subject", subject), edge("modality", modalityNode)];
+
+  return node({
+    attrs: {
+      mood: "declarative",
+      illocution: "assert",
+    },
+    confidence: grammarConfidence,
+    diagnostics: [],
+    edges,
+    kind: "DeclarativeClause",
+    state,
+    renderedSpan: renderedSpanFromEdges(edges),
+  });
+}
+
+function parseGerundClause(state: ParserState): ProseAstNode {
+  const verb = takeRequired(state, "gerund verb");
+  const verbNode = node({
+    attrs: {
+      lemma: lemma(verb.lower),
+    },
+    confidence: grammarConfidence,
+    diagnostics: [],
+    edges: [],
+    kind: "Verb",
+    state,
+    renderedSpan: tokenSpan(verb),
+  });
+  const object = parseNounPhrase(state, {
+    stopPreps: new Set(),
+    stopWords: new Set(["is"]),
+  });
+  const edges = [edge("verb", verbNode), edge("object", object)];
+
+  return node({
+    attrs: {
+      form: "gerund",
+      verb: lemma(verb.lower),
+    },
+    confidence: grammarConfidence,
+    diagnostics: [],
+    edges,
+    kind: "GerundClause",
+    state,
+    renderedSpan: renderedSpanFromEdges(edges),
+  });
+}
+
 function parseNounPhrase(
   state: ParserState,
-  input: { stopPreps: ReadonlySet<string> },
+  input: { stopPreps: ReadonlySet<string>; stopWords?: ReadonlySet<string> | undefined },
 ): ProseAstNode {
   const edges: ProseAstEdge[] = [];
   const attrs: ProseAstAttrs = {};
@@ -247,6 +466,9 @@ function parseNounPhrase(
     const taken = takeRequired(state, "determiner");
     if (taken.lower === "the") {
       attrs["reference"] = "anaphoric";
+    }
+    if (taken.lower === "no") {
+      attrs["polarity"] = "negative";
     }
     edges.push(
       edge(
@@ -268,7 +490,7 @@ function parseNounPhrase(
     );
   }
 
-  const headTokens = takeNounHeadTokens(state);
+  const headTokens = takeNounHeadTokens(state, input.stopWords ?? new Set());
   const headStart = headTokens[0];
 
   if (headStart !== undefined && headTokens.length > 0) {
@@ -291,6 +513,11 @@ function parseNounPhrase(
     );
   }
 
+  const naming = parseNamingModifier(state);
+  if (naming !== undefined) {
+    edges.push(edge("naming", naming));
+  }
+
   edges.push(...parseModifierPhrases(state, input));
 
   return node({
@@ -301,6 +528,29 @@ function parseNounPhrase(
     kind: "NounPhrase",
     state,
     renderedSpan: renderedSpanFromEdges(edges),
+  });
+}
+
+function parseNamingModifier(state: ParserState): ProseAstNode | undefined {
+  const marker = peek(state);
+
+  if (marker?.lower !== "named") {
+    return undefined;
+  }
+
+  takeRequired(state, "naming marker");
+  const value = quotedValue(state, takeRequired(state, "quoted naming value"));
+
+  return node({
+    attrs: {
+      lemma: marker.lower,
+    },
+    confidence: grammarConfidence,
+    diagnostics: [],
+    edges: [edge("value", value)],
+    kind: "NamingModifier",
+    state,
+    renderedSpan: tokenSpanFromNode(value),
   });
 }
 
@@ -364,14 +614,14 @@ function parseFramePhrases(
   ];
 }
 
-function takeNounHeadTokens(state: ParserState): Token[] {
+function takeNounHeadTokens(state: ParserState, stopWords: ReadonlySet<string>): Token[] {
   const next = peek(state);
 
-  if (next === undefined || !isNounHeadToken(next)) {
+  if (next === undefined || !isNounHeadToken(next, stopWords)) {
     return [];
   }
 
-  return [takeRequired(state, "noun head"), ...takeNounHeadTokens(state)];
+  return [takeRequired(state, "noun head"), ...takeNounHeadTokens(state, stopWords)];
 }
 
 function parseModifierPhrases(
@@ -468,12 +718,14 @@ function frameRole(verb: string, prep: unknown): ProseAstEdgeRel {
   return typeof prep === "string" ? (frameLexicon[verb]?.[prep] ?? "complement") : "complement";
 }
 
-function isNounHeadToken(token: Token): boolean {
+function isNounHeadToken(token: Token, stopWords: ReadonlySet<string>): boolean {
   return (
     token.kind === "word" &&
     !verbs.has(token.lower) &&
     !determiners.has(token.lower) &&
-    !prepositions.has(token.lower)
+    !prepositions.has(token.lower) &&
+    !nounMarkers.has(token.lower) &&
+    !stopWords.has(token.lower)
   );
 }
 
@@ -502,6 +754,32 @@ function renderedSpanFromEdges(edges: ProseAstEdge[]): ProseAstSpan {
 
 function tokenSpan(token: Token): ProseAstSpan {
   return { start: token.start, end: token.end };
+}
+
+function tokenSpanFromNode(node: ProseAstNode): ProseAstSpan {
+  const span = renderedSpans.get(node);
+
+  if (span === undefined) {
+    throw new Error(`Expected ${node.kind} to have a rendered span.`);
+  }
+
+  return span;
+}
+
+function lemma(text: string): string {
+  return lemmatizer[text] ?? text;
+}
+
+function gerundModality(state: ParserState): boolean {
+  return (
+    state.tokens[0]?.lower === "saving" &&
+    state.tokens.some(
+      (token, index) =>
+        token.lower === "is" &&
+        state.tokens[index + 1]?.lower === "expected" &&
+        state.tokens[index + 2]?.lower === "to",
+    )
+  );
 }
 
 function mapper(input: {

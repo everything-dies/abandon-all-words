@@ -72,7 +72,7 @@ void test("maps Slice-1 parser spans through Markdown statement text maps", () =
 
 void test("fails loud for unsupported Slice-1 clause forms", () => {
   const ast = proseAst.parseStatement({
-    text: "Saving a Standard Experiment is expected to succeed.",
+    text: "A Delivery Fee component should eventually exist.",
   });
 
   assert.equal(ast.root.kind, "Statement");
