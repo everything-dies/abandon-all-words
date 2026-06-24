@@ -1,0 +1,153 @@
+{
+  "schemaVersion": "prose-ast-gold/v0",
+  "owner": "Claude (the precision contract is owned here; changes route through me)",
+  "about": "Authoritative gold for the 15 AAW-register sentences. Assertion-based, NOT full-tree match: it pins the relations the binding layer actually cares about (mood/mode, polarity, verb, object, value/target/focus, naming, guard, modality, anaphora) and — critically — the argument-vs-adjunct attachments. It deliberately encodes corrections the from-scratch prototype FAILS (e.g. set's to-value, the 'save' lemma), so the harness measures the gap, not the prototype's own opinion.",
+  "pathSemantics": "A path is slash-joined edge rels from the Statement root, e.g. 'clause/object/head'. '**' matches any descendant. 'expect' passes if at least one node at the path matches every given field; 'forbid' passes if NO node at the path matches 'where' (or, with no 'where', if the path is empty). Fields: kind = node.kind; attrs = subset match on node.attrs; text = node.text exact; value = node.attrs.value exact.",
+  "contestedNote": "The decisive distinction: in 'Set <field> to <value>' the to-PP is a VERB ARGUMENT -> it attaches to the clause as 'target', not as a modifier of the object NP. In 'Add a vendor filter for Vendor IDs including <id>' the for/including PPs are NOUN ADJUNCTS -> they correctly stay under the object. A verb's subcategorization frame (or a good dependency parse) is exactly what tells these apart.",
+  "sentences": [
+    {
+      "text": "There is no Standard Experiment named \"DF Elasticity AB Test\".",
+      "expect": [
+        { "at": "clause", "kind": "ExistentialClause", "attrs": { "mood": "declarative", "illocution": "assert", "existence": true, "polarity": "negative" } },
+        { "at": "clause/subject/head", "text": "Standard Experiment" },
+        { "at": "clause/subject/naming/value", "value": "DF Elasticity AB Test" }
+      ],
+      "forbid": []
+    },
+    {
+      "text": "Saving a Standard Experiment is expected to succeed.",
+      "expect": [
+        { "at": "clause", "kind": "DeclarativeClause", "attrs": { "illocution": "assert" } },
+        { "at": "clause/subject", "kind": "GerundClause", "attrs": { "verb": "save" } },
+        { "at": "clause/subject/object/head", "text": "Standard Experiment" },
+        { "at": "clause/modality", "attrs": { "modality": "expected", "outcome": "succeed" } }
+      ],
+      "forbid": []
+    },
+    {
+      "text": "A Delivery Fee component named \"Control DF\" exists.",
+      "expect": [
+        { "at": "clause", "kind": "DeclarativeClause", "attrs": { "existence": true } },
+        { "at": "clause/subject/head", "text": "Delivery Fee component" },
+        { "at": "clause/subject/naming/value", "value": "Control DF" },
+        { "at": "clause/predicate", "kind": "ExistencePredicate" }
+      ],
+      "forbid": []
+    },
+    {
+      "text": "Open Experiments.",
+      "expect": [
+        { "at": "clause", "kind": "ImperativeClause", "attrs": { "verb": "open", "illocution": "act" } },
+        { "at": "clause/object/head", "text": "Experiments" }
+      ],
+      "forbid": []
+    },
+    {
+      "text": "Choose Standard Experiments.",
+      "expect": [
+        { "at": "clause", "kind": "ImperativeClause", "attrs": { "verb": "choose" } },
+        { "at": "clause/object/head", "text": "Standard Experiments" }
+      ],
+      "forbid": []
+    },
+    {
+      "text": "Create a new experiment named \"DF Elasticity AB Test\".",
+      "expect": [
+        { "at": "clause", "kind": "ImperativeClause", "attrs": { "verb": "create" } },
+        { "at": "clause/object", "kind": "NounPhrase" },
+        { "at": "clause/object/naming/value", "value": "DF Elasticity AB Test" }
+      ],
+      "forbid": []
+    },
+    {
+      "text": "Set Experiment Hypothesis to \"Lower Delivery Fee improves conversion\".",
+      "expect": [
+        { "at": "clause", "kind": "ImperativeClause", "attrs": { "verb": "set" } },
+        { "at": "clause/object", "text": "Experiment Hypothesis" },
+        { "at": "clause/target/object", "value": "Lower Delivery Fee improves conversion" }
+      ],
+      "forbid": [
+        { "at": "clause/object/**", "where": { "value": "Lower Delivery Fee improves conversion" }, "reason": "the to-PP is set's value, not a modifier inside the object NP" }
+      ]
+    },
+    {
+      "text": "Select \"Conversion\" as the Experiment Objective.",
+      "expect": [
+        { "at": "clause", "kind": "ImperativeClause", "attrs": { "verb": "select" } },
+        { "at": "clause/object", "kind": "QuotedValue", "value": "Conversion" },
+        { "at": "clause/focus", "kind": "PrepositionalPhrase", "attrs": { "prep": "as" } },
+        { "at": "clause/focus/object", "attrs": { "reference": "anaphoric" } },
+        { "at": "clause/focus/object/head", "text": "Experiment Objective" }
+      ],
+      "forbid": []
+    },
+    {
+      "text": "Select AB Test.",
+      "expect": [
+        { "at": "clause", "kind": "ImperativeClause", "attrs": { "verb": "select" } },
+        { "at": "clause/object/head", "text": "AB Test" }
+      ],
+      "forbid": []
+    },
+    {
+      "text": "Select Zone \"Zone A\".",
+      "expect": [
+        { "at": "clause", "kind": "ImperativeClause", "attrs": { "verb": "select" } },
+        { "at": "clause/object/head", "text": "Zone" },
+        { "at": "clause/value", "value": "Zone A" }
+      ],
+      "forbid": []
+    },
+    {
+      "text": "Set Number of Variations to \"1\".",
+      "expect": [
+        { "at": "clause", "kind": "ImperativeClause", "attrs": { "verb": "set" } },
+        { "at": "clause/object", "text": "Number of Variations" },
+        { "at": "clause/target/object", "value": "1" }
+      ],
+      "forbid": [
+        { "at": "clause/object/**", "where": { "value": "1" }, "reason": "the to-value belongs to set (clause/target), not inside the object NP" }
+      ]
+    },
+    {
+      "text": "Set Total Participant Share to \"20\".",
+      "expect": [
+        { "at": "clause", "kind": "ImperativeClause", "attrs": { "verb": "set" } },
+        { "at": "clause/object", "text": "Total Participant Share" },
+        { "at": "clause/target/object", "value": "20" }
+      ],
+      "forbid": [
+        { "at": "clause/object/**", "where": { "value": "20" }, "reason": "the to-value belongs to set (clause/target), not inside the object NP" }
+      ]
+    },
+    {
+      "text": "Add a vendor filter for Vendor IDs including \"10040\".",
+      "expect": [
+        { "at": "clause", "kind": "ImperativeClause", "attrs": { "verb": "add" } },
+        { "at": "clause/object/head", "text": "vendor filter" },
+        { "at": "clause/object/modifier", "attrs": { "prep": "for" } },
+        { "at": "clause/object/**", "where": { "value": "10040" } }
+      ],
+      "forbid": [],
+      "adjunctNote": "Here the for/including PPs ARE adjuncts of 'vendor filter', so they SHOULD stay under the object — the opposite ruling from the 'set ... to' cases. This is the argument-vs-adjunct test."
+    },
+    {
+      "text": "Add Target Group if needed.",
+      "expect": [
+        { "at": "clause", "kind": "ImperativeClause", "attrs": { "verb": "add" } },
+        { "at": "clause/object/head", "text": "Target Group" },
+        { "at": "clause/guard", "attrs": { "marker": "if", "condition": "needed" } }
+      ],
+      "forbid": []
+    },
+    {
+      "text": "Activate the experiment.",
+      "expect": [
+        { "at": "clause", "kind": "ImperativeClause", "attrs": { "verb": "activate" } },
+        { "at": "clause/object", "attrs": { "reference": "anaphoric" } },
+        { "at": "clause/object/head", "text": "experiment" }
+      ],
+      "forbid": []
+    }
+  ]
+}
