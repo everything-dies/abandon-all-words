@@ -8,6 +8,8 @@ questions raised by [step 01](../01-current-state/):
    with specific word-types in a specific order, else not compliant")?
 2. **What tooling can actually produce that categorization?** Which parsers/toolkits exist today
    that emit this kind of laser-detailed structure, and how do they fit a TypeScript codebase?
+3. **How do we build it, in what language, under a strict audit?** Can other languages / WASM
+   "bridges" assist; is a from-scratch TypeScript build sane; where do LLMs fit?
 
 **Documents**
 
@@ -18,6 +20,9 @@ questions raised by [step 01](../01-current-state/):
 - [`tooling.md`](tooling.md) — the *software*: the running parsers and toolkits that produce this
   categorization (ERG/ACE, depccg/Boxer, GF, spaCy/Stanza, SRL/coref/AMR/DRS specialists), the
   LLM grammar-constrained "big door," and the TypeScript-vs-Python integration reality.
+- [`build-and-integration-strategy.md`](build-and-integration-strategy.md) — the *build decision*:
+  the four polyglot/WASM bridge mechanisms, the sanity of a from-scratch TypeScript build, and
+  where LLMs fit — all scored against the strict-audit bar that the library's soul demands.
 
 **Open decision (becomes step `03-…/`):** pick the *shape* of tree that matches the picture in
 Fernando's head by hand-deriving one sentence three ways — CCG vs HPSG/AVM vs UD — on a sentence

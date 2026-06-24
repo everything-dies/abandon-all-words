@@ -94,7 +94,7 @@ Each step is a self-contained folder with its own `README.md`.
 |---|---|
 | `README.md` | this charter — request, understanding, ambition, conventions |
 | [`01-current-state/`](01-current-state/) | **Step 01** — the measured baseline: what AAW's parser produces today ([`the-gap.md`](01-current-state/the-gap.md)) + reproducible [`examples/`](01-current-state/examples/) |
-| [`02-foundations/`](02-foundations/) | **Step 02** — research: the academic [`formal-english-landscape.md`](02-foundations/formal-english-landscape.md) (*where* the category system comes from) and [`tooling.md`](02-foundations/tooling.md) (the *software* that can produce it) |
+| [`02-foundations/`](02-foundations/) | **Step 02** — research: [`formal-english-landscape.md`](02-foundations/formal-english-landscape.md) (*where* the category system comes from), [`tooling.md`](02-foundations/tooling.md) (the *software* that can produce it), and [`build-and-integration-strategy.md`](02-foundations/build-and-integration-strategy.md) (polyglot/WASM bridges, from-scratch TS, LLMs — under a strict-audit bar) |
 
 > Open question parked at the top of the backlog (see
 > [`02-foundations/formal-english-landscape.md` §G](02-foundations/formal-english-landscape.md)):
