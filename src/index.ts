@@ -44,6 +44,15 @@ import {
   scan as scanOperations,
   vocabulary as operationVocabulary,
 } from "./operations/vocabulary.js";
+import {
+  diagnosticSeverities as proseAstDiagnosticSeverities,
+  edgeRels as proseAstEdgeRels,
+  fromDocument as proseAstFromDocument,
+  nodeKinds as proseAstNodeKinds,
+  parseStatement as proseAstParseStatement,
+  provenances as proseAstProvenances,
+  schemaVersion as proseAstSchemaVersion,
+} from "./prose-ast/index.js";
 import { parse } from "./surface/analyze.js";
 import { discover, read } from "./surface/discover.js";
 import { find as findTerm, index as indexTerms, scan as scanTerms } from "./terms/index.js";
@@ -117,6 +126,16 @@ export const operations = {
   ids: operationIds,
   scan: scanOperations,
   vocabulary: operationVocabulary,
+};
+
+export const proseAst = {
+  diagnosticSeverities: proseAstDiagnosticSeverities,
+  edgeRels: proseAstEdgeRels,
+  fromDocument: proseAstFromDocument,
+  nodeKinds: proseAstNodeKinds,
+  parseStatement: proseAstParseStatement,
+  provenances: proseAstProvenances,
+  schemaVersion: proseAstSchemaVersion,
 };
 
 export const surface = {
@@ -262,6 +281,23 @@ export type {
   OperationId,
   OperationMatch,
 } from "./operations/types.js";
+export type {
+  ParseDocumentInput,
+  ParseMappedStatementInput,
+  ParseStatementInput,
+  ProseAst,
+  ProseAstAttrs,
+  ProseAstDiagnostic,
+  ProseAstDiagnosticSeverity,
+  ProseAstDocument,
+  ProseAstEdge,
+  ProseAstEdgeRel,
+  ProseAstNode,
+  ProseAstNodeKind,
+  ProseAstProvenance,
+  ProseAstSchemaVersion,
+  ProseAstSpan,
+} from "./prose-ast/index.js";
 export type { LoadInput, Project } from "./runner/types.js";
 export type {
   SourceAnchor,
