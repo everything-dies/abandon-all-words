@@ -290,9 +290,7 @@
           "expected": 4,
           "matched": 3,
           "score": 0.75,
-          "missing": [
-            "object.noun:target group"
-          ]
+          "missing": ["object.noun:target group"]
         },
         "diagnostics": [],
         "facts": [
@@ -424,9 +422,7 @@
           "expected": 4,
           "matched": 3,
           "score": 0.75,
-          "missing": [
-            "object.noun:target group"
-          ]
+          "missing": ["object.noun:target group"]
         },
         "diagnostics": [],
         "facts": [
@@ -558,21 +554,13 @@
       "id": "conditional-if-then",
       "group": "conditionals",
       "text": "If the saved confirmation appears, then open Experiments.",
-      "expectedFacts": [
-        "clause:ConditionalClause",
-        "verb:appear",
-        "imperative:open"
-      ],
+      "expectedFacts": ["clause:ConditionalClause", "verb:appear", "imperative:open"],
       "A": {
         "score": {
           "expected": 3,
           "matched": 0,
           "score": 0,
-          "missing": [
-            "clause:ConditionalClause",
-            "verb:appear",
-            "imperative:open"
-          ]
+          "missing": ["clause:ConditionalClause", "verb:appear", "imperative:open"]
         },
         "diagnostics": [
           {
@@ -653,11 +641,7 @@
           "expected": 3,
           "matched": 0,
           "score": 0,
-          "missing": [
-            "clause:ConditionalClause",
-            "verb:appear",
-            "imperative:open"
-          ]
+          "missing": ["clause:ConditionalClause", "verb:appear", "imperative:open"]
         },
         "diagnostics": [
           {
@@ -748,11 +732,7 @@
           "expected": 3,
           "matched": 0,
           "score": 0,
-          "missing": [
-            "clause:ConditionalClause",
-            "imperative:activate",
-            "object.noun:experiment"
-          ]
+          "missing": ["clause:ConditionalClause", "imperative:activate", "object.noun:experiment"]
         },
         "diagnostics": [
           {
@@ -860,11 +840,7 @@
           "expected": 3,
           "matched": 0,
           "score": 0,
-          "missing": [
-            "clause:ConditionalClause",
-            "imperative:activate",
-            "object.noun:experiment"
-          ]
+          "missing": ["clause:ConditionalClause", "imperative:activate", "object.noun:experiment"]
         },
         "diagnostics": [
           {
@@ -983,9 +959,7 @@
           "expected": 4,
           "matched": 3,
           "score": 0.75,
-          "missing": [
-            "predicate:appear"
-          ]
+          "missing": ["predicate:appear"]
         },
         "diagnostics": [
           {
@@ -1095,9 +1069,7 @@
           "expected": 4,
           "matched": 3,
           "score": 0.75,
-          "missing": [
-            "predicate:appear"
-          ]
+          "missing": ["predicate:appear"]
         },
         "diagnostics": [
           {
@@ -1218,10 +1190,7 @@
           "expected": 4,
           "matched": 2,
           "score": 0.5,
-          "missing": [
-            "clause:TemporalClause",
-            "gerund:save"
-          ]
+          "missing": ["clause:TemporalClause", "gerund:save"]
         },
         "diagnostics": [],
         "facts": [
@@ -1350,10 +1319,7 @@
           "expected": 4,
           "matched": 2,
           "score": 0.5,
-          "missing": [
-            "clause:TemporalClause",
-            "gerund:save"
-          ]
+          "missing": ["clause:TemporalClause", "gerund:save"]
         },
         "diagnostics": [],
         "facts": [
@@ -1493,9 +1459,7 @@
           "expected": 4,
           "matched": 3,
           "score": 0.75,
-          "missing": [
-            "cardinal:one"
-          ]
+          "missing": ["cardinal:one"]
         },
         "diagnostics": [
           {
@@ -1619,9 +1583,7 @@
           "expected": 4,
           "matched": 3,
           "score": 0.75,
-          "missing": [
-            "cardinal:one"
-          ]
+          "missing": ["cardinal:one"]
         },
         "diagnostics": [
           {
@@ -1745,11 +1707,7 @@
       "id": "quantity-more-than",
       "group": "quantities-comparatives",
       "text": "The participant share is more than 20.",
-      "expectedFacts": [
-        "clause:DeclarativeClause",
-        "comparator:more than",
-        "cardinal:20"
-      ],
+      "expectedFacts": ["clause:DeclarativeClause", "comparator:more than", "cardinal:20"],
       "A": {
         "score": {
           "expected": 3,
@@ -2023,11 +1981,7 @@
       "id": "quantity-exactly-two",
       "group": "quantities-comparatives",
       "text": "Exactly two variations are available.",
-      "expectedFacts": [
-        "clause:DeclarativeClause",
-        "cardinal:two",
-        "predicate:available"
-      ],
+      "expectedFacts": ["clause:DeclarativeClause", "cardinal:two", "predicate:available"],
       "A": {
         "score": {
           "expected": 3,
@@ -2861,11 +2815,7 @@
           "expected": 4,
           "matched": 1,
           "score": 0.25,
-          "missing": [
-            "clause:ImperativeClause",
-            "imperative:save",
-            "object.noun:experiment"
-          ]
+          "missing": ["clause:ImperativeClause", "imperative:save", "object.noun:experiment"]
         },
         "diagnostics": [
           {
@@ -2963,11 +2913,7 @@
           "expected": 4,
           "matched": 1,
           "score": 0.25,
-          "missing": [
-            "clause:ImperativeClause",
-            "imperative:save",
-            "object.noun:experiment"
-          ]
+          "missing": ["clause:ImperativeClause", "imperative:save", "object.noun:experiment"]
         },
         "diagnostics": [
           {
@@ -3065,20 +3011,13 @@
       "id": "multi-clause-and",
       "group": "multi-clause",
       "text": "Save the experiment and return to the list.",
-      "expectedFacts": [
-        "imperative:save",
-        "imperative:return",
-        "target.prep:to"
-      ],
+      "expectedFacts": ["imperative:save", "imperative:return", "target.prep:to"],
       "A": {
         "score": {
           "expected": 3,
           "matched": 1,
           "score": 0.3333333333333333,
-          "missing": [
-            "imperative:return",
-            "target.prep:to"
-          ]
+          "missing": ["imperative:return", "target.prep:to"]
         },
         "diagnostics": [],
         "facts": [
@@ -3314,10 +3253,7 @@
           "expected": 3,
           "matched": 1,
           "score": 0.3333333333333333,
-          "missing": [
-            "imperative:return",
-            "target.prep:to"
-          ]
+          "missing": ["imperative:return", "target.prep:to"]
         },
         "diagnostics": [],
         "facts": [
@@ -3553,19 +3489,13 @@
       "id": "multi-clause-then",
       "group": "multi-clause",
       "text": "Create the experiment, then activate it.",
-      "expectedFacts": [
-        "imperative:create",
-        "imperative:activate",
-        "reference:anaphoric"
-      ],
+      "expectedFacts": ["imperative:create", "imperative:activate", "reference:anaphoric"],
       "A": {
         "score": {
           "expected": 3,
           "matched": 2,
           "score": 0.6666666666666666,
-          "missing": [
-            "imperative:activate"
-          ]
+          "missing": ["imperative:activate"]
         },
         "diagnostics": [],
         "facts": [
@@ -3700,9 +3630,7 @@
           "expected": 3,
           "matched": 2,
           "score": 0.6666666666666666,
-          "missing": [
-            "imperative:activate"
-          ]
+          "missing": ["imperative:activate"]
         },
         "diagnostics": [],
         "facts": [
@@ -3847,10 +3775,7 @@
           "expected": 3,
           "matched": 1,
           "score": 0.3333333333333333,
-          "missing": [
-            "predicate:contain",
-            "object.quoted:df elasticity ab test"
-          ]
+          "missing": ["predicate:contain", "object.quoted:df elasticity ab test"]
         },
         "diagnostics": [
           {
@@ -3996,10 +3921,7 @@
           "expected": 3,
           "matched": 1,
           "score": 0.3333333333333333,
-          "missing": [
-            "predicate:contain",
-            "object.quoted:df elasticity ab test"
-          ]
+          "missing": ["predicate:contain", "object.quoted:df elasticity ab test"]
         },
         "diagnostics": [
           {
@@ -4145,11 +4067,7 @@
       "id": "anaphora-it",
       "group": "anaphora",
       "text": "Activate it.",
-      "expectedFacts": [
-        "clause:ImperativeClause",
-        "imperative:activate",
-        "reference:anaphoric"
-      ],
+      "expectedFacts": ["clause:ImperativeClause", "imperative:activate", "reference:anaphoric"],
       "A": {
         "score": {
           "expected": 3,
@@ -4388,9 +4306,7 @@
           "expected": 4,
           "matched": 3,
           "score": 0.75,
-          "missing": [
-            "modifier.pp:in"
-          ]
+          "missing": ["modifier.pp:in"]
         },
         "diagnostics": [
           {
@@ -4508,9 +4424,7 @@
           "expected": 4,
           "matched": 3,
           "score": 0.75,
-          "missing": [
-            "modifier.pp:in"
-          ]
+          "missing": ["modifier.pp:in"]
         },
         "diagnostics": [
           {
@@ -4640,10 +4554,7 @@
           "expected": 5,
           "matched": 3,
           "score": 0.6,
-          "missing": [
-            "quoted:zone b",
-            "quoted:zone c"
-          ]
+          "missing": ["quoted:zone b", "quoted:zone c"]
         },
         "diagnostics": [
           {
@@ -4786,10 +4697,7 @@
           "expected": 5,
           "matched": 3,
           "score": 0.6,
-          "missing": [
-            "quoted:zone b",
-            "quoted:zone c"
-          ]
+          "missing": ["quoted:zone b", "quoted:zone c"]
         },
         "diagnostics": [
           {
@@ -4944,10 +4852,7 @@
           "expected": 5,
           "matched": 3,
           "score": 0.6,
-          "missing": [
-            "quoted:10041",
-            "quoted:10042"
-          ]
+          "missing": ["quoted:10041", "quoted:10042"]
         },
         "diagnostics": [
           {
@@ -5090,10 +4995,7 @@
           "expected": 5,
           "matched": 3,
           "score": 0.6,
-          "missing": [
-            "quoted:10041",
-            "quoted:10042"
-          ]
+          "missing": ["quoted:10041", "quoted:10042"]
         },
         "diagnostics": [
           {
@@ -5236,11 +5138,7 @@
       "id": "passive-saved",
       "group": "passive-result-assertions",
       "text": "The experiment is saved.",
-      "expectedFacts": [
-        "clause:DeclarativeClause",
-        "predicate:save",
-        "reference:anaphoric"
-      ],
+      "expectedFacts": ["clause:DeclarativeClause", "predicate:save", "reference:anaphoric"],
       "A": {
         "score": {
           "expected": 3,
@@ -5512,11 +5410,7 @@
       "id": "passive-shown",
       "group": "passive-result-assertions",
       "text": "A confirmation is shown.",
-      "expectedFacts": [
-        "clause:DeclarativeClause",
-        "predicate:show",
-        "noun:confirmation"
-      ],
+      "expectedFacts": ["clause:DeclarativeClause", "predicate:show", "noun:confirmation"],
       "A": {
         "score": {
           "expected": 3,
@@ -5780,19 +5674,13 @@
       "id": "result-remains",
       "group": "passive-result-assertions",
       "text": "The Number of Variations remains \"1\".",
-      "expectedFacts": [
-        "clause:DeclarativeClause",
-        "predicate:remain",
-        "object.quoted:1"
-      ],
+      "expectedFacts": ["clause:DeclarativeClause", "predicate:remain", "object.quoted:1"],
       "A": {
         "score": {
           "expected": 3,
           "matched": 2,
           "score": 0.6666666666666666,
-          "missing": [
-            "object.quoted:1"
-          ]
+          "missing": ["object.quoted:1"]
         },
         "diagnostics": [
           {
@@ -6006,9 +5894,7 @@
           "expected": 3,
           "matched": 2,
           "score": 0.6666666666666666,
-          "missing": [
-            "object.quoted:1"
-          ]
+          "missing": ["object.quoted:1"]
         },
         "diagnostics": [
           {
@@ -6233,10 +6119,7 @@
           "expected": 4,
           "matched": 2,
           "score": 0.5,
-          "missing": [
-            "noun:delivery fee",
-            "object.quoted:1.99"
-          ]
+          "missing": ["noun:delivery fee", "object.quoted:1.99"]
         },
         "diagnostics": [
           {
@@ -6406,10 +6289,7 @@
           "expected": 4,
           "matched": 2,
           "score": 0.5,
-          "missing": [
-            "noun:delivery fee",
-            "object.quoted:1.99"
-          ]
+          "missing": ["noun:delivery fee", "object.quoted:1.99"]
         },
         "diagnostics": [
           {
@@ -6590,9 +6470,7 @@
           "expected": 4,
           "matched": 3,
           "score": 0.75,
-          "missing": [
-            "quoted:1.99"
-          ]
+          "missing": ["quoted:1.99"]
         },
         "diagnostics": [
           {
@@ -6812,9 +6690,7 @@
           "expected": 4,
           "matched": 3,
           "score": 0.75,
-          "missing": [
-            "quoted:1.99"
-          ]
+          "missing": ["quoted:1.99"]
         },
         "diagnostics": [
           {
@@ -7034,11 +6910,7 @@
       "id": "inline-code-command",
       "group": "markdown-inline",
       "text": "Open `Experiments`.",
-      "expectedFacts": [
-        "clause:ImperativeClause",
-        "imperative:open",
-        "object.noun:experiments"
-      ],
+      "expectedFacts": ["clause:ImperativeClause", "imperative:open", "object.noun:experiments"],
       "A": {
         "score": {
           "expected": 3,
@@ -7264,19 +7136,13 @@
       "id": "link-command",
       "group": "markdown-inline",
       "text": "Open [Experiments](/experiments).",
-      "expectedFacts": [
-        "clause:ImperativeClause",
-        "imperative:open",
-        "object.noun:experiments"
-      ],
+      "expectedFacts": ["clause:ImperativeClause", "imperative:open", "object.noun:experiments"],
       "A": {
         "score": {
           "expected": 3,
           "matched": 2,
           "score": 0.6666666666666666,
-          "missing": [
-            "object.noun:experiments"
-          ]
+          "missing": ["object.noun:experiments"]
         },
         "diagnostics": [],
         "facts": [
@@ -7386,9 +7252,7 @@
           "expected": 3,
           "matched": 2,
           "score": 0.6666666666666666,
-          "missing": [
-            "object.noun:experiments"
-          ]
+          "missing": ["object.noun:experiments"]
         },
         "diagnostics": [],
         "facts": [
@@ -7575,11 +7439,11 @@
         "end": 16
       },
       "documentSpan": {
-        "start": 318,
-        "end": 329
+        "start": 319,
+        "end": 330
       },
-      "sourceText": "`Experiment",
-      "ok": false
+      "sourceText": "Experiments",
+      "ok": true
     },
     {
       "id": "inline-link",

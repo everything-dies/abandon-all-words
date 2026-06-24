@@ -489,11 +489,7 @@
     {
       "id": "s04",
       "sentence": "Open Experiments.",
-      "expectedFacts": [
-        "clause:ImperativeClause",
-        "imperative:open",
-        "object.noun:experiments"
-      ],
+      "expectedFacts": ["clause:ImperativeClause", "imperative:open", "object.noun:experiments"],
       "expectedAst": {
         "kind": "Statement",
         "text": "",
@@ -993,11 +989,7 @@
     {
       "id": "s09",
       "sentence": "Select AB Test.",
-      "expectedFacts": [
-        "clause:ImperativeClause",
-        "imperative:select",
-        "object.noun:ab test"
-      ],
+      "expectedFacts": ["clause:ImperativeClause", "imperative:select", "object.noun:ab test"],
       "expectedAst": {
         "kind": "Statement",
         "text": "",
@@ -2126,10 +2118,7 @@
         "expected": 5,
         "matched": 3,
         "score": 0.6,
-        "missing": [
-          "gerund:save",
-          "object.noun:standard experiment"
-        ]
+        "missing": ["gerund:save", "object.noun:standard experiment"]
       }
     },
     {
@@ -2874,10 +2863,7 @@
         "expected": 5,
         "matched": 3,
         "score": 0.6,
-        "missing": [
-          "target.prep:to",
-          "target.quoted:lower delivery fee improves conversion"
-        ]
+        "missing": ["target.prep:to", "target.quoted:lower delivery fee improves conversion"]
       }
     },
     {
@@ -3575,10 +3561,7 @@
         "expected": 7,
         "matched": 5,
         "score": 0.7142857142857143,
-        "missing": [
-          "target.prep:to",
-          "target.quoted:1"
-        ]
+        "missing": ["target.prep:to", "target.quoted:1"]
       }
     },
     {
@@ -3856,10 +3839,7 @@
         "expected": 7,
         "matched": 5,
         "score": 0.7142857142857143,
-        "missing": [
-          "complement.prep:for",
-          "complement.noun:vendor ids"
-        ]
+        "missing": ["complement.prep:for", "complement.noun:vendor ids"]
       }
     },
     {
@@ -4905,9 +4885,7 @@
         "expected": 5,
         "matched": 4,
         "score": 0.8,
-        "missing": [
-          "object.noun:standard experiment"
-        ]
+        "missing": ["object.noun:standard experiment"]
       }
     },
     {
@@ -5216,9 +5194,7 @@
         "expected": 5,
         "matched": 4,
         "score": 0.8,
-        "missing": [
-          "noun:delivery fee component"
-        ]
+        "missing": ["noun:delivery fee component"]
       }
     },
     {
@@ -8464,9 +8440,7 @@
         "expected": 5,
         "matched": 4,
         "score": 0.8,
-        "missing": [
-          "object.noun:standard experiment"
-        ]
+        "missing": ["object.noun:standard experiment"]
       }
     },
     {

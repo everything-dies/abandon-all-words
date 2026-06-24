@@ -4,6 +4,8 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 
+import { format } from "prettier";
+
 import { parse as parseFromScratch } from "../../../prose-ast/prototype/parse.mjs";
 import { collectFacts, mapAstSpans, renderScore, scoreFacts } from "./ast-utils.mjs";
 import { fuseSpacyDoc } from "./fuse-spacy.mjs";
@@ -12,6 +14,7 @@ import { goldDraft } from "./gold-draft.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "../../..");
 const outDir = join(here, "artifacts");
+const prettierOptions = { printWidth: 100, proseWrap: "always" };
 await mkdir(outDir, { recursive: true });
 
 const sourcePath = join(root, "prose-ast/01-current-state/examples/standard-experiment.spec.md");
@@ -87,9 +90,18 @@ const results = {
   bestOfTwoRows,
 };
 
-await writeFile(join(outDir, "latest-results.json"), `${JSON.stringify(results, null, 2)}\n`);
-await writeFile(join(outDir, "latest-report.md"), report);
-console.log(report);
+const formattedResults = await format(`${JSON.stringify(results, null, 2)}\n`, {
+  ...prettierOptions,
+  parser: "json",
+});
+const formattedReport = await format(report, {
+  ...prettierOptions,
+  parser: "markdown",
+});
+
+await writeFile(join(outDir, "latest-results.json"), formattedResults);
+await writeFile(join(outDir, "latest-report.md"), formattedReport);
+console.log(formattedReport);
 
 async function extractStatements(content) {
   const mod = await import("../../../dist/src/index.js");

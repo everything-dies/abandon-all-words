@@ -231,6 +231,43 @@ void test("keeps a paragraph link when the sentence starts with that link", () =
   assert.equal(link.anchor.start.column, 1);
 });
 
+void test("maps inline code rendered text to the fenced source token content", () => {
+  const content = [
+    "# Inline code",
+    "",
+    "## Expected outcome",
+    "",
+    "Open `Experiments`. Then open [Experiments](/experiments).",
+  ].join("\n");
+  const artifact = tree.sectionize({
+    document: {
+      path: "inline-code.spec.md",
+      content,
+    },
+  });
+  const expectedOutcome = section({
+    root: requireNode(artifact.root.children[0], "Expected root section."),
+    text: "Expected outcome",
+  });
+  const statementList = requireNode(
+    expectedOutcome.children[0],
+    "Expected paragraph statement list.",
+  );
+  const codeStatement = requireNode(statementList.children[0], "Expected inline-code sentence.");
+  const linkStatement = requireNode(statementList.children[1], "Expected inline-link sentence.");
+
+  assert.equal(codeStatement.text, "Open Experiments.");
+  assert.equal(linkStatement.text, "Then open Experiments.");
+  assert.equal(
+    sourceForRenderedSpan({ content, node: codeStatement, text: "Experiments" }),
+    "Experiments",
+  );
+  assert.equal(
+    sourceForRenderedSpan({ content, node: linkStatement, text: "Experiments" }),
+    "Experiments",
+  );
+});
+
 async function sectionized(path: string): Promise<SemanticTree> {
   const content = await readFile(path, "utf8");
 
@@ -255,6 +292,28 @@ function childSections(node: SemanticNode): SemanticNode[] {
 
 function linkUrls(node: SemanticNode): unknown[] {
   return node.children.filter((child) => child.kind === "link").map((child) => child.meta?.["url"]);
+}
+
+function sourceForRenderedSpan(input: {
+  content: string;
+  node: SemanticNode;
+  text: string;
+}): string {
+  const start = input.node.text.indexOf(input.text);
+
+  if (start === -1) {
+    assert.fail(`Expected "${input.node.text}" to include "${input.text}".`);
+  }
+
+  const points = input.node.textMap?.slice(start, start + input.text.length);
+  const first = points?.[0]?.offset;
+  const last = points?.at(-1)?.offset;
+
+  if (first === undefined || last === undefined) {
+    assert.fail(`Expected "${input.node.id}" textMap to include offsets for "${input.text}".`);
+  }
+
+  return input.content.slice(first, last + 1);
 }
 
 function descendants(node: SemanticNode): SemanticNode[] {

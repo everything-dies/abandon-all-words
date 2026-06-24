@@ -228,6 +228,7 @@ function raw(node: Nodes): Entry[] {
   if ("value" in node && typeof node.value === "string") {
     return rawValue({
       position: node.position,
+      startShift: valueStartShift(node),
       value: node.value,
     });
   }
@@ -235,10 +236,19 @@ function raw(node: Nodes): Entry[] {
   return children(node).flatMap(raw);
 }
 
-function rawValue(input: { position?: Position | undefined; value: string }): Entry[] {
+function rawValue(input: {
+  position?: Position | undefined;
+  startShift?: number | undefined;
+  value: string;
+}): Entry[] {
   if (!input.position) {
     return [];
   }
+
+  const start = shift({
+    amount: input.startShift ?? 0,
+    point: pointFor(input.position.start),
+  });
 
   return input.value.split("").reduce<RawValueState>(
     (result, char) => ({
@@ -253,13 +263,51 @@ function rawValue(input: { position?: Position | undefined; value: string }): En
     }),
     {
       entries: [],
-      point: pointFor(input.position.start),
+      point: start,
     },
   ).entries;
 }
 
+function valueStartShift(node: Nodes & { value: string }): number {
+  if (node.type !== "inlineCode" || node.position === undefined) {
+    return 0;
+  }
+
+  // mdast inlineCode positions include the surrounding backtick fence, but node.value does not.
+  const sourceLength = positionedLength(node.position);
+
+  if (sourceLength === undefined) {
+    return 1;
+  }
+
+  const extra = sourceLength - node.value.length;
+
+  return extra > 0 ? Math.max(1, Math.floor(extra / 2)) : 0;
+}
+
+function positionedLength(position: Position): number | undefined {
+  if (position.start.offset !== undefined && position.end.offset !== undefined) {
+    return position.end.offset - position.start.offset;
+  }
+
+  if (position.start.line === position.end.line) {
+    return position.end.column - position.start.column;
+  }
+
+  return undefined;
+}
+
 function children(node: Nodes): Nodes[] {
   return "children" in node && Array.isArray(node.children) ? (node.children as Nodes[]) : [];
+}
+
+function shift(input: { amount: number; point: SourcePoint }): SourcePoint {
+  return input.amount <= 0
+    ? input.point
+    : Array.from({ length: input.amount }).reduce<SourcePoint>(
+        (point) => advance({ point, char: "`" }),
+        input.point,
+      );
 }
 
 function advance(input: { point: SourcePoint; char: string }): SourcePoint {

@@ -2,6 +2,8 @@ import { writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { format } from "prettier";
+
 import { collectFacts, renderScore, scoreFacts } from "../prose-ast-bridge/ast-utils.mjs";
 import { parse as parseA } from "../../../prose-ast/prototype/parse.mjs";
 import { parse as parseB } from "../../../prose-ast/prototype/parse-frames.mjs";
@@ -10,6 +12,7 @@ import { registerTailCorpus } from "./corpus.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "../../..");
 const artifactDir = join(here, "artifacts");
+const prettierOptions = { printWidth: 100, proseWrap: "always" };
 
 const rows = registerTailCorpus.map((entry) => {
   const a = analyze(parseA(entry.text), entry.expectedFacts);
@@ -18,12 +21,16 @@ const rows = registerTailCorpus.map((entry) => {
 });
 
 const seam = await runCoordinateSeam();
-const report = renderReport(rows, seam);
+const results = await format(`${JSON.stringify({ rows, seam }, null, 2)}\n`, {
+  ...prettierOptions,
+  parser: "json",
+});
+const report = await format(renderReport(rows, seam), {
+  ...prettierOptions,
+  parser: "markdown",
+});
 
-await writeFile(
-  join(artifactDir, "latest-results.json"),
-  `${JSON.stringify({ rows, seam }, null, 2)}\n`,
-);
+await writeFile(join(artifactDir, "latest-results.json"), results);
 await writeFile(join(artifactDir, "latest-report.md"), report);
 console.log(report);
 
@@ -245,13 +252,13 @@ function renderReport(rows, seam) {
     "- Frames improve the cheap path on the original attachment class, but the broader tail is dominated by constructions the current cheap parser does not model at all: conditionals, temporal wrappers, comparatives/quantifiers, multi-clause sequencing, passive/result assertions, and value lists.",
   );
   lines.push(
-    "- The heavy tier earns its keep where the issue is not one more verb frame but clause segmentation, morphology, dependency evidence, and cross-node source structure.",
+    "- This A/B runner does not by itself justify a heavy tier; it sizes the unmodeled construction tail that any parser path must cover.",
   );
   lines.push(
-    "- The coordinate seam held for table cells, nested-list content, multi-sentence list content, and links in this fixture.",
+    "- The coordinate seam held for table cells, nested-list content, multi-sentence list content, inline code, and links in this fixture.",
   );
   lines.push(
-    "- Inline code exposes a real text-map issue: statement text drops backticks, but the mapped span for `Experiments` includes the opening backtick.",
+    "- Bridge-vs-cheap tail scoring is tracked separately in `prose-ast/prototype/tail-c.mjs`.",
   );
   lines.push("");
   return `${lines.join("\n")}\n`;
