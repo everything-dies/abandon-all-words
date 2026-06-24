@@ -33,7 +33,8 @@ questions raised by [step 01](../01-current-state/):
   (batch scale: hundreds–thousands of docs), made measurable against gold treebanks and a throughput
   budget — via a cheap deterministic hot path with a cost-gated heavy tier.
 
-**Open decision (becomes step `03-…/`):** pick the *shape* of tree that matches the picture in
-Fernando's head by hand-deriving one sentence three ways — CCG vs HPSG/AVM vs UD — on a sentence
-today's tagger gets wrong (e.g. *"Select 'Conversion' as the Experiment Objective"*). That fork
-also selects the tooling lane in `tooling.md §F`.
+**Resolved (see [`prototype/`](../prototype/) + [`03-build-contract/`](../03-build-contract/)):** the
+*shape* fork (CCG vs HPSG/AVM vs UD) was answered **empirically** rather than by derivation — the
+prototype validated a constituency-style typed tree that carries the binding grammar, beating the
+bridge on both the core register and the tail. The next step is the build contract (step 03), not a
+shape derivation.

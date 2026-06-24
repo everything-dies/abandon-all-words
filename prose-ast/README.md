@@ -94,10 +94,10 @@ Each step is a self-contained folder with its own `README.md`.
 |---|---|
 | `README.md` | this charter — request, understanding, ambition, conventions |
 | [`01-current-state/`](01-current-state/) | **Step 01** — the measured baseline: what AAW's parser produces today ([`the-gap.md`](01-current-state/the-gap.md)) + reproducible [`examples/`](01-current-state/examples/) |
-| [`02-foundations/`](02-foundations/) | **Step 02** — research: where the category system comes from (formal grammars of English), the software that can produce it, the build/bridge mechanisms, and the **precision- and performance-first architecture** (best-of-breed analyzers bridged as data into an owned engine; a cheap deterministic hot path with a cost-gated heavy tier, for batch-analyzing hundreds–thousands of documents). See the [step README](02-foundations/) for its four documents. |
+| [`02-foundations/`](02-foundations/) | **Step 02** — research: where the category system comes from (formal grammars of English), the software that can produce it, the build/bridge mechanisms, and the **precision- and performance-first architecture** (cheap deterministic hot path + cost-gated heavy tier). See the [step README](02-foundations/) for its four documents. |
+| [`prototype/`](prototype/) | **Throwaway spike** that settled the strategy with evidence: an owned deterministic grammar beats the bridge on the core register (98–100% vs 96%) *and* the tail (82% vs 72%). Parsers + gold + A/B/C/D measurements. |
+| [`03-build-contract/`](03-build-contract/) | **Step 03** — promote prototype → real grammar in `src/`: the owned **AST schema** (gated by Fernando), the **construction roadmap** (tracer-bullet slices), gold-gated. |
 
-> Open question parked at the top of the backlog (see
-> [`02-foundations/formal-english-landscape.md` §G](02-foundations/formal-english-landscape.md)):
-> **which formalism's *shape* of tree matches the picture in Fernando's head** — categorial (CCG),
-> feature-structure (HPSG/AVM), or dependency (UD) — decided by hand-deriving one sentence three
-> ways. That comparison becomes **step `03-…/`**.
+> The original step-03 fork (CCG vs HPSG/AVM vs UD *shape*) was answered **empirically** by the
+> prototype — a constituency-style typed tree carries the binding grammar — so step 03 is now the
+> build contract, not a shape derivation.
