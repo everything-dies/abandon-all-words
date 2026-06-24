@@ -66,12 +66,13 @@ export function parse(src) {
     COPULA.has(t.lower) || EXIST_PRED.has(t.lower) || APPEAR_PRED.has(t.lower) ||
     CONTAIN_PRED.has(t.lower) || t.lower === "if";
 
-  function parsePP() {
+  function parsePP(opts = {}) {
     const p = take();
     const pp = mkNode("PrepositionalPhrase", { attrs: { prep: p.lower } });
     pp.edges.push(edge("head", mkNode("Preposition", { text: p.text, span: leafSpan(p), attrs: { lemma: p.lower } })));
     if (peek() && peek().kind === "QUOTED") pp.edges.push(edge("object", quoted(take())));
-    else if (peek() && !isNounBoundary(peek())) pp.edges.push(edge("object", parseNP()));
+    // propagate the verb-frame stop into nested NPs so a deep PP can't re-swallow the verb's argument
+    else if (peek() && !isNounBoundary(peek())) pp.edges.push(edge("object", parseNP({ stopPreps: opts.stopPreps })));
     return finish(pp);
   }
 
@@ -99,7 +100,7 @@ export function parse(src) {
       np.edges.push(edge("naming", finish(naming)));
     }
     // trailing PPs — but DO NOT absorb a verb-frame preposition (it's the verb's argument)
-    while (peek() && PREPOSITIONS.has(peek().lower) && !(stop && stop.has(peek().lower))) np.edges.push(edge("modifier", parsePP()));
+    while (peek() && PREPOSITIONS.has(peek().lower) && !(stop && stop.has(peek().lower))) np.edges.push(edge("modifier", parsePP({ stopPreps: stop })));
     return finish(np);
   }
 

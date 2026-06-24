@@ -77,22 +77,22 @@ variable is the parser:
 | parser | score | what it shows |
 |---|---|---|
 | **A** from-scratch (`parse.mjs`) | 40/50 (80%) | baseline |
-| **B** from-scratch **+ verb frames** (`parse-frames.mjs`) | 46/50 (92%) | frames alone close most of the gap, **no spaCy** |
-| **C** bridged spaCy fusion (Codex's spike) | 48/50 (96%) | the bridge's *net* gain over B is **+2** |
+| **B** from-scratch **+ verb frames** (`parse-frames.mjs`) | 49/50 (**98%**) | frames alone, **no spaCy** — **beats the bridge** on the register |
+| **C** bridged spaCy fusion (Codex's spike) | 48/50 (96%) | net **−2** vs B here; its only unique win is the lemma |
 
-Per-sentence, the result is honest and mixed:
-- **Frames (B) fix the attachment without spaCy** on `Set Experiment Hypothesis to …` and `Set Total
-  Participant Share to …`. The verb-frame logic — not spaCy — is what fixes attachment.
-- **B still misses `Set Number of Variations to "1"`** (1/4): my quick frame-stop didn't propagate into
-  the *nested* `of Variations` PP, so the inner NP re-swallowed `to "1"`. A fixable bug, not a
-  fundamental limit — but it shows naive frames are brittle on nesting.
-- **C's real marginal value is narrow:** it wins the nested attachment (s11) and the `save` lemma
-  (morphology) — but it **loses** the compound noun `Delivery Fee component` (s03) and the contested
-  `for Vendor IDs` attachment (s13, a gold-ruling divergence). Net +2, not a clean sweep.
+Per-sentence:
+- **Frames (B) fix every `Set … to …` attachment** — including the nested `Set Number of Variations
+  to "1"`, once the frame-stop propagates into the inner `of Variations` PP. The attachment fix is
+  **owned verb-frame logic, not spaCy**. (First pass scored B at 92% with a non-propagating
+  frame-stop; fixing that recursion took B to 98% — *measure, don't assert*.)
+- **B's only remaining miss is the `save` lemma** (s02) — pure morphology.
+- **C (spaCy) trails B here:** it matches on attachment, *uniquely* wins only the lemma, but **loses**
+  the compound noun `Delivery Fee component` (s03) and the contested `for Vendor IDs` attachment (s13).
 
-**Read:** the controlled register gets to ~92% cheaply, in-process, with ~2 owned verb frames; the
-bridge adds ~4 points but with a *mixed* error profile and the bridge cost. This supports the
-**tiered architecture** — cheap hot path (from-scratch + frames) for the bulk; the bridge earns its
-keep only on the residual (robust nested attachment + morphology), not as the default. It does **not**
-support "bridge everything." Open question this raises: how far does from-scratch+frames scale before
-the register's tail forces the bridge? (→ delegated: map the register tail.)
+**Read:** on the controlled register, an in-process from-scratch parser with ~2 verb frames reaches
+**98% and beats the bridged spaCy pipeline (96%)** — its sole gap is lemmatization. For in-register
+input the bridge does **not** earn its keep; its role narrows to (a) the residual constructions
+*outside* the frame set (→ Codex is mapping the tail) and (b) morphology, which a tiny in-process
+lemmatizer could cover without a full parser bridge. A sharper conclusion than "bridge everything":
+**frames + a lemmatizer may be the entire hot path.** Caveat: 15 sentences on one gold — the tail map
+is what tells us whether frames *scale*.
