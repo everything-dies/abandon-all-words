@@ -66,6 +66,31 @@
 
       const value = (selector) => document.querySelector(selector).value;
 
+      const appendDeliveryFeeRow = ({ name, type, value }) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${name}</td>
+          <td>${type}</td>
+          <td>${value}</td>
+        `;
+
+        document.querySelector("[data-testid='delivery-fee-table'] tbody").append(row);
+      };
+
+      window.loadDeliveryFees = async (endpoint) => {
+        const response = await fetch(endpoint);
+
+        if (!response.ok) {
+          throw new Error(`Delivery Fee seed request failed: ${response.status}`);
+        }
+
+        const payload = await response.json();
+
+        for (const component of payload.components ?? []) {
+          appendDeliveryFeeRow(component);
+        }
+      };
+
       document.querySelector("[data-testid='open-price-schemes']").addEventListener("click", () => {
         show("[data-testid='choose-components']");
       });
@@ -91,14 +116,13 @@
       document
         .querySelector("[data-testid='save-comment-submit']")
         .addEventListener("click", () => {
-          const row = document.createElement("tr");
-          row.innerHTML = `
-          <td>${value("[data-testid='base-component-name']")}</td>
-          <td>${document.querySelector("[data-testid='flat-delivery-fee']").checked ? "Flat Delivery Fee" : "Delivery Fee"}</td>
-          <td>${value("[data-testid='delivery-fee-value']")}</td>
-        `;
-
-          document.querySelector("[data-testid='delivery-fee-table'] tbody").append(row);
+          appendDeliveryFeeRow({
+            name: value("[data-testid='base-component-name']"),
+            type: document.querySelector("[data-testid='flat-delivery-fee']").checked
+              ? "Flat Delivery Fee"
+              : "Delivery Fee",
+            value: value("[data-testid='delivery-fee-value']"),
+          });
           show("[data-testid='saved-confirmation']");
         });
     </script>

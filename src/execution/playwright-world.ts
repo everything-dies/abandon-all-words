@@ -1,10 +1,23 @@
 import { expect, type Page } from "@playwright/test";
 import { Effect } from "effect";
 
-import type { ActionResult, BindingError, Literal, RoleTarget, Target, World } from "./world.js";
+import type {
+  ActionResult,
+  BindingError,
+  Literal,
+  NetworkDriver,
+  RoleTarget,
+  Target,
+  World,
+} from "./world.js";
 
-export function playwrightWorld(input: { page: Page; trace?: string[] | undefined }): World {
+export function playwrightWorld(input: {
+  network?: NetworkDriver | undefined;
+  page: Page;
+  trace?: string[] | undefined;
+}): World {
   return {
+    network: input.network,
     target: (targetInput) => playwrightTarget({ ...targetInput, page: input.page }),
     trace: input.trace ?? ["world: start Playwright world"],
   };

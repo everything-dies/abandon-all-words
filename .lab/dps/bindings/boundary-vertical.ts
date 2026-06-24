@@ -5,6 +5,7 @@ import { chromium, type Page } from "@playwright/test";
 import { Effect } from "effect";
 
 import { loadConsumerConfig } from "../../../src/config/consumer-loader.js";
+import { mswNetwork } from "../../../src/execution/msw-network.js";
 import { playwrightWorld } from "../../../src/execution/playwright-world.js";
 import { applySentenceMergePolicies, foldSentences } from "../../../src/execution/sentence-fold.js";
 import {
@@ -17,6 +18,7 @@ import {
   type BindingError,
   type Denotation,
   type Literal,
+  type NetworkDriver,
   type RoleTarget,
   type World,
   type WorldService,
@@ -32,6 +34,16 @@ type BoundaryWorld = World & {
   boundary: BoundaryState & {
     page: Page;
   };
+};
+
+type ConfiguredDeliveryFeeModule = {
+  deliveryFee: () => Effect.Effect<Denotation, BindingError, WorldService>;
+  deliveryFeeComponentSeed: (input: {
+    name: string;
+    type: "Delivery Fee" | "Flat Delivery Fee";
+    value: string;
+  }) => Effect.Effect<ActionResult, BindingError, WorldService>;
+  deliveryFeeComponentsEndpoint: string;
 };
 
 export function contain(input: {
@@ -114,6 +126,58 @@ export async function runConfiguredBoundaryThread(input: { page: Page }): Promis
   };
 }
 
+export async function runMswSeededBoundaryThread(input: {
+  includeSeed?: boolean | undefined;
+  page: Page;
+}): Promise<{
+  loaded: Awaited<ReturnType<typeof loadConsumerConfig>>;
+  result: SentenceFoldResult;
+}> {
+  await input.page.goto(fixtureUrl());
+
+  const loaded = await loadConsumerConfig(".lab/dps/aaw.config.ts");
+  const errors = loaded.diagnostics.filter((diagnostic) => diagnostic.severity === "error");
+
+  if (errors.length > 0) {
+    throw new Error(errors.map((diagnostic) => diagnostic.message).join("\n"));
+  }
+
+  const deliveryFeeModule = configuredDeliveryFeeModule(loaded);
+  const seededName = "MSW Seeded Flat DF";
+  const seedSentence = seedDeliveryFeeComponent({
+    seed: () =>
+      deliveryFeeModule.deliveryFeeComponentSeed({
+        name: seededName,
+        type: "Flat Delivery Fee",
+        value: "3.75",
+      }),
+  });
+  const loadSentence = loadSeededDeliveryFees({
+    endpoint: deliveryFeeModule.deliveryFeeComponentsEndpoint,
+    page: input.page,
+  });
+  const assertSentence = assertDeliveryFeeTableContains({
+    subject: deliveryFeeModule.deliveryFee,
+    value: seededName,
+  });
+
+  return {
+    loaded,
+    result: await foldSentences({
+      initialWorld: boundaryWorld({
+        network: mswNetwork({ page: input.page }),
+        page: input.page,
+      }),
+      sentences: [
+        ...(input.includeSeed === false ? [] : [seedSentence]),
+        loadSentence,
+        assertSentence,
+      ],
+      settle: ({ world }) => settleBoundaryWorld(world),
+    }),
+  };
+}
+
 function establishDeliveryFeeReferent(input: {
   subject: () => Effect.Effect<Denotation, BindingError, WorldService>;
 }): SentenceProgram {
@@ -152,20 +216,88 @@ function establishDeliveryFeeReferent(input: {
   };
 }
 
+function seedDeliveryFeeComponent(input: {
+  seed: () => Effect.Effect<ActionResult, BindingError, WorldService>;
+}): SentenceProgram {
+  return {
+    id: "msw-seed-delivery-fee",
+    program: input.seed(),
+    section: "Starting point",
+    text: "A Delivery Fee component exists in the network seed.",
+  };
+}
+
+function loadSeededDeliveryFees(input: { endpoint: string; page: Page }): SentenceProgram {
+  return {
+    dependsOn: ["msw-seed-delivery-fee"],
+    id: "load-delivery-fees",
+    program: Effect.tryPromise({
+      catch: (error) => ({
+        code: "world.network.load_failed",
+        message: error instanceof Error ? error.message : String(error),
+        trace: [`app: loadDeliveryFees(${input.endpoint}) failed`],
+      }),
+      try: async () => {
+        await input.page.evaluate(async (endpoint) => {
+          const loadDeliveryFees = (
+            globalThis as {
+              loadDeliveryFees?: (endpoint: string) => Promise<void>;
+            }
+          ).loadDeliveryFees;
+
+          if (loadDeliveryFees === undefined) {
+            throw new Error("Fixture does not expose loadDeliveryFees(endpoint).");
+          }
+
+          await loadDeliveryFees(endpoint);
+        }, input.endpoint);
+
+        return {
+          description: "load Delivery Fee components from the seeded network endpoint",
+          trace: [`app: loadDeliveryFees(${input.endpoint})`],
+        };
+      },
+    }),
+    section: "Starting point",
+    text: "Load Delivery Fee components from the seeded endpoint.",
+  };
+}
+
 function configuredDeliveryFee(
   loaded: Awaited<ReturnType<typeof loadConsumerConfig>>,
 ): () => Effect.Effect<Denotation, BindingError, WorldService> {
+  return configuredDeliveryFeeModule(loaded).deliveryFee;
+}
+
+function configuredDeliveryFeeModule(
+  loaded: Awaited<ReturnType<typeof loadConsumerConfig>>,
+): ConfiguredDeliveryFeeModule {
   const term = loaded.bindings.find(
     (bindingModule) =>
       bindingModule.kind === "term" && bindingModule.termId === "components/delivery-fee",
   );
   const deliveryFeeBinding = term?.module["deliveryFee"];
+  const deliveryFeeComponentSeed = term?.module["deliveryFeeComponentSeed"];
+  const deliveryFeeComponentsEndpoint = term?.module["deliveryFeeComponentsEndpoint"];
 
   if (typeof deliveryFeeBinding !== "function") {
     throw new Error("Configured Delivery Fee binding must export deliveryFee().");
   }
 
-  return deliveryFeeBinding as () => Effect.Effect<Denotation, BindingError, WorldService>;
+  if (typeof deliveryFeeComponentSeed !== "function") {
+    throw new Error("Configured Delivery Fee binding must export deliveryFeeComponentSeed().");
+  }
+
+  if (typeof deliveryFeeComponentsEndpoint !== "string") {
+    throw new Error("Configured Delivery Fee binding must export deliveryFeeComponentsEndpoint.");
+  }
+
+  return {
+    deliveryFee: deliveryFeeBinding as () => Effect.Effect<Denotation, BindingError, WorldService>,
+    deliveryFeeComponentSeed:
+      deliveryFeeComponentSeed as ConfiguredDeliveryFeeModule["deliveryFeeComponentSeed"],
+    deliveryFeeComponentsEndpoint,
+  };
 }
 
 function assertReferencedDeliveryFee(): SentenceProgram {
@@ -177,6 +309,22 @@ function assertReferencedDeliveryFee(): SentenceProgram {
     }),
     section: "Expected outcome",
     text: "The component appears in the Delivery Fee table.",
+  };
+}
+
+function assertDeliveryFeeTableContains(input: {
+  subject: () => Effect.Effect<Denotation, BindingError, WorldService>;
+  value: string;
+}): SentenceProgram {
+  return {
+    dependsOn: ["load-delivery-fees"],
+    id: "assert-delivery-fee-table",
+    program: contain({
+      object: literal(input.value),
+      subject: input.subject(),
+    }),
+    section: "Expected outcome",
+    text: `The Delivery Fee table contains "${input.value}".`,
   };
 }
 
@@ -209,11 +357,13 @@ function boundaryReferent(id: string): Effect.Effect<Denotation, BindingError, W
 }
 
 function boundaryWorld(input: {
+  network?: NetworkDriver | undefined;
   page: Page;
   state?: BoundaryState | undefined;
   trace?: string[] | undefined;
 }): BoundaryWorld {
   const driver = playwrightWorld({
+    network: input.network,
     page: input.page,
     trace: input.trace,
   });
@@ -269,6 +419,7 @@ function settleBoundaryWorld(world: World): BoundaryWorld {
   });
 
   return boundaryWorld({
+    network: boundary.network,
     page: boundary.boundary.page,
     state: settled,
     trace: [...boundary.trace, "engine: reset sentence scope; keep referents"],

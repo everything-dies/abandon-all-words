@@ -1,4 +1,5 @@
 import { Context, Effect } from "effect";
+import type { RequestHandler } from "msw";
 
 export class WorldService extends Context.Tag("aaw.execution.WorldService")<
   WorldService,
@@ -37,6 +38,16 @@ export type Literal = {
   value: string;
 };
 
+export type NetworkDriver = {
+  seed: (input: NetworkSeed) => Effect.Effect<ActionResult, BindingError>;
+};
+
+export type NetworkSeed = {
+  description: string;
+  handlers: readonly RequestHandler[];
+  trace?: readonly string[] | undefined;
+};
+
 export type RoleTarget = {
   selector: string;
 };
@@ -51,6 +62,7 @@ export type TermBinding = {
 };
 
 export type World = {
+  network?: NetworkDriver | undefined;
   target: (input: { head: string; role: string; target: RoleTarget }) => Target;
   trace: string[];
 };
@@ -93,6 +105,21 @@ export function fail(input: {
 
 export function literal(value: string): Effect.Effect<Literal> {
   return Effect.succeed({ value });
+}
+
+// PROVISIONAL INTERNAL PRIMITIVE: not exported from src/index.ts.
+export function seedNetwork(
+  input: NetworkSeed,
+): Effect.Effect<ActionResult, BindingError, WorldService> {
+  return Effect.flatMap($, (world) =>
+    world.network === undefined
+      ? fail({
+          code: "world.network.missing",
+          message: "No network driver is available for this world.",
+          trace: world.trace,
+        })
+      : world.network.seed(input),
+  );
 }
 
 // PROVISIONAL INTERNAL PRIMITIVE: not exported from src/index.ts.

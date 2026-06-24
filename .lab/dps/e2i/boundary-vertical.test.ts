@@ -4,6 +4,7 @@ import {
   runBoundaryThread,
   runBoundaryVertical,
   runConfiguredBoundaryThread,
+  runMswSeededBoundaryThread,
 } from "../bindings/boundary-vertical.js";
 
 test("boundary vertical resolves a consumer-owned selector through the core Playwright world", async ({
@@ -73,4 +74,46 @@ test("configured loader wires DPS bindings into the real world vertical", async 
     passed: 2,
     skipped: 1,
   });
+});
+
+test("configured MSW seed feeds a later real DOM assertion", async ({ page }) => {
+  const { result } = await runMswSeededBoundaryThread({ page });
+
+  expect(result.rollup).toEqual({
+    ambiguous: 0,
+    blocked: 0,
+    failed: 0,
+    passed: 3,
+    skipped: 0,
+  });
+  expect(result.effects.map((effect) => effect.description)).toEqual([
+    'seed Delivery Fee component "MSW Seeded Flat DF" through MSW',
+    "load Delivery Fee components from the seeded network endpoint",
+    'Delivery Fee.as("container").shows("MSW Seeded Flat DF")',
+  ]);
+  expect(result.outcomes[0]?.trace).toContain(
+    "driver: register MSW handlers through Playwright routing",
+  );
+  expect(result.outcomes[1]?.trace).toContain(
+    "app: loadDeliveryFees(https://aaw.local/api/dps/delivery-fee-components)",
+  );
+});
+
+test("configured MSW thread fails loud when the seed sentence is absent", async ({ page }) => {
+  const { result } = await runMswSeededBoundaryThread({
+    includeSeed: false,
+    page,
+  });
+
+  expect(result.rollup).toEqual({
+    ambiguous: 0,
+    blocked: 2,
+    failed: 0,
+    passed: 0,
+    skipped: 0,
+  });
+  expect(result.outcomes.map((outcome) => outcome.status)).toEqual(["blocked", "blocked"]);
+  expect(result.outcomes[0]?.diagnostics[0]?.code).toBe("execution.dependency.blocked");
+  expect(result.outcomes[0]?.blockedBy).toEqual(["msw-seed-delivery-fee"]);
+  expect(result.outcomes[1]?.blockedBy).toEqual(["load-delivery-fees"]);
 });
