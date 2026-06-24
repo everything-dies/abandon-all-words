@@ -1,4 +1,5 @@
 {
+  "binding": "../bindings/create-flat.ts",
   "glossary": "../glossary",
   "specs": "../specs",
   "visitors": "../visitors"

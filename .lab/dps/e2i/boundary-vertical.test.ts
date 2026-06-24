@@ -1,6 +1,10 @@
 import { expect, test } from "@playwright/test";
 
-import { runBoundaryThread, runBoundaryVertical } from "../bindings/boundary-vertical.js";
+import {
+  runBoundaryThread,
+  runBoundaryVertical,
+  runConfiguredBoundaryThread,
+} from "../bindings/boundary-vertical.js";
 
 test("boundary vertical resolves a consumer-owned selector through the core Playwright world", async ({
   page,
@@ -40,4 +44,33 @@ test("sentence fold fails loud when the establishing sentence is removed", async
   expect(result.rollup.skipped).toBe(1);
   expect(result.outcomes[0]?.status).toBe("failed");
   expect(result.outcomes[0]?.diagnostics[0]?.code).toBe("world.referent.missing");
+});
+
+test("configured loader wires DPS bindings into the real world vertical", async ({ page }) => {
+  const { loaded, result } = await runConfiguredBoundaryThread({ page });
+
+  expect(loaded.drivers["dom"]?.id).toBe("playwright");
+  expect(loaded.drivers["network"]?.id).toBe("msw");
+  expect(loaded.specs.some((spec) => spec.endsWith("create-flat.spec.md"))).toBe(true);
+  expect(loaded.glossary.map((term) => term.id)).toContain("components/delivery-fee");
+  expect(
+    loaded.bindings.some(
+      (bindingModule) =>
+        bindingModule.kind === "term" && bindingModule.termId === "components/delivery-fee",
+    ),
+  ).toBe(true);
+  expect(
+    loaded.bindings.some(
+      (bindingModule) => bindingModule.kind === "particle" && bindingModule.path.includes("verbs"),
+    ),
+  ).toBe(true);
+  expect(loaded.english.particles["verbs"]).toContain("contain");
+  expect(loaded.diagnostics.filter((diagnostic) => diagnostic.severity === "error")).toEqual([]);
+  expect(result.rollup).toEqual({
+    ambiguous: 0,
+    blocked: 0,
+    failed: 0,
+    passed: 2,
+    skipped: 1,
+  });
 });

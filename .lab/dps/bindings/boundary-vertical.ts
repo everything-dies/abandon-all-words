@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url";
 import { chromium, type Page } from "@playwright/test";
 import { Effect } from "effect";
 
+import { loadConsumerConfig } from "../../../src/config/consumer-loader.js";
 import { playwrightWorld } from "../../../src/execution/playwright-world.js";
 import { applySentenceMergePolicies, foldSentences } from "../../../src/execution/sentence-fold.js";
 import {
@@ -76,13 +77,16 @@ export async function runBoundaryVertical(input: { page: Page }): Promise<Action
 export async function runBoundaryThread(input: {
   includeEstablishingSentence?: boolean | undefined;
   page: Page;
+  subject?: (() => Effect.Effect<Denotation, BindingError, WorldService>) | undefined;
 }): Promise<SentenceFoldResult> {
   await input.page.goto(fixtureUrl());
 
   return foldSentences({
     initialWorld: boundaryWorld({ page: input.page }),
     sentences: [
-      ...(input.includeEstablishingSentence === false ? [] : [establishDeliveryFeeReferent()]),
+      ...(input.includeEstablishingSentence === false
+        ? []
+        : [establishDeliveryFeeReferent({ subject: input.subject ?? deliveryFee })]),
       assertReferencedDeliveryFee(),
       addTargetGroupIfNeeded(),
     ],
@@ -90,11 +94,33 @@ export async function runBoundaryThread(input: {
   });
 }
 
-function establishDeliveryFeeReferent(): SentenceProgram {
+export async function runConfiguredBoundaryThread(input: { page: Page }): Promise<{
+  loaded: Awaited<ReturnType<typeof loadConsumerConfig>>;
+  result: SentenceFoldResult;
+}> {
+  const loaded = await loadConsumerConfig(".lab/dps/aaw.config.ts");
+  const errors = loaded.diagnostics.filter((diagnostic) => diagnostic.severity === "error");
+
+  if (errors.length > 0) {
+    throw new Error(errors.map((diagnostic) => diagnostic.message).join("\n"));
+  }
+
+  return {
+    loaded,
+    result: await runBoundaryThread({
+      page: input.page,
+      subject: configuredDeliveryFee(loaded),
+    }),
+  };
+}
+
+function establishDeliveryFeeReferent(input: {
+  subject: () => Effect.Effect<Denotation, BindingError, WorldService>;
+}): SentenceProgram {
   return {
     id: "s1",
     program: Effect.gen(function* () {
-      const subject = yield* deliveryFee();
+      const subject = yield* input.subject();
       const result = yield* contain({
         object: literal("Delivery Fee"),
         subject: Effect.succeed(subject),
@@ -124,6 +150,22 @@ function establishDeliveryFeeReferent(): SentenceProgram {
     section: "Starting point",
     text: "A Delivery Fee component is present.",
   };
+}
+
+function configuredDeliveryFee(
+  loaded: Awaited<ReturnType<typeof loadConsumerConfig>>,
+): () => Effect.Effect<Denotation, BindingError, WorldService> {
+  const term = loaded.bindings.find(
+    (bindingModule) =>
+      bindingModule.kind === "term" && bindingModule.termId === "components/delivery-fee",
+  );
+  const deliveryFeeBinding = term?.module["deliveryFee"];
+
+  if (typeof deliveryFeeBinding !== "function") {
+    throw new Error("Configured Delivery Fee binding must export deliveryFee().");
+  }
+
+  return deliveryFeeBinding as () => Effect.Effect<Denotation, BindingError, WorldService>;
 }
 
 function assertReferencedDeliveryFee(): SentenceProgram {

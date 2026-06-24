@@ -15,6 +15,7 @@ import { parse as parseAdvisory, safeParse as safeParseAdvisory } from "./adviso
 import { diagnosticSeverities, suggestionKinds } from "./advisory/types.js";
 import { from as classificationFrom } from "./classification/from.js";
 import { load as loadConfig } from "./config/load.js";
+import { defineConfig, msw, playwright } from "./config/define.js";
 import { from as evaluationFrom } from "./evaluation/from.js";
 import {
   dependencyKinds,
@@ -52,8 +53,13 @@ import { load as loadRunner } from "./runner/load.js";
 import { collect } from "./visitors/collect.js";
 
 export const config = {
+  defineConfig,
   load: loadConfig,
+  msw,
+  playwright,
 };
+
+export { defineConfig, msw, playwright };
 
 export const classification = {
   from: classificationFrom,
@@ -137,6 +143,13 @@ export const tree = {
 };
 
 export type { ProjectConfig, RawConfig } from "./config/types.js";
+export type {
+  ConfigPath,
+  DriverCapability,
+  DriverFactory,
+  PublicConfig,
+  PublicConfigInput,
+} from "./config/define.js";
 export type {
   ClassifiedSpan,
   ClassifiedNode,

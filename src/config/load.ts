@@ -11,6 +11,7 @@ export async function load(filePath: string): Promise<ProjectConfig> {
   return {
     path: resolved,
     root,
+    ...(raw.binding === undefined ? {} : { binding: resolveOne({ root, value: raw.binding }) }),
     glossary: resolve({ root, value: raw.glossary }),
     specs: resolve({ root, value: raw.specs }),
     visitors: resolve({ root, value: raw.visitors }),
@@ -21,10 +22,15 @@ function parse(content: string): RawConfig {
   const raw = JSON.parse(content) as Partial<RawConfig>;
 
   return {
+    ...(typeof raw.binding === "string" ? { binding: raw.binding } : {}),
     glossary: requirePath(raw.glossary, "glossary"),
     specs: requirePath(raw.specs, "specs"),
     visitors: requirePath(raw.visitors, "visitors"),
   };
+}
+
+function resolveOne(input: { root: string; value: string }): string {
+  return path.resolve(input.root, input.value);
 }
 
 function resolve(input: { root: string; value: string | string[] }): string[] {

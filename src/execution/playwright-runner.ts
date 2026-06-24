@@ -1,14 +1,16 @@
+import { pathToFileURL } from "node:url";
+
 import { expect, test } from "@playwright/test";
 
-import { createFlatBinding } from "../../.lab/dps/bindings/create-flat.js";
 import { createFlat } from "./spike.js";
 import { load } from "../runner/load.js";
+import type { BindingBundle } from "./binding.js";
 import type { Page } from "@playwright/test";
 import type { ExecutionDiagnostic, SpikeAction } from "./spike.js";
 
-const config = process.env["AAW_CONFIG"] ?? ".lab/dps/.aaw/e2i.json";
+const config = process.env["AAW_CONFIG"] ?? ".aaw/e2i.json";
 const project = await load({ config });
-const projections = createFlat({ binding: createFlatBinding, project });
+const projections = createFlat({ binding: await bindingFromProject(), project });
 
 projections.forEach((projection) => {
   const register = projection.diagnostics.some((diagnostic) => diagnostic.severity === "error")
@@ -62,4 +64,20 @@ function dispatch(input: { action: SpikeAction; page: Page }): Promise<void> {
     case "assertText":
       return expect(input.page.locator(input.action.selector)).toContainText(input.action.text);
   }
+}
+
+async function bindingFromProject(): Promise<BindingBundle> {
+  if (project.config.binding === undefined) {
+    throw new Error(`Config ${project.config.path} must declare a binding module for this runner.`);
+  }
+
+  const module = (await import(pathToFileURL(project.config.binding).href)) as {
+    createFlatBinding?: BindingBundle | undefined;
+  };
+
+  if (module.createFlatBinding === undefined) {
+    throw new Error(`Binding module ${project.config.binding} must export createFlatBinding.`);
+  }
+
+  return module.createFlatBinding;
 }
