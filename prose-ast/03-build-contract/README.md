@@ -33,5 +33,7 @@ construction resists this shape, we revisit.
 - **Roles:** Claude drafts/owns the schema + gold + roadmap and reviews; Codex implements in `src/`
   under the schema contract; Fernando gates the schema shape.
 
-**Status:** schema **signed off (2026-06-24)** with the recommended answers; **Slice 1 dispatched to
-Codex with the GO.** Claude owns the ratified gold (`gold/`); Codex implements in `src/`.
+**Status:** schema mostly settled, but a concurrent Codex schema-gate review caught a coordinate-
+invariant bug (fixed) + two design calls — **predicate granularity** and **frame roles** — that touch
+the consumer surface. **The Slice-1 GO is paused** pending Fernando's two rulings. Clear fixes are
+applied to the schema; Slice 1 resumes (gold re-ratified if frame roles change) once they settle.

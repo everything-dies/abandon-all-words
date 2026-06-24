@@ -20,11 +20,14 @@ gold) shown as the target to match or beat.
   at a time, ordered by measured impact: **value-lists → multi-clause → conditionals → temporal →
   passive/copular → table-row.**
 
-## Slice 0 — skeleton & schema
+## Slice 0 — skeleton, schema & the coordinate seam
 Markdown → statements (reuse `tree.sectionize`) → parser → `prose-ast/v0` AST → serialize. Wires the
-[schema](ast-schema.md), the coordinate-map (document spans), `diagnostics`/`confidence`/`provenance`.
-No grammar yet beyond a `Statement` passthrough. **Gate:** round-trip invariant (every span →
-source text) on the standard-experiment spec.
+[schema](ast-schema.md), the coordinate map, `diagnostics`/`confidence`/`provenance`. **Per Codex:
+prove the source-coordinate seam FIRST, with fixtures — inline links, inline code, tables, nested
+lists, and a multi-sentence list item — establishing source-enclosure (`span`) + rendered mapping
+(`sourceRanges`), not just parser serialization.** No grammar yet beyond a `Statement` passthrough.
+**Gate:** leaf round-trip on source-literal leaves + correct `sourceRanges` on markdown-crossing nodes,
+across all fixtures.
 
 ## Slice 1 — core imperatives
 `open/choose/activate/save` + object `NounPhrase` (determiner, multiword head, anaphora). **Gate:**
