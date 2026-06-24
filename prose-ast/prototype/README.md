@@ -68,3 +68,31 @@ A"` exposes label-vs-value ambiguity.
    so "deep AND correct" is a number, not a vibe (the regression target from `01-current-state`).
 
 Both are cleanly specifiable for Codex to implement; the AST schema/vocabulary stays owned here.
+
+## Isolation experiment (2026-06-24) — frames vs the bridge
+
+`isolation.mjs` scores three parsers against the **one ratified gold** (`gold.json`), so the only
+variable is the parser:
+
+| parser | score | what it shows |
+|---|---|---|
+| **A** from-scratch (`parse.mjs`) | 40/50 (80%) | baseline |
+| **B** from-scratch **+ verb frames** (`parse-frames.mjs`) | 46/50 (92%) | frames alone close most of the gap, **no spaCy** |
+| **C** bridged spaCy fusion (Codex's spike) | 48/50 (96%) | the bridge's *net* gain over B is **+2** |
+
+Per-sentence, the result is honest and mixed:
+- **Frames (B) fix the attachment without spaCy** on `Set Experiment Hypothesis to …` and `Set Total
+  Participant Share to …`. The verb-frame logic — not spaCy — is what fixes attachment.
+- **B still misses `Set Number of Variations to "1"`** (1/4): my quick frame-stop didn't propagate into
+  the *nested* `of Variations` PP, so the inner NP re-swallowed `to "1"`. A fixable bug, not a
+  fundamental limit — but it shows naive frames are brittle on nesting.
+- **C's real marginal value is narrow:** it wins the nested attachment (s11) and the `save` lemma
+  (morphology) — but it **loses** the compound noun `Delivery Fee component` (s03) and the contested
+  `for Vendor IDs` attachment (s13, a gold-ruling divergence). Net +2, not a clean sweep.
+
+**Read:** the controlled register gets to ~92% cheaply, in-process, with ~2 owned verb frames; the
+bridge adds ~4 points but with a *mixed* error profile and the bridge cost. This supports the
+**tiered architecture** — cheap hot path (from-scratch + frames) for the bulk; the bridge earns its
+keep only on the residual (robust nested attachment + morphology), not as the default. It does **not**
+support "bridge everything." Open question this raises: how far does from-scratch+frames scale before
+the register's tail forces the bridge? (→ delegated: map the register tail.)
