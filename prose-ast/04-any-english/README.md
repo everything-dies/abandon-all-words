@@ -30,7 +30,12 @@ that judges *compliance*.
 | tokenize · POS · lemma · **dependency/constituency** | **spaCy / Stanza** | robust categorization of *any* English — always produces a parse |
 | **grammaticality verdict** | **CCG** (type-checks ⇒ grammatical) or **HPSG English Resource Grammar** (parses cleanly ⇒ compliant; needs repair ⇒ not) | "understandable but not compliant" |
 | argument structure / roles | VerbNet / PropBank / FrameNet | thematic roles |
+| **flexible residual / repair / judgment** | **local open-weight LLM** (llama.cpp / ollama) with **grammar-constrained decoding** | the "big door" where rules + deep grammars fall short — emits schema-conformant, **confidence-marked** structure the owned engine validates; never authoritative on its own |
 | **fuse → typed AST + verdict** | **owned TS engine** | builds the prose-ast AST, renders the verdict, fail-loud on uncertainty |
+
+The envelope already anticipated the LLM: `provenance: "llm"` + the `confidence` channel. So an LLM
+node is *typed and inspectable* like any other — and **fail-loud still governs**: LLM output is
+grammar-constrained, confidence-marked, and validated by the owned engine, never silently trusted.
 
 The robust parser gives **coverage**; the deep grammar gives the **compliance ruling**. That split is
 exactly the soul's "understandable, but not compliant."
@@ -43,6 +48,14 @@ Python linguistic tools + the ERG/CCG grammar) into **one OCI image** with a CLI
 check — that parses the batch, emits the ASTs, and **shuts down.** No standing web service, no infra
 we own/maintain. Inside the image the TS engine calls the Python tools as in-container subprocesses
 (no network). Latency-tolerant (batch), full tool power.
+
+**LLMs ride the same rule (Fernando, 2026-06-24):** *free / open-weight, locally-runnable* models are
+allowed as supportive tech — **spawn-and-destroy, consumer-owned**, baked into (or pulled by) the same
+ephemeral image and discarded after the batch. **No hosted LLM service we keep online for consumers to
+depend on.** For reproducible CI runs they're pinned deterministic (temperature 0, fixed weights /
+quantization / seed). Honest tradeoff: a model small enough to run locally in a CI container is *lower
+linguistic precision* than a frontier API, so its niche is the **flexible residual + grammaticality
+judgment**, not replacing the specialized tools.
 
 ## What carries over vs what changes
 
