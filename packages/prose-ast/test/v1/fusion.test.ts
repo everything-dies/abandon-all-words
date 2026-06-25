@@ -147,6 +147,45 @@ void test("does not inspect gold when fusing raw linguistic output", () => {
   assert.deepEqual(phrase?.diagnostics, []);
 });
 
+void test("flags cross-layer PTB preterminal and token tag disagreement", () => {
+  const document = v1.fromRawLinguisticsDocument({
+    document: rawDocument({
+      parse: "(S (VB Open) (. .))",
+      text: "Open.",
+      tokens: [
+        token({
+          deprel: "root",
+          head: null,
+          lemma: "Open",
+          pos: "PROPN",
+          span: { start: 0, end: 4 },
+          tag: "NNP",
+          text: "Open",
+        }),
+        token({
+          deprel: "punct",
+          head: 0,
+          index: 1,
+          lemma: ".",
+          pos: "PUNCT",
+          span: { start: 4, end: 5 },
+          tag: ".",
+          text: ".",
+        }),
+      ],
+    }),
+  });
+  const [open, period] = nodes(firstSentence(document.root), "Token");
+
+  assert.equal(open?.confidence, 0.5);
+  assert.deepEqual(
+    open?.diagnostics.map((item) => item.code),
+    ["cross-layer.tag-disagreement"],
+  );
+  assert.equal(period?.confidence, 1);
+  assert.deepEqual(period?.diagnostics, []);
+});
+
 void test("derives constituency function tags from dependency attachments", () => {
   const document = v1.fromRawLinguisticsDocument({
     document: rawDocument({

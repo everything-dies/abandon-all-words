@@ -171,7 +171,10 @@ function phraseFromPtb(input: {
   readonly tree: PtbTree;
 }): BuildResult {
   if (isPreterminal(input.tree)) {
-    return tokenBuild(input.state);
+    return tokenBuild({
+      preterminal: input.tree.cat,
+      state: input.state,
+    });
   }
 
   const childResult = input.tree.children.reduce<{
@@ -263,23 +266,28 @@ function directTokenPhrase(input: {
   };
 }
 
-function tokenBuild(state: BuildState): BuildResult {
+function tokenBuild(input: {
+  readonly preterminal?: string | undefined;
+  readonly state: BuildState;
+}): BuildResult {
   const result = tokenNode({
-    source: state.source,
-    token: state.sentence.tokens[state.tokenIndex],
-    tokenIndex: state.tokenIndex,
+    preterminal: input.preterminal,
+    source: input.state.source,
+    token: input.state.sentence.tokens[input.state.tokenIndex],
+    tokenIndex: input.state.tokenIndex,
   });
 
   return {
     node: result.node,
     state: {
-      ...state,
-      tokenIndex: state.tokenIndex + 1,
+      ...input.state,
+      tokenIndex: input.state.tokenIndex + 1,
     },
   };
 }
 
 function tokenNode(input: {
+  readonly preterminal?: string | undefined;
   readonly source: RawLinguisticsSentenceSourceInput;
   readonly token: RawTokenInput | undefined;
   readonly tokenIndex: number;
@@ -305,6 +313,11 @@ function tokenNode(input: {
         span: item.span ?? span,
       }),
     ),
+    ...preterminalDiagnostics({
+      preterminal: input.preterminal,
+      span,
+      token: input.token,
+    }),
   ];
 
   return {
@@ -329,6 +342,37 @@ function tokenNode(input: {
       provenance: "grammar",
     },
   };
+}
+
+function preterminalDiagnostics(input: {
+  readonly preterminal?: string | undefined;
+  readonly span: ProseAstV1Span;
+  readonly token: RawTokenInput;
+}): readonly ProseAstV1Diagnostic[] {
+  const preterminal = normalizedObservableTag(input.preterminal);
+  const tag = normalizedObservableTag(input.token.tag);
+
+  if (preterminal === null || tag === null || preterminal === tag) {
+    return [];
+  }
+
+  return [
+    diagnostic({
+      code: "cross-layer.tag-disagreement",
+      message: `Constituency preterminal ${preterminal} disagrees with token tag ${tag}.`,
+      span: input.span,
+    }),
+  ];
+}
+
+function normalizedObservableTag(value: string | undefined): string | null {
+  const tag = value?.trim();
+
+  if (tag === undefined || tag.length === 0 || tag === "_" || tag === "TOK" || tag === "XX") {
+    return null;
+  }
+
+  return tag;
 }
 
 function missingTokenNode(input: {
