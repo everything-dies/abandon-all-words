@@ -91,3 +91,29 @@ function parseProseAst() {}        const parse = () => …        // -> proseAst
   eslint is on.
 - Prefer `readonly`, precise unions, `as const` for literals. Use `import type` for type-only
   imports.
+
+## Imports
+
+- **Three groups, in this order, each separated by a blank line:**
+  1. **3rd-party** — Node builtins (`node:*`) + external packages,
+  2. **local** — workspace packages (the `@aaw/*` alias scope),
+  3. **relative** — `./`, `../`.
+
+  Alphabetize within each group. _(Enforced via `eslint-plugin-import` `import/order` with
+  `newlines-between: "always"` and a `pathGroups` entry for the workspace scope.)_
+
+  ```ts
+  import { readFile } from "node:fs/promises"; // 3rd-party (builtin)
+  import { pipe } from "effect"; // 3rd-party (external)
+
+  import { sectionize } from "@aaw/markdown/tree/sectionize"; // local (workspace)
+
+  import { fuse } from "./fuse.js"; // relative (same family)
+  ```
+
+- **Prefer absolute (alias) imports over relative.** Cross-module imports use the `@aaw/<pkg>/…`
+  tsconfig alias — **never** climb with `../../`.
+  _(Enforced: `eslint-plugin-import` `no-relative-parent-imports`, or `no-restricted-imports` blocking
+  `../*`.)_
+- **Exception — same family:** `./sibling` (same directory / closely-related files) stays relative;
+  reaching _up and over_ (`../`) does not.

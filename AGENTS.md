@@ -43,4 +43,5 @@ implement + test + report → review/ratify → next.
   **any** English: spaCy/Stanza + benepar + CCG/ERG + owned TS fusion → AST; ephemeral OCI
   container, CI-batch).
 - Packages (pnpm workspaces): `@aaw/{core, markdown, prose-ast, cli, aaw}` with a strict DAG
-  (`core ← markdown ← prose-ast ← {cli, aaw}`).
+  (`core ← markdown ← prose-ast ← {cli, aaw}`). `@aaw/*` is the authoring alias; npm publish maps to
+  `@everything-dies/*` at release (registry: `@everything-dies/abandon-all-words`) — not now.
