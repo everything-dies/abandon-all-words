@@ -25,13 +25,20 @@ serial loop:
 
 ## Slices (tracer bullets; each = working increment + gold + tests)
 
-- **A0 — container + skeleton.** OCI image (TS engine + spaCy `en_core_web_sm` + CLI). Reuse the
-  Markdown coordinate seam (Slice 0). **Gate:** `docker run` locally *and* a `.drone.yml` step both
-  produce `prose-ast/v1` output from a fixture; image builds reproducibly; ephemeral (exits clean).
-- **A1 — robust categorization.** spaCy `nlp.pipe` → POS/lemma/morph/**dependency** → owned TS fusion
-  into the v1 **UD dependency AST**, spans mapped through the Markdown seam. **Workers on from here.**
-  **Gate:** a ratified gold over **real, varied English (incl. ungrammatical)** — exact UPOS + deprel +
-  lemma + morph + spans; leaf round-trip; envelope; fail-loud. (≥2 varied examples per phenomenon.)
+- **A0 — container + skeleton.** OCI image (TS engine + spaCy `en_core_web_sm` + **benepar** + CLI).
+  Reuse the Markdown coordinate seam (Slice 0). Emits a stub `prose-ast/v1` (`Document`→`Sentence`
+  with spans, no linguistics yet). **Gate:** `docker run` locally *and* a `.drone.yml` step both
+  produce output from a fixture; image builds reproducibly; ephemeral (exits clean). *No schema/gold
+  detail needed — pure infra, can start now.*
+- **A1 — robust categorization (HYBRID).** spaCy (POS/lemma/morph/**dependency**) **+ benepar
+  (constituency)**, aligned on the same tokens → owned TS fusion into the v1 **hybrid AST**
+  (constituency `Phrase` nesting + dependency `deprel` relations + UD token attrs), spans mapped
+  through the Markdown seam. **Workers on from here.** **Gate:** a ratified gold over **real, varied
+  English (incl. ungrammatical)** — exact phrase `cat` + UPOS + deprel + lemma + morph + spans; leaf
+  round-trip; envelope; fail-loud. (≥2 varied examples per phenomenon.)
+- **A1.5 — AAW enrichment layer.** Additive `provenance:"aaw"` attrs/edges (illocution/mood→mode,
+  value/field/entity/intent, anaphora) over the UD/constituency base — designed against the binding
+  layer's needs, layered incrementally (doesn't block A1).
 - **A2 — grammaticality verdict.** Add the deep grammar (ERG via ACE, or a CCG parser) → `compliant /
   noncompliant / unknown` + diagnostics (where/why). Robust parse still categorizes everything (A1);
   A2 adds the ruling. **Gate:** gold pairing grammatical vs ungrammatical sentences with the expected

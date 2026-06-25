@@ -10,22 +10,28 @@
 · `edges: {rel, node}[]` · `diagnostics: {severity, code, message, span?}[]` · `confidence` (0–1;
 `<1 ⇒ ≥1 diagnostic`) · `provenance` (`grammar` | `lemmatizer` | `llm`; now also `deep-grammar`).
 
-## Vocabulary — grounded in Universal Dependencies (UD)
+## Vocabulary — UD backbone + constituency nesting + an AAW enrichment layer
 
-UD is the universal standard: **17 POS tags** + **~37 dependency relations** + morphological features,
-defined cross-linguistically. We adopt it so the categories aren't invented and *any* English maps.
+**Gated (Fernando 2026-06-24):** (1) **hybrid** tree — constituency phrase nesting *and* dependency
+relations; (2) keep **Universal Dependencies** as the standard backbone *and* **enhance it with an
+AAW-specific taxonomy** serving the library's intents.
 
 - **Structural kinds:** `Document` → `Sentence` (one per statement from the Markdown layer).
-- **Leaf kind:** `Token` — `attrs`: `pos` (UPOS, e.g. `VERB`/`NOUN`/`ADP`/`DET`), `lemma`,
-  `morph` (UD features: `{Tense, Number, Person, Mood, …}`), optional `tag` (language-specific, e.g.
-  PTB `VBD`).
-- **Syntactic structure = a dependency tree.** A `Sentence` has one `root` edge to its head `Token`;
-  every `Token` has edges to its dependents whose **`rel` is the UD deprel** (`nsubj`, `obj`, `obl`,
-  `advmod`, `amod`, `det`, `case`, `mark`, `aux`, `cop`, `conj`, `cc`, `acl`, `nmod`, …).
+- **Phrase nodes (constituency):** `kind: "Phrase"`, `attrs.cat` (`S`/`NP`/`VP`/`PP`/… from the
+  constituency parser) — phrases nest phrases and tokens to any depth: the "HTML/XML element" nesting.
+- **Token leaves:** `kind: "Token"`, `attrs`: `pos` (UPOS, e.g. `VERB`/`NOUN`), `lemma`,
+  `morph` (UD features `{Tense, Number, Person, Mood, …}`), optional `tag` (PTB).
+- **Dependency relations, overlaid on the same tokens:** each token carries its `head` + UD **`deprel`**
+  (`nsubj`/`obj`/`obl`/`amod`/`det`/`case`/`mark`/`conj`/…), as an attr and a typed edge — so the tree
+  holds *both* views: phrase nesting (constituency) **and** typed word-to-word relations (dependency =
+  the charter's "metadata on how nodes connect").
+- **AAW enrichment layer:** additional library-specific attrs/edges layered on the UD/constituency
+  base — e.g. illocution / mood→mode, value/field/entity/intent tags, anaphora links — carried with
+  `provenance: "aaw"`, **never replacing** the raw UD. Standard underneath; our value-add on top.
 
-That gives exactly the picture from the charter — **a deep, named, attributed, infinitely-nested tree
-with typed edges**: nodes named by POS, attributed with lemma+morph, connected by typed UD relations,
-to any depth. And it's what the robust parser (spaCy/Stanza) emits *natively* for any input.
+Tools: **spaCy/Stanza** (POS/lemma/morph/dependency) + **benepar** (constituency), operating on the
+same tokens so the two views align. This is the deepest representation — the charter's "as detailed
+and as deep as possible," now for *any* English.
 
 ## Grammaticality verdict (the "compliant vs not")
 
@@ -42,13 +48,16 @@ Each node's `provenance` names its source: `grammar` (spaCy/Stanza dependency+PO
 owned engine lowers `confidence` and emits a diagnostic rather than silently picking. Layers compose
 over the *same* token spans (stand-off), so the AST is one tree with attributed, sourced nodes.
 
-## Open questions for Fernando (the gate)
+## Gate status
 
-1. **Dependency-primary (recommended for v1) vs. hybrid.** v1 = dependency tree (native to the robust
-   tools, universal, fast). Do you also want **constituency phrases** (NP/VP/PP nesting via benepar)
-   layered in now, or as a v2 enrichment? (Dependency already gives a deep nested typed tree; phrases
-   add a second, more "HTML-element"-like nesting at extra tool cost.)
-2. **Grammaticality granularity** — sentence-level verdict for v1, or also per-clause/per-constituent?
-3. **How much UD to expose raw** — surface UPOS + deprels + morph directly (my lean: yes, it's the
-   standard and consumers can map), or remap to AAW-specific names?
-4. **`deep-grammar` as a new provenance** value — OK to add alongside `grammar`/`lemmatizer`/`llm`?
+**Settled (Fernando 2026-06-24):**
+- **Hybrid tree** — constituency phrase nesting *and* dependency relations.
+- **UD backbone + an AAW enrichment taxonomy** (keep the standard, layer our value-add).
+- `deep-grammar` added to the `provenance` set.
+
+**Remaining (my lean; proceeding unless redirected):**
+- Grammaticality verdict at **sentence level** for v1 (per-clause later).
+- The **AAW enrichment taxonomy content** is its own design thread — I'll sketch the initial set (the
+  intent/binding-relevant categories: illocution, value/field/entity, anaphora) for your input, and
+  layer it incrementally; it's additive (`provenance:"aaw"`), so it doesn't block the UD/constituency
+  base.
