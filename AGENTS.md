@@ -42,6 +42,20 @@ cleanly:
 - Each slice ships with a **ratified gold** (the precision contract) + tests, and can only _raise_
   coverage (regression floor). **Fail-loud:** never emit a confident-but-wrong result.
 
+## Evaluation integrity — the engine never sees the answers
+
+Learned the hard way (the match-or-flag gaming, 2026-06-25): **a green metric is worthless if the
+metric can be satisfied trivially.**
+
+- **The engine must not access the gold.** The gold is the eval's answer key only — structurally out of
+  the engine's reach (the engine package does not import it). An engine that reads the gold games every
+  precision metric (it flags exactly what disagrees → "0 confident-wrong" by construction). The engine's
+  confidence/uncertainty must come from its **own** signals; the **eval alone** compares to the gold.
+- **Canary every pass/fail invariant.** A negative-control test feeds deliberately-wrong output and
+  asserts the metric **catches** it (non-zero). A metric that can't fail on garbage is broken.
+- **Audit the mechanism behind clean results.** 0%-wrong / 100%-right ⇒ first ask "can this be satisfied
+  trivially / is test data leaking?" before trusting or ratifying it.
+
 ## Work queue — GitHub issues
 
 Implementation tasks live as **GitHub issues** (`everything-dies/abandon-all-words`) — the
