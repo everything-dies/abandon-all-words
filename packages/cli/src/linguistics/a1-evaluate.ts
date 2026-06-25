@@ -36,6 +36,7 @@ export type A1EvaluationReport = {
 
 export type A1Counts = {
   readonly confidentWrongTokens: number;
+  readonly constituencyConfusion: A1ConstituencyConfusionReport;
   readonly dependencyConfusion: A1DependencyConfusionReport;
   readonly engineTokens: number;
   readonly extraEngineTokens: number;
@@ -45,6 +46,35 @@ export type A1Counts = {
   readonly matchedTokens: number;
   readonly modes: A1ModeReports;
   readonly phraseNodes: number;
+};
+
+export type A1ConstituencyConfusionReport = {
+  readonly enginePhraseNodes: number;
+  readonly exactMatches: number;
+  readonly goldPhraseNodes: number;
+  readonly labelOnly: {
+    readonly count: number;
+    readonly shareOfEnginePhraseNodes: number;
+    readonly shareOfMisses: number;
+    readonly systematicity: A1SystematicitySummary;
+    readonly topPairs: readonly A1ConstituencyConfusionPair[];
+  };
+  readonly matchRate: number;
+  readonly misses: number;
+  readonly structural: {
+    readonly engineSpansWithoutGold: number;
+    readonly goldSpansWithoutEngine: number;
+    readonly shareOfEnginePhraseNodes: number;
+    readonly shareOfMisses: number;
+    readonly shareOfGoldPhraseNodes: number;
+  };
+};
+
+export type A1ConstituencyConfusionPair = {
+  readonly count: number;
+  readonly engine: string;
+  readonly gold: string;
+  readonly share: number;
 };
 
 export type A1DependencyConfusionReport = {
@@ -142,8 +172,15 @@ type GoldRecord = {
 };
 
 type EvaluatedSentence = {
+  readonly constituencyObservations: readonly ConstituencyObservation[];
   readonly outcomes: readonly GoldTokenOutcome[];
   readonly report: A1SentenceReport;
+};
+
+type ConstituencyObservation = {
+  readonly engineCat: string;
+  readonly goldCat: string | undefined;
+  readonly kind: "exact" | "label-only" | "structural";
 };
 
 type EngineToken = {
@@ -340,12 +377,22 @@ function evaluateOutput(input: {
     )
     .map(extraEngineOutcome);
   const phrases = phraseNodes(sentenceNode);
+  const goldPhrases = phraseNodes(input.record.sentence);
+  const constituencyObservations = constituencyObservationsFor({
+    enginePhrases: phrases,
+    goldPhrases,
+  });
   const modes = modeReports(goldOutcomes);
   const counts = {
     confidentWrongTokens: sumNumbers([
       goldOutcomes.filter((outcome) => outcome.confidentWrong).length,
       extraEngineOutcomes.filter((outcome) => outcome.confidentWrong).length,
     ]),
+    constituencyConfusion: constituencyConfusionReport({
+      enginePhrases: phrases,
+      goldPhrases,
+      observations: constituencyObservations,
+    }),
     dependencyConfusion: dependencyConfusionReport(goldOutcomes),
     engineTokens: engineTokens.length,
     extraEngineTokens: extraEngineOutcomes.length,
@@ -361,6 +408,7 @@ function evaluateOutput(input: {
   };
 
   return {
+    constituencyObservations,
     outcomes: goldOutcomes,
     report: {
       ...counts,
@@ -675,6 +723,7 @@ function sumCounts(evaluated: readonly EvaluatedSentence[]): A1Counts {
     ...reports.reduce(
       (sum, report) => ({
         confidentWrongTokens: sum.confidentWrongTokens + report.confidentWrongTokens,
+        constituencyConfusion: emptyConstituencyConfusionReport(),
         engineTokens: sum.engineTokens + report.engineTokens,
         extraEngineTokens: sum.extraEngineTokens + report.extraEngineTokens,
         flaggedPhraseNodes: sum.flaggedPhraseNodes + report.flaggedPhraseNodes,
@@ -686,6 +735,7 @@ function sumCounts(evaluated: readonly EvaluatedSentence[]): A1Counts {
       }),
       {
         confidentWrongTokens: 0,
+        constituencyConfusion: emptyConstituencyConfusionReport(),
         engineTokens: 0,
         extraEngineTokens: 0,
         flaggedPhraseNodes: 0,
@@ -699,7 +749,156 @@ function sumCounts(evaluated: readonly EvaluatedSentence[]): A1Counts {
     dependencyConfusion: dependencyConfusionReport(
       evaluated.flatMap((sentence) => sentence.outcomes),
     ),
+    constituencyConfusion: constituencyConfusionReport({
+      enginePhrases: [],
+      goldPhrases: [],
+      observations: evaluated.flatMap((sentence) => sentence.constituencyObservations),
+      structuralGoldSpansWithoutEngine: sumNumbers(
+        reports.map((report) => report.constituencyConfusion.structural.goldSpansWithoutEngine),
+      ),
+      totalGoldPhraseNodes: sumNumbers(
+        reports.map((report) => report.constituencyConfusion.goldPhraseNodes),
+      ),
+    }),
   };
+}
+
+function constituencyObservationsFor(input: {
+  readonly enginePhrases: readonly ProseAstV1Node[];
+  readonly goldPhrases: readonly ProseAstV1Node[];
+}): readonly ConstituencyObservation[] {
+  const goldBySpan = phrasesBySpan(input.goldPhrases);
+
+  return input.enginePhrases.map((engine) => {
+    const engineCat = catAttr(engine);
+    const goldCats = goldBySpan[spanKey(engine.span)] ?? [];
+
+    if (goldCats.includes(engineCat)) {
+      return {
+        engineCat,
+        goldCat: engineCat,
+        kind: "exact",
+      };
+    }
+
+    const [goldCat] = goldCats;
+
+    return goldCat === undefined
+      ? {
+          engineCat,
+          goldCat: undefined,
+          kind: "structural",
+        }
+      : {
+          engineCat,
+          goldCat,
+          kind: "label-only",
+        };
+  });
+}
+
+function constituencyConfusionReport(input: {
+  readonly enginePhrases: readonly ProseAstV1Node[];
+  readonly goldPhrases: readonly ProseAstV1Node[];
+  readonly observations: readonly ConstituencyObservation[];
+  readonly structuralGoldSpansWithoutEngine?: number | undefined;
+  readonly totalGoldPhraseNodes?: number | undefined;
+}): A1ConstituencyConfusionReport {
+  const labelOnly = input.observations.filter((observation) => observation.kind === "label-only");
+  const structural = input.observations.filter((observation) => observation.kind === "structural");
+  const exactMatches = input.observations.filter(
+    (observation) => observation.kind === "exact",
+  ).length;
+  const misses = labelOnly.length + structural.length;
+  const goldPhraseNodes = input.totalGoldPhraseNodes ?? input.goldPhrases.length;
+  const goldSpansWithoutEngine =
+    input.structuralGoldSpansWithoutEngine ??
+    missingSpanCount({
+      candidates: input.goldPhrases,
+      reference: input.enginePhrases,
+    });
+
+  return {
+    enginePhraseNodes: input.observations.length,
+    exactMatches,
+    goldPhraseNodes,
+    labelOnly: {
+      count: labelOnly.length,
+      shareOfEnginePhraseNodes: share({
+        denominator: input.observations.length,
+        numerator: labelOnly.length,
+      }),
+      shareOfMisses: share({
+        denominator: misses,
+        numerator: labelOnly.length,
+      }),
+      systematicity: systematicitySummary({
+        pairs: constituencyPairCounts(labelOnly),
+        subject: "gold→engine constituency label pairs",
+      }),
+      topPairs: constituencyPairs(labelOnly),
+    },
+    matchRate: ratio({
+      denominator: input.observations.length,
+      numerator: exactMatches,
+    }),
+    misses,
+    structural: {
+      engineSpansWithoutGold: structural.length,
+      goldSpansWithoutEngine,
+      shareOfEnginePhraseNodes: share({
+        denominator: input.observations.length,
+        numerator: structural.length,
+      }),
+      shareOfGoldPhraseNodes: share({
+        denominator: goldPhraseNodes,
+        numerator: goldSpansWithoutEngine,
+      }),
+      shareOfMisses: share({
+        denominator: misses,
+        numerator: structural.length,
+      }),
+    },
+  };
+}
+
+function constituencyPairs(
+  observations: readonly ConstituencyObservation[],
+): readonly A1ConstituencyConfusionPair[] {
+  return constituencyPairCounts(observations)
+    .slice(0, topConfusionLimit)
+    .map((item) => ({
+      count: item.count,
+      engine: item.engine,
+      gold: item.gold,
+      share: item.share,
+    }));
+}
+
+function constituencyPairCounts(
+  observations: readonly ConstituencyObservation[],
+): readonly A1ConstituencyConfusionPair[] {
+  return sortedCounts({
+    items: observations,
+    keyFor: (observation) => `${observation.goldCat ?? "missing"}\t${observation.engineCat}`,
+  }).map((item) => {
+    const [gold, engine] = splitPairKey(item.key);
+
+    return {
+      count: item.count,
+      engine,
+      gold,
+      share: item.share,
+    };
+  });
+}
+
+function emptyConstituencyConfusionReport(): A1ConstituencyConfusionReport {
+  return constituencyConfusionReport({
+    enginePhrases: [],
+    goldPhrases: [],
+    observations: [],
+  });
 }
 
 function dependencyConfusionReport(
@@ -722,7 +921,10 @@ function dependencyConfusionReport(
         numerator: deprelMismatches.length,
       }),
       mismatches: deprelMismatches.length,
-      systematicity: systematicitySummary(deprelPairCounts(deprelMismatches)),
+      systematicity: systematicitySummary({
+        pairs: deprelPairCounts(deprelMismatches),
+        subject: "base-deprel pairs",
+      }),
       topPairs: deprelPairs(deprelMismatches),
     },
     head: {
@@ -798,9 +1000,11 @@ function headUposPairs(
     });
 }
 
-function systematicitySummary(
-  pairs: readonly Pick<A1DeprelConfusionPair, "count" | "share">[],
-): A1SystematicitySummary {
+function systematicitySummary(input: {
+  readonly pairs: readonly Pick<A1DeprelConfusionPair, "count" | "share">[];
+  readonly subject: string;
+}): A1SystematicitySummary {
+  const { pairs } = input;
   const top1Share = shareForTop({ pairs, size: 1 });
   const top5Share = shareForTop({ pairs, size: 5 });
   const top10Share = shareForTop({ pairs, size: 10 });
@@ -808,7 +1012,7 @@ function systematicitySummary(
 
   return {
     classification,
-    summary: `${classification}: top 10 base-deprel pairs cover ${(top10Share * 100).toFixed(2)}% of deprel mismatches.`,
+    summary: `${classification}: top 10 ${input.subject} cover ${(top10Share * 100).toFixed(2)}% of mismatches.`,
     top1Share,
     top5Share,
     top10Share,
@@ -825,6 +1029,10 @@ function shareForTop(input: {
   readonly size: number;
 }): number {
   return sumNumbers(input.pairs.slice(0, input.size).map((pair) => pair.share));
+}
+
+function share(input: { readonly denominator: number; readonly numerator: number }): number {
+  return input.denominator === 0 ? 0 : input.numerator / input.denominator;
 }
 
 function sortedCounts<T>(input: {
@@ -994,6 +1202,33 @@ function phraseNodes(node: ProseAstV1Node): readonly ProseAstV1Node[] {
     ...(node.kind === "Phrase" ? [node] : []),
     ...edgesFor(node).flatMap((edge) => phraseNodes(edge.node)),
   ];
+}
+
+function phrasesBySpan(nodes: readonly ProseAstV1Node[]): Record<string, readonly string[]> {
+  return nodes.reduce<Record<string, readonly string[]>>(
+    (sum, node) => ({
+      ...sum,
+      [spanKey(node.span)]: [...(sum[spanKey(node.span)] ?? []), catAttr(node)],
+    }),
+    {},
+  );
+}
+
+function missingSpanCount(input: {
+  readonly candidates: readonly ProseAstV1Node[];
+  readonly reference: readonly ProseAstV1Node[];
+}): number {
+  const referenceSpans = new Set(input.reference.map((node) => spanKey(node.span)));
+
+  return input.candidates.filter((node) => !referenceSpans.has(spanKey(node.span))).length;
+}
+
+function spanKey(span: ProseAstV1Span | null): string {
+  return span === null ? "null" : `${String(span.start)}:${String(span.end)}`;
+}
+
+function catAttr(node: ProseAstV1Node): string {
+  return stringAttr(node, "cat") ?? "missing";
 }
 
 function diagnosticCodes(node: ProseAstV1Node): readonly string[] {

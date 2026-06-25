@@ -385,6 +385,24 @@ void test("prose-ast evaluate-a1 writes match-or-flag summary metrics", async ()
       }[];
       readonly totals: {
         readonly confidentWrongTokens: number;
+        readonly constituencyConfusion: {
+          readonly enginePhraseNodes: number;
+          readonly exactMatches: number;
+          readonly labelOnly: {
+            readonly count: number;
+            readonly topPairs: readonly {
+              readonly count: number;
+              readonly engine: string;
+              readonly gold: string;
+            }[];
+          };
+          readonly matchRate: number;
+          readonly misses: number;
+          readonly structural: {
+            readonly engineSpansWithoutGold: number;
+            readonly goldSpansWithoutEngine: number;
+          };
+        };
         readonly dependencyConfusion: {
           readonly deprel: {
             readonly mismatches: number;
@@ -455,6 +473,14 @@ void test("prose-ast evaluate-a1 writes match-or-flag summary metrics", async ()
     assert.equal(report.totals.modes.schemeNormalized.matchedTokens, 5);
     assert.equal(report.totals.modes.strict.attributes.upos.matchedTokens, 6);
     assert.equal(report.totals.modes.schemeNormalized.attributes.upos.matchedTokens, 6);
+    assert.equal(report.totals.constituencyConfusion.enginePhraseNodes, 3);
+    assert.equal(report.totals.constituencyConfusion.exactMatches, 3);
+    assert.equal(report.totals.constituencyConfusion.matchRate, 1);
+    assert.equal(report.totals.constituencyConfusion.misses, 0);
+    assert.equal(report.totals.constituencyConfusion.labelOnly.count, 0);
+    assert.deepEqual(report.totals.constituencyConfusion.labelOnly.topPairs, []);
+    assert.equal(report.totals.constituencyConfusion.structural.engineSpansWithoutGold, 0);
+    assert.equal(report.totals.constituencyConfusion.structural.goldSpansWithoutEngine, 0);
     assert.equal(report.totals.dependencyConfusion.deprel.mismatches, 1);
     assert.deepEqual(report.totals.dependencyConfusion.deprel.topPairs[0], {
       count: 1,
