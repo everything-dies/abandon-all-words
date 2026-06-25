@@ -111,8 +111,7 @@ function parseProseAst() {}        const parse = () => …        // -> proseAst
   ```
 
 - **Prefer absolute (alias) imports over relative.** Cross-module imports use the `@aaw/<pkg>/…`
-  tsconfig alias — **never** climb with `../../`.
-  _(Enforced: `eslint-plugin-import` `no-relative-parent-imports`, or `no-restricted-imports` blocking
-  `../*`.)_
+  tsconfig alias — **never** climb with `../../`. _(Enforced: `eslint-plugin-import`
+  `no-relative-parent-imports`, or `no-restricted-imports` blocking `../*`.)_
 - **Exception — same family:** `./sibling` (same directory / closely-related files) stays relative;
   reaching _up and over_ (`../`) does not.
