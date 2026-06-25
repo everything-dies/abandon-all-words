@@ -56,9 +56,9 @@ for (const i of items) {
   process orchestration), use the **marketshare-leading, consolidated** library — robustness over a
   hand-rolled version. Owned code is reserved for **the domain**: the human-spec → Playwright bridge
   and AST precision, not infrastructure.
-- Prefer libraries that compose with the Effect stack — e.g. **`@effect/cli`** for the CLI (`commander`
-  is the broader-marketshare fallback). Still **one** util lib (Ramda); reach for Effect's modules
-  first.
+- Prefer libraries that compose with the Effect stack — e.g. **`@effect/cli`** for the CLI
+  (`commander` is the broader-marketshare fallback). Still **one** util lib (Ramda); reach for
+  Effect's modules first.
 - Bridge external best-of-breed tools **as data** (subprocess/stdio, or a native binary) rather than
   porting them (see `prose-ast/04-any-english/plan.md` → _Language bridge & binaries_).
 
