@@ -96,8 +96,10 @@ Each step is a self-contained folder with its own `README.md`.
 | [`01-current-state/`](01-current-state/) | **Step 01** — the measured baseline: what AAW's parser produces today ([`the-gap.md`](01-current-state/the-gap.md)) + reproducible [`examples/`](01-current-state/examples/) |
 | [`02-foundations/`](02-foundations/) | **Step 02** — research: where the category system comes from (formal grammars of English), the software that can produce it, the build/bridge mechanisms, and the **precision- and performance-first architecture** (cheap deterministic hot path + cost-gated heavy tier). See the [step README](02-foundations/) for its four documents. |
 | [`prototype/`](prototype/) | **Throwaway spike** that settled the strategy with evidence: an owned deterministic grammar beats the bridge on the core register (98–100% vs 96%) *and* the tail (82% vs 72%). Parsers + gold + A/B/C/D measurements. |
-| [`03-build-contract/`](03-build-contract/) | **Step 03** — promote prototype → real grammar in `src/`: the owned **AST schema** (gated by Fernando), the **construction roadmap** (tracer-bullet slices), gold-gated. |
+| [`03-build-contract/`](03-build-contract/) | **Step 03** — promoted prototype → real grammar in `src/` (Slices 0–2 shipped). *Scoped to the controlled register — **superseded as the target** by step 04.* |
+| [`04-any-english/`](04-any-english/) | **Step 04 — the re-anchor (current).** Target = **any English**, grammaticality-checked, even non-compliant structure. Compose best-in-class tools (spaCy/Stanza POS + dependency; CCG/ERG for the verdict) → owned TS fusion → AST. Deployment: **ephemeral OCI container, CI-batch.** |
 
-> The original step-03 fork (CCG vs HPSG/AVM vs UD *shape*) was answered **empirically** by the
-> prototype — a constituency-style typed tree carries the binding grammar — so step 03 is now the
-> build contract, not a shape derivation.
+> **Steps 01–03 narrowed to a controlled "register" subset — a drift.** Step 04 re-anchors on the
+> non-negotiable soul (any English + grammaticality). The schema **envelope**, the **coordinate seam**,
+> and the **gold/fail-loud methodology** carry over; the node **vocabulary** re-derives on a universal
+> scheme; the register parser may survive only as a fast-path tier.
