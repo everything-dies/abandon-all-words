@@ -25,6 +25,10 @@ serial loop:
 
 ## Slices (tracer bullets; each = working increment + gold + tests)
 
+- **W0 — pnpm workspace restructure** (foundation, *first*; see [`workspaces.md`](workspaces.md)). Split
+  into `@aaw/{core, markdown, prose-ast, cli, aaw}` with the DAG `core ← markdown ← prose-ast ←
+  {cli, aaw}`. Pure move — behaviour/tests unchanged. **Gate:** `pnpm -r build/test/lint` green, the
+  existing suite passes, no cycles. A0+ then land in `@aaw/cli` / `@aaw/prose-ast`.
 - **A0 — container + skeleton.** OCI image (TS engine + spaCy `en_core_web_sm` + **benepar** + CLI).
   Reuse the Markdown coordinate seam (Slice 0). Emits a stub `prose-ast/v1` (`Document`→`Sentence`
   with spans, no linguistics yet). **Gate:** `docker run` locally *and* a `.drone.yml` step both
