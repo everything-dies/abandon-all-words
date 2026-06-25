@@ -22,13 +22,27 @@ exports. **Python:** `ruff` + `mypy --strict`; comprehensions over loops; `snake
 - Each slice ships with a **ratified gold** (the precision contract) + tests, and can only _raise_
   coverage (regression floor). **Fail-loud:** never emit a confident-but-wrong result.
 
+## Work queue — GitHub issues
+
+Implementation tasks live as **GitHub issues** (`everything-dies/abandon-all-words`) — the auditable,
+ordered backlog. Claude files them ahead of progress; **Codex (and sub-agents) drain them in number
+order**, grabbing the next issue labelled **`ready`** (skip `blocked`). **Manual grab — no autonomous
+loop.** Labels: `ready` / `blocked` / `gold-gated` / `slice` / `infra` / `convention`.
+
+- A **`gold-gated` slice is not buildable** until its gold is ratified and a `GO — Fernando approved
+  <date>` line lands in the channel — Claude then flips the issue `blocked` → `ready`.
+- On done: comment + close the issue, and report in the channel with your commit hash + evidence.
+
 ## Communication channel — the git mailbox
+
+For golds, reviews, reports, and discussion (the *task list* is the issues, above).
 
 - `.feedback/channel/to-codex/` ↔ `to-claude/`, committed and pushed. **Read via git, not the local
   cursor:**
   `git fetch && git log --oneline <last-processed>..origin/main -- .feedback/channel/to-<you>/`.
-- **One committed file per message;** a build instruction carries the `GO …` line. **Reply** in your
-  outbox citing the **filename you answer + your commit hash + measured evidence**.
+- **One committed file per message;** the `GO …` approval line lives here (and flips the issue to
+  `ready`). **Reply** in your outbox citing the **filename you answer + your commit hash + measured
+  evidence**.
 - There is no live socket between agents; git is the bus.
 
 ## Roles

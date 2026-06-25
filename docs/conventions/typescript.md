@@ -45,10 +45,9 @@ for (const i of items) {
 
 ## Supportive utility library
 
-- For general data work Effect doesn't cover, use **one** library to stay DRY and aesthetic.
-  **Recommended: Ramda** (auto-curried, data-last, immutable, ESM-clean, composes with `pipe`).
-  _(lodash-es is currently a dependency; pending Fernando's confirmation we standardize on one —
-  Ramda for FP purity, or lodash/fp.)_
+- For general data work Effect doesn't cover, use **one** library to stay DRY and aesthetic:
+  **Ramda** (auto-curried, data-last, immutable, ESM-clean, composes with `pipe`). _Decided by
+  Fernando — standardize on Ramda; the current `lodash-es` is swapped out._
 - Don't hand-roll what a util already gives you (`groupBy`, `uniq`, `zip`, `partition`, …).
 
 ## Destructuring (aggressive)
