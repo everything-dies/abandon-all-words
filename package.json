@@ -13,8 +13,8 @@
     "check": "pnpm run build && pnpm run lint && pnpm test && pnpm run format:check",
     "eval:dps": "pnpm run build && node dist/.lab/dps/bindings/boundary-vertical.js",
     "eval:dps:dependencies": "pnpm run build && node scripts/evaluate-dps-dependencies.mjs",
-    "format": "prettier --write \"*.md\" \"*.json\" \"*.js\" \"*.yaml\" \"docs/**/*.md\" \"packages/**/*.ts\" \"packages/**/package.json\" \"packages/**/tsconfig.json\" \".idea/**/*.md\" \".lab/**/*.{md,json,jsonc,yml,yaml,mjs,ts}\" \".vscode/**/*.{json,jsonc}\"",
-    "format:check": "prettier --check \"*.md\" \"*.json\" \"*.js\" \"*.yaml\" \"docs/**/*.md\" \"packages/**/*.ts\" \"packages/**/package.json\" \"packages/**/tsconfig.json\" \".idea/**/*.md\" \".lab/**/*.{md,json,jsonc,yml,yaml,mjs,ts}\" \".vscode/**/*.{json,jsonc}\"",
+    "format": "prettier --write \"*.md\" \"*.json\" \"*.js\" \"*.yml\" \"*.yaml\" \"docs/**/*.md\" \"packages/**/*.md\" \"packages/**/*.ts\" \"packages/**/package.json\" \"packages/**/tsconfig.json\" \".idea/**/*.md\" \".lab/**/*.{md,json,jsonc,yml,yaml,mjs,ts}\" \".vscode/**/*.{json,jsonc}\"",
+    "format:check": "prettier --check \"*.md\" \"*.json\" \"*.js\" \"*.yml\" \"*.yaml\" \"docs/**/*.md\" \"packages/**/*.md\" \"packages/**/*.ts\" \"packages/**/package.json\" \"packages/**/tsconfig.json\" \".idea/**/*.md\" \".lab/**/*.{md,json,jsonc,yml,yaml,mjs,ts}\" \".vscode/**/*.{json,jsonc}\"",
     "lint": "eslint \"packages/**/*.ts\" \".lab/**/*.ts\"",
     "test": "pnpm -r test",
     "test:e2i": "AAW_CONFIG=.lab/dps/.aaw/e2i.json playwright test --config=playwright.e2i.config.ts"

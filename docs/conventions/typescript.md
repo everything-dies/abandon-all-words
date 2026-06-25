@@ -50,6 +50,18 @@ for (const i of items) {
   Fernando — standardize on Ramda; the current `lodash-es` is swapped out._
 - Don't hand-roll what a util already gives you (`groupBy`, `uniq`, `zip`, `partition`, …).
 
+## Dependencies — lean on leading libraries, own the domain
+
+- **Don't reinvent the wheel.** For ancillary concerns (CLI, arg-parsing, logging, config, HTTP,
+  process orchestration), use the **marketshare-leading, consolidated** library — robustness over a
+  hand-rolled version. Owned code is reserved for **the domain**: the human-spec → Playwright bridge
+  and AST precision, not infrastructure.
+- Prefer libraries that compose with the Effect stack — e.g. **`@effect/cli`** for the CLI (`commander`
+  is the broader-marketshare fallback). Still **one** util lib (Ramda); reach for Effect's modules
+  first.
+- Bridge external best-of-breed tools **as data** (subprocess/stdio, or a native binary) rather than
+  porting them (see `prose-ast/04-any-english/plan.md` → _Language bridge & binaries_).
+
 ## Destructuring (aggressive)
 
 - Destructure parameters, objects, and arrays at the point of use _(to add:

@@ -3,6 +3,9 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "bin": {
+    "prose-ast": "./dist/src/index.js"
+  },
   "exports": {
     ".": {
       "types": "./dist/src/index.d.ts",
@@ -12,9 +15,13 @@
   "types": "./dist/src/index.d.ts",
   "scripts": {
     "build": "tsc -b tsconfig.json",
-    "format": "prettier --write \"src/**/*.ts\" \"package.json\" \"tsconfig.json\"",
-    "format:check": "prettier --check \"src/**/*.ts\" \"package.json\" \"tsconfig.json\"",
-    "lint": "cd ../.. && eslint \"packages/cli/src/**/*.ts\"",
-    "test": "node -e \"process.exit(0)\""
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"fixtures/**/*.md\" \"package.json\" \"tsconfig.json\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\" \"fixtures/**/*.md\" \"package.json\" \"tsconfig.json\"",
+    "lint": "cd ../.. && eslint \"packages/cli/src/**/*.ts\" \"packages/cli/test/**/*.ts\"",
+    "test": "cd ../.. && node --test --test-reporter=dot packages/cli/dist/test"
+  },
+  "dependencies": {
+    "@aaw/core": "workspace:*",
+    "@aaw/prose-ast": "workspace:*"
   }
 }

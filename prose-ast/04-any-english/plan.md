@@ -23,6 +23,24 @@ serial loop:
   temperature 0 / fixed seed) so the same batch yields byte-identical ASTs across runs — required for
   CI gating.
 
+## Language bridge & binaries
+
+TS consumes the linguistic tools **as data across a process boundary**, not via in-process FFI:
+
+- **Default bridge: subprocess + stdio/JSON.** Node spawns long-lived worker processes (spaCy
+  `nlp.pipe`), pipes text in, reads structured JSON out. Language-agnostic, isolated, trivially
+  parallel (process pool); the contract (text in → AST fragment out) is stable regardless of what's on
+  the other side.
+- **The ephemeral container hosts the runtimes** (Python + models), so the _host_ needs nothing. This
+  is why we **don't** PyInstaller/Nuitka-bundle spaCy: inside the container a compiled bundle buys
+  nothing and is brittle with heavy ML deps (torch/thinc, model data) — more complexity, not less.
+- **Consume native binaries directly where the best tool already _is_ one.** The deep grammar (A2) is
+  **ACE**, the ERG's C parser — a native binary called over the same stdio contract (no Python).
+  Likewise any Rust/native tool that beats the alternatives.
+- **Reconsider a self-contained binary only for a non-Docker distribution** (a plain CLI run without a
+  container) — a packaging choice weighed then; the container stays the reliable default for the ML
+  stack.
+
 ## Slices (tracer bullets; each = working increment + gold + tests)
 
 - **W0 — pnpm workspace restructure** (foundation, *first*; see [`workspaces.md`](workspaces.md)). Split

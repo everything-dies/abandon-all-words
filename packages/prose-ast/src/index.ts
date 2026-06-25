@@ -9,6 +9,7 @@ import {
 } from "./prose-ast/index.js";
 
 export * from "./prose-ast/index.js";
+export * as v1 from "./v1/index.js";
 
 export const proseAst = {
   diagnosticSeverities,

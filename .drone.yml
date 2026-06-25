@@ -1,0 +1,25 @@
+kind: pipeline
+type: docker
+name: prose-ast-a0
+
+steps:
+  - name: a0-container-fixture
+    image: docker:27.5.1-cli
+    volumes:
+      - name: docker-sock
+        path: /var/run/docker.sock
+    commands:
+      - docker build -f packages/cli/Dockerfile -t aaw-prose-ast-a0 .
+      - rm -rf tmp/prose-ast-a0
+      - mkdir -p tmp/prose-ast-a0
+      - >
+        docker run --rm -v "$PWD/packages/cli/fixtures/a0:/work/specs:ro" -v
+        "$PWD/tmp/prose-ast-a0:/work/out" aaw-prose-ast-a0 parse /work/specs --out /work/out
+      - test -f tmp/prose-ast-a0/spec.prose-ast.json
+      - >
+        grep -q '"schemaVersion": "prose-ast/v1"' tmp/prose-ast-a0/spec.prose-ast.json
+
+volumes:
+  - name: docker-sock
+    host:
+      path: /var/run/docker.sock
