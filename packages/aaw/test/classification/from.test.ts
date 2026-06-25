@@ -1,3 +1,7 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+
 import {
   classification,
   surface,
@@ -7,10 +11,6 @@ import {
   type SemanticTree,
   type TermIndex,
 } from "@aaw/aaw";
-
-import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-import test from "node:test";
 
 void test("classifies deterministic glossary term spans in DPS statements", async () => {
   const artifact = classification.from({

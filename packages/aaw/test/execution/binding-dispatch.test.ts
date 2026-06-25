@@ -1,8 +1,8 @@
-import { resolveAffordance, resolveHandler, type BindingBundle } from "@aaw/aaw/execution/binding";
-import type { DispatchSpecificity } from "@aaw/aaw/semantics/dispatch-prototype";
-
 import assert from "node:assert/strict";
 import test from "node:test";
+
+import { resolveAffordance, resolveHandler, type BindingBundle } from "@aaw/aaw/execution/binding";
+import type { DispatchSpecificity } from "@aaw/aaw/semantics/dispatch-prototype";
 
 void test("binding dispatch lets consumer handlers suppress default browser handlers", () => {
   const result = resolveHandler({

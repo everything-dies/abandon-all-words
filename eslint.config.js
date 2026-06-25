@@ -93,7 +93,7 @@ export default tseslint.config(
             caseInsensitive: true,
             order: "asc",
           },
-          groups: ["external", "internal", ["parent", "sibling", "index"]],
+          groups: [["builtin", "external"], "internal", ["parent", "sibling", "index"]],
           "newlines-between": "always",
           pathGroups: [
             {

@@ -1,13 +1,12 @@
 #!/usr/bin/env node
 
+import { readFile } from "node:fs/promises";
 import { map, splitEvery } from "ramda";
 
 import type { FragmentArtifact } from "./fragments/types.js";
 import { advisory, config, fragments, grammar, runner, surface, terms } from "./index.js";
 import type { Project } from "./runner/types.js";
 import type { TermIndex } from "./terms/types.js";
-
-import { readFile } from "node:fs/promises";
 
 type ArgOptions = {
   readonly baseUrl: string | undefined;

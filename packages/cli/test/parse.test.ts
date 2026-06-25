@@ -1,14 +1,13 @@
-import { sortBy } from "ramda";
-
-import { main } from "@aaw/cli";
-import type { ProseAstV1Document } from "@aaw/prose-ast/v1/index";
-
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { sortBy } from "ramda";
+
+import { main } from "@aaw/cli";
+import type { ProseAstV1Document } from "@aaw/prose-ast/v1/index";
 
 void test("prose-ast parse writes stub prose-ast/v1 JSON for markdown specs", async () => {
   const fixture = fileURLToPath(new URL("../../fixtures/a0", import.meta.url));

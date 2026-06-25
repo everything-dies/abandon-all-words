@@ -1,12 +1,11 @@
+import { promises as fs } from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { sortBy } from "ramda";
 
 import { find } from "@aaw/aaw/files";
 
 import type { DriverFactory, PublicConfig } from "./define.js";
-
-import { promises as fs } from "node:fs";
-import path from "node:path";
-import { pathToFileURL } from "node:url";
 
 export type ConfigDiagnostic = {
   readonly code: string;

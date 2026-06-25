@@ -1,9 +1,8 @@
+import { promises as fs } from "node:fs";
+import path from "node:path";
 import { sortBy } from "ramda";
 
 import type { SourceDocument } from "./types.js";
-
-import { promises as fs } from "node:fs";
-import path from "node:path";
 
 export type ReadInput =
   | readonly string[]

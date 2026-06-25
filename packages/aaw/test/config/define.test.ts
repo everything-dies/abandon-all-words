@@ -1,8 +1,8 @@
-import * as aaw from "@aaw/aaw";
-import { defineConfig, msw, playwright } from "@aaw/aaw";
-
 import assert from "node:assert/strict";
 import test from "node:test";
+
+import * as aaw from "@aaw/aaw";
+import { defineConfig, msw, playwright } from "@aaw/aaw";
 
 void test("defineConfig exposes the ratified four-field public config shape", () => {
   const config = defineConfig({

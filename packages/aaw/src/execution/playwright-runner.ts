@@ -1,13 +1,12 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
+import { pathToFileURL } from "node:url";
 
 import { load } from "@aaw/aaw/runner/load";
 
 import type { BindingBundle } from "./binding.js";
 import { createFlat } from "./spike.js";
 import type { ExecutionDiagnostic, SpikeAction } from "./spike.js";
-
-import { pathToFileURL } from "node:url";
 
 const config = process.env["AAW_CONFIG"] ?? ".aaw/e2i.json";
 const project = await load({ config });

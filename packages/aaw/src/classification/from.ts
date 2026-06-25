@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { ascend, groupBy, sortWith, uniq } from "ramda";
 
 import type { OperationMatch } from "@aaw/aaw/operations/types";
@@ -19,8 +20,6 @@ import type {
   ClassifyInput,
   SpanProvenance,
 } from "./types.js";
-
-import { createHash } from "node:crypto";
 
 type SpanGroup = {
   readonly input: ClassifiedInput;

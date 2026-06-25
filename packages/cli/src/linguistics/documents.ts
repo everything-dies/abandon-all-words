@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+
 import type { SourceDocument } from "@aaw/core/source/types";
 import { v1 } from "@aaw/prose-ast";
 
@@ -9,8 +11,6 @@ import type {
   RawLinguisticsSentenceInput,
   RawLinguisticsSentenceSource,
 } from "./types.js";
-
-import { createHash } from "node:crypto";
 
 export type RawLinguisticsCache = {
   readonly read: (contentHash: string) => Promise<RawLinguisticsDocument | undefined>;

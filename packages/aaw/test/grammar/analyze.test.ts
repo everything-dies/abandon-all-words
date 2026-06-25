@@ -1,9 +1,9 @@
-import { fragments, grammar, surface } from "@aaw/aaw";
-import type { GrammarArtifact, GrammarNode } from "@aaw/aaw";
-
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+
+import type { GrammarArtifact, GrammarNode } from "@aaw/aaw";
+import { fragments, grammar, surface } from "@aaw/aaw";
 
 void test("extracts grammar candidates without requiring Gherkin wording", async () => {
   const artifact = await analyze(

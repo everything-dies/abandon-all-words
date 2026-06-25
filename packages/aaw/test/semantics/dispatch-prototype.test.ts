@@ -1,3 +1,6 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+
 import {
   dispatch,
   summarize,
@@ -6,9 +9,6 @@ import {
   type DispatchSpecificity,
   type GuardSpecificity,
 } from "@aaw/aaw/semantics/dispatch-prototype";
-
-import assert from "node:assert/strict";
-import test from "node:test";
 
 void test("specificity dispatch lets exact term and operation dominate generic operation", () => {
   const decision = dispatch({

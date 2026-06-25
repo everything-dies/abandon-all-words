@@ -1,3 +1,5 @@
+import { pathToFileURL } from "node:url";
+
 import { change } from "@aaw/aaw/change";
 import { find } from "@aaw/aaw/files";
 
@@ -8,8 +10,6 @@ import {
   type VisitorGroup,
   type VisitorRegistry,
 } from "./types.js";
-
-import { pathToFileURL } from "node:url";
 
 type ExportInput = {
   readonly path: string;

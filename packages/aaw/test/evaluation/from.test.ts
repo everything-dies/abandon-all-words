@@ -1,3 +1,6 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+
 import {
   advisory,
   classification,
@@ -11,9 +14,6 @@ import {
   type SourceAnchor,
   type SourceReference,
 } from "@aaw/aaw";
-
-import assert from "node:assert/strict";
-import test from "node:test";
 
 const sourcePath = "specs/eval.md";
 

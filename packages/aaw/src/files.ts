@@ -1,7 +1,6 @@
-import { sortBy } from "ramda";
-
 import { Dirent, promises as fs } from "node:fs";
 import path from "node:path";
+import { sortBy } from "ramda";
 
 export type FindInput = {
   readonly roots: readonly string[];

@@ -1,3 +1,7 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+
 import { classification, runner, tree } from "@aaw/aaw";
 import type { ClassificationArtifact, SourceDocument } from "@aaw/aaw";
 import type { BindingBundle, ResourceBundle, ResourceRole } from "@aaw/aaw/execution/binding";
@@ -7,9 +11,6 @@ import { analyze as controlFlow } from "@aaw/aaw/semantics/control-flow-prototyp
 import type { ControlFlowEffect } from "@aaw/aaw/semantics/control-flow-prototype";
 
 import { createFlatBinding, termIds } from "#test/fixtures/create-flat";
-import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-import test from "node:test";
 
 void test("projects create-flat into one Delivery Fee workflow", async () => {
   const project = await runner.load({ config: ".lab/dps/.aaw/e2i.json" });

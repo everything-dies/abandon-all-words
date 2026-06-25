@@ -1,9 +1,9 @@
+import { parentPort, workerData } from "node:worker_threads";
+
 import { rawDocument, sentenceInputs } from "./documents.js";
 import { spawnRawLinguisticsClient } from "./process.js";
 import type { RawLinguisticsToolOptions } from "./types.js";
 import type { IndexedRawLinguisticsJob, IndexedRawLinguisticsOutput } from "./worker-types.js";
-
-import { parentPort, workerData } from "node:worker_threads";
 
 type WorkerInput = {
   readonly jobs: readonly IndexedRawLinguisticsJob[];

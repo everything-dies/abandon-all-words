@@ -1,9 +1,9 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+
 import { analyze as controlFlow } from "@aaw/aaw/semantics/control-flow-prototype";
 import { analyze as subjects } from "@aaw/aaw/semantics/subject-prototype";
 import type { SubjectQuery } from "@aaw/aaw/semantics/subject-prototype";
-
-import assert from "node:assert/strict";
-import test from "node:test";
 
 type CanonicalSubjectQuery = {
   readonly head: SubjectQuery["head"];

@@ -1,10 +1,9 @@
 import { Effect } from "effect";
+import assert from "node:assert/strict";
+import test from "node:test";
 
 import { applySentenceMergePolicies, foldSentences } from "@aaw/aaw/execution/sentence-fold";
 import { fail, present, type World } from "@aaw/aaw/execution/world";
-
-import assert from "node:assert/strict";
-import test from "node:test";
 
 type TestWorld = World & {
   readonly state: {

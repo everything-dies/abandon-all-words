@@ -1,3 +1,6 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+
 import { runner } from "@aaw/aaw";
 import type { ClassificationArtifact, ClassifiedNode } from "@aaw/aaw/classification/types";
 import { resolveHandler, resolveTerm } from "@aaw/aaw/execution/binding";
@@ -19,8 +22,6 @@ import {
 import type { SemanticNode, SemanticTree } from "@aaw/markdown/tree/types";
 
 import { createFlatBinding, termIds } from "#test/fixtures/create-flat";
-import assert from "node:assert/strict";
-import test from "node:test";
 
 const createFlatSpec = "specs/price-schemes/components/delivery-fee/create-flat.spec.md";
 

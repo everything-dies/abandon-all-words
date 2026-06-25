@@ -1,8 +1,8 @@
-import { v1 } from "@aaw/prose-ast";
-import type { ProseAstV1Node } from "@aaw/prose-ast/v1/index";
-
 import assert from "node:assert/strict";
 import test from "node:test";
+
+import { v1 } from "@aaw/prose-ast";
+import type { ProseAstV1Node } from "@aaw/prose-ast/v1/index";
 
 void test("emits prose-ast/v1 Document -> Sentence stubs through the Markdown seam", () => {
   const content = [

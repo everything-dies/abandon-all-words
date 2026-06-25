@@ -1,8 +1,8 @@
-import { loadConsumerConfig } from "@aaw/aaw/config/consumer-loader";
-
 import assert from "node:assert/strict";
 import path from "node:path";
 import test from "node:test";
+
+import { loadConsumerConfig } from "@aaw/aaw/config/consumer-loader";
 
 void test("consumer loader imports TS config and discovers configured trees", async () => {
   const loaded = await loadConsumerConfig(".lab/dps/aaw.config.ts");

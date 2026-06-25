@@ -1,7 +1,7 @@
-import { surface, terms, type TermEntry, type TermIndex } from "@aaw/aaw";
-
 import assert from "node:assert/strict";
 import test from "node:test";
+
+import { surface, terms, type TermEntry, type TermIndex } from "@aaw/aaw";
 
 void test("indexes glossary concepts with aliases and linked relationships", async () => {
   const index = await glossary();

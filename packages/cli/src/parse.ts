@@ -1,11 +1,11 @@
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+
 import type { SourceDocument } from "@aaw/core/source/types";
 import { v1 } from "@aaw/prose-ast";
 
 import { markdownFilesFor, outputFilePath } from "./files.js";
 import { runDocumentShards } from "./shards.js";
-
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, resolve } from "node:path";
 
 export type ParseOptions = {
   readonly concurrency?: number | undefined;

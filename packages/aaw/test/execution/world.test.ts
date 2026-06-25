@@ -1,4 +1,6 @@
 import { Effect } from "effect";
+import assert from "node:assert/strict";
+import test from "node:test";
 
 import {
   binding,
@@ -12,9 +14,6 @@ import {
   type World,
   type WorldService,
 } from "@aaw/aaw/execution/world";
-
-import assert from "node:assert/strict";
-import test from "node:test";
 
 void test("internal world binding routes role targets through the supplied world", async () => {
   const seen: {

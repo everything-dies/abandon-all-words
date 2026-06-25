@@ -1,11 +1,10 @@
 #!/usr/bin/env node
 import { Command, CommanderError, InvalidArgumentError } from "commander";
+import { realpathSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 
 import { analyzeMarkdownSpecs, type RawLinguisticsOptions } from "./linguistics/raw.js";
 import { parseMarkdownSpecs, type ParseOptions } from "./parse.js";
-
-import { realpathSync } from "node:fs";
-import { pathToFileURL } from "node:url";
 
 export type CliIo = {
   readonly stderr: Pick<NodeJS.WriteStream, "write">;

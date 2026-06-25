@@ -1,8 +1,8 @@
-import { tree, type SemanticNode, type SemanticTree } from "@aaw/markdown";
-
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+
+import { tree, type SemanticNode, type SemanticTree } from "@aaw/markdown";
 
 void test("sectionizes a journey spec into explicit section containment", async () => {
   const artifact = await sectionized(

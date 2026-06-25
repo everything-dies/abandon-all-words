@@ -1,3 +1,5 @@
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { ascend, groupBy, sortWith } from "ramda";
 
 import type {
@@ -36,9 +38,6 @@ import {
   resolveHandler,
   resolveTerm,
 } from "./binding.js";
-
-import path from "node:path";
-import { pathToFileURL } from "node:url";
 
 export type SpikeAction =
   | {

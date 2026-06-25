@@ -1,7 +1,6 @@
-import { sortBy } from "ramda";
-
 import { readdir, stat } from "node:fs/promises";
 import { basename, dirname, extname, join, relative, resolve, sep } from "node:path";
+import { sortBy } from "ramda";
 
 export type MarkdownFile = {
   readonly filePath: string;

@@ -1,8 +1,8 @@
-import { surface } from "@aaw/markdown";
-
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+
+import { surface } from "@aaw/markdown";
 
 void test("analyzes sectioned product rules and decision tables with source anchors", async () => {
   const path = ".lab/dps/specs/assignments/experiments/partial-experiment-fallback.spec.md";

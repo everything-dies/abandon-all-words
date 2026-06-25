@@ -1,18 +1,18 @@
-import { stableJsonLine } from "./json.js";
-import { rawToolSchemaVersion } from "./types.js";
-import type {
-  RawLinguisticsBatch,
-  RawLinguisticsRequest,
-  RawLinguisticsSentenceInput,
-  RawLinguisticsToolOptions,
-} from "./types.js";
-
 import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
 import { createHash } from "node:crypto";
 import { once } from "node:events";
 import { createInterface } from "node:readline";
 import type { Interface } from "node:readline";
 import type { Writable } from "node:stream";
+
+import { stableJsonLine } from "./json.js";
+import type {
+  RawLinguisticsBatch,
+  RawLinguisticsRequest,
+  RawLinguisticsSentenceInput,
+  RawLinguisticsToolOptions,
+} from "./types.js";
+import { rawToolSchemaVersion } from "./types.js";
 
 export type RawLinguisticsClient = {
   readonly analyze: (

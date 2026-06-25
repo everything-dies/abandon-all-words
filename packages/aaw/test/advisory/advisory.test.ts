@@ -1,10 +1,10 @@
-import { advisory, fragments, grammar, surface } from "@aaw/aaw";
-import type { AdvisoryArtifact, AdvisoryInput, AdvisoryProvider } from "@aaw/aaw";
-import { constrain } from "@aaw/aaw/advisory/constrain";
-
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+
+import { advisory, fragments, grammar, surface } from "@aaw/aaw";
+import type { AdvisoryArtifact, AdvisoryInput, AdvisoryProvider } from "@aaw/aaw";
+import { constrain } from "@aaw/aaw/advisory/constrain";
 
 void test("accepts a valid advisory artifact", () => {
   const result = advisory.safeParse(validArtifact());

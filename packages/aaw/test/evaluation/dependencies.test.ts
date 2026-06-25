@@ -1,11 +1,11 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+
 import {
   evaluation,
   type DependencyGroundTruthArtifact,
   type DependencyPrediction,
 } from "@aaw/aaw";
-
-import assert from "node:assert/strict";
-import test from "node:test";
 
 void test("scores dependency predictions against exact directed edges", () => {
   const truth = groundTruth({

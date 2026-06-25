@@ -1,8 +1,8 @@
-import { intent } from "@aaw/aaw";
-import { change } from "@aaw/aaw/change";
-
 import assert from "node:assert/strict";
 import test from "node:test";
+
+import { intent } from "@aaw/aaw";
+import { change } from "@aaw/aaw/change";
 
 type Fixture = {
   readonly schemaVersion: string;

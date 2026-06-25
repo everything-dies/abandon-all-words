@@ -1,3 +1,4 @@
+import path from "node:path";
 import { ascend, descend, groupBy, sortBy, sortWith, uniq, uniqBy } from "ramda";
 
 import { sectionize } from "@aaw/markdown/tree/sectionize";
@@ -14,8 +15,6 @@ import type {
   TermRelationship,
   TermSection,
 } from "./types.js";
-
-import path from "node:path";
 
 type EntryDraft = TermEntry;
 

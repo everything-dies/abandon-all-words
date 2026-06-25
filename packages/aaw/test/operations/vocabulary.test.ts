@@ -1,7 +1,7 @@
-import { operations } from "@aaw/aaw";
-
 import assert from "node:assert/strict";
 import test from "node:test";
+
+import { operations } from "@aaw/aaw";
 
 void test("exposes a closed operation vocabulary", () => {
   assert.equal(operations.vocabulary.length, operations.ids.length);

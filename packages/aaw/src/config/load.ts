@@ -1,7 +1,7 @@
-import type { ProjectConfig, RawConfig } from "./types.js";
-
 import { promises as fs } from "node:fs";
 import path from "node:path";
+
+import type { ProjectConfig, RawConfig } from "./types.js";
 
 export async function load(filePath: string): Promise<ProjectConfig> {
   const resolved = path.resolve(filePath);

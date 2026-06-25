@@ -1,9 +1,8 @@
+import { Worker } from "node:worker_threads";
 import { sortBy } from "ramda";
 
 import type { RawLinguisticsDocumentJob, RawLinguisticsToolOptions } from "./types.js";
 import type { IndexedRawLinguisticsJob, IndexedRawLinguisticsOutput } from "./worker-types.js";
-
-import { Worker } from "node:worker_threads";
 
 type PoolInput = {
   readonly concurrency: number;
