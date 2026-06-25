@@ -621,6 +621,181 @@ void test("prose-ast evaluate-a1 consumes frozen spec-register normalizer cache"
   }
 });
 
+void test("prose-ast evaluate-a2 writes grammaticality match-or-flag metrics", async () => {
+  const fixture = fileURLToPath(
+    new URL("../../fixtures/deep-grammar-fixture.mjs", import.meta.url),
+  );
+  const goldFile = join(await mkdtemp(join(tmpdir(), "aaw-a2-gold-")), "a2.json");
+  const outFile = join(await mkdtemp(join(tmpdir(), "aaw-a2-eval-")), "summary.json");
+  const stdout = writable();
+  const stderr = writable();
+
+  try {
+    await writeTinyA2Gold(goldFile);
+
+    const code = await main(
+      [
+        "evaluate-a2",
+        goldFile,
+        "--out",
+        outFile,
+        "--concurrency",
+        "2",
+        "--ace-command",
+        process.execPath,
+        "--ace-arg",
+        fixture,
+        "--erg",
+        "fixture.dat",
+      ],
+      {
+        stderr,
+        stdout,
+      },
+    );
+    const report = JSON.parse(await readFile(outFile, "utf8")) as {
+      readonly sentences: readonly {
+        readonly actual: string;
+        readonly confidence: number;
+        readonly diagnosticCodes: readonly string[];
+        readonly engineActual: string;
+        readonly expected: string;
+        readonly node: {
+          readonly attrs: {
+            readonly engineGrammaticality?: string | undefined;
+            readonly grammaticality: string;
+          };
+          readonly provenance: string;
+        };
+      }[];
+      readonly totals: {
+        readonly accuracy: number;
+        readonly confidentWrong: number;
+        readonly exactMatches: number;
+        readonly unknown: number;
+        readonly unknownRate: number;
+      };
+      readonly tool: {
+        readonly backend: string;
+        readonly versions: {
+          readonly ace: string;
+          readonly erg: string;
+        };
+      };
+    };
+
+    assert.equal(code, 0);
+    assert.equal(stderr.value(), "");
+    assert.equal(stdout.value(), "evaluated 4 A2 sentence(s); confident-wrong: 0; unknown: 3\n");
+    assert.equal(report.tool.backend, "erg-ace");
+    assert.deepEqual(report.tool.versions, { ace: "0.9.34", erg: "2018" });
+    assert.equal(report.totals.exactMatches, 1);
+    assert.equal(report.totals.accuracy, 1 / 4);
+    assert.equal(report.totals.unknown, 3);
+    assert.equal(report.totals.unknownRate, 3 / 4);
+    assert.equal(report.totals.confidentWrong, 0);
+    assert.deepEqual(
+      report.sentences.map((sentence) => [
+        sentence.expected,
+        sentence.actual,
+        sentence.engineActual,
+        sentence.confidence,
+        sentence.node.attrs.grammaticality,
+        sentence.node.attrs.engineGrammaticality,
+        sentence.node.provenance,
+        sentence.diagnosticCodes,
+      ]),
+      [
+        ["compliant", "compliant", "compliant", 1, "compliant", undefined, "deep-grammar", []],
+        [
+          "noncompliant",
+          "unknown",
+          "unknown",
+          0.5,
+          "unknown",
+          undefined,
+          "deep-grammar",
+          ["deep-grammar.unknown"],
+        ],
+        [
+          "compliant",
+          "unknown",
+          "unknown",
+          0.5,
+          "unknown",
+          undefined,
+          "deep-grammar",
+          ["deep-grammar.unknown"],
+        ],
+        [
+          "noncompliant",
+          "unknown",
+          "compliant",
+          0.5,
+          "unknown",
+          "compliant",
+          "deep-grammar",
+          ["deep-grammar.match-or-flag"],
+        ],
+      ],
+    );
+  } finally {
+    await Promise.all([
+      rm(dirname(goldFile), { force: true, recursive: true }),
+      rm(dirname(outFile), { force: true, recursive: true }),
+    ]);
+  }
+});
+
+async function writeTinyA2Gold(path: string): Promise<void> {
+  await mkdir(dirname(path), { recursive: true });
+  await writeFile(
+    path,
+    JSON.stringify(
+      {
+        sentences: [
+          tinyA2GoldSentence({
+            grammaticality: "compliant",
+            id: "a2-1",
+            text: "The dog barked.",
+          }),
+          tinyA2GoldSentence({
+            grammaticality: "noncompliant",
+            id: "a2-2",
+            text: "Dog the barked.",
+          }),
+          tinyA2GoldSentence({
+            grammaticality: "compliant",
+            id: "a2-3",
+            text: "A coverage edge parses badly.",
+          }),
+          tinyA2GoldSentence({
+            grammaticality: "noncompliant",
+            id: "a2-4",
+            text: "The dog barked.",
+          }),
+        ],
+      },
+      null,
+      2,
+    ),
+  );
+}
+
+function tinyA2GoldSentence(input: {
+  readonly grammaticality: "compliant" | "noncompliant";
+  readonly id: string;
+  readonly text: string;
+}): Record<string, string> {
+  return {
+    colaSource: "fixture",
+    colaSplit: "fixture",
+    grammaticality: input.grammaticality,
+    id: input.id,
+    text: input.text,
+  };
+}
+
 async function outputBytes(dir: string): Promise<readonly string[]> {
   const files = await readdir(dir);
   const sorted = sortBy((file) => file, files);

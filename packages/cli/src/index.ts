@@ -4,6 +4,7 @@ import { realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 import { evaluateA1Gold, type A1EvaluationOptions } from "./linguistics/a1-evaluate.js";
+import { evaluateA2Gold, type A2EvaluationOptions } from "./linguistics/a2-evaluate.js";
 import { analyzeMarkdownSpecs, type RawLinguisticsOptions } from "./linguistics/raw.js";
 import { parseMarkdownSpecs, type ParseOptions } from "./parse.js";
 
@@ -30,6 +31,15 @@ type A1EvaluateCommandOptions = {
   readonly queueLimit?: number | undefined;
   readonly toolArg: readonly string[];
   readonly toolCommand?: string | undefined;
+};
+
+type A2EvaluateCommandOptions = {
+  readonly aceArg: readonly string[];
+  readonly aceCommand?: string | undefined;
+  readonly concurrency?: number | undefined;
+  readonly erg?: string | undefined;
+  readonly out: string;
+  readonly timeoutMs?: number | undefined;
 };
 
 export async function main(
@@ -126,6 +136,29 @@ function createProgram(io: CliIo): Command {
       );
     });
 
+  program
+    .command("evaluate-a2")
+    .description("run the ERG/ACE grammaticality verdict against the ratified A2 gold")
+    .argument("<gold-file>")
+    .requiredOption("--out <file>", "evaluation summary JSON file")
+    .option("--ace-command <command>", "ACE binary command")
+    .option(
+      "--ace-arg <arg>",
+      "argument prepended before ACE's -g/-1Tf arguments",
+      collectOption,
+      [],
+    )
+    .option("--concurrency <n>", "number of ACE processes to run", parseConcurrency)
+    .option("--erg <file>", "ERG compiled grammar image")
+    .option("--timeout-ms <n>", "per-sentence ACE timeout in milliseconds", parsePositiveInteger)
+    .action(async (goldFile: string, options: A2EvaluateCommandOptions) => {
+      const report = await evaluateA2Gold(a2EvaluationOptions({ goldFile, options }));
+
+      io.stdout.write(
+        `evaluated ${String(report.totals.sentences)} A2 sentence(s); confident-wrong: ${String(report.totals.confidentWrong)}; unknown: ${String(report.totals.unknown)}\n`,
+      );
+    });
+
   return program;
 }
 
@@ -194,6 +227,23 @@ function a1EvaluationOptions(input: {
             command: input.options.toolCommand,
           },
         }),
+  };
+}
+
+function a2EvaluationOptions(input: {
+  readonly goldFile: string;
+  readonly options: A2EvaluateCommandOptions;
+}): A2EvaluationOptions {
+  return {
+    ...(input.options.concurrency === undefined ? {} : { concurrency: input.options.concurrency }),
+    goldFile: input.goldFile,
+    outFile: input.options.out,
+    tool: {
+      args: input.options.aceArg,
+      command: input.options.aceCommand ?? process.env["AAW_ACE_COMMAND"] ?? "ace",
+      grammar: input.options.erg ?? process.env["AAW_ERG_GRAMMAR"] ?? "",
+      ...(input.options.timeoutMs === undefined ? {} : { timeoutMs: input.options.timeoutMs }),
+    },
   };
 }
 
