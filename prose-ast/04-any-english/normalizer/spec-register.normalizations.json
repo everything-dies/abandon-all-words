@@ -1,0 +1,64 @@
+{
+  "entries": [
+    {
+      "inputHash": "sha256:26f7f42245b2d10233f7c253f33851e589aba3efaf7f427f9485776a1bfd830e",
+      "normalizedText": "Open the Reports.",
+      "originalText": "Open Reports.",
+      "reviewed": true
+    },
+    {
+      "inputHash": "sha256:7ad7a3b266f62863a7c498906c5d2cc2effc8088e4f4b6b15b17cd0274e736fe",
+      "normalizedText": "Click the Submit.",
+      "originalText": "Click Submit.",
+      "reviewed": true
+    },
+    {
+      "inputHash": "sha256:2c1199fe066951363adf0d71448094b04a2804f6859e682046040e2814f8a604",
+      "normalizedText": "Save the document.",
+      "originalText": "Save the document.",
+      "reviewed": true
+    },
+    {
+      "inputHash": "sha256:f0d4a579b1adcf095575d7e24388503575589985f8b401ea6928794edc6d353f",
+      "normalizedText": "Enter your password.",
+      "originalText": "Enter your password.",
+      "reviewed": true
+    },
+    {
+      "inputHash": "sha256:1c7eb5ce4c6e744bdef6e9d1c1e111af83c3004c6c183e994f998ac0d257fdf7",
+      "normalizedText": "Go to Settings.",
+      "originalText": "Go to Settings.",
+      "reviewed": true
+    },
+    {
+      "inputHash": "sha256:ddfa2f71a582693b6fd81e033204f6ac752b43b0d2b85dffab7b674d0e1e0652",
+      "normalizedText": "Click on the Submit button.",
+      "originalText": "Click on the Submit button.",
+      "reviewed": true
+    },
+    {
+      "inputHash": "sha256:87179a0ab0d6d9ad5905293900ecaba8d2bb0566dbbfb704868d7f10240bf48f",
+      "normalizedText": "Do not submit the form.",
+      "originalText": "Do not submit the form.",
+      "reviewed": true
+    },
+    {
+      "inputHash": "sha256:32b1ad6b2babc8433912de888af8f472c6a41222e62a2a415a017f640202086d",
+      "normalizedText": "Open the Reports and click the Refresh.",
+      "originalText": "Open Reports and click Refresh.",
+      "reviewed": true
+    }
+  ],
+  "model": {
+    "name": "qwen2.5:7b-instruct-q4_K_M",
+    "parameters": {
+      "num_predict": 96,
+      "seed": 43,
+      "temperature": 0,
+      "top_p": 1
+    },
+    "prompt": "spec-register-normalizer/v0",
+    "provider": "ollama"
+  },
+  "schemaVersion": "aaw/spec-register-normalizer-cache/v0"
+}

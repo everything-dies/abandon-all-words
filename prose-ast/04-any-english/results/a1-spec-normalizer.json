@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "aaw/a1-spec-normalizer-result/v0",
+  "sourceReport": "prose-ast/04-any-english/results/a1-evaluation.json",
+  "determinism": {
+    "defaultByteIdenticalTwice": true
+  },
+  "invariant": {
+    "confidentWrongTokens": 0
+  },
+  "normalizer": {
+    "appliedSentences": 8,
+    "cacheEntries": 8,
+    "cachePath": "/Users/fernando.camargo/_dev/abandon-all-words/prose-ast/04-any-english/normalizer/spec-register.normalizations.json",
+    "fallbackSentences": 0,
+    "insertedTokens": 4,
+    "model": {
+      "name": "qwen2.5:7b-instruct-q4_K_M",
+      "parameters": {
+        "num_predict": 96,
+        "seed": 43,
+        "temperature": 0,
+        "top_p": 1
+      },
+      "prompt": "spec-register-normalizer/v0",
+      "provider": "ollama"
+    }
+  },
+  "before": {
+    "specRegister": {
+      "accuracy": 0.6111111111111112,
+      "strictAccuracy": 0.6111111111111112,
+      "matchedTokens": 22,
+      "goldTokens": 36,
+      "extraEngineTokens": 0
+    }
+  },
+  "after": {
+    "specRegister": {
+      "accuracy": 0.8055555555555556,
+      "strictAccuracy": 0.8055555555555556,
+      "matchedTokens": 29,
+      "goldTokens": 36,
+      "extraEngineTokens": 4,
+      "flaggedTokenMisses": 11,
+      "diagnosticSentences": [
+        {
+          "id": "spec-imp-open-reports",
+          "accuracy": 1,
+          "diagnosticCodes": [
+            "normalizer.inserted-token"
+          ],
+          "extraEngineTokens": 1
+        },
+        {
+          "id": "spec-imp-click-submit",
+          "accuracy": 0.6666666666666666,
+          "diagnosticCodes": [
+            "lemma-mismatch",
+            "normalizer.inserted-token",
+            "pos-mismatch",
+            "tag-mismatch"
+          ],
+          "extraEngineTokens": 1
+        },
+        {
+          "id": "spec-imp-enter-password",
+          "accuracy": 0.75,
+          "diagnosticCodes": [
+            "lemma-mismatch",
+            "morph-mismatch"
+          ],
+          "extraEngineTokens": 0
+        },
+        {
+          "id": "spec-imp-go-settings",
+          "accuracy": 0.75,
+          "diagnosticCodes": [
+            "lemma-mismatch",
+            "pos-mismatch",
+            "tag-mismatch"
+          ],
+          "extraEngineTokens": 0
+        },
+        {
+          "id": "spec-imp-click-button",
+          "accuracy": 0.8333333333333334,
+          "diagnosticCodes": [
+            "lemma-mismatch",
+            "pos-mismatch",
+            "tag-mismatch"
+          ],
+          "extraEngineTokens": 0
+        },
+        {
+          "id": "spec-imp-do-not-submit",
+          "accuracy": 0.6666666666666666,
+          "diagnosticCodes": [
+            "morph-mismatch",
+            "tag-mismatch"
+          ],
+          "extraEngineTokens": 0
+        },
+        {
+          "id": "spec-imp-open-and-click",
+          "accuracy": 0.8333333333333334,
+          "diagnosticCodes": [
+            "lemma-mismatch",
+            "normalizer.inserted-token",
+            "pos-mismatch",
+            "tag-mismatch"
+          ],
+          "extraEngineTokens": 2
+        }
+      ]
+    }
+  }
+}

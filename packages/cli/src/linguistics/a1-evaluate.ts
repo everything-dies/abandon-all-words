@@ -8,6 +8,14 @@ import {
 } from "@aaw/prose-ast/v1/index";
 
 import { stableJson } from "./json.js";
+import {
+  loadSpecNormalizerCache,
+  projectNormalizedDocument,
+  specNormalizerApplication,
+  specNormalizerReport,
+  type SpecNormalizerApplication,
+  type SpecNormalizerReport,
+} from "./normalizer.js";
 import { runRawLinguisticsPool } from "./pool.js";
 import { defaultRawLinguisticsTool } from "./tool.js";
 import type {
@@ -20,6 +28,7 @@ import type {
 export type A1EvaluationOptions = {
   readonly concurrency?: number | undefined;
   readonly goldDir: string;
+  readonly normalizerCache?: string | undefined;
   readonly outFile: string;
   readonly queueLimit?: number | undefined;
   readonly tool?: RawLinguisticsToolOptions | undefined;
@@ -28,6 +37,7 @@ export type A1EvaluationOptions = {
 export type A1EvaluationReport = {
   readonly schemaVersion: "aaw/a1-evaluation/v0";
   readonly goldDir: string;
+  readonly normalizer: SpecNormalizerReport;
   readonly totals: A1Counts;
   readonly tiers: readonly A1TierReport[];
   readonly sentences: readonly A1SentenceReport[];
@@ -171,6 +181,10 @@ type GoldRecord = {
   readonly tier: string;
 };
 
+type NormalizedGoldRecord = GoldRecord & {
+  readonly normalizer: SpecNormalizerApplication;
+};
+
 type EvaluatedSentence = {
   readonly constituencyObservations: readonly ConstituencyObservation[];
   readonly outcomes: readonly GoldTokenOutcome[];
@@ -253,6 +267,10 @@ const goldFiles: readonly GoldFileSpec[] = [
 
 export async function evaluateA1Gold(input: A1EvaluationOptions): Promise<A1EvaluationReport> {
   const resolvedGoldDir = resolve(input.goldDir);
+  const normalizer = await loadSpecNormalizerCache({
+    cachePath: input.normalizerCache,
+    goldDir: resolvedGoldDir,
+  });
   const sets = await Promise.all(
     goldFiles.map((spec) => readGoldSet({ goldDir: resolvedGoldDir, spec })),
   );
@@ -263,18 +281,32 @@ export async function evaluateA1Gold(input: A1EvaluationOptions): Promise<A1Eval
       tier: set.tier,
     })),
   );
+  const normalizedRecords = records.map((record) => ({
+    ...record,
+    normalizer: specNormalizerApplication({
+      cache: normalizer.cache,
+      text: record.sentence.text,
+      tier: record.tier,
+    }),
+  }));
   const outputs = await runRawLinguisticsPool({
     concurrency: input.concurrency ?? 1,
-    jobs: records.map(jobFor),
+    jobs: normalizedRecords.map(jobFor),
     queueLimit: input.queueLimit ?? defaultQueueLimit,
     tool: input.tool ?? defaultRawLinguisticsTool(import.meta.url),
   });
   const evaluated = outputs.map((output) =>
     evaluateOutput({
-      document: output.output,
+      document: projectNormalizedDocument({
+        application: recordAt({
+          index: output.index,
+          records: normalizedRecords,
+        }).normalizer,
+        document: output.output,
+      }),
       record: recordAt({
         index: output.index,
-        records,
+        records: normalizedRecords,
       }),
     }),
   );
@@ -288,6 +320,11 @@ export async function evaluateA1Gold(input: A1EvaluationOptions): Promise<A1Eval
   const report = {
     schemaVersion: "aaw/a1-evaluation/v0" as const,
     goldDir: input.goldDir,
+    normalizer: specNormalizerReport({
+      applications: normalizedRecords.map((record) => record.normalizer),
+      cache: normalizer.cache,
+      cachePath: normalizer.cachePath,
+    }),
     totals: sumCounts(evaluated),
     tiers,
     sentences,
@@ -319,7 +356,7 @@ function goldSentences(value: unknown): readonly ProseAstV1Node[] {
   return value["sentences"] as readonly ProseAstV1Node[];
 }
 
-function jobFor(record: GoldRecord): RawLinguisticsDocumentJob {
+function jobFor(record: NormalizedGoldRecord): RawLinguisticsDocumentJob {
   const id = `${record.tier}/${sanitizeId(sentenceId(record))}.txt#sentence-1`;
 
   return {
@@ -337,7 +374,7 @@ function jobFor(record: GoldRecord): RawLinguisticsDocumentJob {
     sentences: [
       {
         id,
-        text: record.sentence.text,
+        text: record.normalizer.normalizedText,
       },
     ],
     sourcePath: `${record.tier}/${sanitizeId(sentenceId(record))}.txt`,
@@ -346,7 +383,7 @@ function jobFor(record: GoldRecord): RawLinguisticsDocumentJob {
 
 function evaluateOutput(input: {
   readonly document: RawLinguisticsDocument;
-  readonly record: GoldRecord;
+  readonly record: NormalizedGoldRecord;
 }): EvaluatedSentence {
   const ast = fromRawLinguisticsDocument({
     document: input.document,
@@ -691,8 +728,8 @@ function firstSentence(
 
 function recordAt(input: {
   readonly index: number;
-  readonly records: readonly GoldRecord[];
-}): GoldRecord {
+  readonly records: readonly NormalizedGoldRecord[];
+}): NormalizedGoldRecord {
   const record = input.records[input.index];
 
   if (record === undefined) {
