@@ -6,7 +6,7 @@
 > grounded tree* — written so that a person or an LLM with **zero prior context** can pick it
 > up, understand the ambition legitimately, and continue it.
 
-If you are an LLM or a collaborator joining cold: **read this README, then the step folders in order — [`01-current-state/`](01-current-state/), then [`02-foundations/`](02-foundations/).** Each step has its own `README.md`. Everything is self-contained and cites its sources.
+If you are an LLM or a collaborator joining cold: **read this README, then the current step — [`04-any-english/`](04-any-english/).** Steps [`01`](01-current-state/)–[`03`](03-build-contract/) are the (superseded) register-era history — read them for context and methodology, not as the target. Each step has its own `README.md`; everything is self-contained and cites its sources.
 
 ---
 

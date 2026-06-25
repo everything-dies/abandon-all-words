@@ -13,6 +13,20 @@ ceremony; prefer Effect's own modules (`pipe`/`flow`/`Array`/`Option`/…); **on
 (Ramda); **single-verb names, namespace-don't-prefix** (`ProseAst.Node`, not `ProseAstNode`); named
 exports. **Python:** `ruff` + `mypy --strict`; comprehensions over loops; `snake_case`.
 
+## Architecture — composability & clear seams
+
+Build for **composability and decoupling**. The big modules (the prose-ast parser especially) will be
+**promoted to standalone `@everything-dies/*` packages**, so design every layer to come apart cleanly:
+
+- **Respect the package DAG** (`core ← markdown ← prose-ast ← {cli, aaw}`) — dependencies point one
+  way, no cycles; a layer never reaches sideways or upward.
+- **Depend on a package's public entry (`@aaw/<pkg>`), not its internals** — so a module can be lifted
+  out whole.
+- **Keep a clear cut even before a split:** if a concern *might* become its own package, give it its
+  own module boundary now with explicit inputs/outputs, so moving it later is a `git mv`, not a
+  refactor.
+- Own the domain; bridge external tools as data. The seams are where we stay flexible.
+
 ## The gate (non-negotiable)
 
 - **Build only on an explicit `GO — Fernando approved <date>` line.** No GO ⇒ it's a draft/review,
