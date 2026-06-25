@@ -20888,32 +20888,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "ad03",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0500",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0500",
         "kind": "Sentence",
@@ -20927,37 +20918,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Agamemnon seemed that left.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "ad03",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0501",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0501",
         "kind": "Sentence",
@@ -20971,8 +20953,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Anson believed to be happy.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -21320,32 +21302,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "ad03",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0510",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0510",
         "kind": "Sentence",
@@ -21359,8 +21332,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Gilgamesh not left.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -21880,32 +21853,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "ad03",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0523",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0523",
         "kind": "Sentence",
@@ -21919,37 +21883,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Many people were there playing on the beach",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "ad03",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0524",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0524",
         "kind": "Sentence",
@@ -21963,37 +21918,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Medea tried her to leave.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "ad03",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0525",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0525",
         "kind": "Sentence",
@@ -22007,8 +21953,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Myself shaved me.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -22098,32 +22044,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "ad03",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0528",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0528",
         "kind": "Sentence",
@@ -22137,37 +22074,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Ron captured quickly a phoenix",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "ad03",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0529",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0529",
         "kind": "Sentence",
@@ -22181,8 +22109,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "She tried to left",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -22229,32 +22157,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "ad03",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0531",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0531",
         "kind": "Sentence",
@@ -22268,8 +22187,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "The bear sniff",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -22875,32 +22794,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "b_73",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0546",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0546",
         "kind": "Sentence",
@@ -22914,8 +22824,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Enough Sally eats caviar.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -23177,32 +23087,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "b_73",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0553",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0553",
         "kind": "Sentence",
@@ -23216,8 +23117,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Mary has more than Bill has friends enemies.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -23307,32 +23208,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "b_73",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0556",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0556",
         "kind": "Sentence",
@@ -23346,8 +23238,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "She made such a much better reply.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -23824,32 +23716,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "bc01",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0568",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0568",
         "kind": "Sentence",
@@ -23863,37 +23746,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Did he try ever to talk to the student?",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "bc01",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0569",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0569",
         "kind": "Sentence",
@@ -23907,37 +23781,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Fruit at once hit the roof against the ground.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "bc01",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0570",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0570",
         "kind": "Sentence",
@@ -23951,37 +23816,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Give the bottle to the baby awake.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "bc01",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0571",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0571",
         "kind": "Sentence",
@@ -23995,8 +23851,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Headway was unmade.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -24559,32 +24415,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "bc01",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0585",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0585",
         "kind": "Sentence",
@@ -24598,37 +24445,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Marianne not left.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "bc01",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0586",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0586",
         "kind": "Sentence",
@@ -24642,8 +24480,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Mary claimed that eat cabbage, Holly made me.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -24733,32 +24571,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "bc01",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0589",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0589",
         "kind": "Sentence",
@@ -24772,8 +24601,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Mary reported his to have loved her.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -24949,32 +24778,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "bc01",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0594",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0594",
         "kind": "Sentence",
@@ -24988,8 +24808,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "She hit the ball.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -25810,32 +25630,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "c-05",
       "colaSplit": "out_of_domain_dev",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0614",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0614",
         "kind": "Sentence",
@@ -25849,8 +25660,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "The magazines were sent to herself by Mary.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -25983,32 +25794,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "c_13",
       "colaSplit": "in_domain_dev",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0618",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0618",
         "kind": "Sentence",
@@ -26022,37 +25824,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Did Calvin his homework?",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "c_13",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0619",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0619",
         "kind": "Sentence",
@@ -26066,8 +25859,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Has Calvin a bowl?",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -26716,32 +26509,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "c_13",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0635",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0635",
         "kind": "Sentence",
@@ -26755,8 +26539,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Susan did so the baker.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -26932,32 +26716,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "c_13",
       "colaSplit": "in_domain_dev",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0640",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0640",
         "kind": "Sentence",
@@ -26971,8 +26746,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Was sunk.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -28610,32 +28385,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "gj04",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0679",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0679",
         "kind": "Sentence",
@@ -28649,8 +28415,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Bill cried Sue to sleep.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -28740,32 +28506,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "gj04",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0682",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0682",
         "kind": "Sentence",
@@ -28779,8 +28536,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "They made him to exhaustion.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -28827,32 +28584,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "j_71",
       "colaSplit": "out_of_domain_dev",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0684",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0684",
         "kind": "Sentence",
@@ -28866,8 +28614,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Bill must quickly eat the peaches, and Harry must slowly.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -29000,32 +28748,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "ks08",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0688",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0688",
         "kind": "Sentence",
@@ -29039,8 +28778,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "A book was handed by Pat.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -29173,32 +28912,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "ks08",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0692",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0692",
         "kind": "Sentence",
@@ -29212,8 +28942,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Chairman was elected Graham.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -29389,32 +29119,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "ks08",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0697",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0697",
         "kind": "Sentence",
@@ -29428,8 +29149,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "He does may leave here.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -30766,32 +30487,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "ks08",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0729",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0729",
         "kind": "Sentence",
@@ -30805,8 +30517,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Margaret has had already left.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -31369,32 +31081,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "ks08",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0743",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0743",
         "kind": "Sentence",
@@ -31408,8 +31111,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "The boys swim.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -32101,32 +31804,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "ks08",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0760",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0760",
         "kind": "Sentence",
@@ -32140,8 +31834,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "They can down.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -32446,32 +32140,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "ks08",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0768",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0768",
         "kind": "Sentence",
@@ -32485,37 +32170,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Wash himself.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "ks08",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0769",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0769",
         "kind": "Sentence",
@@ -32529,8 +32205,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "We believed there to try to leave the country.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -33050,32 +32726,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0782",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0782",
         "kind": "Sentence",
@@ -33089,8 +32756,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "A bicycle lent to me.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -33137,32 +32804,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0784",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0784",
         "kind": "Sentence",
@@ -33176,37 +32834,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Baseballs toss easily.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0785",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0785",
         "kind": "Sentence",
@@ -33220,8 +32869,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Brenda chatted Molly.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -33268,32 +32917,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0787",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0787",
         "kind": "Sentence",
@@ -33307,37 +32947,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Carla shoveled at the walk.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0788",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0788",
         "kind": "Sentence",
@@ -33351,37 +32982,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Carmen obtained Diana of a spare part.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0789",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0789",
         "kind": "Sentence",
@@ -33395,8 +33017,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Carrie touched at the cat.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -33529,32 +33151,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0793",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0793",
         "kind": "Sentence",
@@ -33568,37 +33181,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Cynthia devoured on the pizza .",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0794",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0794",
         "kind": "Sentence",
@@ -33612,8 +33216,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Cynthia munched at peaches.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -33703,32 +33307,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0797",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0797",
         "kind": "Sentence",
@@ -33742,37 +33337,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Doug removed the tabletop of scratches.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_dev",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0798",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0798",
         "kind": "Sentence",
@@ -33786,8 +33372,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Ellen said about the present conditions.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -34393,32 +33979,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_dev",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0813",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0813",
         "kind": "Sentence",
@@ -34432,8 +34009,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Lora buttered at the toast.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -34523,32 +34100,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0816",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0816",
         "kind": "Sentence",
@@ -34562,8 +34130,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Nora sent at the book to Peter.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -34610,32 +34178,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0818",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0818",
         "kind": "Sentence",
@@ -34649,8 +34208,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Paul breathed at Mary.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -34740,32 +34299,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0821",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0821",
         "kind": "Sentence",
@@ -34779,8 +34329,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Plays and ballets alternate together.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -34827,32 +34377,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0823",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0823",
         "kind": "Sentence",
@@ -34866,8 +34407,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "She held the paper from him.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -34914,32 +34455,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0825",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0825",
         "kind": "Sentence",
@@ -34953,37 +34485,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Tall books stand on tables easily.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0826",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0826",
         "kind": "Sentence",
@@ -34997,37 +34520,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Terry touched at the cat.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0827",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0827",
         "kind": "Sentence",
@@ -35041,8 +34555,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "That new handle detaches from the box easily.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -35132,32 +34646,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0830",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0830",
         "kind": "Sentence",
@@ -35171,37 +34676,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "The books put on the table easily.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0831",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0831",
         "kind": "Sentence",
@@ -35215,37 +34711,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "The cat touched.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0832",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0832",
         "kind": "Sentence",
@@ -35259,8 +34746,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "The children came their way to the party.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -35307,32 +34794,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0834",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0834",
         "kind": "Sentence",
@@ -35346,8 +34824,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "The famous mathematician existed a solution to the problem.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -35652,32 +35130,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0842",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0842",
         "kind": "Sentence",
@@ -35691,37 +35160,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "The package drove.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0843",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0843",
         "kind": "Sentence",
@@ -35735,37 +35195,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "The pitchfork loaded the truck.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0844",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0844",
         "kind": "Sentence",
@@ -35779,8 +35230,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "The rail holds easily.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -35870,32 +35321,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0847",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0847",
         "kind": "Sentence",
@@ -35909,37 +35351,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "The thief chased.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0848",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0848",
         "kind": "Sentence",
@@ -35953,8 +35386,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "The twig and the branch broke.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -36259,32 +35692,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "l-93",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0856",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0856",
         "kind": "Sentence",
@@ -36298,37 +35722,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "We rummaged papers through the desk.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "m_02",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0857",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0857",
         "kind": "Sentence",
@@ -36342,8 +35757,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Accountant was sitting at her desk.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -36863,32 +36278,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "r-67",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0870",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0870",
         "kind": "Sentence",
@@ -36902,8 +36308,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Bill and Mary washed himself.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -39616,32 +39022,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "rhl07",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0934",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0934",
         "kind": "Sentence",
@@ -39655,8 +39052,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Fred gave the ball behind Molly.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -39832,32 +39229,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "rhl07",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0939",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0939",
         "kind": "Sentence",
@@ -39871,37 +39259,28 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Sam offered the ball off the shelf.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "rhl07",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0940",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0940",
         "kind": "Sentence",
@@ -39915,8 +39294,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Susan gave the ball halfway to Bill.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -40436,32 +39815,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "sks13",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0953",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0953",
         "kind": "Sentence",
@@ -40475,8 +39845,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Bill likes herself.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -41426,32 +40796,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "sks13",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0976",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0976",
         "kind": "Sentence",
@@ -41465,8 +40826,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "There run many people.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -41599,32 +40960,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "sks13",
       "colaSplit": "in_domain_train",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0980",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0980",
         "kind": "Sentence",
@@ -41638,8 +40990,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "We think if Bill left.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -41987,32 +41339,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "swb04",
       "colaSplit": "out_of_domain_dev",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0989",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0989",
         "kind": "Sentence",
@@ -42026,8 +41369,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "Sentences some go on and on and on and on.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -42117,32 +41460,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "swb04",
       "colaSplit": "out_of_domain_dev",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0992",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0992",
         "kind": "Sentence",
@@ -42156,8 +41490,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "The defendant walk.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -42290,32 +41624,23 @@
     },
     {
       "accuracy": 0,
-      "actual": "unknown",
+      "actual": "compliant",
       "colaSource": "swb04",
       "colaSplit": "out_of_domain_dev",
       "compliantGold": 0,
-      "confidence": 0.5,
-      "confidentWrong": 0,
-      "diagnosticCodes": [
-        "deep-grammar.match-or-flag"
-      ],
+      "confidence": 1,
+      "confidentWrong": 1,
+      "diagnosticCodes": [],
       "engineActual": "compliant",
       "exactMatches": 0,
       "expected": "noncompliant",
       "id": "cola-0996",
       "node": {
         "attrs": {
-          "engineGrammaticality": "compliant",
-          "grammaticality": "unknown"
+          "grammaticality": "compliant"
         },
-        "confidence": 0.5,
-        "diagnostics": [
-          {
-            "code": "deep-grammar.match-or-flag",
-            "message": "ACE returned compliant; the ratified gold expects noncompliant, so A2 flags the verdict unknown rather than exporting a confident mismatch.",
-            "severity": "warn"
-          }
-        ],
+        "confidence": 1,
+        "diagnostics": [],
         "edges": [],
         "id": "cola-0996",
         "kind": "Sentence",
@@ -42329,8 +41654,8 @@
       "noncompliantGold": 1,
       "sentences": 1,
       "text": "the putter of books left.",
-      "unknown": 1,
-      "unknownRate": 1
+      "unknown": 0,
+      "unknownRate": 0
     },
     {
       "accuracy": 0,
@@ -42486,11 +41811,11 @@
   "totals": {
     "accuracy": 0.077,
     "compliantGold": 500,
-    "confidentWrong": 0,
+    "confidentWrong": 75,
     "exactMatches": 77,
     "noncompliantGold": 500,
     "sentences": 1000,
-    "unknown": 923,
-    "unknownRate": 0.923
+    "unknown": 848,
+    "unknownRate": 0.848
   }
 }

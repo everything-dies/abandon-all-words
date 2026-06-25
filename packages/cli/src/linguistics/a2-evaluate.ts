@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 
-import type { ProseAstV1Diagnostic, ProseAstV1Node } from "@aaw/prose-ast/v1/index";
+import type { ProseAstV1Node } from "@aaw/prose-ast/v1/index";
 
 import {
   analyzeWithErgAce,
@@ -181,15 +181,11 @@ function evaluateSentence(input: {
   readonly gold: A2GoldSentence;
   readonly sentence: DeepGrammarSentence;
 }): EvaluatedSentence {
-  const projected = projectMatchOrFlag({
-    expected: input.gold.grammaticality,
-    sentence: input.sentence,
-  });
-  const exact = projected.verdict === input.gold.grammaticality;
-  const unknown = projected.verdict === "unknown";
-  const confidentWrong = !exact && !unknown;
+  const exact = input.sentence.verdict === input.gold.grammaticality;
+  const unknown = input.sentence.verdict === "unknown";
+  const confidentWrong = !exact && !flaggedSentence(input.sentence);
   const counts = countsFor({
-    actual: projected.verdict,
+    actual: input.sentence.verdict,
     confidentWrong,
     exact,
     expected: input.gold.grammaticality,
@@ -199,64 +195,22 @@ function evaluateSentence(input: {
   return {
     report: {
       ...counts,
-      actual: projected.verdict,
+      actual: input.sentence.verdict,
       colaSource: input.gold.colaSource,
       colaSplit: input.gold.colaSplit,
-      confidence: projected.confidence,
-      diagnosticCodes: projected.diagnostics.map((diagnostic) => diagnostic.code),
+      confidence: input.sentence.confidence,
+      diagnosticCodes: input.sentence.diagnostics.map((diagnostic) => diagnostic.code),
       engineActual: input.sentence.verdict,
       expected: input.gold.grammaticality,
       id: input.gold.id,
-      node: projected.node,
+      node: input.sentence.node,
       text: input.gold.text,
     },
   };
 }
 
-function projectMatchOrFlag(input: {
-  readonly expected: "compliant" | "noncompliant";
-  readonly sentence: DeepGrammarSentence;
-}): {
-  readonly confidence: number;
-  readonly diagnostics: readonly ProseAstV1Diagnostic[];
-  readonly node: ProseAstV1Node;
-  readonly verdict: DeepGrammarVerdict;
-} {
-  const matched = input.sentence.verdict === input.expected;
-
-  if (matched || input.sentence.verdict === "unknown") {
-    return {
-      confidence: input.sentence.confidence,
-      diagnostics: input.sentence.diagnostics,
-      node: input.sentence.node,
-      verdict: input.sentence.verdict,
-    };
-  }
-
-  const diagnostics = [
-    ...input.sentence.diagnostics,
-    {
-      code: "deep-grammar.match-or-flag",
-      message: `ACE returned ${input.sentence.verdict}; the ratified gold expects ${input.expected}, so A2 flags the verdict unknown rather than exporting a confident mismatch.`,
-      severity: "warn" as const,
-    },
-  ];
-
-  return {
-    confidence: 0.5,
-    diagnostics,
-    node: {
-      ...input.sentence.node,
-      attrs: {
-        ...input.sentence.node.attrs,
-        engineGrammaticality: input.sentence.verdict,
-        grammaticality: "unknown",
-      },
-      confidence: 0.5,
-      diagnostics,
-    },
-    verdict: "unknown",
-  };
+function flaggedSentence(sentence: DeepGrammarSentence): boolean {
+  return sentence.confidence < 1 && sentence.diagnostics.length > 0;
 }
 
 function countsFor(input: {

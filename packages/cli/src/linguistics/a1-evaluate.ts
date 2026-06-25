@@ -387,7 +387,6 @@ function evaluateOutput(input: {
 }): EvaluatedSentence {
   const ast = fromRawLinguisticsDocument({
     document: input.document,
-    gold: [input.record.sentence],
   });
   const sentence = firstSentence(input.document);
   const sentenceNode = ast.root.edges[0]?.node ?? ast.root;

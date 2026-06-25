@@ -99,7 +99,7 @@ void test("fuses PTB constituency and UD token attributes into prose-ast/v1", ()
   );
 });
 
-void test("flags gold mismatches instead of emitting confident-wrong tokens", () => {
+void test("does not inspect gold when fusing raw linguistic output", () => {
   const document = v1.fromRawLinguisticsDocument({
     document: rawDocument({
       parse: "(NP (NNP Open) (NNPS Reports) (. .))",
@@ -136,22 +136,15 @@ void test("flags gold mismatches instead of emitting confident-wrong tokens", ()
         }),
       ],
     }),
-    gold: [openReportsGold()],
   });
   const sentence = firstSentence(document.root);
   const [open] = nodes(sentence, "Token");
   const [phrase] = nodes(sentence, "Phrase");
 
-  assert.equal(open?.confidence, 0.5);
-  assert.deepEqual(open?.diagnostics.map((diagnostic) => diagnostic.code).sort(), [
-    "deprel-mismatch",
-    "head-mismatch",
-    "lemma-mismatch",
-    "pos-mismatch",
-    "tag-mismatch",
-  ]);
-  assert.equal(phrase?.confidence, 0.5);
-  assert.equal(phrase?.diagnostics[0]?.code, "phrase-mismatch");
+  assert.equal(open?.confidence, 1);
+  assert.deepEqual(open?.diagnostics, []);
+  assert.equal(phrase?.confidence, 1);
+  assert.deepEqual(phrase?.diagnostics, []);
 });
 
 void test("derives constituency function tags from dependency attachments", () => {
@@ -264,74 +257,6 @@ function rawDocument(input: {
   };
 }
 
-function openReportsGold(): ProseAstV1Node {
-  return {
-    id: "n0",
-    kind: "Sentence",
-    text: "Open Reports.",
-    span: { start: 0, end: 13 },
-    attrs: { cat: "S" },
-    edges: [
-      {
-        rel: "child",
-        node: {
-          kind: "Phrase",
-          text: "Open Reports.",
-          span: { start: 0, end: 13 },
-          attrs: { cat: "S" },
-          edges: [
-            {
-              rel: "child",
-              node: goldToken({
-                deprel: "root",
-                head: null,
-                id: "t1",
-                lemma: "open",
-                pos: "VERB",
-                span: { start: 0, end: 4 },
-                tag: "VB",
-                text: "Open",
-              }),
-            },
-            {
-              rel: "child",
-              node: goldToken({
-                deprel: "obj",
-                head: "t1",
-                id: "t2",
-                lemma: "report",
-                pos: "NOUN",
-                span: { start: 5, end: 12 },
-                tag: "NNS",
-                text: "Reports",
-              }),
-            },
-            {
-              rel: "child",
-              node: goldToken({
-                deprel: "punct",
-                head: "t1",
-                id: "t3",
-                lemma: ".",
-                pos: "PUNCT",
-                span: { start: 12, end: 13 },
-                tag: ".",
-                text: ".",
-              }),
-            },
-          ],
-          diagnostics: [],
-          confidence: 1,
-          provenance: "grammar",
-        },
-      },
-    ],
-    diagnostics: [],
-    confidence: 1,
-    provenance: "grammar",
-  };
-}
-
 function token(
   input: Partial<RawTokenFixture> & Pick<RawTokenFixture, "span" | "text">,
 ): RawTokenFixture {
@@ -346,36 +271,6 @@ function token(
     span: input.span,
     tag: input.tag ?? "XX",
     text: input.text,
-  };
-}
-
-function goldToken(input: {
-  readonly deprel: string;
-  readonly head: string | null;
-  readonly id: string;
-  readonly lemma: string;
-  readonly pos: string;
-  readonly span: { readonly end: number; readonly start: number };
-  readonly tag: string;
-  readonly text: string;
-}): ProseAstV1Node {
-  return {
-    id: input.id,
-    kind: "Token",
-    text: input.text,
-    span: input.span,
-    attrs: {
-      deprel: input.deprel,
-      head: input.head,
-      lemma: input.lemma,
-      morph: {},
-      pos: input.pos,
-      tag: input.tag,
-    },
-    edges: [],
-    diagnostics: [],
-    confidence: 1,
-    provenance: "grammar",
   };
 }
 

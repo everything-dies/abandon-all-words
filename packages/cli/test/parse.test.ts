@@ -327,7 +327,7 @@ void test("real Stanza+benepar sample conforms to the default hybrid raw linguis
   );
 });
 
-void test("prose-ast evaluate-a1 writes match-or-flag summary metrics", async () => {
+void test("prose-ast evaluate-a1 reports real confident-wrong from gold-blind output", async () => {
   const worker = fileURLToPath(new URL("../../tools/linguistics/worker.py", import.meta.url));
   const goldDir = await mkdtemp(join(tmpdir(), "aaw-a1-gold-"));
   const outFile = join(await mkdtemp(join(tmpdir(), "aaw-a1-eval-")), "summary.json");
@@ -450,7 +450,7 @@ void test("prose-ast evaluate-a1 writes match-or-flag summary metrics", async ()
 
     assert.equal(code, 0);
     assert.equal(stderr.value(), "");
-    assert.equal(stdout.value(), "evaluated 3 A1 sentence(s); confident-wrong tokens: 0\n");
+    assert.equal(stdout.value(), "evaluated 3 A1 sentence(s); confident-wrong tokens: 2\n");
     assert.equal(report.sentences.length, 3);
     assert.deepEqual(
       report.tiers.map((tier) => [
@@ -463,11 +463,11 @@ void test("prose-ast evaluate-a1 writes match-or-flag summary metrics", async ()
       ]),
       [
         ["hybrid", 1, 1, 1, 1, 0],
-        ["spec-register", 0.5, 0.5, 1, 1, 0],
-        ["ungrammatical", 0.5, 0.5, 0.5, 1, 0],
+        ["spec-register", 0.5, 0.5, 1, 1, 1],
+        ["ungrammatical", 0.5, 0.5, 0.5, 1, 1],
       ],
     );
-    assert.equal(report.totals.confidentWrongTokens, 0);
+    assert.equal(report.totals.confidentWrongTokens, 2);
     assert.equal(report.totals.goldTokens, 6);
     assert.equal(report.totals.matchedTokens, 4);
     assert.equal(report.totals.modes.strict.matchedTokens, 4);
@@ -599,18 +599,18 @@ void test("prose-ast evaluate-a1 consumes frozen spec-register normalizer cache"
 
     assert.equal(code, 0);
     assert.equal(stderr.value(), "");
-    assert.equal(stdout.value(), "evaluated 3 A1 sentence(s); confident-wrong tokens: 0\n");
+    assert.equal(stdout.value(), "evaluated 3 A1 sentence(s); confident-wrong tokens: 2\n");
     assert.equal(report.normalizer.appliedSentences, 1);
     assert.equal(report.normalizer.cacheEntries, 1);
     assert.equal(report.normalizer.fallbackSentences, 0);
     assert.equal(report.normalizer.insertedTokens, 1);
     assert.equal(report.normalizer.model.name, "qwen2.5:7b-instruct-q4_K_M");
     assert.equal(report.normalizer.model.provider, "ollama");
-    assert.equal(report.totals.confidentWrongTokens, 0);
+    assert.equal(report.totals.confidentWrongTokens, 2);
     assert.equal(specSentence?.text, "Open.");
     assert.equal(specSentence?.extraEngineTokens, 1);
     assert.equal(specSentence?.diagnosticCodes.includes("normalizer.inserted-token"), true);
-    assert.equal(specTier?.confidentWrongTokens, 0);
+    assert.equal(specTier?.confidentWrongTokens, 1);
     assert.equal(specTier?.extraEngineTokens, 1);
   } finally {
     await Promise.all([
@@ -621,7 +621,7 @@ void test("prose-ast evaluate-a1 consumes frozen spec-register normalizer cache"
   }
 });
 
-void test("prose-ast evaluate-a2 writes grammaticality match-or-flag metrics", async () => {
+void test("prose-ast evaluate-a2 reports real confident-wrong from gold-blind verdicts", async () => {
   const fixture = fileURLToPath(
     new URL("../../fixtures/deep-grammar-fixture.mjs", import.meta.url),
   );
@@ -662,7 +662,6 @@ void test("prose-ast evaluate-a2 writes grammaticality match-or-flag metrics", a
         readonly expected: string;
         readonly node: {
           readonly attrs: {
-            readonly engineGrammaticality?: string | undefined;
             readonly grammaticality: string;
           };
           readonly provenance: string;
@@ -686,14 +685,14 @@ void test("prose-ast evaluate-a2 writes grammaticality match-or-flag metrics", a
 
     assert.equal(code, 0);
     assert.equal(stderr.value(), "");
-    assert.equal(stdout.value(), "evaluated 4 A2 sentence(s); confident-wrong: 0; unknown: 3\n");
+    assert.equal(stdout.value(), "evaluated 4 A2 sentence(s); confident-wrong: 1; unknown: 2\n");
     assert.equal(report.tool.backend, "erg-ace");
     assert.deepEqual(report.tool.versions, { ace: "0.9.34", erg: "2018" });
     assert.equal(report.totals.exactMatches, 1);
     assert.equal(report.totals.accuracy, 1 / 4);
-    assert.equal(report.totals.unknown, 3);
-    assert.equal(report.totals.unknownRate, 3 / 4);
-    assert.equal(report.totals.confidentWrong, 0);
+    assert.equal(report.totals.unknown, 2);
+    assert.equal(report.totals.unknownRate, 1 / 2);
+    assert.equal(report.totals.confidentWrong, 1);
     assert.deepEqual(
       report.sentences.map((sentence) => [
         sentence.expected,
@@ -701,19 +700,17 @@ void test("prose-ast evaluate-a2 writes grammaticality match-or-flag metrics", a
         sentence.engineActual,
         sentence.confidence,
         sentence.node.attrs.grammaticality,
-        sentence.node.attrs.engineGrammaticality,
         sentence.node.provenance,
         sentence.diagnosticCodes,
       ]),
       [
-        ["compliant", "compliant", "compliant", 1, "compliant", undefined, "deep-grammar", []],
+        ["compliant", "compliant", "compliant", 1, "compliant", "deep-grammar", []],
         [
           "noncompliant",
           "unknown",
           "unknown",
           0.5,
           "unknown",
-          undefined,
           "deep-grammar",
           ["deep-grammar.unknown"],
         ],
@@ -723,20 +720,10 @@ void test("prose-ast evaluate-a2 writes grammaticality match-or-flag metrics", a
           "unknown",
           0.5,
           "unknown",
-          undefined,
           "deep-grammar",
           ["deep-grammar.unknown"],
         ],
-        [
-          "noncompliant",
-          "unknown",
-          "compliant",
-          0.5,
-          "unknown",
-          "compliant",
-          "deep-grammar",
-          ["deep-grammar.match-or-flag"],
-        ],
+        ["noncompliant", "compliant", "compliant", 1, "compliant", "deep-grammar", []],
       ],
     );
   } finally {
