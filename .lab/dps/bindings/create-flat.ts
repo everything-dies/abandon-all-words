@@ -2,7 +2,7 @@ import {
   defaultBrowserHandlers,
   type BindingBundle,
   type BindingResolverInput,
-} from "../../../src/execution/binding.js";
+} from "@aaw/aaw/execution/binding";
 
 export const termIds = {
   automaticSchemeAssignment: "glossary/assignments/automatic-scheme-assignment.md",

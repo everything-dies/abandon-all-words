@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "declaration": true,
+    "declarationMap": true,
+    "exactOptionalPropertyTypes": true,
+    "ignoreDeprecations": "6.0",
+    "esModuleInterop": true,
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "paths": {
+      "@aaw/aaw": ["packages/aaw/src/index.ts"],
+      "@aaw/aaw/*": ["packages/aaw/src/*.ts"],
+      "@aaw/cli": ["packages/cli/src/index.ts"],
+      "@aaw/cli/*": ["packages/cli/src/*.ts"],
+      "@aaw/core": ["packages/core/src/index.ts"],
+      "@aaw/core/*": ["packages/core/src/*.ts"],
+      "@aaw/markdown": ["packages/markdown/src/index.ts"],
+      "@aaw/markdown/*": ["packages/markdown/src/*.ts"],
+      "@aaw/prose-ast": ["packages/prose-ast/src/index.ts"],
+      "@aaw/prose-ast/*": ["packages/prose-ast/src/*.ts"]
+    },
+    "rootDir": ".",
+    "strict": true,
+    "target": "ES2022",
+    "types": ["node"]
+  }
+}

@@ -1,31 +1,22 @@
 {
-  "name": "@everything-dies/abandon-all-words",
+  "name": "abandon-all-words-workspace",
   "version": "0.0.0",
   "private": true,
   "description": "Markdown-native human spec interpreter experiments for Abandon All Words.",
   "type": "module",
-  "bin": {
-    "aaw": "./dist/src/cli.js"
-  },
-  "exports": {
-    ".": {
-      "types": "./dist/src/index.d.ts",
-      "import": "./dist/src/index.js"
-    }
-  },
-  "types": "./dist/src/index.d.ts",
+  "packageManager": "pnpm@10.12.1",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "pnpm -r build && tsc -p tsconfig.lab.json",
     "channel:inbox": "node scripts/channel.mjs inbox",
     "channel:mark-read": "node scripts/channel.mjs mark-read",
     "channel:watch": "node scripts/channel.mjs watch",
-    "check": "npm run build && npm run lint && npm test && npm run format:check",
-    "eval:dps": "npm run build && node scripts/evaluate-dps-sample.mjs",
-    "eval:dps:dependencies": "npm run build && node scripts/evaluate-dps-dependencies.mjs",
-    "format": "prettier --write \"*.md\" \"*.json\" \"*.js\" \"docs/**/*.md\" \"src/**/*.ts\" \"test/**/*.ts\" \".idea/**/*.md\" \".lab/**/*.{md,json,jsonc,yml,yaml,mjs,ts}\" \".vscode/**/*.{json,jsonc}\"",
-    "format:check": "prettier --check \"*.md\" \"*.json\" \"*.js\" \"docs/**/*.md\" \"src/**/*.ts\" \"test/**/*.ts\" \".idea/**/*.md\" \".lab/**/*.{md,json,jsonc,yml,yaml,mjs,ts}\" \".vscode/**/*.{json,jsonc}\"",
-    "lint": "eslint \"src/**/*.ts\" \"test/**/*.ts\" \".lab/**/*.ts\"",
-    "test": "npm run build && node --test dist/test",
+    "check": "pnpm run build && pnpm run lint && pnpm test && pnpm run format:check",
+    "eval:dps": "pnpm run build && node dist/.lab/dps/bindings/boundary-vertical.js",
+    "eval:dps:dependencies": "pnpm run build && node scripts/evaluate-dps-dependencies.mjs",
+    "format": "prettier --write \"*.md\" \"*.json\" \"*.js\" \"*.yaml\" \"docs/**/*.md\" \"packages/**/*.ts\" \"packages/**/package.json\" \"packages/**/tsconfig.json\" \".idea/**/*.md\" \".lab/**/*.{md,json,jsonc,yml,yaml,mjs,ts}\" \".vscode/**/*.{json,jsonc}\"",
+    "format:check": "prettier --check \"*.md\" \"*.json\" \"*.js\" \"*.yaml\" \"docs/**/*.md\" \"packages/**/*.ts\" \"packages/**/package.json\" \"packages/**/tsconfig.json\" \".idea/**/*.md\" \".lab/**/*.{md,json,jsonc,yml,yaml,mjs,ts}\" \".vscode/**/*.{json,jsonc}\"",
+    "lint": "eslint \"packages/**/*.ts\" \".lab/**/*.ts\"",
+    "test": "pnpm -r test",
     "test:e2i": "AAW_CONFIG=.lab/dps/.aaw/e2i.json playwright test --config=playwright.e2i.config.ts"
   },
   "devDependencies": {
@@ -42,6 +33,7 @@
     "typescript-eslint": "^8.61.1"
   },
   "dependencies": {
+    "@aaw/aaw": "workspace:*",
     "immutability-helper": "^3.1.1",
     "lodash-es": "^4.18.1",
     "msw": "^2.14.6",

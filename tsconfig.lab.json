@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "tsBuildInfoFile": "dist/.lab.tsbuildinfo"
+  },
+  "include": [".lab/**/*.ts"],
+  "references": [
+    { "path": "./packages/core" },
+    { "path": "./packages/markdown" },
+    { "path": "./packages/prose-ast" },
+    { "path": "./packages/aaw" }
+  ]
+}

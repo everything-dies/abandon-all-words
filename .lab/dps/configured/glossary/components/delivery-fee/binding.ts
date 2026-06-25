@@ -1,6 +1,6 @@
 import { HttpResponse, http } from "msw";
 
-import { binding, seedNetwork } from "../../../../../../src/execution/world.js";
+import { binding, seedNetwork } from "@aaw/aaw/execution/world";
 
 export const deliveryFeeComponentsEndpoint = "https://aaw.local/api/dps/delivery-fee-components";
 

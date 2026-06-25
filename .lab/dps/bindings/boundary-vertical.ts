@@ -4,12 +4,12 @@ import { pathToFileURL } from "node:url";
 import { chromium, type Page } from "@playwright/test";
 import { Effect } from "effect";
 
-import { loadConsumerConfig } from "../../../src/config/consumer-loader.js";
-import { mswNetwork } from "../../../src/execution/msw-network.js";
-import { playwrightWorld } from "../../../src/execution/playwright-world.js";
-import { applySentenceMergePolicies, foldSentences } from "../../../src/execution/sentence-fold.js";
-import { from as reportFrom, type Report } from "../../../src/report/from.js";
-import { terminal as renderTerminalReport } from "../../../src/report/render.js";
+import { loadConsumerConfig } from "@aaw/aaw/config/consumer-loader";
+import { mswNetwork } from "@aaw/aaw/execution/msw-network";
+import { playwrightWorld } from "@aaw/aaw/execution/playwright-world";
+import { applySentenceMergePolicies, foldSentences } from "@aaw/aaw/execution/sentence-fold";
+import { from as reportFrom, type Report } from "@aaw/aaw/report/from";
+import { terminal as renderTerminalReport } from "@aaw/aaw/report/render";
 import {
   $,
   binding,
@@ -24,8 +24,8 @@ import {
   type RoleTarget,
   type World,
   type WorldService,
-} from "../../../src/execution/world.js";
-import type { SentenceFoldResult, SentenceProgram } from "../../../src/execution/sentence-fold.js";
+} from "@aaw/aaw/execution/world";
+import type { SentenceFoldResult, SentenceProgram } from "@aaw/aaw/execution/sentence-fold";
 
 type BoundaryState = {
   referents: Readonly<Record<string, Denotation | undefined>>;

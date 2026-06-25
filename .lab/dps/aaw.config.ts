@@ -1,4 +1,4 @@
-import { defineConfig, msw, playwright } from "../../src/index.js";
+import { defineConfig, msw, playwright } from "@aaw/aaw";
 
 export default defineConfig({
   specs: "specs/price-schemes/components/delivery-fee/*.spec.md",

@@ -1,23 +1,10 @@
 {
-  "compilerOptions": {
-    "declaration": true,
-    "declarationMap": true,
-    "exactOptionalPropertyTypes": true,
-    "esModuleInterop": true,
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "noFallthroughCasesInSwitch": true,
-    "noImplicitOverride": true,
-    "noImplicitReturns": true,
-    "noPropertyAccessFromIndexSignature": true,
-    "noUncheckedIndexedAccess": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "outDir": "dist",
-    "rootDir": ".",
-    "strict": true,
-    "target": "ES2022",
-    "types": ["node"]
-  },
-  "include": ["src/**/*.ts", "test/**/*.ts", ".lab/**/*.ts"]
+  "files": [],
+  "references": [
+    { "path": "./packages/core" },
+    { "path": "./packages/markdown" },
+    { "path": "./packages/prose-ast" },
+    { "path": "./packages/cli" },
+    { "path": "./packages/aaw" }
+  ]
 }

@@ -18,16 +18,16 @@ const restrictedSyntax = [
 
 export default tseslint.config(
   {
-    ignores: ["dist/**", "node_modules/**", "tmp/**", ".refs/**"],
+    ignores: ["dist/**", "packages/**/dist/**", "node_modules/**", "tmp/**", ".refs/**"],
   },
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
   ...tseslint.configs.stylisticTypeChecked,
   {
-    files: ["src/**/*.ts", "test/**/*.ts", ".lab/**/*.ts"],
+    files: ["packages/**/*.ts", ".lab/**/*.ts"],
     languageOptions: {
       parserOptions: {
-        projectService: true,
+        project: ["./packages/*/tsconfig.json", "./tsconfig.lab.json"],
         tsconfigRootDir: import.meta.dirname,
       },
     },
