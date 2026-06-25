@@ -71,6 +71,16 @@ TS consumes the linguistic tools **as data across a process boundary**, not via 
 - **A4 — scale.** Harden the worker pools + caching + sharding. **Gate:** throughput target on a large
   batch (docs/sec on `nproc`), and **byte-identical output across two runs** (determinism).
 - **A5 — roles (optional/later).** VerbNet/PropBank/FrameNet thematic-role enrichment.
+- **Normalizer front-end (candidate; prototype _after_ A1).** An LLM that canonicalizes terse spec
+  language ("Open Reports." → "Open the Reports view.") **before** the general parsers, so they parse
+  the domain register confidently — attacking the weakness at the front instead of recovering misses at
+  the back. **Determinism by cache-and-freeze:** normalization is a pure function of the input →
+  content-hash cache, run the LLM **once** offline/on-change behind a review gate, commit the frozen
+  normalized text; CI reads the cache (the LLM never runs in the deterministic gate). Keep the
+  **original text + spans** (annotation, not replacement); validate faithfulness, else flag + fall back
+  to the raw parse (fail-loud). **Measured on the A1 gold's spec-register tier** (does it flip
+  imperatives miss→match without meaning drift?). Does **not** replace A1's raw-parse + match-or-flag
+  baseline/fallback.
 
 ## Roles & cadence (unchanged)
 
