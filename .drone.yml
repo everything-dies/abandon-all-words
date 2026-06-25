@@ -3,6 +3,14 @@ type: docker
 name: prose-ast-a0
 
 steps:
+  - name: python-tools-check
+    image: python:3.11-slim
+    commands:
+      - python -m pip install -r packages/cli/tools/linguistics/requirements-dev.txt
+      - python -m ruff check packages/cli/tools/linguistics
+      - python -m ruff format --check packages/cli/tools/linguistics
+      - python -m mypy packages/cli/tools/linguistics
+
   - name: a0-container-fixture
     image: docker:27.5.1-cli
     volumes:
@@ -18,6 +26,21 @@ steps:
       - test -f tmp/prose-ast-a0/spec.prose-ast.json
       - >
         grep -q '"schemaVersion": "prose-ast/v1"' tmp/prose-ast-a0/spec.prose-ast.json
+      - rm -rf tmp/prose-ast-a1-first tmp/prose-ast-a1-second
+      - mkdir -p tmp/prose-ast-a1-first tmp/prose-ast-a1-second
+      - >
+        docker run --rm -v "$PWD/packages/cli/fixtures/a1:/work/specs:ro" -v
+        "$PWD/tmp/prose-ast-a1-first:/work/out" aaw-prose-ast-a0 linguistics /work/specs --out
+        /work/out --concurrency 2
+      - >
+        docker run --rm -v "$PWD/packages/cli/fixtures/a1:/work/specs:ro" -v
+        "$PWD/tmp/prose-ast-a1-second:/work/out" aaw-prose-ast-a0 linguistics /work/specs --out
+        /work/out --concurrency 2
+      - diff -r tmp/prose-ast-a1-first tmp/prose-ast-a1-second
+      - test -f tmp/prose-ast-a1-first/flows.linguistics.raw.json
+      - >
+        grep -q '"schemaVersion": "linguistics/raw-document/v0"'
+        tmp/prose-ast-a1-first/flows.linguistics.raw.json
 
 volumes:
   - name: docker-sock
