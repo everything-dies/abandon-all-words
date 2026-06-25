@@ -1,0 +1,416 @@
+{
+  "schemaVersion": "aaw/a1-sm-vs-trf-comparison/v0",
+  "goldDir": "prose-ast/04-any-english/gold",
+  "sourceReports": {
+    "sm": "prose-ast/04-any-english/results/a1-evaluation.json",
+    "trf": "prose-ast/04-any-english/results/a1-evaluation-trf.json"
+  },
+  "determinism": {
+    "trfByteIdenticalTwice": true
+  },
+  "invariant": {
+    "smConfidentWrongTokens": 0,
+    "trfConfidentWrongTokens": 0
+  },
+  "tools": {
+    "sm": {
+      "backend": "spacy-benepar",
+      "beneparModel": "benepar_en3",
+      "spacyModel": "en_core_web_sm",
+      "versions": {
+        "benepar": "0.2.0",
+        "spacy": "3.8.7"
+      },
+      "modelPackageVersion": "3.8.0"
+    },
+    "trf": {
+      "backend": "spacy-benepar",
+      "beneparModel": "benepar_en3",
+      "spacyModel": "en_core_web_trf",
+      "versions": {
+        "benepar": "0.2.0",
+        "spacy": "3.8.7"
+      },
+      "modelPackageVersion": "3.8.0",
+      "spacyCuratedTransformersVersion": "0.3.1"
+    }
+  },
+  "tiers": {
+    "hybrid": {
+      "strict": {
+        "all": {
+          "sm": 0.21463576158940398,
+          "trf": 0.23072847682119205,
+          "delta": 0.01609271523178807,
+          "deltaPercentagePoints": 1.6092715231788068
+        },
+        "attributes": {
+          "upos": {
+            "sm": 0.8821192052980132,
+            "trf": 0.9101986754966888,
+            "delta": 0.028079470198675516,
+            "deltaPercentagePoints": 2.8079470198675516
+          },
+          "tag": {
+            "sm": 0.8960264900662251,
+            "trf": 0.911523178807947,
+            "delta": 0.015496688741721831,
+            "deltaPercentagePoints": 1.5496688741721831
+          },
+          "lemma": {
+            "sm": 0.8947019867549669,
+            "trf": 0.9147682119205298,
+            "delta": 0.02006622516556289,
+            "deltaPercentagePoints": 2.006622516556289
+          },
+          "morph": {
+            "sm": 0.5947682119205298,
+            "trf": 0.6165562913907284,
+            "delta": 0.021788079470198674,
+            "deltaPercentagePoints": 2.1788079470198674
+          },
+          "deprel": {
+            "sm": 0.5117218543046358,
+            "trf": 0.5405298013245033,
+            "delta": 0.028807947019867552,
+            "deltaPercentagePoints": 2.8807947019867552
+          },
+          "head": {
+            "sm": 0.4871523178807947,
+            "trf": 0.5170860927152318,
+            "delta": 0.029933774834437044,
+            "deltaPercentagePoints": 2.9933774834437044
+          }
+        }
+      },
+      "schemeNormalized": {
+        "all": {
+          "sm": 0.32350993377483445,
+          "trf": 0.3480132450331126,
+          "delta": 0.02450331125827815,
+          "deltaPercentagePoints": 2.450331125827815
+        },
+        "attributes": {
+          "upos": {
+            "sm": 0.8821192052980132,
+            "trf": 0.9101986754966888,
+            "delta": 0.028079470198675516,
+            "deltaPercentagePoints": 2.8079470198675516
+          },
+          "tag": {
+            "sm": 0.8960264900662251,
+            "trf": 0.911523178807947,
+            "delta": 0.015496688741721831,
+            "deltaPercentagePoints": 1.5496688741721831
+          },
+          "lemma": {
+            "sm": 0.8947019867549669,
+            "trf": 0.9147682119205298,
+            "delta": 0.02006622516556289,
+            "deltaPercentagePoints": 2.006622516556289
+          },
+          "morph": {
+            "sm": 0.91158940397351,
+            "trf": 0.9349006622516556,
+            "delta": 0.02331125827814562,
+            "deltaPercentagePoints": 2.331125827814562
+          },
+          "deprel": {
+            "sm": 0.5125827814569537,
+            "trf": 0.5414569536423841,
+            "delta": 0.028874172185430425,
+            "deltaPercentagePoints": 2.8874172185430425
+          },
+          "head": {
+            "sm": 0.4871523178807947,
+            "trf": 0.5170860927152318,
+            "delta": 0.029933774834437044,
+            "deltaPercentagePoints": 2.9933774834437044
+          }
+        }
+      }
+    },
+    "spec-register": {
+      "strict": {
+        "all": {
+          "sm": 0.1111111111111111,
+          "trf": 0.1111111111111111,
+          "delta": 0,
+          "deltaPercentagePoints": 0
+        },
+        "attributes": {
+          "upos": {
+            "sm": 0.8611111111111112,
+            "trf": 0.8611111111111112,
+            "delta": 0,
+            "deltaPercentagePoints": 0
+          },
+          "tag": {
+            "sm": 0.8333333333333334,
+            "trf": 0.8333333333333334,
+            "delta": 0,
+            "deltaPercentagePoints": 0
+          },
+          "lemma": {
+            "sm": 0.8888888888888888,
+            "trf": 0.8611111111111112,
+            "delta": -0.02777777777777768,
+            "deltaPercentagePoints": -2.777777777777768
+          },
+          "morph": {
+            "sm": 0.5,
+            "trf": 0.4444444444444444,
+            "delta": -0.05555555555555558,
+            "deltaPercentagePoints": -5.555555555555558
+          },
+          "deprel": {
+            "sm": 0.5833333333333334,
+            "trf": 0.6111111111111112,
+            "delta": 0.02777777777777779,
+            "deltaPercentagePoints": 2.777777777777779
+          },
+          "head": {
+            "sm": 0.6666666666666666,
+            "trf": 0.7777777777777778,
+            "delta": 0.11111111111111116,
+            "deltaPercentagePoints": 11.111111111111116
+          }
+        }
+      },
+      "schemeNormalized": {
+        "all": {
+          "sm": 0.2777777777777778,
+          "trf": 0.3055555555555556,
+          "delta": 0.02777777777777779,
+          "deltaPercentagePoints": 2.777777777777779
+        },
+        "attributes": {
+          "upos": {
+            "sm": 0.8611111111111112,
+            "trf": 0.8611111111111112,
+            "delta": 0,
+            "deltaPercentagePoints": 0
+          },
+          "tag": {
+            "sm": 0.8333333333333334,
+            "trf": 0.8333333333333334,
+            "delta": 0,
+            "deltaPercentagePoints": 0
+          },
+          "lemma": {
+            "sm": 0.8888888888888888,
+            "trf": 0.8611111111111112,
+            "delta": -0.02777777777777768,
+            "deltaPercentagePoints": -2.777777777777768
+          },
+          "morph": {
+            "sm": 0.8055555555555556,
+            "trf": 0.7777777777777778,
+            "delta": -0.02777777777777779,
+            "deltaPercentagePoints": -2.777777777777779
+          },
+          "deprel": {
+            "sm": 0.5833333333333334,
+            "trf": 0.6111111111111112,
+            "delta": 0.02777777777777779,
+            "deltaPercentagePoints": 2.777777777777779
+          },
+          "head": {
+            "sm": 0.6666666666666666,
+            "trf": 0.7777777777777778,
+            "delta": 0.11111111111111116,
+            "deltaPercentagePoints": 11.111111111111116
+          }
+        }
+      }
+    },
+    "ungrammatical": {
+      "strict": {
+        "all": {
+          "sm": 0.27586206896551724,
+          "trf": 0.3103448275862069,
+          "delta": 0.03448275862068967,
+          "deltaPercentagePoints": 3.448275862068967
+        },
+        "attributes": {
+          "upos": {
+            "sm": 0.9655172413793104,
+            "trf": 1,
+            "delta": 0.03448275862068961,
+            "deltaPercentagePoints": 3.4482758620689613
+          },
+          "tag": {
+            "sm": 0.9655172413793104,
+            "trf": 0.9655172413793104,
+            "delta": 0,
+            "deltaPercentagePoints": 0
+          },
+          "lemma": {
+            "sm": 0.9655172413793104,
+            "trf": 0.9310344827586207,
+            "delta": -0.034482758620689724,
+            "deltaPercentagePoints": -3.4482758620689724
+          },
+          "morph": {
+            "sm": 0.5517241379310345,
+            "trf": 0.5517241379310345,
+            "delta": 0,
+            "deltaPercentagePoints": 0
+          },
+          "deprel": {
+            "sm": 0.7586206896551724,
+            "trf": 0.7586206896551724,
+            "delta": 0,
+            "deltaPercentagePoints": 0
+          },
+          "head": {
+            "sm": 0.7931034482758621,
+            "trf": 0.7931034482758621,
+            "delta": 0,
+            "deltaPercentagePoints": 0
+          }
+        }
+      },
+      "schemeNormalized": {
+        "all": {
+          "sm": 0.6206896551724138,
+          "trf": 0.6551724137931034,
+          "delta": 0.03448275862068961,
+          "deltaPercentagePoints": 3.4482758620689613
+        },
+        "attributes": {
+          "upos": {
+            "sm": 0.9655172413793104,
+            "trf": 1,
+            "delta": 0.03448275862068961,
+            "deltaPercentagePoints": 3.4482758620689613
+          },
+          "tag": {
+            "sm": 0.9655172413793104,
+            "trf": 0.9655172413793104,
+            "delta": 0,
+            "deltaPercentagePoints": 0
+          },
+          "lemma": {
+            "sm": 0.9655172413793104,
+            "trf": 0.9310344827586207,
+            "delta": -0.034482758620689724,
+            "deltaPercentagePoints": -3.4482758620689724
+          },
+          "morph": {
+            "sm": 1,
+            "trf": 1,
+            "delta": 0,
+            "deltaPercentagePoints": 0
+          },
+          "deprel": {
+            "sm": 0.7586206896551724,
+            "trf": 0.7586206896551724,
+            "delta": 0,
+            "deltaPercentagePoints": 0
+          },
+          "head": {
+            "sm": 0.7931034482758621,
+            "trf": 0.7931034482758621,
+            "delta": 0,
+            "deltaPercentagePoints": 0
+          }
+        }
+      }
+    },
+    "total": {
+      "strict": {
+        "all": {
+          "sm": 0.21450708869106494,
+          "trf": 0.23059676887570063,
+          "delta": 0.01608968018463569,
+          "deltaPercentagePoints": 1.608968018463569
+        },
+        "attributes": {
+          "upos": {
+            "sm": 0.8822288163534454,
+            "trf": 0.9102538740520937,
+            "delta": 0.02802505769864827,
+            "deltaPercentagePoints": 2.802505769864827
+          },
+          "tag": {
+            "sm": 0.8960105506099572,
+            "trf": 0.9114408176722717,
+            "delta": 0.01543026706231454,
+            "deltaPercentagePoints": 1.543026706231454
+          },
+          "lemma": {
+            "sm": 0.8948236069897791,
+            "trf": 0.9146719419716453,
+            "delta": 0.01984833498186611,
+            "deltaPercentagePoints": 1.9848334981866111
+          },
+          "morph": {
+            "sm": 0.5944609297725024,
+            "trf": 0.6160237388724036,
+            "delta": 0.02156280909990116,
+            "deltaPercentagePoints": 2.156280909990116
+          },
+          "deprel": {
+            "sm": 0.5123639960435212,
+            "trf": 0.5411144081767227,
+            "delta": 0.02875041213320151,
+            "deltaPercentagePoints": 2.875041213320151
+          },
+          "head": {
+            "sm": 0.48816353445433563,
+            "trf": 0.5182327728321794,
+            "delta": 0.030069238377843754,
+            "deltaPercentagePoints": 3.0069238377843757
+          }
+        }
+      },
+      "schemeNormalized": {
+        "all": {
+          "sm": 0.32396966699637325,
+          "trf": 0.3484998351467194,
+          "delta": 0.024530168150346143,
+          "deltaPercentagePoints": 2.4530168150346143
+        },
+        "attributes": {
+          "upos": {
+            "sm": 0.8822288163534454,
+            "trf": 0.9102538740520937,
+            "delta": 0.02802505769864827,
+            "deltaPercentagePoints": 2.802505769864827
+          },
+          "tag": {
+            "sm": 0.8960105506099572,
+            "trf": 0.9114408176722717,
+            "delta": 0.01543026706231454,
+            "deltaPercentagePoints": 1.543026706231454
+          },
+          "lemma": {
+            "sm": 0.8948236069897791,
+            "trf": 0.9146719419716453,
+            "delta": 0.01984833498186611,
+            "deltaPercentagePoints": 1.9848334981866111
+          },
+          "morph": {
+            "sm": 0.9115067589845038,
+            "trf": 0.9346521595779756,
+            "delta": 0.02314540059347181,
+            "deltaPercentagePoints": 2.314540059347181
+          },
+          "deprel": {
+            "sm": 0.5132212331025388,
+            "trf": 0.5420375865479723,
+            "delta": 0.02881635344543354,
+            "deltaPercentagePoints": 2.881635344543354
+          },
+          "head": {
+            "sm": 0.48816353445433563,
+            "trf": 0.5182327728321794,
+            "delta": 0.030069238377843754,
+            "deltaPercentagePoints": 3.0069238377843757
+          }
+        }
+      }
+    }
+  }
+}
