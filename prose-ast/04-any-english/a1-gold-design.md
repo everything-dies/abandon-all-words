@@ -63,6 +63,24 @@ Drawn from human-ratified gold corpora — not hand-guessed, not model output (b
   Kitaev & Klein 2018.
 - Tokenization reconciled across the two views; corpus attribution preserved in the vendored sample.
 
+## 3b. Spec-register tier — imperatives _(added from the #35 real-tool check)_
+
+The real spaCy+benepar run (#35) parsed **"Open Reports."** — a terse imperative, the exact shape of a
+spec instruction — as a **noun phrase** (`Open`=ADJ/`amod`, `Reports`=PROPN/`ROOT`; benepar
+`(NP (JJ Open) (NNS Reports) (. .))`), not the imperative "Open [the] Reports." General-English models
+default to the NP reading on capitalized, article-less, terse input.
+
+This is the domain's hot spot: human specs → Playwright actions are **imperatives** ("Open Reports",
+"Click Submit", "Fill the email field") — exactly where the general models fail, and where the treebanks
+(prose) are thin. So the gold gets a **spec-register tier**: hand-curated imperative / UI-command
+sentences with the **correct** reading (verb-imperative + object), on top of the treebank volume.
+
+Two payoffs: (1) it's the domain-critical register; (2) it's the hardest test of **match-or-flag** — A1
+must **flag** spaCy's wrong NP (lower confidence + diagnostic), never emit it confidently; the imperative
+is recovered downstream (grammaticality verdict / AAW mood enrichment / LLM residual). If A1 silently
+trusted spaCy here, "Open Reports" → wrong AST → wrong Playwright action — precisely the failure the
+precision contract exists to prevent.
+
 ## 4. Encoding — the v1 hybrid envelope
 
 Same envelope as v0 (`kind` · `text` · `span` · `attrs` · `edges` · `diagnostics` · `confidence` ·
