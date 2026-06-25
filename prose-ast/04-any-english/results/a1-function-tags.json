@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "aaw/a1-function-tags/v0",
+  "sourceReport": "prose-ast/04-any-english/results/a1-evaluation.json",
+  "baseline": {
+    "source": "origin/main:prose-ast/04-any-english/results/a1-evaluation.json",
+    "constituencyMatchRate": 0.7297565822155986,
+    "exactMatches": 8814,
+    "labelOnlyMisses": 2395
+  },
+  "result": {
+    "constituencyMatchRate": 0.8516310647458188,
+    "exactMatches": 10286,
+    "labelOnlyMisses": 923,
+    "confidentWrongTokens": 0
+  },
+  "lift": {
+    "absoluteMatchRate": 0.12187448253022026,
+    "exactMatches": 1472,
+    "labelOnlyMisses": 1472
+  },
+  "tiers": {
+    "hybrid": {
+      "before": 0.7308715901530273,
+      "after": 0.8532934131736527,
+      "lift": 0.12242182302062543
+    },
+    "spec-register": {
+      "before": 0.9285714285714286,
+      "after": 0.9285714285714286,
+      "lift": 0
+    },
+    "ungrammatical": {
+      "before": 0,
+      "after": 0,
+      "lift": 0
+    }
+  },
+  "deterministic": {
+    "byteIdenticalTwice": true
+  },
+  "derivation": {
+    "astField": "Phrase.attrs.func",
+    "source": "Stanza dependency head/deprel plus Stanza NER entity labels; Phrase.attrs.cat remains the bare constituency category.",
+    "stanzaProcessors": "tokenize,mwt,pos,lemma,depparse,ner",
+    "stanzaNerPackage": "ontonotes-ww-multi_nocharlm",
+    "tags": [
+      "SBJ",
+      "PRD",
+      "ADV",
+      "TMP",
+      "LOC"
+    ]
+  },
+  "residual": {
+    "topLabelOnlyPairs": [
+      {
+        "count": 110,
+        "engine": "ADVP",
+        "gold": "ADVP-TMP",
+        "share": 0.11917659804983749
+      },
+      {
+        "count": 76,
+        "engine": "WHNP-SBJ",
+        "gold": "NP-SBJ",
+        "share": 0.08234019501625135
+      },
+      {
+        "count": 67,
+        "engine": "NP",
+        "gold": "NP-SBJ",
+        "share": 0.07258938244853738
+      },
+      {
+        "count": 63,
+        "engine": "PP",
+        "gold": "PP-LOC",
+        "share": 0.06825568797399784
+      },
+      {
+        "count": 43,
+        "engine": "NP",
+        "gold": "S",
+        "share": 0.04658721560130011
+      },
+      {
+        "count": 41,
+        "engine": "PP",
+        "gold": "PP-DIR",
+        "share": 0.044420368364030335
+      },
+      {
+        "count": 36,
+        "engine": "ADVP",
+        "gold": "ADVP-MNR",
+        "share": 0.0390032502708559
+      },
+      {
+        "count": 31,
+        "engine": "S-ADV",
+        "gold": "S-PRP",
+        "share": 0.03358613217768147
+      },
+      {
+        "count": 30,
+        "engine": "PP",
+        "gold": "PP-TMP",
+        "share": 0.032502708559046585
+      },
+      {
+        "count": 29,
+        "engine": "NP",
+        "gold": "NP-LGS",
+        "share": 0.0314192849404117
+      },
+      {
+        "count": 26,
+        "engine": "S-ADV",
+        "gold": "S-NOM",
+        "share": 0.028169014084507043
+      },
+      {
+        "count": 23,
+        "engine": "PP-LOC",
+        "gold": "PP-DIR",
+        "share": 0.024918743228602384
+      }
+    ],
+    "note": "Remaining label-only misses are mostly open-class temporal/manner/purpose PTB functions, base-label formalism (for example WHNP-SBJ vs NP-SBJ), and directional/semantic preposition functions intentionally not guessed without a model or authoritative lexicon."
+  }
+}

@@ -30,6 +30,7 @@ export type RawLinguisticsToken = {
   readonly index: number;
   readonly lemma: string;
   readonly morph: Record<string, string>;
+  readonly ner?: string | undefined;
   readonly pos: string;
   readonly span: ProseAstV1Span;
   readonly tag: string;

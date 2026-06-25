@@ -31,6 +31,7 @@ class ToolConfig:
     benepar_model: str
     spacy_model: str
     stanza_model_dir: str
+    stanza_ner_package: str
     stanza_package: str
     stanza_processors: str
 
@@ -47,6 +48,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             benepar_model=options.benepar_model,
             spacy_model=options.spacy_model,
             stanza_model_dir=options.stanza_model_dir,
+            stanza_ner_package=options.stanza_ner_package,
             stanza_package=options.stanza_package,
             stanza_processors=options.stanza_processors,
         )
@@ -70,7 +72,8 @@ def parse_args(argv: Optional[Sequence[str]]) -> argparse.Namespace:
         default=os.environ.get("AAW_STANZA_MODEL_DIR", "/tmp/aaw-stanza-resources"),
     )
     parser.add_argument("--stanza-package", default="ewt")
-    parser.add_argument("--stanza-processors", default="tokenize,mwt,pos,lemma,depparse")
+    parser.add_argument("--stanza-ner-package", default="ontonotes-ww-multi_nocharlm")
+    parser.add_argument("--stanza-processors", default="tokenize,mwt,pos,lemma,depparse,ner")
 
     return parser.parse_args(argv)
 
@@ -212,6 +215,7 @@ class StanzaBackend:
         self._tool = {
             "backend": "stanza",
             "stanzaModelDir": config.stanza_model_dir,
+            "stanzaNerPackage": config.stanza_ner_package,
             "stanzaPackage": config.stanza_package,
             "stanzaProcessors": config.stanza_processors,
             "versions": {
@@ -245,6 +249,7 @@ class StanzaBeneparBackend:
             "backend": "stanza-benepar",
             "beneparModel": config.benepar_model,
             "stanzaModelDir": config.stanza_model_dir,
+            "stanzaNerPackage": config.stanza_ner_package,
             "stanzaPackage": config.stanza_package,
             "stanzaProcessors": config.stanza_processors,
             "versions": {
@@ -296,12 +301,25 @@ def load_stanza(config: ToolConfig) -> Any:
         dir=config.stanza_model_dir,
         download_method=DownloadMethod.NONE,
         lang="en",
-        package=config.stanza_package,
+        package=stanza_packages(config),
         processors=config.stanza_processors,
         tokenize_no_ssplit=True,
         use_gpu=False,
         verbose=False,
     )
+
+
+def stanza_packages(config: ToolConfig) -> object:
+    processors = [processor.strip() for processor in config.stanza_processors.split(",")]
+
+    if "ner" not in processors:
+        return config.stanza_package
+
+    return {
+        processor: config.stanza_ner_package if processor == "ner" else config.stanza_package
+        for processor in processors
+        if processor
+    }
 
 
 def load_benepar_host(config: ToolConfig) -> Any:
@@ -342,15 +360,38 @@ def stanza_analysis(sentence: SentenceInput, doc: Any) -> StanzaAnalysis:
     stanza_span = spans[0] if spans else None
     words = [] if stanza_span is None else list(stanza_span.words)
     word_spans = [] if stanza_span is None else stanza_word_spans(sentence.text, stanza_span)
+    entities = stanza_entities(doc)
 
-    return StanzaAnalysis(spans=spans, word_spans=word_spans, words=words)
+    return StanzaAnalysis(entities=entities, spans=spans, word_spans=word_spans, words=words)
 
 
 @dataclass(frozen=True)
 class StanzaAnalysis:
+    entities: Sequence["StanzaEntity"]
     spans: Sequence[object]
     word_spans: Sequence[FixturePart]
     words: Sequence[Any]
+
+
+@dataclass(frozen=True)
+class StanzaEntity:
+    end: int
+    start: int
+    type: str
+
+
+def stanza_entities(doc: Any) -> list[StanzaEntity]:
+    entities = []
+
+    for entity in getattr(doc, "entities", []) or []:
+        entity_type = getattr(entity, "type", None)
+        start = getattr(entity, "start_char", None)
+        end = getattr(entity, "end_char", None)
+
+        if isinstance(entity_type, str) and isinstance(start, int) and isinstance(end, int):
+            entities.append(StanzaEntity(end=end, start=start, type=entity_type))
+
+    return entities
 
 
 def stanza_sentence(
@@ -371,6 +412,10 @@ def stanza_sentence(
             stanza_token(
                 StanzaTokenInput(
                     index=index,
+                    ner=entity_type_for(
+                        analysis.word_spans[index] if index < len(analysis.word_spans) else None,
+                        analysis.entities,
+                    ),
                     span=analysis.word_spans[index] if index < len(analysis.word_spans) else None,
                     word=word,
                 )
@@ -426,7 +471,7 @@ def stanza_token(input: StanzaTokenInput) -> JsonObject:
     if head is not None and head != 0:
         head_index = int(head) - 1
 
-    return {
+    token = {
         "deprel": str(getattr(word, "deprel", "")),
         "head": head_index,
         "index": input.index,
@@ -441,12 +486,31 @@ def stanza_token(input: StanzaTokenInput) -> JsonObject:
         "text": str(word.text),
     }
 
+    if input.ner is not None:
+        token["ner"] = input.ner
+
+    return token
+
 
 @dataclass(frozen=True)
 class StanzaTokenInput:
     index: int
+    ner: Optional[str]
     span: Optional[FixturePart]
     word: Any
+
+
+def entity_type_for(
+    span: Optional[FixturePart], entities: Sequence[StanzaEntity]
+) -> Optional[str]:
+    if span is None:
+        return None
+
+    for entity in entities:
+        if entity.start < span.end and span.start < entity.end:
+            return entity.type
+
+    return None
 
 
 def stanza_morph(value: object) -> JsonObject:

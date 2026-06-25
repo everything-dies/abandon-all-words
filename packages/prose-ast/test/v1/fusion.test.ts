@@ -154,6 +154,76 @@ void test("flags gold mismatches instead of emitting confident-wrong tokens", ()
   assert.equal(phrase?.diagnostics[0]?.code, "phrase-mismatch");
 });
 
+void test("derives constituency function tags from dependency attachments", () => {
+  const document = v1.fromRawLinguisticsDocument({
+    document: rawDocument({
+      parse: "(S (NP (NNS Cats)) (VP (VBP sleep) (PP (IN in) (NNP Berlin))) (. .))",
+      text: "Cats sleep in Berlin.",
+      tokens: [
+        token({
+          deprel: "nsubj",
+          head: 1,
+          lemma: "cat",
+          pos: "NOUN",
+          span: { start: 0, end: 4 },
+          tag: "NNS",
+          text: "Cats",
+        }),
+        token({
+          deprel: "root",
+          head: null,
+          index: 1,
+          lemma: "sleep",
+          pos: "VERB",
+          span: { start: 5, end: 10 },
+          tag: "VBP",
+          text: "sleep",
+        }),
+        token({
+          deprel: "case",
+          head: 3,
+          index: 2,
+          lemma: "in",
+          pos: "ADP",
+          span: { start: 11, end: 13 },
+          tag: "IN",
+          text: "in",
+        }),
+        token({
+          deprel: "obl",
+          head: 1,
+          index: 3,
+          lemma: "Berlin",
+          ner: "GPE",
+          pos: "PROPN",
+          span: { start: 14, end: 20 },
+          tag: "NNP",
+          text: "Berlin",
+        }),
+        token({
+          deprel: "punct",
+          head: 1,
+          index: 4,
+          lemma: ".",
+          pos: "PUNCT",
+          span: { start: 20, end: 21 },
+          tag: ".",
+          text: ".",
+        }),
+      ],
+    }),
+  });
+  const sentence = firstSentence(document.root);
+  const phrases = nodes(sentence, "Phrase");
+  const subject = phrases.find((phrase) => phrase.text === "Cats");
+  const locative = phrases.find((phrase) => phrase.text === "in Berlin");
+
+  assert.equal(subject?.attrs["cat"], "NP");
+  assert.equal(subject?.attrs["func"], "SBJ");
+  assert.equal(locative?.attrs["cat"], "PP");
+  assert.equal(locative?.attrs["func"], "LOC");
+});
+
 function rawDocument(input: {
   readonly parse: string;
   readonly text: string;
@@ -271,6 +341,7 @@ function token(
     index: input.index ?? 0,
     lemma: input.lemma ?? input.text.toLowerCase(),
     morph: input.morph ?? {},
+    ...(input.ner === undefined ? {} : { ner: input.ner }),
     pos: input.pos ?? "X",
     span: input.span,
     tag: input.tag ?? "XX",
@@ -331,6 +402,7 @@ type RawTokenFixture = {
   readonly index: number;
   readonly lemma: string;
   readonly morph: Record<string, string>;
+  readonly ner?: string | undefined;
   readonly pos: string;
   readonly span: { readonly end: number; readonly start: number };
   readonly tag: string;

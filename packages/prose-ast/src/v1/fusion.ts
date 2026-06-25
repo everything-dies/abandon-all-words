@@ -36,6 +36,7 @@ export type RawTokenInput = {
   readonly index: number;
   readonly lemma: string;
   readonly morph: Record<string, string>;
+  readonly ner?: string | undefined;
   readonly pos: string;
   readonly span: ProseAstV1Span;
   readonly tag: string;
@@ -81,6 +82,13 @@ type BuildState = {
 type BuildResult = {
   readonly node: ProseAstV1Node;
   readonly state: BuildState;
+};
+
+type PhraseFunctionInput = {
+  readonly cat: string;
+  readonly endTokenIndex: number;
+  readonly sentence: RawLinguisticsSentenceInput;
+  readonly startTokenIndex: number;
 };
 
 type GoldIndex = {
@@ -278,8 +286,15 @@ function phraseFromPtb(input: {
     },
   );
   const span = nodeSpan(childResult.nodes);
+  const func = phraseFunction({
+    cat: input.tree.cat,
+    endTokenIndex: childResult.state.tokenIndex,
+    sentence: input.state.sentence,
+    startTokenIndex: input.state.tokenIndex,
+  });
   const assessment = phraseAssessment({
     cat: input.tree.cat,
+    func,
     gold: input.gold,
     span,
   });
@@ -294,6 +309,7 @@ function phraseFromPtb(input: {
       span,
       attrs: {
         cat: input.tree.cat,
+        ...(func === null ? {} : { func }),
       },
       edges: childResult.nodes.map((node) => edge("child", node)),
       diagnostics: assessment.diagnostics,
@@ -408,6 +424,7 @@ function tokenNode(input: {
         head,
         lemma: input.token.lemma,
         morph: input.token.morph,
+        ...(input.token.ner === undefined ? {} : { ner: input.token.ner }),
         pos: input.token.pos,
         tag: input.token.tag,
       },
@@ -446,6 +463,7 @@ function missingTokenNode(input: {
 
 function phraseAssessment(input: {
   readonly cat: string;
+  readonly func: string | null;
   readonly gold: GoldIndex | undefined;
   readonly span: ProseAstV1Span | null;
 }): FusionAssessment {
@@ -457,8 +475,9 @@ function phraseAssessment(input: {
     };
   }
 
+  const cats = categoryCandidates({ cat: input.cat, func: input.func });
   const matched = input.gold.phrases.some(
-    (phrase) => phrase.cat === input.cat && sameSpan(phrase.span, input.span),
+    (phrase) => cats.includes(phrase.cat) && sameSpan(phrase.span, input.span),
   );
 
   return matched
@@ -472,7 +491,7 @@ function phraseAssessment(input: {
         diagnostics: [
           diagnostic({
             code: "phrase-mismatch",
-            message: `No gold phrase matched category ${input.cat} at this span.`,
+            message: `No gold phrase matched category ${cats.join(" or ")} at this span.`,
             span: input.span ?? undefined,
           }),
         ],
@@ -566,7 +585,7 @@ function goldIndex(sentence: GoldSentenceInput): GoldIndex {
 
   return {
     phrases: phraseNodes(sentence).map((node) => ({
-      cat: stringAttr(node, "cat") ?? "",
+      cat: effectiveNodeCategory(node),
       span: node.span,
     })),
     tokenAlignments: [],
@@ -634,6 +653,88 @@ function phraseNodes(node: ProseAstV1Node): readonly ProseAstV1Node[] {
   ];
 }
 
+function phraseFunction(input: PhraseFunctionInput): string | null {
+  const head = phraseHeadToken(input);
+
+  if (head === undefined) {
+    return null;
+  }
+
+  const deprel = normalizedDeprel(head.deprel);
+
+  if (["nsubj", "csubj"].includes(baseDeprel(deprel))) {
+    return "SBJ";
+  }
+
+  if (deprel === "advcl" && ["S", "SBAR"].includes(baseCategory(input.cat))) {
+    return "ADV";
+  }
+
+  if (temporalPhrase({ ...input, head })) {
+    return "TMP";
+  }
+
+  if (predicateCategory(input.cat)) {
+    if (deprel === "xcomp" || copDependent(input.sentence.tokens, head.index)) {
+      return "PRD";
+    }
+  }
+
+  if (locativePhrase(input)) {
+    return "LOC";
+  }
+
+  return null;
+}
+
+function temporalPhrase(input: PhraseFunctionInput & { readonly head: RawTokenInput }): boolean {
+  const deprel = normalizedDeprel(input.head.deprel);
+  const cat = baseCategory(input.cat);
+
+  if (["obl:tmod", "nmod:tmod"].includes(deprel)) {
+    return cat === "PP" || cat === "NP" || cat === "ADVP";
+  }
+
+  return (cat === "ADVP" || cat === "NP" || cat === "PP") && entityType(input, ["DATE", "TIME"]);
+}
+
+function locativePhrase(input: PhraseFunctionInput): boolean {
+  return ["NP", "PP"].includes(baseCategory(input.cat)) && entityType(input, ["FAC", "GPE", "LOC"]);
+}
+
+function phraseHeadToken(input: PhraseFunctionInput): RawTokenInput | undefined {
+  const tokens = input.sentence.tokens.slice(input.startTokenIndex, input.endTokenIndex);
+  const candidates = tokens.filter(
+    (token) =>
+      token.pos !== "PUNCT" &&
+      (token.head === null ||
+        token.head < input.startTokenIndex ||
+        token.head >= input.endTokenIndex),
+  );
+
+  return candidates[0];
+}
+
+function predicateCategory(cat: string): boolean {
+  return ["ADJP", "NP", "PP"].includes(baseCategory(cat));
+}
+
+function copDependent(tokens: readonly RawTokenInput[], headIndex: number): boolean {
+  return tokens.some(
+    (token) => token.head === headIndex && normalizedDeprel(token.deprel) === "cop",
+  );
+}
+
+function entityType(input: PhraseFunctionInput, types: readonly string[]): boolean {
+  return input.sentence.tokens
+    .slice(input.startTokenIndex, input.endTokenIndex)
+    .some((token) => token.ner !== undefined && types.includes(token.ner));
+}
+
+function baseDeprel(value: string): string {
+  return value.split(":")[0] ?? value;
+}
+
 function edgesFor(node: ProseAstV1Node): readonly ProseAstV1Edge[] {
   return node.edges ?? [];
 }
@@ -657,6 +758,30 @@ function headId(input: {
 
 function idFor(node: ProseAstV1Node): string {
   return node.id ?? "";
+}
+
+function effectiveNodeCategory(node: ProseAstV1Node): string {
+  return effectiveCategory({
+    cat: stringAttr(node, "cat") ?? "",
+    func: stringAttr(node, "func"),
+  });
+}
+
+function effectiveCategory(input: { readonly cat: string; readonly func: string | null }): string {
+  return input.func === null ? input.cat : `${input.cat}-${input.func}`;
+}
+
+function categoryCandidates(input: {
+  readonly cat: string;
+  readonly func: string | null;
+}): readonly string[] {
+  const effective = effectiveCategory(input);
+
+  return effective === input.cat ? [input.cat] : [effective, input.cat];
+}
+
+function baseCategory(value: string): string {
+  return value.split("-")[0] ?? value;
 }
 
 function tokenId(index: number): string {
