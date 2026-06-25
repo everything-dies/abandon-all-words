@@ -233,12 +233,48 @@ void test("prose-ast evaluate-a1 writes match-or-flag summary metrics", async ()
       readonly tiers: readonly {
         readonly accuracy: number;
         readonly confidentWrongTokens: number;
+        readonly modes: {
+          readonly schemeNormalized: {
+            readonly attributes: {
+              readonly upos: {
+                readonly accuracy: number;
+              };
+            };
+            readonly accuracy: number;
+          };
+          readonly strict: {
+            readonly attributes: {
+              readonly upos: {
+                readonly accuracy: number;
+              };
+            };
+            readonly accuracy: number;
+          };
+        };
         readonly tier: string;
       }[];
       readonly totals: {
         readonly confidentWrongTokens: number;
         readonly goldTokens: number;
         readonly matchedTokens: number;
+        readonly modes: {
+          readonly schemeNormalized: {
+            readonly attributes: {
+              readonly upos: {
+                readonly matchedTokens: number;
+              };
+            };
+            readonly matchedTokens: number;
+          };
+          readonly strict: {
+            readonly attributes: {
+              readonly upos: {
+                readonly matchedTokens: number;
+              };
+            };
+            readonly matchedTokens: number;
+          };
+        };
       };
     };
 
@@ -247,23 +283,27 @@ void test("prose-ast evaluate-a1 writes match-or-flag summary metrics", async ()
     assert.equal(stdout.value(), "evaluated 3 A1 sentence(s); confident-wrong tokens: 0\n");
     assert.equal(report.sentences.length, 3);
     assert.deepEqual(
-      report.tiers.map((tier) => [tier.tier, tier.accuracy, tier.confidentWrongTokens]),
+      report.tiers.map((tier) => [
+        tier.tier,
+        tier.accuracy,
+        tier.modes.strict.accuracy,
+        tier.modes.schemeNormalized.accuracy,
+        tier.modes.strict.attributes.upos.accuracy,
+        tier.confidentWrongTokens,
+      ]),
       [
-        ["hybrid", 1, 0],
-        ["spec-register", 1, 0],
-        ["ungrammatical", 1, 0],
+        ["hybrid", 1, 1, 1, 1, 0],
+        ["spec-register", 0.5, 0.5, 1, 1, 0],
+        ["ungrammatical", 1, 1, 1, 1, 0],
       ],
     );
-    assert.deepEqual(report.totals, {
-      confidentWrongTokens: 0,
-      engineTokens: 6,
-      extraEngineTokens: 0,
-      flaggedPhraseNodes: 0,
-      flaggedTokenMisses: 0,
-      goldTokens: 6,
-      matchedTokens: 6,
-      phraseNodes: 3,
-    });
+    assert.equal(report.totals.confidentWrongTokens, 0);
+    assert.equal(report.totals.goldTokens, 6);
+    assert.equal(report.totals.matchedTokens, 5);
+    assert.equal(report.totals.modes.strict.matchedTokens, 5);
+    assert.equal(report.totals.modes.schemeNormalized.matchedTokens, 6);
+    assert.equal(report.totals.modes.strict.attributes.upos.matchedTokens, 6);
+    assert.equal(report.totals.modes.schemeNormalized.attributes.upos.matchedTokens, 6);
   } finally {
     await Promise.all([
       rm(goldDir, { force: true, recursive: true }),
@@ -328,7 +368,7 @@ function tinyGoldSentence(tier: string): ProseAstV1Node {
             {
               rel: "child",
               node: tinyGoldToken({
-                deprel: "root",
+                deprel: tier === "spec-register" ? "root:spec" : "root",
                 head: null,
                 id: "t1",
                 lemma: "open",

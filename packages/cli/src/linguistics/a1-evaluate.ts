@@ -42,8 +42,31 @@ export type A1Counts = {
   readonly flaggedTokenMisses: number;
   readonly goldTokens: number;
   readonly matchedTokens: number;
+  readonly modes: A1ModeReports;
   readonly phraseNodes: number;
 };
+
+export type A1ModeReports = {
+  readonly schemeNormalized: A1ModeReport;
+  readonly strict: A1ModeReport;
+};
+
+export type A1ModeReport = {
+  readonly accuracy: number;
+  readonly attributes: A1AttributeReports;
+  readonly goldTokens: number;
+  readonly matchedTokens: number;
+};
+
+export type A1AttributeReports = Record<A1AttributeKey, A1AttributeReport>;
+
+export type A1AttributeReport = {
+  readonly accuracy: number;
+  readonly matchedTokens: number;
+  readonly goldTokens: number;
+};
+
+export type A1AttributeKey = "deprel" | "head" | "lemma" | "morph" | "tag" | "upos";
 
 export type A1TierReport = A1Counts & {
   readonly accuracy: number;
@@ -89,9 +112,28 @@ type GoldTokenOutcome = {
   readonly confidentWrong: boolean;
   readonly flagged: boolean;
   readonly matched: boolean;
+  readonly modes: A1TokenModeOutcomes;
 };
 
+type A1TokenModeOutcomes = Record<A1ModeKey, A1TokenModeOutcome>;
+
+type A1TokenModeOutcome = {
+  readonly attributes: Record<A1AttributeKey, boolean>;
+  readonly matched: boolean;
+};
+
+type A1ModeKey = keyof A1ModeReports;
+
 const defaultQueueLimit = 1_024;
+
+const attributeKeys: readonly A1AttributeKey[] = [
+  "upos",
+  "tag",
+  "lemma",
+  "morph",
+  "deprel",
+  "head",
+];
 
 const goldFiles: readonly GoldFileSpec[] = [
   {
@@ -233,6 +275,7 @@ function evaluateOutput(input: {
     )
     .map(extraEngineOutcome);
   const phrases = phraseNodes(sentenceNode);
+  const modes = modeReports(goldOutcomes);
   const counts = {
     confidentWrongTokens: sumNumbers([
       goldOutcomes.filter((outcome) => outcome.confidentWrong).length,
@@ -246,7 +289,8 @@ function evaluateOutput(input: {
       extraEngineOutcomes.filter((outcome) => outcome.flagged).length,
     ]),
     goldTokens: goldTokens.length,
-    matchedTokens: goldOutcomes.filter((outcome) => outcome.matched).length,
+    matchedTokens: modes.strict.matchedTokens,
+    modes,
     phraseNodes: phrases.length,
   };
 
@@ -278,57 +322,138 @@ function goldTokenOutcome(input: {
     }).length === 1;
 
   if (!aligned || engine === undefined) {
+    const modes = emptyTokenModeOutcomes();
+
     return {
       confidentWrong: false,
       flagged: true,
       matched: false,
+      modes,
     };
   }
 
-  const matched = tokenMatches({
+  const modes = tokenModeOutcomes({
     engine,
     engineTokens: input.engineTokens,
     gold: input.gold.node,
     goldTokens: input.goldTokens,
   });
+  const {
+    strict: { matched },
+  } = modes;
   const flagged = flaggedNode(engine.node);
 
   return {
     confidentWrong: !matched && !flagged,
     flagged: !matched && flagged,
     matched,
+    modes,
   };
 }
 
 function extraEngineOutcome(engine: EngineToken): GoldTokenOutcome {
   const flagged = flaggedNode(engine.node);
+  const modes = emptyTokenModeOutcomes();
 
   return {
     confidentWrong: !flagged,
     flagged,
     matched: false,
+    modes,
   };
 }
 
-function tokenMatches(input: {
+function emptyTokenModeOutcomes(): A1TokenModeOutcomes {
+  return {
+    schemeNormalized: emptyTokenModeOutcome(),
+    strict: emptyTokenModeOutcome(),
+  };
+}
+
+function emptyTokenModeOutcome(): A1TokenModeOutcome {
+  return {
+    attributes: Object.fromEntries(attributeKeys.map((key) => [key, false])) as Record<
+      A1AttributeKey,
+      boolean
+    >,
+    matched: false,
+  };
+}
+
+function tokenModeOutcomes(input: {
   readonly engine: EngineToken;
   readonly engineTokens: readonly EngineToken[];
   readonly gold: ProseAstV1Node;
   readonly goldTokens: readonly GoldToken[];
-}): boolean {
-  return (
-    input.engine.token.text === input.gold.text &&
-    input.engine.token.pos === stringAttr(input.gold, "pos") &&
-    input.engine.token.tag === stringAttr(input.gold, "tag") &&
-    input.engine.token.lemma === stringAttr(input.gold, "lemma") &&
-    normalizedDeprel(input.engine.token.deprel) === stringAttr(input.gold, "deprel") &&
-    engineHeadId({
+}): A1TokenModeOutcomes {
+  const base = {
+    engineHead: engineHeadId({
       engine: input.engine,
       engineTokens: input.engineTokens,
       goldTokens: input.goldTokens,
-    }) === headAttr(input.gold) &&
-    sameRecord(input.engine.token.morph, recordAttr(input.gold, "morph"))
-  );
+    }),
+    goldHead: headAttr(input.gold),
+    goldMorph: recordAttr(input.gold, "morph"),
+  };
+
+  return {
+    schemeNormalized: tokenModeOutcome({
+      ...input,
+      ...base,
+      mode: "schemeNormalized",
+    }),
+    strict: tokenModeOutcome({
+      ...input,
+      ...base,
+      mode: "strict",
+    }),
+  };
+}
+
+function tokenModeOutcome(input: {
+  readonly engine: EngineToken;
+  readonly engineHead: string | null;
+  readonly gold: ProseAstV1Node;
+  readonly goldHead: string | null;
+  readonly goldMorph: Readonly<Record<string, string>>;
+  readonly mode: A1ModeKey;
+}): A1TokenModeOutcome {
+  const attributes = attributeMatches(input);
+
+  return {
+    attributes,
+    matched:
+      input.engine.token.text === input.gold.text && attributeKeys.every((key) => attributes[key]),
+  };
+}
+
+function attributeMatches(input: {
+  readonly engine: EngineToken;
+  readonly engineHead: string | null;
+  readonly gold: ProseAstV1Node;
+  readonly goldHead: string | null;
+  readonly goldMorph: Readonly<Record<string, string>>;
+  readonly mode: A1ModeKey;
+}): Record<A1AttributeKey, boolean> {
+  return {
+    deprel:
+      input.mode === "schemeNormalized"
+        ? baseDeprel(normalizedDeprel(input.engine.token.deprel)) ===
+          baseDeprel(stringAttr(input.gold, "deprel"))
+        : normalizedDeprel(input.engine.token.deprel) === stringAttr(input.gold, "deprel"),
+    head: input.engineHead === input.goldHead,
+    lemma: input.engine.token.lemma === stringAttr(input.gold, "lemma"),
+    morph:
+      input.mode === "schemeNormalized"
+        ? sameCommonMorph(input.engine.token.morph, input.goldMorph)
+        : sameRecord(input.engine.token.morph, input.goldMorph),
+    tag: input.engine.token.tag === stringAttr(input.gold, "tag"),
+    upos: input.engine.token.pos === stringAttr(input.gold, "pos"),
+  };
+}
+
+function baseDeprel(value: string | null): string | null {
+  return value?.split(":")[0] ?? null;
 }
 
 function engineHeadId(input: {
@@ -410,6 +535,7 @@ function sumCounts(reports: readonly A1Counts[]): A1Counts {
       flaggedTokenMisses: sum.flaggedTokenMisses + report.flaggedTokenMisses,
       goldTokens: sum.goldTokens + report.goldTokens,
       matchedTokens: sum.matchedTokens + report.matchedTokens,
+      modes: sumModes([sum.modes, report.modes]),
       phraseNodes: sum.phraseNodes + report.phraseNodes,
     }),
     {
@@ -420,13 +546,137 @@ function sumCounts(reports: readonly A1Counts[]): A1Counts {
       flaggedTokenMisses: 0,
       goldTokens: 0,
       matchedTokens: 0,
+      modes: emptyModeReports(),
       phraseNodes: 0,
     },
   );
 }
 
+function modeReports(outcomes: readonly GoldTokenOutcome[]): A1ModeReports {
+  return {
+    schemeNormalized: modeReport({
+      mode: "schemeNormalized",
+      outcomes,
+    }),
+    strict: modeReport({
+      mode: "strict",
+      outcomes,
+    }),
+  };
+}
+
+function modeReport(input: {
+  readonly mode: A1ModeKey;
+  readonly outcomes: readonly GoldTokenOutcome[];
+}): A1ModeReport {
+  const goldTokens = input.outcomes.length;
+  const matchedTokens = input.outcomes.filter(
+    (outcome) => outcome.modes[input.mode].matched,
+  ).length;
+
+  return {
+    accuracy: ratio({ denominator: goldTokens, numerator: matchedTokens }),
+    attributes: attributeReports({
+      mode: input.mode,
+      outcomes: input.outcomes,
+    }),
+    goldTokens,
+    matchedTokens,
+  };
+}
+
+function attributeReports(input: {
+  readonly mode: A1ModeKey;
+  readonly outcomes: readonly GoldTokenOutcome[];
+}): A1AttributeReports {
+  return Object.fromEntries(
+    attributeKeys.map((key) => {
+      const matchedTokens = input.outcomes.filter(
+        (outcome) => outcome.modes[input.mode].attributes[key],
+      ).length;
+
+      return [
+        key,
+        {
+          accuracy: ratio({
+            denominator: input.outcomes.length,
+            numerator: matchedTokens,
+          }),
+          goldTokens: input.outcomes.length,
+          matchedTokens,
+        },
+      ];
+    }),
+  ) as A1AttributeReports;
+}
+
+function sumModes(modes: readonly A1ModeReports[]): A1ModeReports {
+  return {
+    schemeNormalized: sumMode(modes.map((mode) => mode.schemeNormalized)),
+    strict: sumMode(modes.map((mode) => mode.strict)),
+  };
+}
+
+function sumMode(modes: readonly A1ModeReport[]): A1ModeReport {
+  const goldTokens = sumNumbers(modes.map((mode) => mode.goldTokens));
+  const matchedTokens = sumNumbers(modes.map((mode) => mode.matchedTokens));
+
+  return {
+    accuracy: ratio({ denominator: goldTokens, numerator: matchedTokens }),
+    attributes: sumAttributes(modes.map((mode) => mode.attributes)),
+    goldTokens,
+    matchedTokens,
+  };
+}
+
+function sumAttributes(attributes: readonly A1AttributeReports[]): A1AttributeReports {
+  return Object.fromEntries(
+    attributeKeys.map((key) => {
+      const goldTokens = sumNumbers(attributes.map((item) => item[key].goldTokens));
+      const matchedTokens = sumNumbers(attributes.map((item) => item[key].matchedTokens));
+
+      return [
+        key,
+        {
+          accuracy: ratio({ denominator: goldTokens, numerator: matchedTokens }),
+          goldTokens,
+          matchedTokens,
+        },
+      ];
+    }),
+  ) as A1AttributeReports;
+}
+
+function emptyModeReports(): A1ModeReports {
+  return {
+    schemeNormalized: emptyModeReport(),
+    strict: emptyModeReport(),
+  };
+}
+
+function emptyModeReport(): A1ModeReport {
+  return {
+    accuracy: 1,
+    attributes: Object.fromEntries(
+      attributeKeys.map((key) => [
+        key,
+        {
+          accuracy: 1,
+          goldTokens: 0,
+          matchedTokens: 0,
+        },
+      ]),
+    ) as A1AttributeReports,
+    goldTokens: 0,
+    matchedTokens: 0,
+  };
+}
+
 function accuracy(counts: A1Counts): number {
-  return counts.goldTokens === 0 ? 1 : counts.matchedTokens / counts.goldTokens;
+  return ratio({
+    denominator: counts.goldTokens,
+    numerator: counts.matchedTokens,
+  });
 }
 
 function tokenNodes(node: ProseAstV1Node): readonly ProseAstV1Node[] {
@@ -526,8 +776,23 @@ function sameRecord(
   return keys.every((key) => left[key] === right[key]);
 }
 
+function sameCommonMorph(
+  left: Readonly<Record<string, string>>,
+  right: Readonly<Record<string, string>>,
+): boolean {
+  const commonKeys = Object.keys(left)
+    .filter((key) => right[key] !== undefined)
+    .sort((a, b) => a.localeCompare(b));
+
+  return commonKeys.every((key) => left[key] === right[key]);
+}
+
 function sumNumbers(values: readonly number[]): number {
   return values.reduce((sum, value) => sum + value, 0);
+}
+
+function ratio(input: { readonly denominator: number; readonly numerator: number }): number {
+  return input.denominator === 0 ? 1 : input.numerator / input.denominator;
 }
 
 function toolInfo(documents: readonly RawLinguisticsDocument[]): Record<string, unknown> {
