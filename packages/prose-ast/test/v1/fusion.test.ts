@@ -154,6 +154,75 @@ void test("flags gold mismatches instead of emitting confident-wrong tokens", ()
   assert.equal(phrase?.diagnostics[0]?.code, "phrase-mismatch");
 });
 
+void test("derives constituency function tags from dependency attachments", () => {
+  const document = v1.fromRawLinguisticsDocument({
+    document: rawDocument({
+      parse: "(S (NP (NNS Cats)) (VP (VBP sleep) (PP (IN on) (NNS mats))) (. .))",
+      text: "Cats sleep on mats.",
+      tokens: [
+        token({
+          deprel: "nsubj",
+          head: 1,
+          lemma: "cat",
+          pos: "NOUN",
+          span: { start: 0, end: 4 },
+          tag: "NNS",
+          text: "Cats",
+        }),
+        token({
+          deprel: "root",
+          head: null,
+          index: 1,
+          lemma: "sleep",
+          pos: "VERB",
+          span: { start: 5, end: 10 },
+          tag: "VBP",
+          text: "sleep",
+        }),
+        token({
+          deprel: "case",
+          head: 3,
+          index: 2,
+          lemma: "on",
+          pos: "ADP",
+          span: { start: 11, end: 13 },
+          tag: "IN",
+          text: "on",
+        }),
+        token({
+          deprel: "obl",
+          head: 1,
+          index: 3,
+          lemma: "mat",
+          pos: "NOUN",
+          span: { start: 14, end: 18 },
+          tag: "NNS",
+          text: "mats",
+        }),
+        token({
+          deprel: "punct",
+          head: 1,
+          index: 4,
+          lemma: ".",
+          pos: "PUNCT",
+          span: { start: 18, end: 19 },
+          tag: ".",
+          text: ".",
+        }),
+      ],
+    }),
+  });
+  const sentence = firstSentence(document.root);
+  const phrases = nodes(sentence, "Phrase");
+  const subject = phrases.find((phrase) => phrase.text === "Cats");
+  const locative = phrases.find((phrase) => phrase.text === "on mats");
+
+  assert.equal(subject?.attrs["cat"], "NP");
+  assert.equal(subject?.attrs["func"], "SBJ");
+  assert.equal(locative?.attrs["cat"], "PP");
+  assert.equal(locative?.attrs["func"], "LOC");
+});
+
 function rawDocument(input: {
   readonly parse: string;
   readonly text: string;

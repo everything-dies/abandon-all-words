@@ -771,12 +771,14 @@ function constituencyObservationsFor(input: {
 
   return input.enginePhrases.map((engine) => {
     const engineCat = catAttr(engine);
+    const engineCats = catCandidates(engine);
     const goldCats = goldBySpan[spanKey(engine.span)] ?? [];
+    const matchedCat = engineCats.find((cat) => goldCats.includes(cat));
 
-    if (goldCats.includes(engineCat)) {
+    if (matchedCat !== undefined) {
       return {
         engineCat,
-        goldCat: engineCat,
+        goldCat: matchedCat,
         kind: "exact",
       };
     }
@@ -1228,7 +1230,17 @@ function spanKey(span: ProseAstV1Span | null): string {
 }
 
 function catAttr(node: ProseAstV1Node): string {
-  return stringAttr(node, "cat") ?? "missing";
+  const cat = stringAttr(node, "cat") ?? "missing";
+  const func = stringAttr(node, "func");
+
+  return func === null ? cat : `${cat}-${func}`;
+}
+
+function catCandidates(node: ProseAstV1Node): readonly string[] {
+  const cat = stringAttr(node, "cat") ?? "missing";
+  const effective = catAttr(node);
+
+  return effective === cat ? [cat] : [effective, cat];
 }
 
 function diagnosticCodes(node: ProseAstV1Node): readonly string[] {

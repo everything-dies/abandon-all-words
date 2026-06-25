@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "aaw/a1-function-tags/v0",
+  "sourceReport": "prose-ast/04-any-english/results/a1-evaluation.json",
+  "baseline": {
+    "source": "origin/main:prose-ast/04-any-english/results/a1-evaluation.json",
+    "constituencyMatchRate": 0.7297565822155986,
+    "exactMatches": 8814,
+    "labelOnlyMisses": 2395
+  },
+  "result": {
+    "constituencyMatchRate": 0.8647127007782746,
+    "exactMatches": 10444,
+    "labelOnlyMisses": 765,
+    "confidentWrongTokens": 0
+  },
+  "lift": {
+    "absoluteMatchRate": 0.13495611856267598,
+    "exactMatches": 1630,
+    "labelOnlyMisses": 1630
+  },
+  "tiers": {
+    "hybrid": {
+      "before": 0.7308715901530273,
+      "after": 0.8664337990685296,
+      "lift": 0.1355622089155023
+    },
+    "spec-register": {
+      "before": 0.9285714285714286,
+      "after": 0.9285714285714286,
+      "lift": 0
+    },
+    "ungrammatical": {
+      "before": 0,
+      "after": 0,
+      "lift": 0
+    }
+  },
+  "deterministic": {
+    "byteIdenticalTwice": true
+  },
+  "derivation": {
+    "astField": "Phrase.attrs.func",
+    "source": "Stanza dependency head/deprel plus case lemma and temporal lexical class; Phrase.attrs.cat remains the bare constituency category.",
+    "tags": [
+      "SBJ",
+      "PRD",
+      "ADV",
+      "TMP",
+      "LOC",
+      "DIR"
+    ]
+  },
+  "residual": {
+    "topLabelOnlyPairs": [
+      {
+        "count": 76,
+        "engine": "WHNP-SBJ",
+        "gold": "NP-SBJ",
+        "share": 0.09934640522875816
+      },
+      {
+        "count": 69,
+        "engine": "NP",
+        "gold": "NP-SBJ",
+        "share": 0.09019607843137255
+      },
+      {
+        "count": 43,
+        "engine": "NP",
+        "gold": "S",
+        "share": 0.05620915032679739
+      },
+      {
+        "count": 33,
+        "engine": "ADVP",
+        "gold": "ADVP-MNR",
+        "share": 0.043137254901960784
+      },
+      {
+        "count": 31,
+        "engine": "NP",
+        "gold": "NP-LGS",
+        "share": 0.040522875816993466
+      },
+      {
+        "count": 31,
+        "engine": "S-ADV",
+        "gold": "S-PRP",
+        "share": 0.040522875816993466
+      },
+      {
+        "count": 30,
+        "engine": "PP-LOC",
+        "gold": "PP-TMP",
+        "share": 0.0392156862745098
+      },
+      {
+        "count": 27,
+        "engine": "PP",
+        "gold": "PP-LOC",
+        "share": 0.03529411764705882
+      },
+      {
+        "count": 26,
+        "engine": "S-ADV",
+        "gold": "S-NOM",
+        "share": 0.03398692810457516
+      },
+      {
+        "count": 22,
+        "engine": "NP",
+        "gold": "NP-TMP",
+        "share": 0.02875816993464052
+      },
+      {
+        "count": 21,
+        "engine": "ADVP",
+        "gold": "ADVP-TMP",
+        "share": 0.027450980392156862
+      },
+      {
+        "count": 18,
+        "engine": "NML",
+        "gold": "ADJP",
+        "share": 0.023529411764705882
+      }
+    ],
+    "note": "Remaining label-only misses are mostly base-label formalism (for example WHNP-SBJ vs NP-SBJ) and PTB functions outside this slice (for example MNR, LGS, PRP, NOM)."
+  }
+}
