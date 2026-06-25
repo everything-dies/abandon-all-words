@@ -69,7 +69,9 @@ message can be **stale** relative to git. Two rules:
 **1. Structure every response in two parts.**
 
 - **The answer (for Fernando):** what you did, results, decisions, what's next — as normal.
-- **A copy-paste handoff block for the peer**, fenced so he can relay it verbatim:
+- **A copy-paste handoff block for the peer** — always the **last thing in the response**, introduced
+  by an explicit **`📋 Paste to <Codex|Claude>:`** line and wrapped in **one fenced code block** (a
+  single copy unit), so Fernando grabs exactly it and nothing else. The peer reciprocates the same way:
 
   ```
   ⇄ HANDOFF → <Codex|Claude>   (anchored at origin/main <short-hash>)
