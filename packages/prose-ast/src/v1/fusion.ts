@@ -36,6 +36,7 @@ export type RawTokenInput = {
   readonly index: number;
   readonly lemma: string;
   readonly morph: Record<string, string>;
+  readonly ner?: string | undefined;
   readonly pos: string;
   readonly span: ProseAstV1Span;
   readonly tag: string;
@@ -423,6 +424,7 @@ function tokenNode(input: {
         head,
         lemma: input.token.lemma,
         morph: input.token.morph,
+        ...(input.token.ner === undefined ? {} : { ner: input.token.ner }),
         pos: input.token.pos,
         tag: input.token.tag,
       },
@@ -678,16 +680,8 @@ function phraseFunction(input: PhraseFunctionInput): string | null {
     }
   }
 
-  if (baseCategory(input.cat) === "PP" && ["nmod", "obl"].includes(baseDeprel(deprel))) {
-    const prep = caseLemma({ head, sentence: input.sentence });
-
-    if (prep !== null && directionalPrepositions.has(prep)) {
-      return "DIR";
-    }
-
-    if (prep !== null && locativePrepositions.has(prep)) {
-      return "LOC";
-    }
+  if (locativePhrase(input)) {
+    return "LOC";
   }
 
   return null;
@@ -701,7 +695,11 @@ function temporalPhrase(input: PhraseFunctionInput & { readonly head: RawTokenIn
     return cat === "PP" || cat === "NP" || cat === "ADVP";
   }
 
-  return (cat === "ADVP" || cat === "NP" || cat === "PP") && temporalToken(input.head);
+  return (cat === "ADVP" || cat === "NP" || cat === "PP") && entityType(input, ["DATE", "TIME"]);
+}
+
+function locativePhrase(input: PhraseFunctionInput): boolean {
+  return ["NP", "PP"].includes(baseCategory(input.cat)) && entityType(input, ["FAC", "GPE", "LOC"]);
 }
 
 function phraseHeadToken(input: PhraseFunctionInput): RawTokenInput | undefined {
@@ -717,12 +715,6 @@ function phraseHeadToken(input: PhraseFunctionInput): RawTokenInput | undefined 
   return candidates[0];
 }
 
-function temporalToken(token: RawTokenInput): boolean {
-  return (
-    ["NOUN", "PROPN", "ADV"].includes(token.pos) && temporalLemmas.has(token.lemma.toLowerCase())
-  );
-}
-
 function predicateCategory(cat: string): boolean {
   return ["ADJP", "NP", "PP"].includes(baseCategory(cat));
 }
@@ -733,117 +725,15 @@ function copDependent(tokens: readonly RawTokenInput[], headIndex: number): bool
   );
 }
 
-function caseLemma(input: {
-  readonly head: RawTokenInput;
-  readonly sentence: RawLinguisticsSentenceInput;
-}): string | null {
-  return (
-    input.sentence.tokens
-      .find((token) => token.head === input.head.index && normalizedDeprel(token.deprel) === "case")
-      ?.lemma.toLowerCase() ?? null
-  );
+function entityType(input: PhraseFunctionInput, types: readonly string[]): boolean {
+  return input.sentence.tokens
+    .slice(input.startTokenIndex, input.endTokenIndex)
+    .some((token) => token.ner !== undefined && types.includes(token.ner));
 }
 
 function baseDeprel(value: string): string {
   return value.split(":")[0] ?? value;
 }
-
-const temporalLemmas = new Set([
-  "afterwards",
-  "again",
-  "ahead",
-  "already",
-  "always",
-  "afternoon",
-  "age",
-  "before",
-  "century",
-  "constantly",
-  "continually",
-  "currently",
-  "day",
-  "early",
-  "evening",
-  "eventually",
-  "ever",
-  "finally",
-  "first",
-  "forever",
-  "hour",
-  "immediately",
-  "long",
-  "minute",
-  "moment",
-  "month",
-  "morning",
-  "never",
-  "night",
-  "now",
-  "often",
-  "once",
-  "originally",
-  "overnight",
-  "period",
-  "recently",
-  "season",
-  "second",
-  "summer",
-  "sometimes",
-  "soon",
-  "still",
-  "then",
-  "time",
-  "today",
-  "tomorrow",
-  "tonight",
-  "usually",
-  "week",
-  "winter",
-  "year",
-  "yet",
-  "yesterday",
-]);
-
-const locativePrepositions = new Set([
-  "aboard",
-  "above",
-  "alongside",
-  "amid",
-  "among",
-  "around",
-  "at",
-  "behind",
-  "below",
-  "beneath",
-  "beside",
-  "between",
-  "by",
-  "in",
-  "inside",
-  "near",
-  "on",
-  "outside",
-  "over",
-  "under",
-  "within",
-]);
-
-const directionalPrepositions = new Set([
-  "across",
-  "along",
-  "away",
-  "down",
-  "from",
-  "into",
-  "off",
-  "onto",
-  "out",
-  "through",
-  "to",
-  "toward",
-  "towards",
-  "up",
-]);
 
 function edgesFor(node: ProseAstV1Node): readonly ProseAstV1Edge[] {
   return node.edges ?? [];

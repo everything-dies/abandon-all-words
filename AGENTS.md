@@ -27,10 +27,11 @@ cleanly:
   own module boundary now with explicit inputs/outputs, so moving it later is a `git mv`, not a
   refactor.
 - Own the domain; bridge external tools as data. The seams are where we stay flexible.
-- **No hardcoded linguistic word lists in the engine.** Category/word knowledge comes from the models
-  (Stanza/spaCy: POS, lemma, morph, deprel, **NER**) and authoritative lexicons (WordNet, VerbNet,
-  FrameNet, PropBank, PDEP) consumed **as data** — never a hand-maintained list of words (it can't cover
-  the cases and is context-blind). Same reason we parse with Stanza instead of regex/lookups.
+- **No hardcoded linguistic word lists in the engine.** Category/word knowledge comes from the
+  models (Stanza/spaCy: POS, lemma, morph, deprel, **NER**) and authoritative lexicons (WordNet,
+  VerbNet, FrameNet, PropBank, PDEP) consumed **as data** — never a hand-maintained list of words
+  (it can't cover the cases and is context-blind). Same reason we parse with Stanza instead of
+  regex/lookups.
 
 ## The gate (non-negotiable)
 
