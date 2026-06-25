@@ -195,7 +195,7 @@ def spacy_sentence(sentence: SentenceInput, doc: Any) -> JsonObject:
     spans = list(doc.sents)
     span = spans[0] if spans else doc[:]
     tokens = list(span)
-    token_ids = {id(token): index for index, token in enumerate(tokens)}
+    token_ids = {int(token.i): index for index, token in enumerate(tokens)}
 
     return {
         "constituency": constituency_for(span),
@@ -226,7 +226,7 @@ def multiple_sentence_diagnostics(
 
 def spacy_token(input: SpacyTokenInput) -> JsonObject:
     token = input.token
-    head_index = input.token_ids.get(id(token.head))
+    head_index = input.token_ids.get(int(token.head.i))
     start = int(token.idx)
 
     return {

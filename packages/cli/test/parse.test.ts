@@ -123,6 +123,79 @@ void test("prose-ast linguistics writes deterministic raw tool JSON through the 
   }
 });
 
+void test("real spaCy+benepar sample conforms to the raw linguistics shape", async () => {
+  const fixture = fileURLToPath(new URL("../../fixtures/a1-real-output", import.meta.url));
+  const samples = await Promise.all(
+    ["flows.linguistics.raw.json", "tables.linguistics.raw.json"].map(async (file) =>
+      realSample(await readFile(join(fixture, file), "utf8")),
+    ),
+  );
+  const rawBatches = samples.map((sample) => sample.raw);
+  const sentences = rawBatches.flatMap((batch) => batch.sentences);
+  const tokens = sentences.flatMap((sentence) => sentence.tokens);
+
+  assert.deepEqual(
+    samples.map((sample) => sample.schemaVersion),
+    ["linguistics/raw-document/v0", "linguistics/raw-document/v0"],
+  );
+  assert.deepEqual(
+    rawBatches.map((batch) => batch.schemaVersion),
+    ["linguistics/raw/v0", "linguistics/raw/v0"],
+  );
+  assert.deepEqual(
+    rawBatches.map((batch) => batch.tool.backend),
+    ["spacy-benepar", "spacy-benepar"],
+  );
+  assert.deepEqual(
+    rawBatches.map((batch) => batch.tool.versions.spacy),
+    ["3.8.7", "3.8.7"],
+  );
+  assert.equal(
+    sentences.every((sentence) => sentence.constituency.parse.startsWith("(")),
+    true,
+  );
+  assert.equal(
+    sentences.some((sentence) => sentence.constituency.parse.includes("(TOK ")),
+    false,
+  );
+  assert.equal(
+    tokens.every((token) => token.text.length > 0),
+    true,
+  );
+  assert.equal(
+    tokens.every((token) => token.pos.length > 0),
+    true,
+  );
+  assert.equal(
+    tokens.every((token) => token.tag.length > 0),
+    true,
+  );
+  assert.equal(
+    tokens.every((token) => token.lemma.length > 0),
+    true,
+  );
+  assert.equal(
+    tokens.every((token) => token.deprel.length > 0),
+    true,
+  );
+  assert.equal(
+    tokens.some((token) => typeof token.head === "number"),
+    true,
+  );
+  assert.equal(
+    tokens.some((token) => Object.keys(token.morph).length > 0),
+    true,
+  );
+  assert.equal(
+    sentences.every((sentence) =>
+      sentence.tokens.every(
+        (token) => sentence.text.slice(token.span.start, token.span.end) === token.text,
+      ),
+    ),
+    true,
+  );
+});
+
 async function outputBytes(dir: string): Promise<readonly string[]> {
   const files = await readdir(dir);
   const sorted = sortBy((file) => file, files);
@@ -130,6 +203,42 @@ async function outputBytes(dir: string): Promise<readonly string[]> {
 
   return nested;
 }
+
+function realSample(content: string): RealRawDocument {
+  return JSON.parse(content) as RealRawDocument;
+}
+
+type RealRawDocument = {
+  readonly raw: {
+    readonly schemaVersion: string;
+    readonly sentences: readonly {
+      readonly constituency: {
+        readonly parse: string;
+      };
+      readonly text: string;
+      readonly tokens: readonly {
+        readonly deprel: string;
+        readonly head: number | null;
+        readonly lemma: string;
+        readonly morph: Record<string, string>;
+        readonly pos: string;
+        readonly span: {
+          readonly end: number;
+          readonly start: number;
+        };
+        readonly tag: string;
+        readonly text: string;
+      }[];
+    }[];
+    readonly tool: {
+      readonly backend: string;
+      readonly versions: {
+        readonly spacy: string;
+      };
+    };
+  };
+  readonly schemaVersion: string;
+};
 
 function writable(): Pick<NodeJS.WriteStream, "write"> & { readonly value: () => string } {
   const chunks: string[] = [];
