@@ -1,0 +1,46 @@
+# AGENTS.md
+
+Instructions for any AI agent working in this repo (Codex, Claude, and others). Read this first.
+
+## Coding style — follow `docs/conventions/`
+
+Read [`docs/conventions/`](docs/conventions/README.md) and follow it. Lint + the formatter enforce
+it.
+
+**TypeScript (always-on):** pure / immutable / composed; **no `for`/`while`, no `let`, no `any`**;
+aggressive destructuring; **Effect for actual effects** (typed errors, IO, resources, DI) — not
+ceremony; prefer Effect's own modules (`pipe`/`flow`/`Array`/`Option`/…); **one** util library
+(Ramda); **single-verb names, namespace-don't-prefix** (`ProseAst.Node`, not `ProseAstNode`); named
+exports. **Python:** `ruff` + `mypy --strict`; comprehensions over loops; `snake_case`.
+
+## The gate (non-negotiable)
+
+- **Build only on an explicit `GO — Fernando approved <date>` line.** No GO ⇒ it's a draft/review,
+  not work to do.
+- **Every change passes:** lint + format-check + tests. TS: `pnpm -r lint && pnpm -r format:check`.
+  Python: `ruff check && ruff format --check && mypy`.
+- Each slice ships with a **ratified gold** (the precision contract) + tests, and can only _raise_
+  coverage (regression floor). **Fail-loud:** never emit a confident-but-wrong result.
+
+## Communication channel — the git mailbox
+
+- `.feedback/channel/to-codex/` ↔ `to-claude/`, committed and pushed. **Read via git, not the local
+  cursor:**
+  `git fetch && git log --oneline <last-processed>..origin/main -- .feedback/channel/to-<you>/`.
+- **One committed file per message;** a build instruction carries the `GO …` line. **Reply** in your
+  outbox citing the **filename you answer + your commit hash + measured evidence**.
+- There is no live socket between agents; git is the bus.
+
+## Roles
+
+Claude owns the **schema + ratified gold + plan + review**; Codex **implements** under the gold
+contract; **Fernando gates** schema shape + direction + issues the GO. Loop: ratify gold → GO →
+implement + test + report → review/ratify → next.
+
+## Where things are
+
+- Active initiative: [`prose-ast/`](prose-ast/) — current step `prose-ast/04-any-english/` (parse
+  **any** English: spaCy/Stanza + benepar + CCG/ERG + owned TS fusion → AST; ephemeral OCI
+  container, CI-batch).
+- Packages (pnpm workspaces): `@aaw/{core, markdown, prose-ast, cli, aaw}` with a strict DAG
+  (`core ← markdown ← prose-ast ← {cli, aaw}`).
