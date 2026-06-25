@@ -52,7 +52,7 @@ void test("ollama provider posts structured chat requests and stamps provider me
     fetch: (url, init) => {
       requests.push({
         url: String(url),
-        body: asRecord(JSON.parse(requestBody(init)) as unknown),
+        body: asRecord(JSON.parse(requestBody(init))),
       });
 
       return Promise.resolve(
@@ -98,7 +98,7 @@ void test("ollama provider includes term index ids in the prompt payload", async
     fetch: (url, init) => {
       requests.push({
         url: String(url),
-        body: asRecord(JSON.parse(requestBody(init)) as unknown),
+        body: asRecord(JSON.parse(requestBody(init))),
       });
 
       return Promise.resolve(ollamaResponse(validArtifact()));
@@ -116,7 +116,7 @@ void test("ollama provider includes term index ids in the prompt payload", async
   const request = first(requests);
   const messages = asArray(request.body["messages"]).map(asRecord);
   const user = asRecord(messages[1])["content"];
-  const payload = JSON.parse(String(user).replace(/\n\nReturn as JSON\.$/u, "")) as unknown;
+  const payload = JSON.parse(String(user).replace(/\n\nReturn as JSON\.$/u, ""));
   const termEntry = first(asArray(asRecord(payload)["termIndex"]).map(asRecord));
 
   assert.equal(termEntry["id"], "glossary/components/delivery-fee.md");

@@ -182,7 +182,7 @@ function parseJson(input: {
   try {
     return {
       ok: true,
-      value: JSON.parse(input.text) as unknown,
+      value: JSON.parse(input.text),
     };
   } catch {
     return {

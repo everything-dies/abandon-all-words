@@ -1,5 +1,3 @@
-/* eslint-disable functional/immutable-data, functional/prefer-readonly-type -- Effectful Playwright/MSW driver owns retained handler state. */
-
 import type { Page, Route } from "@playwright/test";
 import { Effect } from "effect";
 import { getResponse, type RequestHandler } from "msw";
@@ -11,36 +9,12 @@ export function mswNetwork(input: {
   readonly page: Page;
   readonly trace?: readonly string[] | undefined;
 }): NetworkDriver {
-  const handlers: RequestHandler[] = [];
-  const state: {
-    routeInstalled?: Promise<void> | undefined;
-  } = {};
-
-  const ensureRoute = (): Promise<void> => {
-    state.routeInstalled ??= input.page
-      .route("**/*", async (route) => {
-        const request = requestFromRoute(route);
-        const response = await getResponse(handlers, request);
-
-        if (response === undefined) {
-          await route.continue();
-          return;
-        }
-
-        await fulfillFromResponse({ response, route });
-      })
-      .then(() => undefined);
-
-    return state.routeInstalled;
-  };
-
   return {
     seed: (seed) =>
       Effect.tryPromise({
         catch: (error) => networkError({ error, trace: input.trace }),
         try: async () => {
-          handlers.push(...seed.handlers);
-          await ensureRoute();
+          await routeSeed({ page: input.page, seed });
 
           return {
             description: seed.description,
@@ -65,6 +39,25 @@ export function mswNetwork(input: {
         },
       }),
   };
+}
+
+async function routeSeed(input: {
+  readonly page: Page;
+  readonly seed: {
+    readonly handlers: readonly RequestHandler[];
+  };
+}): Promise<void> {
+  await input.page.route("**/*", async (route) => {
+    const request = requestFromRoute(route);
+    const response = await getResponse([...input.seed.handlers], request);
+
+    if (response === undefined) {
+      await route.continue();
+      return;
+    }
+
+    await fulfillFromResponse({ response, route });
+  });
 }
 
 async function fulfillFromResponse(input: {

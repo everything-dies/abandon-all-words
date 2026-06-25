@@ -70,6 +70,19 @@ stack-coherence.** ([ADR-0004](../adr/0004-effect-scoped-to-effectful-surfaces.m
 - Bridge external best-of-breed tools **as data** (subprocess/stdio, or a native binary) rather than
   porting them (see `prose-ast/04-any-english/plan.md` → _Language bridge & binaries_).
 
+## Strictness — High Bar, No Escape Hatches
+
+- **`any` is banned** (lint errors). A rare exception needs **Fernando's explicit approval** plus an
+  inline justification.
+- **Suppression directives are banned** — `@ts-ignore` / `@ts-nocheck` / `@ts-expect-error`,
+  `eslint-disable*` — they fail the gate. One lands **only with Fernando's approval** (scoped and
+  justified). Never silence the tooling to get green.
+- **Stdlib safety uses `@total-typescript/ts-reset`** (`JSON.parse` / `res.json()` → `unknown`,
+  `.filter(Boolean)` narrows). Narrow, don't cast.
+- `tsconfig.base.json` runs the full strict set: `noUncheckedIndexedAccess`,
+  `exactOptionalPropertyTypes`, `verbatimModuleSyntax`, `isolatedModules`, and the rest of the
+  strict flags.
+
 ## Destructuring (aggressive)
 
 - Destructure parameters, objects, and arrays at the point of use _(to add:

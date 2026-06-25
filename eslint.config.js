@@ -1,4 +1,5 @@
 import { fixupPluginRules } from "@eslint/compat";
+import eslintComments from "@eslint-community/eslint-plugin-eslint-comments";
 import js from "@eslint/js";
 import functional from "eslint-plugin-functional";
 import importPlugin from "eslint-plugin-import";
@@ -34,7 +35,21 @@ export default tseslint.config(
         tsconfigRootDir: import.meta.dirname,
       },
     },
+    plugins: {
+      "@eslint-community/eslint-comments": fixupPluginRules(eslintComments),
+    },
     rules: {
+      "@eslint-community/eslint-comments/no-restricted-disable": ["error", "*"],
+      "@eslint-community/eslint-comments/no-unlimited-disable": "error",
+      "@typescript-eslint/ban-ts-comment": [
+        "error",
+        {
+          "ts-check": false,
+          "ts-expect-error": true,
+          "ts-ignore": true,
+          "ts-nocheck": true,
+        },
+      ],
       "@typescript-eslint/consistent-type-definitions": "off",
       "@typescript-eslint/no-explicit-any": "error",
       "@typescript-eslint/no-inferrable-types": "off",
