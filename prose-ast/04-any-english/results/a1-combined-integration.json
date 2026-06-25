@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "aaw/a1-combined-integration/v0",
+  "sourceReport": "prose-ast/04-any-english/results/a1-evaluation.json",
+  "branches": [
+    "codex/42-function-tags",
+    "codex/43-spec-normalizer"
+  ],
+  "determinism": {
+    "byteIdenticalTwice": true
+  },
+  "invariant": {
+    "confidentWrongTokens": 0
+  },
+  "totals": {
+    "accuracy": 0.750609957138147,
+    "constituencyMatchRate": 0.8518211920529801,
+    "matchedTokens": 11383,
+    "goldTokens": 15165
+  },
+  "tiers": {
+    "hybrid": {
+      "accuracy": 0.7505298013245033,
+      "strictAccuracy": 0.7505298013245033,
+      "constituencyMatchRate": 0.8532934131736527,
+      "confidentWrongTokens": 0,
+      "matchedTokens": 11333,
+      "goldTokens": 15100
+    },
+    "spec-register": {
+      "accuracy": 0.8055555555555556,
+      "strictAccuracy": 0.8055555555555556,
+      "constituencyMatchRate": 1,
+      "confidentWrongTokens": 0,
+      "matchedTokens": 29,
+      "goldTokens": 36
+    },
+    "ungrammatical": {
+      "accuracy": 0.7241379310344828,
+      "strictAccuracy": 0.7241379310344828,
+      "constituencyMatchRate": 0,
+      "confidentWrongTokens": 0,
+      "matchedTokens": 21,
+      "goldTokens": 29
+    }
+  },
+  "normalizer": {
+    "appliedSentences": 8,
+    "cacheEntries": 8,
+    "cachePath": "/Users/fernando.camargo/_dev/abandon-all-words/prose-ast/04-any-english/normalizer/spec-register.normalizations.json",
+    "fallbackSentences": 0,
+    "insertedTokens": 4,
+    "model": {
+      "name": "qwen2.5:7b-instruct-q4_K_M",
+      "parameters": {
+        "num_predict": 96,
+        "seed": 43,
+        "temperature": 0,
+        "top_p": 1
+      },
+      "prompt": "spec-register-normalizer/v0",
+      "provider": "ollama"
+    }
+  },
+  "tool": {
+    "backend": "stanza-benepar",
+    "beneparModel": "benepar_en3",
+    "stanzaModelDir": "/tmp/aaw-stanza-resources",
+    "stanzaNerPackage": "ontonotes-ww-multi_nocharlm",
+    "stanzaPackage": "ewt",
+    "stanzaProcessors": "tokenize,mwt,pos,lemma,depparse,ner",
+    "versions": {
+      "benepar": "0.2.0",
+      "spacy": "3.8.7",
+      "stanza": "1.10.1"
+    }
+  }
+}

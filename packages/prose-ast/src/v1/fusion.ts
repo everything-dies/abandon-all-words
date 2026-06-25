@@ -32,6 +32,7 @@ export type RawLinguisticsSentenceInput = {
 
 export type RawTokenInput = {
   readonly deprel: string;
+  readonly diagnostics?: readonly RawDiagnosticInput[] | undefined;
   readonly head: number | null;
   readonly index: number;
   readonly lemma: string;
@@ -47,6 +48,7 @@ export type RawDiagnosticInput = {
   readonly code: string;
   readonly message: string;
   readonly severity: "info" | "warn" | "error";
+  readonly span?: ProseAstV1Span | undefined;
 };
 
 export type RawLinguisticsSentenceSourceInput = {
@@ -408,6 +410,17 @@ function tokenNode(input: {
     engineHead: head,
     gold: alignment?.gold?.node,
   });
+  const tokenDiagnostics = [
+    ...(input.token.diagnostics ?? []).map((item) =>
+      diagnostic({
+        code: item.code,
+        message: item.message,
+        severity: item.severity,
+        span: item.span ?? span,
+      }),
+    ),
+    ...assessment.diagnostics,
+  ];
 
   return {
     index: input.tokenIndex,
@@ -429,8 +442,8 @@ function tokenNode(input: {
         tag: input.token.tag,
       },
       edges: [],
-      diagnostics: assessment.diagnostics,
-      confidence: confidenceFor(assessment.diagnostics),
+      diagnostics: tokenDiagnostics,
+      confidence: confidenceFor(tokenDiagnostics),
       provenance: "grammar",
     },
   };

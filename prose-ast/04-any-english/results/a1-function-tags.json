@@ -8,15 +8,15 @@
     "labelOnlyMisses": 2395
   },
   "result": {
-    "constituencyMatchRate": 0.8516310647458188,
-    "exactMatches": 10286,
-    "labelOnlyMisses": 923,
+    "constituencyMatchRate": 0.8518211920529801,
+    "exactMatches": 10290,
+    "labelOnlyMisses": 921,
     "confidentWrongTokens": 0
   },
   "lift": {
-    "absoluteMatchRate": 0.12187448253022026,
-    "exactMatches": 1472,
-    "labelOnlyMisses": 1472
+    "absoluteMatchRate": 0.12206460983738154,
+    "exactMatches": 1476,
+    "labelOnlyMisses": 1474
   },
   "tiers": {
     "hybrid": {
@@ -26,8 +26,8 @@
     },
     "spec-register": {
       "before": 0.9285714285714286,
-      "after": 0.9285714285714286,
-      "lift": 0
+      "after": 1,
+      "lift": 0.0714285714285714
     },
     "ungrammatical": {
       "before": 0,
@@ -57,73 +57,73 @@
         "count": 110,
         "engine": "ADVP",
         "gold": "ADVP-TMP",
-        "share": 0.11917659804983749
+        "share": 0.11943539630836048
       },
       {
         "count": 76,
         "engine": "WHNP-SBJ",
         "gold": "NP-SBJ",
-        "share": 0.08234019501625135
+        "share": 0.08251900108577633
       },
       {
         "count": 67,
         "engine": "NP",
         "gold": "NP-SBJ",
-        "share": 0.07258938244853738
+        "share": 0.0727470141150923
       },
       {
         "count": 63,
         "engine": "PP",
         "gold": "PP-LOC",
-        "share": 0.06825568797399784
+        "share": 0.06840390879478828
       },
       {
-        "count": 43,
+        "count": 42,
         "engine": "NP",
         "gold": "S",
-        "share": 0.04658721560130011
+        "share": 0.04560260586319218
       },
       {
         "count": 41,
         "engine": "PP",
         "gold": "PP-DIR",
-        "share": 0.044420368364030335
+        "share": 0.04451682953311618
       },
       {
         "count": 36,
         "engine": "ADVP",
         "gold": "ADVP-MNR",
-        "share": 0.0390032502708559
+        "share": 0.03908794788273615
       },
       {
         "count": 31,
         "engine": "S-ADV",
         "gold": "S-PRP",
-        "share": 0.03358613217768147
+        "share": 0.033659066232356136
       },
       {
         "count": 30,
         "engine": "PP",
         "gold": "PP-TMP",
-        "share": 0.032502708559046585
+        "share": 0.03257328990228013
       },
       {
         "count": 29,
         "engine": "NP",
         "gold": "NP-LGS",
-        "share": 0.0314192849404117
+        "share": 0.031487513572204126
       },
       {
         "count": 26,
         "engine": "S-ADV",
         "gold": "S-NOM",
-        "share": 0.028169014084507043
+        "share": 0.02823018458197611
       },
       {
         "count": 23,
         "engine": "PP-LOC",
         "gold": "PP-DIR",
-        "share": 0.024918743228602384
+        "share": 0.0249728555917481
       }
     ],
     "note": "Remaining label-only misses are mostly open-class temporal/manner/purpose PTB functions, base-label formalism (for example WHNP-SBJ vs NP-SBJ), and directional/semantic preposition functions intentionally not guessed without a model or authoritative lexicon."

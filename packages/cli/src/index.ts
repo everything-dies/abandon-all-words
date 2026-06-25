@@ -25,6 +25,7 @@ type LinguisticsCommandOptions = ParseCommandOptions & {
 
 type A1EvaluateCommandOptions = {
   readonly concurrency?: number | undefined;
+  readonly normalizerCache?: string | undefined;
   readonly out: string;
   readonly queueLimit?: number | undefined;
   readonly toolArg: readonly string[];
@@ -105,6 +106,10 @@ function createProgram(io: CliIo): Command {
     .argument("<gold-dir>")
     .requiredOption("--out <file>", "evaluation summary JSON file")
     .option("--concurrency <n>", "number of worker_threads to run", parseConcurrency)
+    .option(
+      "--normalizer-cache <file>",
+      "frozen spec-register normalizer cache; defaults to ../normalizer/spec-register.normalizations.json beside the gold dir",
+    )
     .option("--queue-limit <n>", "maximum queued documents per worker", parsePositiveInteger)
     .option("--tool-command <command>", "raw linguistics worker command")
     .option(
@@ -176,6 +181,9 @@ function a1EvaluationOptions(input: {
   return {
     ...(input.options.concurrency === undefined ? {} : { concurrency: input.options.concurrency }),
     goldDir: input.goldDir,
+    ...(input.options.normalizerCache === undefined
+      ? {}
+      : { normalizerCache: input.options.normalizerCache }),
     outFile: input.options.out,
     ...(input.options.queueLimit === undefined ? {} : { queueLimit: input.options.queueLimit }),
     ...(input.options.toolCommand === undefined

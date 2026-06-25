@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -504,6 +505,122 @@ void test("prose-ast evaluate-a1 writes match-or-flag summary metrics", async ()
   }
 });
 
+void test("prose-ast evaluate-a1 consumes frozen spec-register normalizer cache", async () => {
+  const worker = fileURLToPath(new URL("../../tools/linguistics/worker.py", import.meta.url));
+  const goldDir = await mkdtemp(join(tmpdir(), "aaw-a1-gold-"));
+  const cacheDir = await mkdtemp(join(tmpdir(), "aaw-a1-normalizer-"));
+  const cachePath = join(cacheDir, "spec-register.normalizations.json");
+  const outFile = join(await mkdtemp(join(tmpdir(), "aaw-a1-eval-")), "summary.json");
+  const stdout = writable();
+  const stderr = writable();
+
+  try {
+    await writeTinyA1Gold(goldDir);
+    await writeFile(
+      cachePath,
+      JSON.stringify(
+        {
+          entries: [
+            {
+              inputHash: specHash("Open."),
+              normalizedText: "Open now.",
+              originalText: "Open.",
+              reviewed: true,
+            },
+          ],
+          model: {
+            name: "qwen2.5:7b-instruct-q4_K_M",
+            parameters: {
+              seed: 43,
+              temperature: 0,
+            },
+            prompt: "spec-register-normalizer/v0",
+            provider: "ollama",
+          },
+          schemaVersion: "aaw/spec-register-normalizer-cache/v0",
+        },
+        null,
+        2,
+      ),
+    );
+
+    const code = await main(
+      [
+        "evaluate-a1",
+        goldDir,
+        "--out",
+        outFile,
+        "--normalizer-cache",
+        cachePath,
+        "--concurrency",
+        "2",
+        "--tool-command",
+        "python3",
+        "--tool-arg",
+        worker,
+        "--tool-arg",
+        "--backend",
+        "--tool-arg",
+        "fixture",
+      ],
+      {
+        stderr,
+        stdout,
+      },
+    );
+    const report = JSON.parse(await readFile(outFile, "utf8")) as {
+      readonly normalizer: {
+        readonly appliedSentences: number;
+        readonly cacheEntries: number;
+        readonly fallbackSentences: number;
+        readonly insertedTokens: number;
+        readonly model: {
+          readonly name: string;
+          readonly provider: string;
+        };
+      };
+      readonly sentences: readonly {
+        readonly diagnosticCodes: readonly string[];
+        readonly extraEngineTokens: number;
+        readonly text: string;
+        readonly tier: string;
+      }[];
+      readonly tiers: readonly {
+        readonly confidentWrongTokens: number;
+        readonly extraEngineTokens: number;
+        readonly tier: string;
+      }[];
+      readonly totals: {
+        readonly confidentWrongTokens: number;
+      };
+    };
+    const specSentence = report.sentences.find((sentence) => sentence.tier === "spec-register");
+    const specTier = report.tiers.find((tier) => tier.tier === "spec-register");
+
+    assert.equal(code, 0);
+    assert.equal(stderr.value(), "");
+    assert.equal(stdout.value(), "evaluated 3 A1 sentence(s); confident-wrong tokens: 0\n");
+    assert.equal(report.normalizer.appliedSentences, 1);
+    assert.equal(report.normalizer.cacheEntries, 1);
+    assert.equal(report.normalizer.fallbackSentences, 0);
+    assert.equal(report.normalizer.insertedTokens, 1);
+    assert.equal(report.normalizer.model.name, "qwen2.5:7b-instruct-q4_K_M");
+    assert.equal(report.normalizer.model.provider, "ollama");
+    assert.equal(report.totals.confidentWrongTokens, 0);
+    assert.equal(specSentence?.text, "Open.");
+    assert.equal(specSentence?.extraEngineTokens, 1);
+    assert.equal(specSentence?.diagnosticCodes.includes("normalizer.inserted-token"), true);
+    assert.equal(specTier?.confidentWrongTokens, 0);
+    assert.equal(specTier?.extraEngineTokens, 1);
+  } finally {
+    await Promise.all([
+      rm(cacheDir, { force: true, recursive: true }),
+      rm(goldDir, { force: true, recursive: true }),
+      rm(dirname(outFile), { force: true, recursive: true }),
+    ]);
+  }
+});
+
 async function outputBytes(dir: string): Promise<readonly string[]> {
   const files = await readdir(dir);
   const sorted = sortBy((file) => file, files);
@@ -606,6 +723,10 @@ function tinyGoldSentence(tier: string): ProseAstV1Node {
 
 function deprelForTinyGoldRoot(tier: string): string {
   return tier === "spec-register" ? "root:spec" : tier === "ungrammatical" ? "obj" : "root";
+}
+
+function specHash(text: string): string {
+  return `sha256:${createHash("sha256").update(text).digest("hex")}`;
 }
 
 function tinyGoldToken(input: {

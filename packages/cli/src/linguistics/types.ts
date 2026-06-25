@@ -22,10 +22,12 @@ export type RawLinguisticsDiagnostic = {
   readonly code: string;
   readonly message: string;
   readonly severity: "info" | "warn" | "error";
+  readonly span?: ProseAstV1Span | undefined;
 };
 
 export type RawLinguisticsToken = {
   readonly deprel: string;
+  readonly diagnostics?: readonly RawLinguisticsDiagnostic[] | undefined;
   readonly head: number | null;
   readonly index: number;
   readonly lemma: string;

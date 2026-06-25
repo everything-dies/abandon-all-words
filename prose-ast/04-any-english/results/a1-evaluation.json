@@ -1,5 +1,23 @@
 {
   "goldDir": "prose-ast/04-any-english/gold",
+  "normalizer": {
+    "appliedSentences": 8,
+    "cacheEntries": 8,
+    "cachePath": "/Users/fernando.camargo/_dev/abandon-all-words/prose-ast/04-any-english/normalizer/spec-register.normalizations.json",
+    "fallbackSentences": 0,
+    "insertedTokens": 4,
+    "model": {
+      "name": "qwen2.5:7b-instruct-q4_K_M",
+      "parameters": {
+        "num_predict": 96,
+        "seed": 43,
+        "temperature": 0,
+        "top_p": 1
+      },
+      "prompt": "spec-register-normalizer/v0",
+      "provider": "ollama"
+    }
+  },
   "schemaVersion": "aaw/a1-evaluation/v0",
   "sentences": [
     {
@@ -142841,226 +142859,28 @@
       "tier": "hybrid"
     },
     {
-      "accuracy": 0,
-      "confidentWrongTokens": 0,
-      "constituencyConfusion": {
-        "enginePhraseNodes": 1,
-        "exactMatches": 0,
-        "goldPhraseNodes": 3,
-        "labelOnly": {
-          "count": 1,
-          "shareOfEnginePhraseNodes": 1,
-          "shareOfMisses": 1,
-          "systematicity": {
-            "classification": "systematic",
-            "summary": "systematic: top 10 gold→engine constituency label pairs cover 100.00% of mismatches.",
-            "top10Share": 1,
-            "top1Share": 1,
-            "top5Share": 1,
-            "uniquePairs": 1
-          },
-          "topPairs": [
-            {
-              "count": 1,
-              "engine": "NP",
-              "gold": "S",
-              "share": 1
-            }
-          ]
-        },
-        "matchRate": 0,
-        "misses": 1,
-        "structural": {
-          "engineSpansWithoutGold": 0,
-          "goldSpansWithoutEngine": 2,
-          "shareOfEnginePhraseNodes": 0,
-          "shareOfGoldPhraseNodes": 0.6666666666666666,
-          "shareOfMisses": 0
-        }
-      },
-      "dependencyConfusion": {
-        "alignedTokens": 3,
-        "deprel": {
-          "mismatches": 2,
-          "mismatchRate": 0.6666666666666666,
-          "systematicity": {
-            "classification": "systematic",
-            "summary": "systematic: top 10 base-deprel pairs cover 100.00% of mismatches.",
-            "top10Share": 1,
-            "top1Share": 0.5,
-            "top5Share": 1,
-            "uniquePairs": 2
-          },
-          "topPairs": [
-            {
-              "count": 1,
-              "engine": "root",
-              "gold": "obj",
-              "share": 0.5
-            },
-            {
-              "count": 1,
-              "engine": "amod",
-              "gold": "root",
-              "share": 0.5
-            }
-          ]
-        },
-        "head": {
-          "deprelMismatchCooccurrence": {
-            "count": 2,
-            "shareOfDeprelMismatches": 1,
-            "shareOfHeadMismatches": 0.6666666666666666
-          },
-          "mismatches": 3,
-          "mismatchRate": 1,
-          "topHeadUposPairs": [
-            {
-              "count": 1,
-              "engineHeadUpos": "NOUN",
-              "goldHeadUpos": "ROOT",
-              "share": 0.3333333333333333
-            },
-            {
-              "count": 1,
-              "engineHeadUpos": "NOUN",
-              "goldHeadUpos": "VERB",
-              "share": 0.3333333333333333
-            },
-            {
-              "count": 1,
-              "engineHeadUpos": "ROOT",
-              "goldHeadUpos": "VERB",
-              "share": 0.3333333333333333
-            }
-          ]
-        }
-      },
-      "diagnosticCodes": [
-        "deprel-mismatch",
-        "head-mismatch",
-        "morph-mismatch",
-        "phrase-mismatch",
-        "pos-mismatch",
-        "tag-mismatch"
-      ],
-      "engineTokens": 3,
-      "extraEngineTokens": 0,
-      "flaggedPhraseNodes": 1,
-      "flaggedTokenMisses": 3,
-      "goldTokens": 3,
-      "id": "spec-imp-open-reports",
-      "matchedTokens": 0,
-      "modes": {
-        "schemeNormalized": {
-          "accuracy": 0,
-          "attributes": {
-            "deprel": {
-              "accuracy": 0.3333333333333333,
-              "goldTokens": 3,
-              "matchedTokens": 1
-            },
-            "head": {
-              "accuracy": 0,
-              "goldTokens": 3,
-              "matchedTokens": 0
-            },
-            "lemma": {
-              "accuracy": 1,
-              "goldTokens": 3,
-              "matchedTokens": 3
-            },
-            "morph": {
-              "accuracy": 1,
-              "goldTokens": 3,
-              "matchedTokens": 3
-            },
-            "tag": {
-              "accuracy": 0.6666666666666666,
-              "goldTokens": 3,
-              "matchedTokens": 2
-            },
-            "upos": {
-              "accuracy": 0.6666666666666666,
-              "goldTokens": 3,
-              "matchedTokens": 2
-            }
-          },
-          "goldTokens": 3,
-          "matchedTokens": 0
-        },
-        "strict": {
-          "accuracy": 0,
-          "attributes": {
-            "deprel": {
-              "accuracy": 0.3333333333333333,
-              "goldTokens": 3,
-              "matchedTokens": 1
-            },
-            "head": {
-              "accuracy": 0,
-              "goldTokens": 3,
-              "matchedTokens": 0
-            },
-            "lemma": {
-              "accuracy": 1,
-              "goldTokens": 3,
-              "matchedTokens": 3
-            },
-            "morph": {
-              "accuracy": 0.6666666666666666,
-              "goldTokens": 3,
-              "matchedTokens": 2
-            },
-            "tag": {
-              "accuracy": 0.6666666666666666,
-              "goldTokens": 3,
-              "matchedTokens": 2
-            },
-            "upos": {
-              "accuracy": 0.6666666666666666,
-              "goldTokens": 3,
-              "matchedTokens": 2
-            }
-          },
-          "goldTokens": 3,
-          "matchedTokens": 0
-        }
-      },
-      "phraseNodes": 1,
-      "text": "Open Reports.",
-      "tier": "spec-register"
-    },
-    {
-      "accuracy": 0.6666666666666666,
+      "accuracy": 1,
       "confidentWrongTokens": 0,
       "constituencyConfusion": {
         "enginePhraseNodes": 3,
-        "exactMatches": 2,
+        "exactMatches": 3,
         "goldPhraseNodes": 3,
         "labelOnly": {
-          "count": 1,
-          "shareOfEnginePhraseNodes": 0.3333333333333333,
-          "shareOfMisses": 1,
+          "count": 0,
+          "shareOfEnginePhraseNodes": 0,
+          "shareOfMisses": 0,
           "systematicity": {
-            "classification": "systematic",
-            "summary": "systematic: top 10 gold→engine constituency label pairs cover 100.00% of mismatches.",
-            "top10Share": 1,
-            "top1Share": 1,
-            "top5Share": 1,
-            "uniquePairs": 1
+            "classification": "scattered",
+            "summary": "scattered: top 10 gold→engine constituency label pairs cover 0.00% of mismatches.",
+            "top10Share": 0,
+            "top1Share": 0,
+            "top5Share": 0,
+            "uniquePairs": 0
           },
-          "topPairs": [
-            {
-              "count": 1,
-              "engine": "VP",
-              "gold": "NP",
-              "share": 1
-            }
-          ]
+          "topPairs": []
         },
-        "matchRate": 0.6666666666666666,
-        "misses": 1,
+        "matchRate": 1,
+        "misses": 0,
         "structural": {
           "engineSpansWithoutGold": 0,
           "goldSpansWithoutEngine": 0,
@@ -143072,29 +142892,22 @@
       "dependencyConfusion": {
         "alignedTokens": 3,
         "deprel": {
-          "mismatches": 1,
-          "mismatchRate": 0.3333333333333333,
+          "mismatches": 0,
+          "mismatchRate": 0,
           "systematicity": {
-            "classification": "systematic",
-            "summary": "systematic: top 10 base-deprel pairs cover 100.00% of mismatches.",
-            "top10Share": 1,
-            "top1Share": 1,
-            "top5Share": 1,
-            "uniquePairs": 1
+            "classification": "scattered",
+            "summary": "scattered: top 10 base-deprel pairs cover 0.00% of mismatches.",
+            "top10Share": 0,
+            "top1Share": 0,
+            "top5Share": 0,
+            "uniquePairs": 0
           },
-          "topPairs": [
-            {
-              "count": 1,
-              "engine": "xcomp",
-              "gold": "obj",
-              "share": 1
-            }
-          ]
+          "topPairs": []
         },
         "head": {
           "deprelMismatchCooccurrence": {
             "count": 0,
-            "shareOfDeprelMismatches": 0,
+            "shareOfDeprelMismatches": 1,
             "shareOfHeadMismatches": 1
           },
           "mismatches": 0,
@@ -143103,17 +142916,162 @@
         }
       },
       "diagnosticCodes": [
-        "deprel-mismatch",
+        "normalizer.inserted-token"
+      ],
+      "engineTokens": 4,
+      "extraEngineTokens": 1,
+      "flaggedPhraseNodes": 0,
+      "flaggedTokenMisses": 1,
+      "goldTokens": 3,
+      "id": "spec-imp-open-reports",
+      "matchedTokens": 3,
+      "modes": {
+        "schemeNormalized": {
+          "accuracy": 1,
+          "attributes": {
+            "deprel": {
+              "accuracy": 1,
+              "goldTokens": 3,
+              "matchedTokens": 3
+            },
+            "head": {
+              "accuracy": 1,
+              "goldTokens": 3,
+              "matchedTokens": 3
+            },
+            "lemma": {
+              "accuracy": 1,
+              "goldTokens": 3,
+              "matchedTokens": 3
+            },
+            "morph": {
+              "accuracy": 1,
+              "goldTokens": 3,
+              "matchedTokens": 3
+            },
+            "tag": {
+              "accuracy": 1,
+              "goldTokens": 3,
+              "matchedTokens": 3
+            },
+            "upos": {
+              "accuracy": 1,
+              "goldTokens": 3,
+              "matchedTokens": 3
+            }
+          },
+          "goldTokens": 3,
+          "matchedTokens": 3
+        },
+        "strict": {
+          "accuracy": 1,
+          "attributes": {
+            "deprel": {
+              "accuracy": 1,
+              "goldTokens": 3,
+              "matchedTokens": 3
+            },
+            "head": {
+              "accuracy": 1,
+              "goldTokens": 3,
+              "matchedTokens": 3
+            },
+            "lemma": {
+              "accuracy": 1,
+              "goldTokens": 3,
+              "matchedTokens": 3
+            },
+            "morph": {
+              "accuracy": 1,
+              "goldTokens": 3,
+              "matchedTokens": 3
+            },
+            "tag": {
+              "accuracy": 1,
+              "goldTokens": 3,
+              "matchedTokens": 3
+            },
+            "upos": {
+              "accuracy": 1,
+              "goldTokens": 3,
+              "matchedTokens": 3
+            }
+          },
+          "goldTokens": 3,
+          "matchedTokens": 3
+        }
+      },
+      "phraseNodes": 3,
+      "text": "Open Reports.",
+      "tier": "spec-register"
+    },
+    {
+      "accuracy": 0.6666666666666666,
+      "confidentWrongTokens": 0,
+      "constituencyConfusion": {
+        "enginePhraseNodes": 3,
+        "exactMatches": 3,
+        "goldPhraseNodes": 3,
+        "labelOnly": {
+          "count": 0,
+          "shareOfEnginePhraseNodes": 0,
+          "shareOfMisses": 0,
+          "systematicity": {
+            "classification": "scattered",
+            "summary": "scattered: top 10 gold→engine constituency label pairs cover 0.00% of mismatches.",
+            "top10Share": 0,
+            "top1Share": 0,
+            "top5Share": 0,
+            "uniquePairs": 0
+          },
+          "topPairs": []
+        },
+        "matchRate": 1,
+        "misses": 0,
+        "structural": {
+          "engineSpansWithoutGold": 0,
+          "goldSpansWithoutEngine": 0,
+          "shareOfEnginePhraseNodes": 0,
+          "shareOfGoldPhraseNodes": 0,
+          "shareOfMisses": 0
+        }
+      },
+      "dependencyConfusion": {
+        "alignedTokens": 3,
+        "deprel": {
+          "mismatches": 0,
+          "mismatchRate": 0,
+          "systematicity": {
+            "classification": "scattered",
+            "summary": "scattered: top 10 base-deprel pairs cover 0.00% of mismatches.",
+            "top10Share": 0,
+            "top1Share": 0,
+            "top5Share": 0,
+            "uniquePairs": 0
+          },
+          "topPairs": []
+        },
+        "head": {
+          "deprelMismatchCooccurrence": {
+            "count": 0,
+            "shareOfDeprelMismatches": 1,
+            "shareOfHeadMismatches": 1
+          },
+          "mismatches": 0,
+          "mismatchRate": 0,
+          "topHeadUposPairs": []
+        }
+      },
+      "diagnosticCodes": [
         "lemma-mismatch",
-        "morph-mismatch",
-        "phrase-mismatch",
+        "normalizer.inserted-token",
         "pos-mismatch",
         "tag-mismatch"
       ],
-      "engineTokens": 3,
-      "extraEngineTokens": 0,
-      "flaggedPhraseNodes": 1,
-      "flaggedTokenMisses": 1,
+      "engineTokens": 4,
+      "extraEngineTokens": 1,
+      "flaggedPhraseNodes": 0,
+      "flaggedTokenMisses": 2,
       "goldTokens": 3,
       "id": "spec-imp-click-submit",
       "matchedTokens": 2,
@@ -143122,9 +143080,9 @@
           "accuracy": 0.6666666666666666,
           "attributes": {
             "deprel": {
-              "accuracy": 0.6666666666666666,
+              "accuracy": 1,
               "goldTokens": 3,
-              "matchedTokens": 2
+              "matchedTokens": 3
             },
             "head": {
               "accuracy": 1,
@@ -143159,9 +143117,9 @@
           "accuracy": 0.6666666666666666,
           "attributes": {
             "deprel": {
-              "accuracy": 0.6666666666666666,
+              "accuracy": 1,
               "goldTokens": 3,
-              "matchedTokens": 2
+              "matchedTokens": 3
             },
             "head": {
               "accuracy": 1,
@@ -143174,9 +143132,9 @@
               "matchedTokens": 2
             },
             "morph": {
-              "accuracy": 0.6666666666666666,
+              "accuracy": 1,
               "goldTokens": 3,
-              "matchedTokens": 2
+              "matchedTokens": 3
             },
             "tag": {
               "accuracy": 0.6666666666666666,
@@ -143937,7 +143895,7 @@
       "tier": "spec-register"
     },
     {
-      "accuracy": 0.16666666666666666,
+      "accuracy": 0.8333333333333334,
       "confidentWrongTokens": 0,
       "constituencyConfusion": {
         "enginePhraseNodes": 6,
@@ -143970,89 +143928,55 @@
       "dependencyConfusion": {
         "alignedTokens": 6,
         "deprel": {
-          "mismatches": 2,
-          "mismatchRate": 0.3333333333333333,
+          "mismatches": 0,
+          "mismatchRate": 0,
           "systematicity": {
-            "classification": "systematic",
-            "summary": "systematic: top 10 base-deprel pairs cover 100.00% of mismatches.",
-            "top10Share": 1,
-            "top1Share": 0.5,
-            "top5Share": 1,
-            "uniquePairs": 2
+            "classification": "scattered",
+            "summary": "scattered: top 10 base-deprel pairs cover 0.00% of mismatches.",
+            "top10Share": 0,
+            "top1Share": 0,
+            "top5Share": 0,
+            "uniquePairs": 0
           },
-          "topPairs": [
-            {
-              "count": 1,
-              "engine": "root",
-              "gold": "obj",
-              "share": 0.5
-            },
-            {
-              "count": 1,
-              "engine": "amod",
-              "gold": "root",
-              "share": 0.5
-            }
-          ]
+          "topPairs": []
         },
         "head": {
           "deprelMismatchCooccurrence": {
-            "count": 2,
+            "count": 0,
             "shareOfDeprelMismatches": 1,
-            "shareOfHeadMismatches": 0.5
+            "shareOfHeadMismatches": 1
           },
-          "mismatches": 4,
-          "mismatchRate": 0.6666666666666666,
-          "topHeadUposPairs": [
-            {
-              "count": 2,
-              "engineHeadUpos": "NOUN",
-              "goldHeadUpos": "VERB",
-              "share": 0.5
-            },
-            {
-              "count": 1,
-              "engineHeadUpos": "NOUN",
-              "goldHeadUpos": "ROOT",
-              "share": 0.25
-            },
-            {
-              "count": 1,
-              "engineHeadUpos": "ROOT",
-              "goldHeadUpos": "VERB",
-              "share": 0.25
-            }
-          ]
+          "mismatches": 0,
+          "mismatchRate": 0,
+          "topHeadUposPairs": []
         }
       },
       "diagnosticCodes": [
-        "deprel-mismatch",
-        "head-mismatch",
         "lemma-mismatch",
-        "morph-mismatch",
+        "normalizer.inserted-token",
         "pos-mismatch",
         "tag-mismatch"
       ],
-      "engineTokens": 6,
-      "extraEngineTokens": 0,
+      "engineTokens": 8,
+      "extraEngineTokens": 2,
       "flaggedPhraseNodes": 0,
-      "flaggedTokenMisses": 5,
+      "flaggedTokenMisses": 3,
       "goldTokens": 6,
       "id": "spec-imp-open-and-click",
-      "matchedTokens": 1,
+      "matchedTokens": 5,
       "modes": {
         "schemeNormalized": {
-          "accuracy": 0.16666666666666666,
+          "accuracy": 0.8333333333333334,
           "attributes": {
             "deprel": {
-              "accuracy": 0.6666666666666666,
+              "accuracy": 1,
               "goldTokens": 6,
-              "matchedTokens": 4
+              "matchedTokens": 6
             },
             "head": {
-              "accuracy": 0.3333333333333333,
+              "accuracy": 1,
               "goldTokens": 6,
-              "matchedTokens": 2
+              "matchedTokens": 6
             },
             "lemma": {
               "accuracy": 0.8333333333333334,
@@ -144065,31 +143989,31 @@
               "matchedTokens": 6
             },
             "tag": {
-              "accuracy": 0.6666666666666666,
+              "accuracy": 0.8333333333333334,
               "goldTokens": 6,
-              "matchedTokens": 4
+              "matchedTokens": 5
             },
             "upos": {
-              "accuracy": 0.6666666666666666,
+              "accuracy": 0.8333333333333334,
               "goldTokens": 6,
-              "matchedTokens": 4
+              "matchedTokens": 5
             }
           },
           "goldTokens": 6,
-          "matchedTokens": 1
+          "matchedTokens": 5
         },
         "strict": {
-          "accuracy": 0.16666666666666666,
+          "accuracy": 0.8333333333333334,
           "attributes": {
             "deprel": {
-              "accuracy": 0.6666666666666666,
+              "accuracy": 1,
               "goldTokens": 6,
-              "matchedTokens": 4
+              "matchedTokens": 6
             },
             "head": {
-              "accuracy": 0.3333333333333333,
+              "accuracy": 1,
               "goldTokens": 6,
-              "matchedTokens": 2
+              "matchedTokens": 6
             },
             "lemma": {
               "accuracy": 0.8333333333333334,
@@ -144097,23 +144021,23 @@
               "matchedTokens": 5
             },
             "morph": {
+              "accuracy": 1,
+              "goldTokens": 6,
+              "matchedTokens": 6
+            },
+            "tag": {
               "accuracy": 0.8333333333333334,
               "goldTokens": 6,
               "matchedTokens": 5
             },
-            "tag": {
-              "accuracy": 0.6666666666666666,
-              "goldTokens": 6,
-              "matchedTokens": 4
-            },
             "upos": {
-              "accuracy": 0.6666666666666666,
+              "accuracy": 0.8333333333333334,
               "goldTokens": 6,
-              "matchedTokens": 4
+              "matchedTokens": 5
             }
           },
           "goldTokens": 6,
-          "matchedTokens": 1
+          "matchedTokens": 5
         }
       },
       "phraseNodes": 6,
@@ -145518,132 +145442,81 @@
       "tier": "hybrid"
     },
     {
-      "accuracy": 0.6111111111111112,
+      "accuracy": 0.8055555555555556,
       "confidentWrongTokens": 0,
       "constituencyConfusion": {
-        "enginePhraseNodes": 28,
-        "exactMatches": 26,
+        "enginePhraseNodes": 30,
+        "exactMatches": 30,
         "goldPhraseNodes": 30,
         "labelOnly": {
-          "count": 2,
-          "shareOfEnginePhraseNodes": 0.07142857142857142,
-          "shareOfMisses": 1,
+          "count": 0,
+          "shareOfEnginePhraseNodes": 0,
+          "shareOfMisses": 0,
           "systematicity": {
-            "classification": "systematic",
-            "summary": "systematic: top 10 gold→engine constituency label pairs cover 100.00% of mismatches.",
-            "top10Share": 1,
-            "top1Share": 0.5,
-            "top5Share": 1,
-            "uniquePairs": 2
+            "classification": "scattered",
+            "summary": "scattered: top 10 gold→engine constituency label pairs cover 0.00% of mismatches.",
+            "top10Share": 0,
+            "top1Share": 0,
+            "top5Share": 0,
+            "uniquePairs": 0
           },
-          "topPairs": [
-            {
-              "count": 1,
-              "engine": "VP",
-              "gold": "NP",
-              "share": 0.5
-            },
-            {
-              "count": 1,
-              "engine": "NP",
-              "gold": "S",
-              "share": 0.5
-            }
-          ]
+          "topPairs": []
         },
-        "matchRate": 0.9285714285714286,
-        "misses": 2,
+        "matchRate": 1,
+        "misses": 0,
         "structural": {
           "engineSpansWithoutGold": 0,
-          "goldSpansWithoutEngine": 2,
+          "goldSpansWithoutEngine": 0,
           "shareOfEnginePhraseNodes": 0,
-          "shareOfGoldPhraseNodes": 0.06666666666666667,
+          "shareOfGoldPhraseNodes": 0,
           "shareOfMisses": 0
         }
       },
       "dependencyConfusion": {
         "alignedTokens": 36,
         "deprel": {
-          "mismatches": 5,
-          "mismatchRate": 0.1388888888888889,
+          "mismatches": 0,
+          "mismatchRate": 0,
           "systematicity": {
-            "classification": "systematic",
-            "summary": "systematic: top 10 base-deprel pairs cover 100.00% of mismatches.",
-            "top10Share": 1,
-            "top1Share": 0.4,
-            "top5Share": 1,
-            "uniquePairs": 3
+            "classification": "scattered",
+            "summary": "scattered: top 10 base-deprel pairs cover 0.00% of mismatches.",
+            "top10Share": 0,
+            "top1Share": 0,
+            "top5Share": 0,
+            "uniquePairs": 0
           },
-          "topPairs": [
-            {
-              "count": 2,
-              "engine": "root",
-              "gold": "obj",
-              "share": 0.4
-            },
-            {
-              "count": 2,
-              "engine": "amod",
-              "gold": "root",
-              "share": 0.4
-            },
-            {
-              "count": 1,
-              "engine": "xcomp",
-              "gold": "obj",
-              "share": 0.2
-            }
-          ]
+          "topPairs": []
         },
         "head": {
           "deprelMismatchCooccurrence": {
-            "count": 4,
-            "shareOfDeprelMismatches": 0.8,
-            "shareOfHeadMismatches": 0.5714285714285714
+            "count": 0,
+            "shareOfDeprelMismatches": 1,
+            "shareOfHeadMismatches": 1
           },
-          "mismatches": 7,
-          "mismatchRate": 0.19444444444444445,
-          "topHeadUposPairs": [
-            {
-              "count": 3,
-              "engineHeadUpos": "NOUN",
-              "goldHeadUpos": "VERB",
-              "share": 0.42857142857142855
-            },
-            {
-              "count": 2,
-              "engineHeadUpos": "NOUN",
-              "goldHeadUpos": "ROOT",
-              "share": 0.2857142857142857
-            },
-            {
-              "count": 2,
-              "engineHeadUpos": "ROOT",
-              "goldHeadUpos": "VERB",
-              "share": 0.2857142857142857
-            }
-          ]
+          "mismatches": 0,
+          "mismatchRate": 0,
+          "topHeadUposPairs": []
         }
       },
-      "engineTokens": 36,
-      "extraEngineTokens": 0,
-      "flaggedPhraseNodes": 2,
-      "flaggedTokenMisses": 14,
+      "engineTokens": 40,
+      "extraEngineTokens": 4,
+      "flaggedPhraseNodes": 0,
+      "flaggedTokenMisses": 11,
       "goldTokens": 36,
-      "matchedTokens": 22,
+      "matchedTokens": 29,
       "modes": {
         "schemeNormalized": {
-          "accuracy": 0.6111111111111112,
+          "accuracy": 0.8055555555555556,
           "attributes": {
             "deprel": {
-              "accuracy": 0.8611111111111112,
+              "accuracy": 1,
               "goldTokens": 36,
-              "matchedTokens": 31
+              "matchedTokens": 36
             },
             "head": {
-              "accuracy": 0.8055555555555556,
+              "accuracy": 1,
               "goldTokens": 36,
-              "matchedTokens": 29
+              "matchedTokens": 36
             },
             "lemma": {
               "accuracy": 0.8611111111111112,
@@ -145656,31 +145529,31 @@
               "matchedTokens": 35
             },
             "tag": {
-              "accuracy": 0.8055555555555556,
-              "goldTokens": 36,
-              "matchedTokens": 29
-            },
-            "upos": {
-              "accuracy": 0.8333333333333334,
-              "goldTokens": 36,
-              "matchedTokens": 30
-            }
-          },
-          "goldTokens": 36,
-          "matchedTokens": 22
-        },
-        "strict": {
-          "accuracy": 0.6111111111111112,
-          "attributes": {
-            "deprel": {
               "accuracy": 0.8611111111111112,
               "goldTokens": 36,
               "matchedTokens": 31
             },
-            "head": {
-              "accuracy": 0.8055555555555556,
+            "upos": {
+              "accuracy": 0.8888888888888888,
               "goldTokens": 36,
-              "matchedTokens": 29
+              "matchedTokens": 32
+            }
+          },
+          "goldTokens": 36,
+          "matchedTokens": 29
+        },
+        "strict": {
+          "accuracy": 0.8055555555555556,
+          "attributes": {
+            "deprel": {
+              "accuracy": 1,
+              "goldTokens": 36,
+              "matchedTokens": 36
+            },
+            "head": {
+              "accuracy": 1,
+              "goldTokens": 36,
+              "matchedTokens": 36
             },
             "lemma": {
               "accuracy": 0.8611111111111112,
@@ -145688,26 +145561,26 @@
               "matchedTokens": 31
             },
             "morph": {
+              "accuracy": 0.9444444444444444,
+              "goldTokens": 36,
+              "matchedTokens": 34
+            },
+            "tag": {
               "accuracy": 0.8611111111111112,
               "goldTokens": 36,
               "matchedTokens": 31
             },
-            "tag": {
-              "accuracy": 0.8055555555555556,
-              "goldTokens": 36,
-              "matchedTokens": 29
-            },
             "upos": {
-              "accuracy": 0.8333333333333334,
+              "accuracy": 0.8888888888888888,
               "goldTokens": 36,
-              "matchedTokens": 30
+              "matchedTokens": 32
             }
           },
           "goldTokens": 36,
-          "matchedTokens": 22
+          "matchedTokens": 29
         }
       },
-      "phraseNodes": 28,
+      "phraseNodes": 30,
       "sentenceCount": 8,
       "tier": "spec-register"
     },
@@ -145871,19 +145744,19 @@
   "totals": {
     "confidentWrongTokens": 0,
     "constituencyConfusion": {
-      "enginePhraseNodes": 12078,
-      "exactMatches": 10286,
+      "enginePhraseNodes": 12080,
+      "exactMatches": 10290,
       "goldPhraseNodes": 12532,
       "labelOnly": {
-        "count": 923,
-        "shareOfEnginePhraseNodes": 0.07641993707567478,
-        "shareOfMisses": 0.5150669642857143,
+        "count": 921,
+        "shareOfEnginePhraseNodes": 0.07624172185430464,
+        "shareOfMisses": 0.5145251396648045,
         "systematicity": {
           "classification": "mixed",
-          "summary": "mixed: top 10 gold→engine constituency label pairs cover 56.99% of mismatches.",
-          "top10Share": 0.5698808234019501,
-          "top1Share": 0.11917659804983749,
-          "top5Share": 0.38894907908992415,
+          "summary": "mixed: top 10 gold→engine constituency label pairs cover 57.00% of mismatches.",
+          "top10Share": 0.5700325732899024,
+          "top1Share": 0.11943539630836048,
+          "top5Share": 0.3887079261672096,
           "uniquePairs": 139
         },
         "topPairs": [
@@ -145891,145 +145764,145 @@
             "count": 110,
             "engine": "ADVP",
             "gold": "ADVP-TMP",
-            "share": 0.11917659804983749
+            "share": 0.11943539630836048
           },
           {
             "count": 76,
             "engine": "WHNP-SBJ",
             "gold": "NP-SBJ",
-            "share": 0.08234019501625135
+            "share": 0.08251900108577633
           },
           {
             "count": 67,
             "engine": "NP",
             "gold": "NP-SBJ",
-            "share": 0.07258938244853738
+            "share": 0.0727470141150923
           },
           {
             "count": 63,
             "engine": "PP",
             "gold": "PP-LOC",
-            "share": 0.06825568797399784
+            "share": 0.06840390879478828
           },
           {
-            "count": 43,
+            "count": 42,
             "engine": "NP",
             "gold": "S",
-            "share": 0.04658721560130011
+            "share": 0.04560260586319218
           },
           {
             "count": 41,
             "engine": "PP",
             "gold": "PP-DIR",
-            "share": 0.044420368364030335
+            "share": 0.04451682953311618
           },
           {
             "count": 36,
             "engine": "ADVP",
             "gold": "ADVP-MNR",
-            "share": 0.0390032502708559
+            "share": 0.03908794788273615
           },
           {
             "count": 31,
             "engine": "S-ADV",
             "gold": "S-PRP",
-            "share": 0.03358613217768147
+            "share": 0.033659066232356136
           },
           {
             "count": 30,
             "engine": "PP",
             "gold": "PP-TMP",
-            "share": 0.032502708559046585
+            "share": 0.03257328990228013
           },
           {
             "count": 29,
             "engine": "NP",
             "gold": "NP-LGS",
-            "share": 0.0314192849404117
+            "share": 0.031487513572204126
           },
           {
             "count": 26,
             "engine": "S-ADV",
             "gold": "S-NOM",
-            "share": 0.028169014084507043
+            "share": 0.02823018458197611
           },
           {
             "count": 23,
             "engine": "PP-LOC",
             "gold": "PP-DIR",
-            "share": 0.024918743228602384
+            "share": 0.0249728555917481
           },
           {
             "count": 18,
             "engine": "NML",
             "gold": "ADJP",
-            "share": 0.01950162513542795
+            "share": 0.019543973941368076
           },
           {
             "count": 13,
             "engine": "S",
             "gold": "S-PRD",
-            "share": 0.014084507042253521
+            "share": 0.014115092290988056
           },
           {
             "count": 12,
             "engine": "NP",
             "gold": "NP-PRD",
-            "share": 0.013001083423618635
+            "share": 0.013029315960912053
           },
           {
             "count": 11,
             "engine": "S",
             "gold": "S-NOM",
-            "share": 0.011917659804983749
+            "share": 0.011943539630836048
           },
           {
             "count": 10,
             "engine": "NP",
             "gold": "NP-TMP",
-            "share": 0.010834236186348862
+            "share": 0.010857763300760043
           },
           {
             "count": 8,
             "engine": "NP",
             "gold": "NP-ADV",
-            "share": 0.00866738894907909
+            "share": 0.008686210640608035
           },
           {
             "count": 8,
             "engine": "S",
             "gold": "VP",
-            "share": 0.00866738894907909
+            "share": 0.008686210640608035
           },
           {
             "count": 7,
             "engine": "NP",
             "gold": "NP-VOC",
-            "share": 0.007583965330444204
+            "share": 0.00760043431053203
           }
         ]
       },
-      "matchRate": 0.8516310647458188,
-      "misses": 1792,
+      "matchRate": 0.8518211920529801,
+      "misses": 1790,
       "structural": {
         "engineSpansWithoutGold": 869,
-        "goldSpansWithoutEngine": 1331,
-        "shareOfEnginePhraseNodes": 0.07194899817850638,
-        "shareOfGoldPhraseNodes": 0.10620810724545164,
-        "shareOfMisses": 0.4849330357142857
+        "goldSpansWithoutEngine": 1329,
+        "shareOfEnginePhraseNodes": 0.07193708609271524,
+        "shareOfGoldPhraseNodes": 0.10604851579955314,
+        "shareOfMisses": 0.48547486033519555
       }
     },
     "dependencyConfusion": {
       "alignedTokens": 14904,
       "deprel": {
-        "mismatches": 1731,
-        "mismatchRate": 0.11614331723027375,
+        "mismatches": 1726,
+        "mismatchRate": 0.11580783682232958,
         "systematicity": {
           "classification": "scattered",
-          "summary": "scattered: top 10 base-deprel pairs cover 26.05% of mismatches.",
-          "top10Share": 0.2605430387059503,
-          "top1Share": 0.05314846909300982,
-          "top5Share": 0.16522241478913924,
+          "summary": "scattered: top 10 base-deprel pairs cover 26.13% of mismatches.",
+          "top10Share": 0.261297798377752,
+          "top1Share": 0.05330243337195829,
+          "top5Share": 0.16570104287369639,
           "uniquePairs": 335
         },
         "topPairs": [
@@ -146037,275 +145910,275 @@
             "count": 92,
             "engine": "obl",
             "gold": "nmod",
-            "share": 0.05314846909300982
+            "share": 0.05330243337195829
           },
           {
             "count": 63,
             "engine": "punct",
             "gold": "nsubj",
-            "share": 0.036395147313691506
+            "share": 0.03650057937427578
           },
           {
             "count": 47,
             "engine": "punct",
             "gold": "case",
-            "share": 0.027151935297515885
+            "share": 0.027230590961761298
           },
           {
             "count": 45,
             "engine": "punct",
             "gold": "det",
-            "share": 0.025996533795493933
+            "share": 0.02607184241019699
           },
           {
             "count": 39,
             "engine": "punct",
             "gold": "mark",
-            "share": 0.022530329289428077
+            "share": 0.022595596755504054
           },
           {
             "count": 39,
             "engine": "nmod",
             "gold": "obl",
-            "share": 0.022530329289428077
+            "share": 0.022595596755504054
           },
           {
             "count": 35,
             "engine": "punct",
             "gold": "advmod",
-            "share": 0.020219526285384173
+            "share": 0.020278099652375436
           },
           {
             "count": 34,
             "engine": "punct",
             "gold": "root",
-            "share": 0.019641825534373193
+            "share": 0.019698725376593278
           },
           {
             "count": 30,
             "engine": "advcl",
             "gold": "acl",
-            "share": 0.01733102253032929
+            "share": 0.01738122827346466
           },
           {
             "count": 27,
             "engine": "punct",
             "gold": "cc",
-            "share": 0.01559792027729636
+            "share": 0.015643105446118192
           },
           {
             "count": 27,
             "engine": "amod",
             "gold": "compound",
-            "share": 0.01559792027729636
+            "share": 0.015643105446118192
           },
           {
             "count": 26,
             "engine": "punct",
             "gold": "obj",
-            "share": 0.015020219526285385
+            "share": 0.015063731170336037
           },
           {
             "count": 23,
             "engine": "punct",
             "gold": "amod",
-            "share": 0.013287117273252455
+            "share": 0.013325608342989572
           },
           {
             "count": 22,
             "engine": "compound",
             "gold": "amod",
-            "share": 0.012709416522241479
+            "share": 0.012746234067207415
           },
           {
             "count": 22,
             "engine": "punct",
             "gold": "aux",
-            "share": 0.012709416522241479
+            "share": 0.012746234067207415
           },
           {
             "count": 22,
             "engine": "nummod",
             "gold": "flat",
-            "share": 0.012709416522241479
+            "share": 0.012746234067207415
           },
           {
             "count": 21,
             "engine": "punct",
             "gold": "conj",
-            "share": 0.012131715771230503
+            "share": 0.01216685979142526
           },
           {
             "count": 20,
             "engine": "punct",
             "gold": "advcl",
-            "share": 0.011554015020219527
+            "share": 0.011587485515643106
           },
           {
             "count": 20,
             "engine": "advmod",
             "gold": "compound",
-            "share": 0.011554015020219527
+            "share": 0.011587485515643106
           },
           {
             "count": 19,
             "engine": "punct",
             "gold": "compound",
-            "share": 0.01097631426920855
+            "share": 0.01100811123986095
           }
         ]
       },
       "head": {
         "deprelMismatchCooccurrence": {
-          "count": 1260,
-          "shareOfDeprelMismatches": 0.7279029462738301,
-          "shareOfHeadMismatches": 0.6167400881057269
+          "count": 1256,
+          "shareOfDeprelMismatches": 0.727694090382387,
+          "shareOfHeadMismatches": 0.6168958742632613
         },
-        "mismatches": 2043,
-        "mismatchRate": 0.13707729468599034,
+        "mismatches": 2036,
+        "mismatchRate": 0.1366076221148685,
         "topHeadUposPairs": [
           {
             "count": 222,
             "engineHeadUpos": "NOUN",
             "goldHeadUpos": "NOUN",
-            "share": 0.10866372980910426
+            "share": 0.10903732809430255
           },
           {
             "count": 206,
             "engineHeadUpos": "PUNCT",
             "goldHeadUpos": "VERB",
-            "share": 0.10083210964268233
+            "share": 0.10117878192534381
           },
           {
             "count": 180,
             "engineHeadUpos": "VERB",
             "goldHeadUpos": "NOUN",
-            "share": 0.0881057268722467
+            "share": 0.08840864440078586
           },
           {
             "count": 176,
             "engineHeadUpos": "VERB",
             "goldHeadUpos": "VERB",
-            "share": 0.08614782183064121
-          },
-          {
-            "count": 139,
-            "engineHeadUpos": "NOUN",
-            "goldHeadUpos": "VERB",
-            "share": 0.0680372001957905
+            "share": 0.08644400785854617
           },
           {
             "count": 136,
             "engineHeadUpos": "PROPN",
             "goldHeadUpos": "PROPN",
-            "share": 0.06656877141458639
+            "share": 0.06679764243614932
+          },
+          {
+            "count": 136,
+            "engineHeadUpos": "NOUN",
+            "goldHeadUpos": "VERB",
+            "share": 0.06679764243614932
           },
           {
             "count": 106,
             "engineHeadUpos": "PUNCT",
             "goldHeadUpos": "NOUN",
-            "share": 0.05188448360254528
+            "share": 0.05206286836935167
           },
           {
             "count": 52,
             "engineHeadUpos": "NOUN",
             "goldHeadUpos": "PROPN",
-            "share": 0.025452765540871267
+            "share": 0.025540275049115914
           },
           {
             "count": 48,
             "engineHeadUpos": "VERB",
             "goldHeadUpos": "PROPN",
-            "share": 0.023494860499265784
+            "share": 0.023575638506876228
           },
           {
             "count": 42,
             "engineHeadUpos": "PROPN",
             "goldHeadUpos": "NOUN",
-            "share": 0.020558002936857563
+            "share": 0.0206286836935167
           },
           {
             "count": 42,
             "engineHeadUpos": "VERB",
             "goldHeadUpos": "PRON",
-            "share": 0.020558002936857563
+            "share": 0.0206286836935167
           },
           {
             "count": 41,
             "engineHeadUpos": "PROPN",
             "goldHeadUpos": "VERB",
-            "share": 0.020068526676456193
+            "share": 0.02013752455795678
           },
           {
             "count": 32,
             "engineHeadUpos": "NOUN",
             "goldHeadUpos": "ADJ",
-            "share": 0.01566324033284386
+            "share": 0.015717092337917484
           },
           {
             "count": 32,
             "engineHeadUpos": "PUNCT",
             "goldHeadUpos": "ROOT",
-            "share": 0.01566324033284386
-          },
-          {
-            "count": 32,
-            "engineHeadUpos": "ROOT",
-            "goldHeadUpos": "VERB",
-            "share": 0.01566324033284386
+            "share": 0.015717092337917484
           },
           {
             "count": 30,
             "engineHeadUpos": "VERB",
             "goldHeadUpos": "ADV",
-            "share": 0.014684287812041116
+            "share": 0.014734774066797643
+          },
+          {
+            "count": 30,
+            "engineHeadUpos": "ROOT",
+            "goldHeadUpos": "VERB",
+            "share": 0.014734774066797643
           },
           {
             "count": 27,
             "engineHeadUpos": "PROPN",
             "goldHeadUpos": "NUM",
-            "share": 0.013215859030837005
+            "share": 0.013261296660117878
           },
           {
             "count": 26,
             "engineHeadUpos": "ADJ",
             "goldHeadUpos": "NOUN",
-            "share": 0.012726382770435633
+            "share": 0.012770137524557957
           },
           {
             "count": 26,
             "engineHeadUpos": "ADJ",
             "goldHeadUpos": "VERB",
-            "share": 0.012726382770435633
+            "share": 0.012770137524557957
           },
           {
             "count": 25,
             "engineHeadUpos": "ROOT",
             "goldHeadUpos": "NOUN",
-            "share": 0.012236906510034264
+            "share": 0.012278978388998035
           }
         ]
       }
     },
-    "engineTokens": 15061,
-    "extraEngineTokens": 0,
-    "flaggedPhraseNodes": 1792,
-    "flaggedTokenMisses": 3789,
+    "engineTokens": 15065,
+    "extraEngineTokens": 4,
+    "flaggedPhraseNodes": 1790,
+    "flaggedTokenMisses": 3786,
     "goldTokens": 15165,
-    "matchedTokens": 11376,
+    "matchedTokens": 11383,
     "modes": {
       "schemeNormalized": {
-        "accuracy": 0.7850972634355423,
+        "accuracy": 0.7855588526211672,
         "attributes": {
           "deprel": {
-            "accuracy": 0.8686449060336301,
+            "accuracy": 0.8689746125947906,
             "goldTokens": 15165,
-            "matchedTokens": 13173
+            "matchedTokens": 13178
           },
           "head": {
-            "accuracy": 0.8480712166172106,
+            "accuracy": 0.8485328058028355,
             "goldTokens": 15165,
-            "matchedTokens": 12861
+            "matchedTokens": 12868
           },
           "lemma": {
             "accuracy": 0.9233761951862842,
@@ -146318,31 +146191,31 @@
             "matchedTokens": 14698
           },
           "tag": {
-            "accuracy": 0.9134190570392351,
+            "accuracy": 0.9135509396636993,
             "goldTokens": 15165,
-            "matchedTokens": 13852
+            "matchedTokens": 13854
           },
           "upos": {
-            "accuracy": 0.9190240685789647,
+            "accuracy": 0.919155951203429,
             "goldTokens": 15165,
-            "matchedTokens": 13937
+            "matchedTokens": 13939
           }
         },
         "goldTokens": 15165,
-        "matchedTokens": 11906
+        "matchedTokens": 11913
       },
       "strict": {
-        "accuracy": 0.7501483679525223,
+        "accuracy": 0.750609957138147,
         "attributes": {
           "deprel": {
-            "accuracy": 0.8665347840422024,
+            "accuracy": 0.866864490603363,
             "goldTokens": 15165,
-            "matchedTokens": 13141
+            "matchedTokens": 13146
           },
           "head": {
-            "accuracy": 0.8480712166172106,
+            "accuracy": 0.8485328058028355,
             "goldTokens": 15165,
-            "matchedTokens": 12861
+            "matchedTokens": 12868
           },
           "lemma": {
             "accuracy": 0.9233761951862842,
@@ -146350,25 +146223,25 @@
             "matchedTokens": 14003
           },
           "morph": {
-            "accuracy": 0.888361358391032,
+            "accuracy": 0.8885591823277283,
             "goldTokens": 15165,
-            "matchedTokens": 13472
+            "matchedTokens": 13475
           },
           "tag": {
-            "accuracy": 0.9134190570392351,
+            "accuracy": 0.9135509396636993,
             "goldTokens": 15165,
-            "matchedTokens": 13852
+            "matchedTokens": 13854
           },
           "upos": {
-            "accuracy": 0.9190240685789647,
+            "accuracy": 0.919155951203429,
             "goldTokens": 15165,
-            "matchedTokens": 13937
+            "matchedTokens": 13939
           }
         },
         "goldTokens": 15165,
-        "matchedTokens": 11376
+        "matchedTokens": 11383
       }
     },
-    "phraseNodes": 12078
+    "phraseNodes": 12080
   }
 }

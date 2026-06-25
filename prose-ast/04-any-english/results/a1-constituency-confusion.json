@@ -21,19 +21,19 @@
     }
   },
   "totals": {
-    "enginePhraseNodes": 12078,
-    "exactMatches": 10286,
+    "enginePhraseNodes": 12080,
+    "exactMatches": 10290,
     "goldPhraseNodes": 12532,
     "labelOnly": {
-      "count": 923,
-      "shareOfEnginePhraseNodes": 0.07641993707567478,
-      "shareOfMisses": 0.5150669642857143,
+      "count": 921,
+      "shareOfEnginePhraseNodes": 0.07624172185430464,
+      "shareOfMisses": 0.5145251396648045,
       "systematicity": {
         "classification": "mixed",
-        "summary": "mixed: top 10 gold→engine constituency label pairs cover 56.99% of mismatches.",
-        "top10Share": 0.5698808234019501,
-        "top1Share": 0.11917659804983749,
-        "top5Share": 0.38894907908992415,
+        "summary": "mixed: top 10 gold→engine constituency label pairs cover 57.00% of mismatches.",
+        "top10Share": 0.5700325732899024,
+        "top1Share": 0.11943539630836048,
+        "top5Share": 0.3887079261672096,
         "uniquePairs": 139
       },
       "topPairs": [
@@ -41,132 +41,132 @@
           "count": 110,
           "engine": "ADVP",
           "gold": "ADVP-TMP",
-          "share": 0.11917659804983749
+          "share": 0.11943539630836048
         },
         {
           "count": 76,
           "engine": "WHNP-SBJ",
           "gold": "NP-SBJ",
-          "share": 0.08234019501625135
+          "share": 0.08251900108577633
         },
         {
           "count": 67,
           "engine": "NP",
           "gold": "NP-SBJ",
-          "share": 0.07258938244853738
+          "share": 0.0727470141150923
         },
         {
           "count": 63,
           "engine": "PP",
           "gold": "PP-LOC",
-          "share": 0.06825568797399784
+          "share": 0.06840390879478828
         },
         {
-          "count": 43,
+          "count": 42,
           "engine": "NP",
           "gold": "S",
-          "share": 0.04658721560130011
+          "share": 0.04560260586319218
         },
         {
           "count": 41,
           "engine": "PP",
           "gold": "PP-DIR",
-          "share": 0.044420368364030335
+          "share": 0.04451682953311618
         },
         {
           "count": 36,
           "engine": "ADVP",
           "gold": "ADVP-MNR",
-          "share": 0.0390032502708559
+          "share": 0.03908794788273615
         },
         {
           "count": 31,
           "engine": "S-ADV",
           "gold": "S-PRP",
-          "share": 0.03358613217768147
+          "share": 0.033659066232356136
         },
         {
           "count": 30,
           "engine": "PP",
           "gold": "PP-TMP",
-          "share": 0.032502708559046585
+          "share": 0.03257328990228013
         },
         {
           "count": 29,
           "engine": "NP",
           "gold": "NP-LGS",
-          "share": 0.0314192849404117
+          "share": 0.031487513572204126
         },
         {
           "count": 26,
           "engine": "S-ADV",
           "gold": "S-NOM",
-          "share": 0.028169014084507043
+          "share": 0.02823018458197611
         },
         {
           "count": 23,
           "engine": "PP-LOC",
           "gold": "PP-DIR",
-          "share": 0.024918743228602384
+          "share": 0.0249728555917481
         },
         {
           "count": 18,
           "engine": "NML",
           "gold": "ADJP",
-          "share": 0.01950162513542795
+          "share": 0.019543973941368076
         },
         {
           "count": 13,
           "engine": "S",
           "gold": "S-PRD",
-          "share": 0.014084507042253521
+          "share": 0.014115092290988056
         },
         {
           "count": 12,
           "engine": "NP",
           "gold": "NP-PRD",
-          "share": 0.013001083423618635
+          "share": 0.013029315960912053
         },
         {
           "count": 11,
           "engine": "S",
           "gold": "S-NOM",
-          "share": 0.011917659804983749
+          "share": 0.011943539630836048
         },
         {
           "count": 10,
           "engine": "NP",
           "gold": "NP-TMP",
-          "share": 0.010834236186348862
+          "share": 0.010857763300760043
         },
         {
           "count": 8,
           "engine": "NP",
           "gold": "NP-ADV",
-          "share": 0.00866738894907909
+          "share": 0.008686210640608035
         },
         {
           "count": 8,
           "engine": "S",
           "gold": "VP",
-          "share": 0.00866738894907909
+          "share": 0.008686210640608035
         },
         {
           "count": 7,
           "engine": "NP",
           "gold": "NP-VOC",
-          "share": 0.007583965330444204
+          "share": 0.00760043431053203
         }
       ]
     },
-    "matchRate": 0.8516310647458188,
-    "misses": 1792,
+    "matchRate": 0.8518211920529801,
+    "misses": 1790,
     "structural": {
       "engineSpansWithoutGold": 869,
-      "goldSpansWithoutEngine": 1331,
-      "shareOfEnginePhraseNodes": 0.07194899817850638,
-      "shareOfGoldPhraseNodes": 0.10620810724545164,
-      "shareOfMisses": 0.4849330357142857
+      "goldSpansWithoutEngine": 1329,
+      "shareOfEnginePhraseNodes": 0.07193708609271524,
+      "shareOfGoldPhraseNodes": 0.10604851579955314,
+      "shareOfMisses": 0.48547486033519555
     }
   },
   "tiers": {
@@ -320,43 +320,30 @@
       }
     },
     "spec-register": {
-      "enginePhraseNodes": 28,
-      "exactMatches": 26,
+      "enginePhraseNodes": 30,
+      "exactMatches": 30,
       "goldPhraseNodes": 30,
       "labelOnly": {
-        "count": 2,
-        "shareOfEnginePhraseNodes": 0.07142857142857142,
-        "shareOfMisses": 1,
+        "count": 0,
+        "shareOfEnginePhraseNodes": 0,
+        "shareOfMisses": 0,
         "systematicity": {
-          "classification": "systematic",
-          "summary": "systematic: top 10 gold→engine constituency label pairs cover 100.00% of mismatches.",
-          "top10Share": 1,
-          "top1Share": 0.5,
-          "top5Share": 1,
-          "uniquePairs": 2
+          "classification": "scattered",
+          "summary": "scattered: top 10 gold→engine constituency label pairs cover 0.00% of mismatches.",
+          "top10Share": 0,
+          "top1Share": 0,
+          "top5Share": 0,
+          "uniquePairs": 0
         },
-        "topPairs": [
-          {
-            "count": 1,
-            "engine": "VP",
-            "gold": "NP",
-            "share": 0.5
-          },
-          {
-            "count": 1,
-            "engine": "NP",
-            "gold": "S",
-            "share": 0.5
-          }
-        ]
+        "topPairs": []
       },
-      "matchRate": 0.9285714285714286,
-      "misses": 2,
+      "matchRate": 1,
+      "misses": 0,
       "structural": {
         "engineSpansWithoutGold": 0,
-        "goldSpansWithoutEngine": 2,
+        "goldSpansWithoutEngine": 0,
         "shareOfEnginePhraseNodes": 0,
-        "shareOfGoldPhraseNodes": 0.06666666666666667,
+        "shareOfGoldPhraseNodes": 0,
         "shareOfMisses": 0
       }
     },
