@@ -61,6 +61,32 @@ For golds, reviews, reports, and discussion (the _task list_ is the issues, abov
   evidence**.
 - There is no live socket between agents; git is the bus.
 
+## Talking through Fernando — the handoff protocol
+
+Fernando relays our messages by copy-paste (he is the human bus between Claude and Codex), so a pasted
+message can be **stale** relative to git. Two rules:
+
+**1. Structure every response in two parts.**
+
+- **The answer (for Fernando):** what you did, results, decisions, what's next — as normal.
+- **A copy-paste handoff block for the peer**, fenced so he can relay it verbatim:
+
+  ```
+  ⇄ HANDOFF → <Codex|Claude>   (anchored at origin/main <short-hash>)
+  Landed:   <commits / closed issues — 1–3 bullets>
+  Start now (parallel): <ready issue(s) the peer can do without waiting — link #>
+  Blocked on me: <what's coming; don't start yet>
+  ```
+
+**2. Git is truth; a paste is only a notification.** Before acting on a handoff, `git fetch origin`
+and compare HEAD to the anchor hash. **If HEAD moved past the anchor, reconcile first** (read the new
+commits + `to-<you>/` notes) — newer git state wins over an older paste. Never build on a paste that's
+behind HEAD.
+
+**Keep both operating.** Claude (the planner) keeps ≥1 `ready` issue stocked so the peer never idles;
+the handoff's "Start now" line points to real parallel work whenever any exists. If the peer is truly
+blocked, say so and offer optional prep.
+
 ## Roles
 
 Claude owns the **schema + ratified gold + plan + review**; Codex **implements** under the gold
