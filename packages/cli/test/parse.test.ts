@@ -196,6 +196,83 @@ void test("real spaCy+benepar sample conforms to the raw linguistics shape", asy
   );
 });
 
+void test("real Stanza sample conforms to the dependency-only raw linguistics shape", async () => {
+  const fixture = fileURLToPath(new URL("../../fixtures/a1-real-output", import.meta.url));
+  const samples = await Promise.all(
+    ["flows.stanza.linguistics.raw.json", "tables.stanza.linguistics.raw.json"].map(async (file) =>
+      stanzaRealSample(await readFile(join(fixture, file), "utf8")),
+    ),
+  );
+  const rawBatches = samples.map((sample) => sample.raw);
+  const sentences = rawBatches.flatMap((batch) => batch.sentences);
+  const tokens = sentences.flatMap((sentence) => sentence.tokens);
+
+  assert.deepEqual(
+    samples.map((sample) => sample.schemaVersion),
+    ["linguistics/raw-document/v0", "linguistics/raw-document/v0"],
+  );
+  assert.deepEqual(
+    rawBatches.map((batch) => batch.schemaVersion),
+    ["linguistics/raw/v0", "linguistics/raw/v0"],
+  );
+  assert.deepEqual(
+    rawBatches.map((batch) => batch.tool.backend),
+    ["stanza", "stanza"],
+  );
+  assert.deepEqual(
+    rawBatches.map((batch) => batch.tool.versions.stanza),
+    ["1.10.1", "1.10.1"],
+  );
+  assert.equal(
+    sentences.every((sentence) => sentence.constituency === null),
+    true,
+  );
+  assert.equal(
+    tokens.every((token) => token.text.length > 0),
+    true,
+  );
+  assert.equal(
+    tokens.every((token) => token.pos.length > 0),
+    true,
+  );
+  assert.equal(
+    tokens.every((token) => token.tag.length > 0),
+    true,
+  );
+  assert.equal(
+    tokens.every((token) => token.lemma.length > 0),
+    true,
+  );
+  assert.equal(
+    tokens.every((token) => token.deprel.length > 0),
+    true,
+  );
+  assert.equal(
+    tokens.some((token) => token.deprel === "nsubj"),
+    true,
+  );
+  assert.equal(
+    tokens.some((token) => token.deprel === "obj"),
+    true,
+  );
+  assert.equal(
+    tokens.some((token) => typeof token.head === "number"),
+    true,
+  );
+  assert.equal(
+    tokens.some((token) => Object.keys(token.morph).length > 0),
+    true,
+  );
+  assert.equal(
+    sentences.every((sentence) =>
+      sentence.tokens.every(
+        (token) => sentence.text.slice(token.span.start, token.span.end) === token.text,
+      ),
+    ),
+    true,
+  );
+});
+
 void test("prose-ast evaluate-a1 writes match-or-flag summary metrics", async () => {
   const worker = fileURLToPath(new URL("../../tools/linguistics/worker.py", import.meta.url));
   const goldDir = await mkdtemp(join(tmpdir(), "aaw-a1-gold-"));
@@ -360,6 +437,10 @@ function realSample(content: string): RealRawDocument {
   return JSON.parse(content) as RealRawDocument;
 }
 
+function stanzaRealSample(content: string): RealStanzaRawDocument {
+  return JSON.parse(content) as RealStanzaRawDocument;
+}
+
 async function writeTinyA1Gold(dir: string): Promise<void> {
   await mkdir(dir, { recursive: true });
   await Promise.all(
@@ -500,6 +581,36 @@ type RealRawDocument = {
       readonly backend: string;
       readonly versions: {
         readonly spacy: string;
+      };
+    };
+  };
+  readonly schemaVersion: string;
+};
+
+type RealStanzaRawDocument = {
+  readonly raw: {
+    readonly schemaVersion: string;
+    readonly sentences: readonly {
+      readonly constituency: null;
+      readonly text: string;
+      readonly tokens: readonly {
+        readonly deprel: string;
+        readonly head: number | null;
+        readonly lemma: string;
+        readonly morph: Record<string, string>;
+        readonly pos: string;
+        readonly span: {
+          readonly end: number;
+          readonly start: number;
+        };
+        readonly tag: string;
+        readonly text: string;
+      }[];
+    }[];
+    readonly tool: {
+      readonly backend: string;
+      readonly versions: {
+        readonly stanza: string;
       };
     };
   };

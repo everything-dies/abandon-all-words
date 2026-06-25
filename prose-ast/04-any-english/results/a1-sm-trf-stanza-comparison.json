@@ -1,0 +1,804 @@
+{
+  "schemaVersion": "aaw/a1-sm-trf-stanza-comparison/v0",
+  "goldDir": "prose-ast/04-any-english/gold",
+  "sourceReports": {
+    "sm": "prose-ast/04-any-english/results/a1-evaluation.json",
+    "trf": "prose-ast/04-any-english/results/a1-evaluation-trf.json",
+    "stanza": "prose-ast/04-any-english/results/a1-evaluation-stanza.json"
+  },
+  "determinism": {
+    "stanzaByteIdenticalTwice": true
+  },
+  "invariant": {
+    "smConfidentWrongTokens": 0,
+    "trfConfidentWrongTokens": 0,
+    "stanzaConfidentWrongTokens": 0
+  },
+  "tools": {
+    "sm": {
+      "backend": "spacy-benepar",
+      "beneparModel": "benepar_en3",
+      "spacyModel": "en_core_web_sm",
+      "versions": {
+        "benepar": "0.2.0",
+        "spacy": "3.8.7"
+      }
+    },
+    "trf": {
+      "backend": "spacy-benepar",
+      "beneparModel": "benepar_en3",
+      "spacyModel": "en_core_web_trf",
+      "versions": {
+        "benepar": "0.2.0",
+        "spacy": "3.8.7"
+      }
+    },
+    "stanza": {
+      "backend": "stanza",
+      "stanzaModelDir": "/tmp/aaw-stanza-resources",
+      "stanzaPackage": "ewt",
+      "stanzaProcessors": "tokenize,mwt,pos,lemma,depparse",
+      "versions": {
+        "stanza": "1.10.1"
+      }
+    }
+  },
+  "totals": {
+    "modes": {
+      "strict": {
+        "all": {
+          "sm": 0.21450708869106494,
+          "trf": 0.23059676887570063,
+          "stanza": 0.7501483679525223,
+          "stanzaMinusSm": 0.5356412792614573,
+          "stanzaMinusTrf": 0.5195515990768216,
+          "stanzaMinusSmPercentagePoints": 53.56412792614573,
+          "stanzaMinusTrfPercentagePoints": 51.95515990768216
+        },
+        "attributes": {
+          "upos": {
+            "sm": 0.8822288163534454,
+            "trf": 0.9102538740520937,
+            "stanza": 0.9190240685789647,
+            "stanzaMinusSm": 0.03679525222551927,
+            "stanzaMinusTrf": 0.008770194526871,
+            "stanzaMinusSmPercentagePoints": 3.679525222551927,
+            "stanzaMinusTrfPercentagePoints": 0.8770194526871
+          },
+          "tag": {
+            "sm": 0.8960105506099572,
+            "trf": 0.9114408176722717,
+            "stanza": 0.9134190570392351,
+            "stanzaMinusSm": 0.017408506429277937,
+            "stanzaMinusTrf": 0.001978239366963397,
+            "stanzaMinusSmPercentagePoints": 1.7408506429277937,
+            "stanzaMinusTrfPercentagePoints": 0.1978239366963397
+          },
+          "lemma": {
+            "sm": 0.8948236069897791,
+            "trf": 0.9146719419716453,
+            "stanza": 0.9233761951862842,
+            "stanzaMinusSm": 0.02855258819650508,
+            "stanzaMinusTrf": 0.008704253214638968,
+            "stanzaMinusSmPercentagePoints": 2.855258819650508,
+            "stanzaMinusTrfPercentagePoints": 0.8704253214638968
+          },
+          "morph": {
+            "sm": 0.5944609297725024,
+            "trf": 0.6160237388724036,
+            "stanza": 0.888361358391032,
+            "stanzaMinusSm": 0.2939004286185296,
+            "stanzaMinusTrf": 0.27233761951862845,
+            "stanzaMinusSmPercentagePoints": 29.39004286185296,
+            "stanzaMinusTrfPercentagePoints": 27.233761951862846
+          },
+          "deprel": {
+            "sm": 0.5123639960435212,
+            "trf": 0.5411144081767227,
+            "stanza": 0.8665347840422024,
+            "stanzaMinusSm": 0.3541707879986812,
+            "stanzaMinusTrf": 0.32542037586547967,
+            "stanzaMinusSmPercentagePoints": 35.417078799868115,
+            "stanzaMinusTrfPercentagePoints": 32.54203758654797
+          },
+          "head": {
+            "sm": 0.48816353445433563,
+            "trf": 0.5182327728321794,
+            "stanza": 0.8480712166172106,
+            "stanzaMinusSm": 0.359907682162875,
+            "stanzaMinusTrf": 0.32983844378503124,
+            "stanzaMinusSmPercentagePoints": 35.9907682162875,
+            "stanzaMinusTrfPercentagePoints": 32.98384437850312
+          }
+        }
+      },
+      "schemeNormalized": {
+        "all": {
+          "sm": 0.32396966699637325,
+          "trf": 0.3484998351467194,
+          "stanza": 0.7850972634355423,
+          "stanzaMinusSm": 0.46112759643916906,
+          "stanzaMinusTrf": 0.4365974282888229,
+          "stanzaMinusSmPercentagePoints": 46.11275964391691,
+          "stanzaMinusTrfPercentagePoints": 43.659742828882294
+        },
+        "attributes": {
+          "upos": {
+            "sm": 0.8822288163534454,
+            "trf": 0.9102538740520937,
+            "stanza": 0.9190240685789647,
+            "stanzaMinusSm": 0.03679525222551927,
+            "stanzaMinusTrf": 0.008770194526871,
+            "stanzaMinusSmPercentagePoints": 3.679525222551927,
+            "stanzaMinusTrfPercentagePoints": 0.8770194526871
+          },
+          "tag": {
+            "sm": 0.8960105506099572,
+            "trf": 0.9114408176722717,
+            "stanza": 0.9134190570392351,
+            "stanzaMinusSm": 0.017408506429277937,
+            "stanzaMinusTrf": 0.001978239366963397,
+            "stanzaMinusSmPercentagePoints": 1.7408506429277937,
+            "stanzaMinusTrfPercentagePoints": 0.1978239366963397
+          },
+          "lemma": {
+            "sm": 0.8948236069897791,
+            "trf": 0.9146719419716453,
+            "stanza": 0.9233761951862842,
+            "stanzaMinusSm": 0.02855258819650508,
+            "stanzaMinusTrf": 0.008704253214638968,
+            "stanzaMinusSmPercentagePoints": 2.855258819650508,
+            "stanzaMinusTrfPercentagePoints": 0.8704253214638968
+          },
+          "morph": {
+            "sm": 0.9115067589845038,
+            "trf": 0.9346521595779756,
+            "stanza": 0.9692054071876031,
+            "stanzaMinusSm": 0.05769864820309922,
+            "stanzaMinusTrf": 0.03455324760962741,
+            "stanzaMinusSmPercentagePoints": 5.769864820309922,
+            "stanzaMinusTrfPercentagePoints": 3.4553247609627413
+          },
+          "deprel": {
+            "sm": 0.5132212331025388,
+            "trf": 0.5420375865479723,
+            "stanza": 0.8686449060336301,
+            "stanzaMinusSm": 0.35542367293109134,
+            "stanzaMinusTrf": 0.3266073194856578,
+            "stanzaMinusSmPercentagePoints": 35.54236729310914,
+            "stanzaMinusTrfPercentagePoints": 32.66073194856578
+          },
+          "head": {
+            "sm": 0.48816353445433563,
+            "trf": 0.5182327728321794,
+            "stanza": 0.8480712166172106,
+            "stanzaMinusSm": 0.359907682162875,
+            "stanzaMinusTrf": 0.32983844378503124,
+            "stanzaMinusSmPercentagePoints": 35.9907682162875,
+            "stanzaMinusTrfPercentagePoints": 32.98384437850312
+          }
+        }
+      }
+    },
+    "dependency": {
+      "alignedTokens": {
+        "sm": 14117,
+        "trf": 14425,
+        "stanza": 14904
+      },
+      "deprelMismatchRate": {
+        "sm": 0.44867889778281506,
+        "trf": 0.430155979202773,
+        "stanza": 0.11614331723027375,
+        "stanzaMinusSm": -0.3325355805525413,
+        "stanzaMinusTrf": -0.3140126619724992,
+        "stanzaMinusSmPercentagePoints": -33.25355805525413,
+        "stanzaMinusTrfPercentagePoints": -31.40126619724992
+      },
+      "headMismatchRate": {
+        "sm": 0.47559679818658357,
+        "trf": 0.45518197573656843,
+        "stanza": 0.13707729468599034,
+        "stanzaMinusSm": -0.33851950350059323,
+        "stanzaMinusTrf": -0.3181046810505781,
+        "stanzaMinusSmPercentagePoints": -33.851950350059326,
+        "stanzaMinusTrfPercentagePoints": -31.810468105057808
+      },
+      "deprelSystematicity": {
+        "sm": {
+          "classification": "mixed",
+          "summary": "mixed: top 10 base-deprel pairs cover 61.98% of deprel mismatches.",
+          "top10Share": 0.6198294916324598,
+          "top1Share": 0.20382065045784653,
+          "top5Share": 0.5172087148721187,
+          "uniquePairs": 417
+        },
+        "trf": {
+          "classification": "mixed",
+          "summary": "mixed: top 10 base-deprel pairs cover 65.25% of deprel mismatches.",
+          "top10Share": 0.6525382755842063,
+          "top1Share": 0.21144238517324737,
+          "top5Share": 0.5426269137792102,
+          "uniquePairs": 361
+        },
+        "stanza": {
+          "classification": "scattered",
+          "summary": "scattered: top 10 base-deprel pairs cover 26.05% of deprel mismatches.",
+          "top10Share": 0.2605430387059503,
+          "top1Share": 0.05314846909300982,
+          "top5Share": 0.16522241478913924,
+          "uniquePairs": 335
+        }
+      }
+    }
+  },
+  "tiers": {
+    "hybrid": {
+      "modes": {
+        "strict": {
+          "all": {
+            "sm": 0.21463576158940398,
+            "trf": 0.23072847682119205,
+            "stanza": 0.7505298013245033,
+            "stanzaMinusSm": 0.5358940397350993,
+            "stanzaMinusTrf": 0.5198013245033113,
+            "stanzaMinusSmPercentagePoints": 53.58940397350993,
+            "stanzaMinusTrfPercentagePoints": 51.980132450331126
+          },
+          "attributes": {
+            "upos": {
+              "sm": 0.8821192052980132,
+              "trf": 0.9101986754966888,
+              "stanza": 0.9190728476821192,
+              "stanzaMinusSm": 0.03695364238410592,
+              "stanzaMinusTrf": 0.008874172185430407,
+              "stanzaMinusSmPercentagePoints": 3.6953642384105923,
+              "stanzaMinusTrfPercentagePoints": 0.8874172185430407
+            },
+            "tag": {
+              "sm": 0.8960264900662251,
+              "trf": 0.911523178807947,
+              "stanza": 0.9135099337748345,
+              "stanzaMinusSm": 0.017483443708609325,
+              "stanzaMinusTrf": 0.001986754966887494,
+              "stanzaMinusSmPercentagePoints": 1.7483443708609325,
+              "stanzaMinusTrfPercentagePoints": 0.1986754966887494
+            },
+            "lemma": {
+              "sm": 0.8947019867549669,
+              "trf": 0.9147682119205298,
+              "stanza": 0.9233774834437086,
+              "stanzaMinusSm": 0.028675496688741697,
+              "stanzaMinusTrf": 0.008609271523178808,
+              "stanzaMinusSmPercentagePoints": 2.8675496688741697,
+              "stanzaMinusTrfPercentagePoints": 0.8609271523178808
+            },
+            "morph": {
+              "sm": 0.5947682119205298,
+              "trf": 0.6165562913907284,
+              "stanza": 0.8886754966887417,
+              "stanzaMinusSm": 0.29390728476821193,
+              "stanzaMinusTrf": 0.27211920529801326,
+              "stanzaMinusSmPercentagePoints": 29.39072847682119,
+              "stanzaMinusTrfPercentagePoints": 27.211920529801326
+            },
+            "deprel": {
+              "sm": 0.5117218543046358,
+              "trf": 0.5405298013245033,
+              "stanza": 0.8663576158940397,
+              "stanzaMinusSm": 0.3546357615894039,
+              "stanzaMinusTrf": 0.32582781456953636,
+              "stanzaMinusSmPercentagePoints": 35.46357615894039,
+              "stanzaMinusTrfPercentagePoints": 32.58278145695363
+            },
+            "head": {
+              "sm": 0.4871523178807947,
+              "trf": 0.5170860927152318,
+              "stanza": 0.8478807947019867,
+              "stanzaMinusSm": 0.360728476821192,
+              "stanzaMinusTrf": 0.330794701986755,
+              "stanzaMinusSmPercentagePoints": 36.0728476821192,
+              "stanzaMinusTrfPercentagePoints": 33.079470198675494
+            }
+          }
+        },
+        "schemeNormalized": {
+          "all": {
+            "sm": 0.32350993377483445,
+            "trf": 0.3480132450331126,
+            "stanza": 0.7850993377483444,
+            "stanzaMinusSm": 0.46158940397350995,
+            "stanzaMinusTrf": 0.4370860927152318,
+            "stanzaMinusSmPercentagePoints": 46.158940397350996,
+            "stanzaMinusTrfPercentagePoints": 43.70860927152318
+          },
+          "attributes": {
+            "upos": {
+              "sm": 0.8821192052980132,
+              "trf": 0.9101986754966888,
+              "stanza": 0.9190728476821192,
+              "stanzaMinusSm": 0.03695364238410592,
+              "stanzaMinusTrf": 0.008874172185430407,
+              "stanzaMinusSmPercentagePoints": 3.6953642384105923,
+              "stanzaMinusTrfPercentagePoints": 0.8874172185430407
+            },
+            "tag": {
+              "sm": 0.8960264900662251,
+              "trf": 0.911523178807947,
+              "stanza": 0.9135099337748345,
+              "stanzaMinusSm": 0.017483443708609325,
+              "stanzaMinusTrf": 0.001986754966887494,
+              "stanzaMinusSmPercentagePoints": 1.7483443708609325,
+              "stanzaMinusTrfPercentagePoints": 0.1986754966887494
+            },
+            "lemma": {
+              "sm": 0.8947019867549669,
+              "trf": 0.9147682119205298,
+              "stanza": 0.9233774834437086,
+              "stanzaMinusSm": 0.028675496688741697,
+              "stanzaMinusTrf": 0.008609271523178808,
+              "stanzaMinusSmPercentagePoints": 2.8675496688741697,
+              "stanzaMinusTrfPercentagePoints": 0.8609271523178808
+            },
+            "morph": {
+              "sm": 0.91158940397351,
+              "trf": 0.9349006622516556,
+              "stanza": 0.9691390728476821,
+              "stanzaMinusSm": 0.05754966887417212,
+              "stanzaMinusTrf": 0.0342384105960265,
+              "stanzaMinusSmPercentagePoints": 5.754966887417212,
+              "stanzaMinusTrfPercentagePoints": 3.4238410596026503
+            },
+            "deprel": {
+              "sm": 0.5125827814569537,
+              "trf": 0.5414569536423841,
+              "stanza": 0.8684105960264901,
+              "stanzaMinusSm": 0.3558278145695364,
+              "stanzaMinusTrf": 0.32695364238410596,
+              "stanzaMinusSmPercentagePoints": 35.58278145695364,
+              "stanzaMinusTrfPercentagePoints": 32.6953642384106
+            },
+            "head": {
+              "sm": 0.4871523178807947,
+              "trf": 0.5170860927152318,
+              "stanza": 0.8478807947019867,
+              "stanzaMinusSm": 0.360728476821192,
+              "stanzaMinusTrf": 0.330794701986755,
+              "stanzaMinusSmPercentagePoints": 36.0728476821192,
+              "stanzaMinusTrfPercentagePoints": 33.079470198675494
+            }
+          }
+        }
+      },
+      "dependency": {
+        "alignedTokens": {
+          "sm": 14052,
+          "trf": 14360,
+          "stanza": 14839
+        },
+        "deprelMismatchRate": {
+          "sm": 0.44918872758326217,
+          "trf": 0.4306406685236769,
+          "stanza": 0.11631511557382573,
+          "stanzaMinusSm": -0.33287361200943644,
+          "stanzaMinusTrf": -0.31432555294985115,
+          "stanzaMinusSmPercentagePoints": -33.28736120094364,
+          "stanzaMinusTrfPercentagePoints": -31.432555294985114
+        },
+        "headMismatchRate": {
+          "sm": 0.47651579846285225,
+          "trf": 0.4562674094707521,
+          "stanza": 0.13720601118673764,
+          "stanzaMinusSm": -0.3393097872761146,
+          "stanzaMinusTrf": -0.3190613982840145,
+          "stanzaMinusSmPercentagePoints": -33.93097872761146,
+          "stanzaMinusTrfPercentagePoints": -31.906139828401447
+        },
+        "deprelSystematicity": {
+          "sm": {
+            "classification": "mixed",
+            "summary": "mixed: top 10 base-deprel pairs cover 61.96% of deprel mismatches.",
+            "top10Share": 0.6196134347275032,
+            "top1Share": 0.20405576679340937,
+            "top5Share": 0.5167934093789607,
+            "uniquePairs": 417
+          },
+          "trf": {
+            "classification": "mixed",
+            "summary": "mixed: top 10 base-deprel pairs cover 65.25% of deprel mismatches.",
+            "top10Share": 0.6524902975420439,
+            "top1Share": 0.21167529107373867,
+            "top5Share": 0.5423673997412677,
+            "uniquePairs": 359
+          },
+          "stanza": {
+            "classification": "scattered",
+            "summary": "scattered: top 10 base-deprel pairs cover 26.13% of deprel mismatches.",
+            "top10Share": 0.261297798377752,
+            "top1Share": 0.05330243337195829,
+            "top5Share": 0.16570104287369639,
+            "uniquePairs": 335
+          }
+        }
+      }
+    },
+    "spec-register": {
+      "modes": {
+        "strict": {
+          "all": {
+            "sm": 0.1111111111111111,
+            "trf": 0.1111111111111111,
+            "stanza": 0.6111111111111112,
+            "stanzaMinusSm": 0.5,
+            "stanzaMinusTrf": 0.5,
+            "stanzaMinusSmPercentagePoints": 50,
+            "stanzaMinusTrfPercentagePoints": 50
+          },
+          "attributes": {
+            "upos": {
+              "sm": 0.8611111111111112,
+              "trf": 0.8611111111111112,
+              "stanza": 0.8333333333333334,
+              "stanzaMinusSm": -0.02777777777777779,
+              "stanzaMinusTrf": -0.02777777777777779,
+              "stanzaMinusSmPercentagePoints": -2.777777777777779,
+              "stanzaMinusTrfPercentagePoints": -2.777777777777779
+            },
+            "tag": {
+              "sm": 0.8333333333333334,
+              "trf": 0.8333333333333334,
+              "stanza": 0.8055555555555556,
+              "stanzaMinusSm": -0.02777777777777779,
+              "stanzaMinusTrf": -0.02777777777777779,
+              "stanzaMinusSmPercentagePoints": -2.777777777777779,
+              "stanzaMinusTrfPercentagePoints": -2.777777777777779
+            },
+            "lemma": {
+              "sm": 0.8888888888888888,
+              "trf": 0.8611111111111112,
+              "stanza": 0.8611111111111112,
+              "stanzaMinusSm": -0.02777777777777768,
+              "stanzaMinusTrf": 0,
+              "stanzaMinusSmPercentagePoints": -2.777777777777768,
+              "stanzaMinusTrfPercentagePoints": 0
+            },
+            "morph": {
+              "sm": 0.5,
+              "trf": 0.4444444444444444,
+              "stanza": 0.8611111111111112,
+              "stanzaMinusSm": 0.36111111111111116,
+              "stanzaMinusTrf": 0.41666666666666674,
+              "stanzaMinusSmPercentagePoints": 36.111111111111114,
+              "stanzaMinusTrfPercentagePoints": 41.66666666666667
+            },
+            "deprel": {
+              "sm": 0.5833333333333334,
+              "trf": 0.6111111111111112,
+              "stanza": 0.8611111111111112,
+              "stanzaMinusSm": 0.2777777777777778,
+              "stanzaMinusTrf": 0.25,
+              "stanzaMinusSmPercentagePoints": 27.77777777777778,
+              "stanzaMinusTrfPercentagePoints": 25
+            },
+            "head": {
+              "sm": 0.6666666666666666,
+              "trf": 0.7777777777777778,
+              "stanza": 0.8055555555555556,
+              "stanzaMinusSm": 0.13888888888888895,
+              "stanzaMinusTrf": 0.02777777777777779,
+              "stanzaMinusSmPercentagePoints": 13.888888888888895,
+              "stanzaMinusTrfPercentagePoints": 2.777777777777779
+            }
+          }
+        },
+        "schemeNormalized": {
+          "all": {
+            "sm": 0.2777777777777778,
+            "trf": 0.3055555555555556,
+            "stanza": 0.6111111111111112,
+            "stanzaMinusSm": 0.33333333333333337,
+            "stanzaMinusTrf": 0.3055555555555556,
+            "stanzaMinusSmPercentagePoints": 33.333333333333336,
+            "stanzaMinusTrfPercentagePoints": 30.555555555555557
+          },
+          "attributes": {
+            "upos": {
+              "sm": 0.8611111111111112,
+              "trf": 0.8611111111111112,
+              "stanza": 0.8333333333333334,
+              "stanzaMinusSm": -0.02777777777777779,
+              "stanzaMinusTrf": -0.02777777777777779,
+              "stanzaMinusSmPercentagePoints": -2.777777777777779,
+              "stanzaMinusTrfPercentagePoints": -2.777777777777779
+            },
+            "tag": {
+              "sm": 0.8333333333333334,
+              "trf": 0.8333333333333334,
+              "stanza": 0.8055555555555556,
+              "stanzaMinusSm": -0.02777777777777779,
+              "stanzaMinusTrf": -0.02777777777777779,
+              "stanzaMinusSmPercentagePoints": -2.777777777777779,
+              "stanzaMinusTrfPercentagePoints": -2.777777777777779
+            },
+            "lemma": {
+              "sm": 0.8888888888888888,
+              "trf": 0.8611111111111112,
+              "stanza": 0.8611111111111112,
+              "stanzaMinusSm": -0.02777777777777768,
+              "stanzaMinusTrf": 0,
+              "stanzaMinusSmPercentagePoints": -2.777777777777768,
+              "stanzaMinusTrfPercentagePoints": 0
+            },
+            "morph": {
+              "sm": 0.8055555555555556,
+              "trf": 0.7777777777777778,
+              "stanza": 0.9722222222222222,
+              "stanzaMinusSm": 0.16666666666666663,
+              "stanzaMinusTrf": 0.19444444444444442,
+              "stanzaMinusSmPercentagePoints": 16.666666666666664,
+              "stanzaMinusTrfPercentagePoints": 19.444444444444443
+            },
+            "deprel": {
+              "sm": 0.5833333333333334,
+              "trf": 0.6111111111111112,
+              "stanza": 0.8611111111111112,
+              "stanzaMinusSm": 0.2777777777777778,
+              "stanzaMinusTrf": 0.25,
+              "stanzaMinusSmPercentagePoints": 27.77777777777778,
+              "stanzaMinusTrfPercentagePoints": 25
+            },
+            "head": {
+              "sm": 0.6666666666666666,
+              "trf": 0.7777777777777778,
+              "stanza": 0.8055555555555556,
+              "stanzaMinusSm": 0.13888888888888895,
+              "stanzaMinusTrf": 0.02777777777777779,
+              "stanzaMinusSmPercentagePoints": 13.888888888888895,
+              "stanzaMinusTrfPercentagePoints": 2.777777777777779
+            }
+          }
+        }
+      },
+      "dependency": {
+        "alignedTokens": {
+          "sm": 36,
+          "trf": 36,
+          "stanza": 36
+        },
+        "deprelMismatchRate": {
+          "sm": 0.4166666666666667,
+          "trf": 0.3888888888888889,
+          "stanza": 0.1388888888888889,
+          "stanzaMinusSm": -0.2777777777777778,
+          "stanzaMinusTrf": -0.25,
+          "stanzaMinusSmPercentagePoints": -27.77777777777778,
+          "stanzaMinusTrfPercentagePoints": -25
+        },
+        "headMismatchRate": {
+          "sm": 0.3333333333333333,
+          "trf": 0.2222222222222222,
+          "stanza": 0.19444444444444445,
+          "stanzaMinusSm": -0.13888888888888887,
+          "stanzaMinusTrf": -0.027777777777777762,
+          "stanzaMinusSmPercentagePoints": -13.888888888888888,
+          "stanzaMinusTrfPercentagePoints": -2.7777777777777763
+        },
+        "deprelSystematicity": {
+          "sm": {
+            "classification": "systematic",
+            "summary": "systematic: top 10 base-deprel pairs cover 100.00% of deprel mismatches.",
+            "top10Share": 0.9999999999999999,
+            "top1Share": 0.3333333333333333,
+            "top5Share": 0.8666666666666666,
+            "uniquePairs": 7
+          },
+          "trf": {
+            "classification": "systematic",
+            "summary": "systematic: top 10 base-deprel pairs cover 100.00% of deprel mismatches.",
+            "top10Share": 0.9999999999999998,
+            "top1Share": 0.2857142857142857,
+            "top5Share": 0.7857142857142856,
+            "uniquePairs": 8
+          },
+          "stanza": {
+            "classification": "systematic",
+            "summary": "systematic: top 10 base-deprel pairs cover 100.00% of deprel mismatches.",
+            "top10Share": 1,
+            "top1Share": 0.4,
+            "top5Share": 1,
+            "uniquePairs": 3
+          }
+        }
+      }
+    },
+    "ungrammatical": {
+      "modes": {
+        "strict": {
+          "all": {
+            "sm": 0.27586206896551724,
+            "trf": 0.3103448275862069,
+            "stanza": 0.7241379310344828,
+            "stanzaMinusSm": 0.4482758620689655,
+            "stanzaMinusTrf": 0.41379310344827586,
+            "stanzaMinusSmPercentagePoints": 44.827586206896555,
+            "stanzaMinusTrfPercentagePoints": 41.37931034482759
+          },
+          "attributes": {
+            "upos": {
+              "sm": 0.9655172413793104,
+              "trf": 1,
+              "stanza": 1,
+              "stanzaMinusSm": 0.03448275862068961,
+              "stanzaMinusTrf": 0,
+              "stanzaMinusSmPercentagePoints": 3.4482758620689613,
+              "stanzaMinusTrfPercentagePoints": 0
+            },
+            "tag": {
+              "sm": 0.9655172413793104,
+              "trf": 0.9655172413793104,
+              "stanza": 1,
+              "stanzaMinusSm": 0.03448275862068961,
+              "stanzaMinusTrf": 0.03448275862068961,
+              "stanzaMinusSmPercentagePoints": 3.4482758620689613,
+              "stanzaMinusTrfPercentagePoints": 3.4482758620689613
+            },
+            "lemma": {
+              "sm": 0.9655172413793104,
+              "trf": 0.9310344827586207,
+              "stanza": 1,
+              "stanzaMinusSm": 0.03448275862068961,
+              "stanzaMinusTrf": 0.06896551724137934,
+              "stanzaMinusSmPercentagePoints": 3.4482758620689613,
+              "stanzaMinusTrfPercentagePoints": 6.896551724137934
+            },
+            "morph": {
+              "sm": 0.5517241379310345,
+              "trf": 0.5517241379310345,
+              "stanza": 0.7586206896551724,
+              "stanzaMinusSm": 0.2068965517241379,
+              "stanzaMinusTrf": 0.2068965517241379,
+              "stanzaMinusSmPercentagePoints": 20.68965517241379,
+              "stanzaMinusTrfPercentagePoints": 20.68965517241379
+            },
+            "deprel": {
+              "sm": 0.7586206896551724,
+              "trf": 0.7586206896551724,
+              "stanza": 0.9655172413793104,
+              "stanzaMinusSm": 0.206896551724138,
+              "stanzaMinusTrf": 0.206896551724138,
+              "stanzaMinusSmPercentagePoints": 20.6896551724138,
+              "stanzaMinusTrfPercentagePoints": 20.6896551724138
+            },
+            "head": {
+              "sm": 0.7931034482758621,
+              "trf": 0.7931034482758621,
+              "stanza": 1,
+              "stanzaMinusSm": 0.2068965517241379,
+              "stanzaMinusTrf": 0.2068965517241379,
+              "stanzaMinusSmPercentagePoints": 20.68965517241379,
+              "stanzaMinusTrfPercentagePoints": 20.68965517241379
+            }
+          }
+        },
+        "schemeNormalized": {
+          "all": {
+            "sm": 0.6206896551724138,
+            "trf": 0.6551724137931034,
+            "stanza": 1,
+            "stanzaMinusSm": 0.3793103448275862,
+            "stanzaMinusTrf": 0.3448275862068966,
+            "stanzaMinusSmPercentagePoints": 37.93103448275862,
+            "stanzaMinusTrfPercentagePoints": 34.48275862068966
+          },
+          "attributes": {
+            "upos": {
+              "sm": 0.9655172413793104,
+              "trf": 1,
+              "stanza": 1,
+              "stanzaMinusSm": 0.03448275862068961,
+              "stanzaMinusTrf": 0,
+              "stanzaMinusSmPercentagePoints": 3.4482758620689613,
+              "stanzaMinusTrfPercentagePoints": 0
+            },
+            "tag": {
+              "sm": 0.9655172413793104,
+              "trf": 0.9655172413793104,
+              "stanza": 1,
+              "stanzaMinusSm": 0.03448275862068961,
+              "stanzaMinusTrf": 0.03448275862068961,
+              "stanzaMinusSmPercentagePoints": 3.4482758620689613,
+              "stanzaMinusTrfPercentagePoints": 3.4482758620689613
+            },
+            "lemma": {
+              "sm": 0.9655172413793104,
+              "trf": 0.9310344827586207,
+              "stanza": 1,
+              "stanzaMinusSm": 0.03448275862068961,
+              "stanzaMinusTrf": 0.06896551724137934,
+              "stanzaMinusSmPercentagePoints": 3.4482758620689613,
+              "stanzaMinusTrfPercentagePoints": 6.896551724137934
+            },
+            "morph": {
+              "sm": 1,
+              "trf": 1,
+              "stanza": 1,
+              "stanzaMinusSm": 0,
+              "stanzaMinusTrf": 0,
+              "stanzaMinusSmPercentagePoints": 0,
+              "stanzaMinusTrfPercentagePoints": 0
+            },
+            "deprel": {
+              "sm": 0.7586206896551724,
+              "trf": 0.7586206896551724,
+              "stanza": 1,
+              "stanzaMinusSm": 0.24137931034482762,
+              "stanzaMinusTrf": 0.24137931034482762,
+              "stanzaMinusSmPercentagePoints": 24.13793103448276,
+              "stanzaMinusTrfPercentagePoints": 24.13793103448276
+            },
+            "head": {
+              "sm": 0.7931034482758621,
+              "trf": 0.7931034482758621,
+              "stanza": 1,
+              "stanzaMinusSm": 0.2068965517241379,
+              "stanzaMinusTrf": 0.2068965517241379,
+              "stanzaMinusSmPercentagePoints": 20.68965517241379,
+              "stanzaMinusTrfPercentagePoints": 20.68965517241379
+            }
+          }
+        }
+      },
+      "dependency": {
+        "alignedTokens": {
+          "sm": 29,
+          "trf": 29,
+          "stanza": 29
+        },
+        "deprelMismatchRate": {
+          "sm": 0.2413793103448276,
+          "trf": 0.2413793103448276,
+          "stanza": 0,
+          "stanzaMinusSm": -0.2413793103448276,
+          "stanzaMinusTrf": -0.2413793103448276,
+          "stanzaMinusSmPercentagePoints": -24.137931034482758,
+          "stanzaMinusTrfPercentagePoints": -24.137931034482758
+        },
+        "headMismatchRate": {
+          "sm": 0.20689655172413793,
+          "trf": 0.20689655172413793,
+          "stanza": 0,
+          "stanzaMinusSm": -0.20689655172413793,
+          "stanzaMinusTrf": -0.20689655172413793,
+          "stanzaMinusSmPercentagePoints": -20.689655172413794,
+          "stanzaMinusTrfPercentagePoints": -20.689655172413794
+        },
+        "deprelSystematicity": {
+          "sm": {
+            "classification": "systematic",
+            "summary": "systematic: top 10 base-deprel pairs cover 100.00% of deprel mismatches.",
+            "top10Share": 0.9999999999999998,
+            "top1Share": 0.2857142857142857,
+            "top5Share": 0.857142857142857,
+            "uniquePairs": 6
+          },
+          "trf": {
+            "classification": "systematic",
+            "summary": "systematic: top 10 base-deprel pairs cover 100.00% of deprel mismatches.",
+            "top10Share": 0.9999999999999998,
+            "top1Share": 0.2857142857142857,
+            "top5Share": 0.857142857142857,
+            "uniquePairs": 6
+          },
+          "stanza": {
+            "classification": "scattered",
+            "summary": "scattered: top 10 base-deprel pairs cover 0.00% of deprel mismatches.",
+            "top10Share": 0,
+            "top1Share": 0,
+            "top5Share": 0,
+            "uniquePairs": 0
+          }
+        }
+      }
+    }
+  }
+}
