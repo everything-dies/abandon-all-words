@@ -20,6 +20,8 @@ ENV PATH="/opt/aaw-python/bin:${PATH}" \
 
 WORKDIR /app
 
+COPY packages/cli/tools/linguistics/requirements.txt /tmp/aaw-linguistics-requirements.txt
+
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates python3 python3-pip python3-venv \
     && rm -rf /var/lib/apt/lists/*
@@ -27,17 +29,8 @@ RUN apt-get update \
 RUN python3 -m venv /opt/aaw-python \
     && python -m pip install --no-cache-dir --upgrade pip==25.1.1 setuptools==80.9.0 wheel==0.45.1 \
     && python -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.7.1 \
-    && python -m pip install --no-cache-dir \
-      benepar==0.2.0 \
-      nltk==3.9.2 \
-      protobuf==5.29.5 \
-      sentencepiece==0.2.0 \
-      spacy==3.8.7 \
-      tokenizers==0.19.1 \
-      torch-struct==0.5 \
-      transformers==4.44.2 \
-      https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl \
-    && python -c "import benepar, spacy; spacy.load('en_core_web_sm'); print(benepar.__name__)"
+    && python -m pip install --no-cache-dir -r /tmp/aaw-linguistics-requirements.txt \
+    && python -c "import benepar, spacy; benepar.download('benepar_en3'); spacy.load('en_core_web_sm'); print(benepar.__name__)"
 
 COPY --from=build /workspace/package.json /workspace/pnpm-lock.yaml /workspace/pnpm-workspace.yaml ./
 COPY --from=build /workspace/node_modules ./node_modules

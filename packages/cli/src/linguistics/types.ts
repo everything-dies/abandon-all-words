@@ -1,0 +1,90 @@
+import type { ProseAstV1Span } from "@aaw/prose-ast/v1/index";
+
+export const rawLinguisticsSchemaVersion = "linguistics/raw-document/v0" as const;
+export const rawToolSchemaVersion = "linguistics/raw/v0" as const;
+
+export type RawLinguisticsToolOptions = {
+  readonly args: readonly string[];
+  readonly command: string;
+};
+
+export type RawLinguisticsSentenceInput = {
+  readonly id: string;
+  readonly text: string;
+};
+
+export type RawLinguisticsRequest = {
+  readonly requestId: string;
+  readonly sentences: readonly RawLinguisticsSentenceInput[];
+};
+
+export type RawLinguisticsDiagnostic = {
+  readonly code: string;
+  readonly message: string;
+  readonly severity: "info" | "warn" | "error";
+};
+
+export type RawLinguisticsToken = {
+  readonly deprel: string;
+  readonly head: number | null;
+  readonly index: number;
+  readonly lemma: string;
+  readonly morph: Record<string, string>;
+  readonly pos: string;
+  readonly span: ProseAstV1Span;
+  readonly tag: string;
+  readonly text: string;
+};
+
+export type RawLinguisticsConstituency = {
+  readonly format: "ptb";
+  readonly parse: string;
+} | null;
+
+export type RawLinguisticsSentence = {
+  readonly constituency: RawLinguisticsConstituency;
+  readonly diagnostics: readonly RawLinguisticsDiagnostic[];
+  readonly id: string;
+  readonly text: string;
+  readonly tokens: readonly RawLinguisticsToken[];
+};
+
+export type RawLinguisticsBatch = {
+  readonly diagnostics: readonly RawLinguisticsDiagnostic[];
+  readonly requestId: string;
+  readonly schemaVersion: typeof rawToolSchemaVersion;
+  readonly sentences: readonly RawLinguisticsSentence[];
+  readonly tool: Record<string, unknown>;
+};
+
+export type RawLinguisticsSentenceSource = {
+  readonly headingPath: readonly string[];
+  readonly id: string;
+  readonly index: number;
+  readonly markdownKind: string;
+  readonly sourceRanges?: readonly ProseAstV1Span[] | undefined;
+  readonly span: ProseAstV1Span | null;
+  readonly text: string;
+};
+
+export type RawLinguisticsDocument = {
+  readonly schemaVersion: typeof rawLinguisticsSchemaVersion;
+  readonly source: {
+    readonly contentHash: string;
+    readonly lineCount: number;
+    readonly path: string;
+  };
+  readonly sentenceSourceMap: readonly RawLinguisticsSentenceSource[];
+  readonly raw: RawLinguisticsBatch;
+};
+
+export type RawLinguisticsDocumentJob = {
+  readonly content: string;
+  readonly sourcePath: string;
+};
+
+export type RawLinguisticsDocumentOutput = {
+  readonly document: RawLinguisticsDocument;
+  readonly outputPath: string;
+  readonly sourcePath: string;
+};
