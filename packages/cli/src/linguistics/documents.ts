@@ -25,10 +25,13 @@ export const emptyRawLinguisticsCache: RawLinguisticsCache = {
 export function sentenceInputs(
   job: RawLinguisticsDocumentJob,
 ): readonly RawLinguisticsSentenceInput[] {
-  return sentenceSources(job).map((sentence) => ({
-    id: sentence.id,
-    text: sentence.text,
-  }));
+  return (
+    job.sentences ??
+    sentenceSources(job).map((sentence) => ({
+      id: sentence.id,
+      text: sentence.text,
+    }))
+  );
 }
 
 export function rawDocument(input: {
@@ -48,7 +51,7 @@ export function rawDocument(input: {
       lineCount: stub.source.lineCount,
       path: input.job.sourcePath,
     },
-    sentenceSourceMap: sentenceSources(input.job),
+    sentenceSourceMap: input.job.sentenceSourceMap ?? sentenceSources(input.job),
     raw: input.raw,
   };
 }

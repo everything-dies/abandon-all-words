@@ -2,8 +2,8 @@ import type { DataRecord, DataValue } from "@aaw/core/schema/types";
 
 export const schemaVersion = "prose-ast/v1" as const;
 
-export const nodeKinds = ["Document", "Sentence"] as const;
-export const edgeRels = ["sentence"] as const;
+export const nodeKinds = ["Document", "Sentence", "Phrase", "Token"] as const;
+export const edgeRels = ["sentence", "child"] as const;
 export const provenances = ["grammar", "lemmatizer", "llm", "deep-grammar", "aaw"] as const;
 export const diagnosticSeverities = ["info", "warn", "error"] as const;
 
@@ -33,6 +33,7 @@ export type ProseAstV1Edge = {
 };
 
 export type ProseAstV1Node = {
+  readonly id?: string | undefined;
   readonly kind: ProseAstV1NodeKind;
   readonly text: string;
   readonly span: ProseAstV1Span | null;

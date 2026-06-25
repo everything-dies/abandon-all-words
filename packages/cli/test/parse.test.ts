@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { sortBy } from "ramda";
 
 import { main } from "@aaw/cli";
-import type { ProseAstV1Document } from "@aaw/prose-ast/v1/index";
+import type { ProseAstV1Document, ProseAstV1Node } from "@aaw/prose-ast/v1/index";
 
 void test("prose-ast parse writes stub prose-ast/v1 JSON for markdown specs", async () => {
   const fixture = fileURLToPath(new URL("../../fixtures/a0", import.meta.url));
@@ -196,6 +196,82 @@ void test("real spaCy+benepar sample conforms to the raw linguistics shape", asy
   );
 });
 
+void test("prose-ast evaluate-a1 writes match-or-flag summary metrics", async () => {
+  const worker = fileURLToPath(new URL("../../tools/linguistics/worker.py", import.meta.url));
+  const goldDir = await mkdtemp(join(tmpdir(), "aaw-a1-gold-"));
+  const outFile = join(await mkdtemp(join(tmpdir(), "aaw-a1-eval-")), "summary.json");
+  const stdout = writable();
+  const stderr = writable();
+
+  try {
+    await writeTinyA1Gold(goldDir);
+
+    const code = await main(
+      [
+        "evaluate-a1",
+        goldDir,
+        "--out",
+        outFile,
+        "--concurrency",
+        "2",
+        "--tool-command",
+        "python3",
+        "--tool-arg",
+        worker,
+        "--tool-arg",
+        "--backend",
+        "--tool-arg",
+        "fixture",
+      ],
+      {
+        stderr,
+        stdout,
+      },
+    );
+    const report = JSON.parse(await readFile(outFile, "utf8")) as {
+      readonly sentences: readonly unknown[];
+      readonly tiers: readonly {
+        readonly accuracy: number;
+        readonly confidentWrongTokens: number;
+        readonly tier: string;
+      }[];
+      readonly totals: {
+        readonly confidentWrongTokens: number;
+        readonly goldTokens: number;
+        readonly matchedTokens: number;
+      };
+    };
+
+    assert.equal(code, 0);
+    assert.equal(stderr.value(), "");
+    assert.equal(stdout.value(), "evaluated 3 A1 sentence(s); confident-wrong tokens: 0\n");
+    assert.equal(report.sentences.length, 3);
+    assert.deepEqual(
+      report.tiers.map((tier) => [tier.tier, tier.accuracy, tier.confidentWrongTokens]),
+      [
+        ["hybrid", 1, 0],
+        ["spec-register", 1, 0],
+        ["ungrammatical", 1, 0],
+      ],
+    );
+    assert.deepEqual(report.totals, {
+      confidentWrongTokens: 0,
+      engineTokens: 6,
+      extraEngineTokens: 0,
+      flaggedPhraseNodes: 0,
+      flaggedTokenMisses: 0,
+      goldTokens: 6,
+      matchedTokens: 6,
+      phraseNodes: 3,
+    });
+  } finally {
+    await Promise.all([
+      rm(goldDir, { force: true, recursive: true }),
+      rm(dirname(outFile), { force: true, recursive: true }),
+    ]);
+  }
+});
+
 async function outputBytes(dir: string): Promise<readonly string[]> {
   const files = await readdir(dir);
   const sorted = sortBy((file) => file, files);
@@ -206,6 +282,116 @@ async function outputBytes(dir: string): Promise<readonly string[]> {
 
 function realSample(content: string): RealRawDocument {
   return JSON.parse(content) as RealRawDocument;
+}
+
+async function writeTinyA1Gold(dir: string): Promise<void> {
+  await mkdir(dir, { recursive: true });
+  await Promise.all(
+    [
+      ["a1-hybrid.json", "hybrid"],
+      ["a1-spec-register.json", "spec-register"],
+      ["a1-ungrammatical.json", "ungrammatical"],
+    ].map(async ([fileName, tier]) =>
+      writeFile(
+        join(dir, fileName ?? ""),
+        JSON.stringify(
+          {
+            sentences: [tinyGoldSentence(tier ?? "")],
+          },
+          null,
+          2,
+        ),
+      ),
+    ),
+  );
+}
+
+function tinyGoldSentence(tier: string): ProseAstV1Node {
+  return {
+    id: `n-${tier}`,
+    kind: "Sentence",
+    text: "Open.",
+    span: { start: 0, end: 5 },
+    attrs: {
+      cat: "S",
+      sent_id: tier,
+    },
+    edges: [
+      {
+        rel: "child",
+        node: {
+          kind: "Phrase",
+          text: "Open.",
+          span: { start: 0, end: 5 },
+          attrs: { cat: "S" },
+          edges: [
+            {
+              rel: "child",
+              node: tinyGoldToken({
+                deprel: "root",
+                head: null,
+                id: "t1",
+                lemma: "open",
+                pos: "X",
+                span: { start: 0, end: 4 },
+                tag: "XX",
+                text: "Open",
+              }),
+            },
+            {
+              rel: "child",
+              node: tinyGoldToken({
+                deprel: "punct",
+                head: "t1",
+                id: "t2",
+                lemma: ".",
+                pos: "PUNCT",
+                span: { start: 4, end: 5 },
+                tag: ".",
+                text: ".",
+              }),
+            },
+          ],
+          diagnostics: [],
+          confidence: 1,
+          provenance: "grammar",
+        },
+      },
+    ],
+    diagnostics: [],
+    confidence: 1,
+    provenance: "grammar",
+  };
+}
+
+function tinyGoldToken(input: {
+  readonly deprel: string;
+  readonly head: string | null;
+  readonly id: string;
+  readonly lemma: string;
+  readonly pos: string;
+  readonly span: { readonly end: number; readonly start: number };
+  readonly tag: string;
+  readonly text: string;
+}): ProseAstV1Node {
+  return {
+    id: input.id,
+    kind: "Token",
+    text: input.text,
+    span: input.span,
+    attrs: {
+      deprel: input.deprel,
+      head: input.head,
+      lemma: input.lemma,
+      morph: {},
+      pos: input.pos,
+      tag: input.tag,
+    },
+    edges: [],
+    diagnostics: [],
+    confidence: 1,
+    provenance: "grammar",
+  };
 }
 
 type RealRawDocument = {

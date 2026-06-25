@@ -80,6 +80,8 @@ export type RawLinguisticsDocument = {
 
 export type RawLinguisticsDocumentJob = {
   readonly content: string;
+  readonly sentenceSourceMap?: readonly RawLinguisticsSentenceSource[] | undefined;
+  readonly sentences?: readonly RawLinguisticsSentenceInput[] | undefined;
   readonly sourcePath: string;
 };
 

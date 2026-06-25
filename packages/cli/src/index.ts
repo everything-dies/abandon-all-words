@@ -3,6 +3,7 @@ import { Command, CommanderError, InvalidArgumentError } from "commander";
 import { realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
+import { evaluateA1Gold, type A1EvaluationOptions } from "./linguistics/a1-evaluate.js";
 import { analyzeMarkdownSpecs, type RawLinguisticsOptions } from "./linguistics/raw.js";
 import { parseMarkdownSpecs, type ParseOptions } from "./parse.js";
 
@@ -17,6 +18,14 @@ type ParseCommandOptions = {
 };
 
 type LinguisticsCommandOptions = ParseCommandOptions & {
+  readonly queueLimit?: number | undefined;
+  readonly toolArg: readonly string[];
+  readonly toolCommand?: string | undefined;
+};
+
+type A1EvaluateCommandOptions = {
+  readonly concurrency?: number | undefined;
+  readonly out: string;
   readonly queueLimit?: number | undefined;
   readonly toolArg: readonly string[];
   readonly toolCommand?: string | undefined;
@@ -90,6 +99,28 @@ function createProgram(io: CliIo): Command {
       io.stdout.write(`wrote ${String(outputs.length)} linguistics/raw document(s)\n`);
     });
 
+  program
+    .command("evaluate-a1")
+    .description("run raw linguistics fusion against the ratified A1 gold")
+    .argument("<gold-dir>")
+    .requiredOption("--out <file>", "evaluation summary JSON file")
+    .option("--concurrency <n>", "number of worker_threads to run", parseConcurrency)
+    .option("--queue-limit <n>", "maximum queued documents per worker", parsePositiveInteger)
+    .option("--tool-command <command>", "raw linguistics worker command")
+    .option(
+      "--tool-arg <arg>",
+      "argument for the raw linguistics worker command",
+      collectOption,
+      [],
+    )
+    .action(async (goldDir: string, options: A1EvaluateCommandOptions) => {
+      const report = await evaluateA1Gold(a1EvaluationOptions({ goldDir, options }));
+
+      io.stdout.write(
+        `evaluated ${String(report.sentences.length)} A1 sentence(s); confident-wrong tokens: ${String(report.totals.confidentWrongTokens)}\n`,
+      );
+    });
+
   return program;
 }
 
@@ -135,6 +166,26 @@ function linguisticsOptions(input: {
         }),
     inputPath: input.inputPath,
     outDir: input.options.out,
+  };
+}
+
+function a1EvaluationOptions(input: {
+  readonly goldDir: string;
+  readonly options: A1EvaluateCommandOptions;
+}): A1EvaluationOptions {
+  return {
+    ...(input.options.concurrency === undefined ? {} : { concurrency: input.options.concurrency }),
+    goldDir: input.goldDir,
+    outFile: input.options.out,
+    ...(input.options.queueLimit === undefined ? {} : { queueLimit: input.options.queueLimit }),
+    ...(input.options.toolCommand === undefined
+      ? {}
+      : {
+          tool: {
+            args: input.options.toolArg,
+            command: input.options.toolCommand,
+          },
+        }),
   };
 }
 
