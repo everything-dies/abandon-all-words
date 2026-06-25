@@ -1,6 +1,6 @@
+import { severities } from "@aaw/core/schema/primitives";
 import type { DataRecord } from "@aaw/core/schema/types";
 import type { SourceReference } from "@aaw/core/source/types";
-import { severities } from "@aaw/core/schema/primitives";
 
 export type {
   DataRecord,
@@ -39,56 +39,56 @@ export type IntentGroupKind = (typeof groupKinds)[number];
 export type DiagnosticSeverity = (typeof severities)[number];
 
 export type IntentArtifact = {
-  schemaVersion: "intent/v0";
-  groups: IntentGroup[];
-  intents: CanonicalIntent[];
-  edges: DependencyEdge[];
-  diagnostics: Diagnostic[];
+  readonly schemaVersion: "intent/v0";
+  readonly groups: readonly IntentGroup[];
+  readonly intents: readonly CanonicalIntent[];
+  readonly edges: readonly DependencyEdge[];
+  readonly diagnostics: readonly Diagnostic[];
 };
 
 export type IntentGroup = {
-  id: string;
-  kind: IntentGroupKind;
-  source: SourceReference;
-  title?: string;
-  parent?: string;
-  role?: string;
-  meta?: DataRecord;
-  policy?: DataRecord;
-  guards?: DataRecord[];
-  diagnostics?: Diagnostic[];
+  readonly id: string;
+  readonly kind: IntentGroupKind;
+  readonly source: SourceReference;
+  readonly title?: string;
+  readonly parent?: string;
+  readonly role?: string;
+  readonly meta?: DataRecord;
+  readonly policy?: DataRecord;
+  readonly guards?: readonly DataRecord[];
+  readonly diagnostics?: readonly Diagnostic[];
 };
 
 export type CanonicalIntent = {
-  id: string;
-  kind: IntentKind;
-  status: IntentStatus;
-  source: SourceReference;
-  payload: DataRecord;
-  group?: string;
-  summary?: string;
-  meta?: DataRecord;
-  policy?: DataRecord;
-  guards?: DataRecord[];
-  provenance?: DataRecord;
-  diagnostics?: Diagnostic[];
+  readonly id: string;
+  readonly kind: IntentKind;
+  readonly status: IntentStatus;
+  readonly source: SourceReference;
+  readonly payload: DataRecord;
+  readonly group?: string;
+  readonly summary?: string;
+  readonly meta?: DataRecord;
+  readonly policy?: DataRecord;
+  readonly guards?: readonly DataRecord[];
+  readonly provenance?: DataRecord;
+  readonly diagnostics?: readonly Diagnostic[];
 };
 
 export type DependencyEdge = {
-  id: string;
-  kind: DependencyEdgeKind;
-  source: SourceReference;
-  from: string;
-  to: string;
-  meta?: DataRecord;
-  provenance?: DataRecord;
-  diagnostics?: Diagnostic[];
+  readonly id: string;
+  readonly kind: DependencyEdgeKind;
+  readonly source: SourceReference;
+  readonly from: string;
+  readonly to: string;
+  readonly meta?: DataRecord;
+  readonly provenance?: DataRecord;
+  readonly diagnostics?: readonly Diagnostic[];
 };
 
 export type Diagnostic = {
-  severity: DiagnosticSeverity;
-  code: string;
-  message: string;
-  source?: SourceReference;
-  meta?: DataRecord;
+  readonly severity: DiagnosticSeverity;
+  readonly code: string;
+  readonly message: string;
+  readonly source?: SourceReference;
+  readonly meta?: DataRecord;
 };

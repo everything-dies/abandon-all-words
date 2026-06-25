@@ -1,4 +1,4 @@
-import type { SourceFragment } from "../fragments/types.js";
+import type { SourceFragment } from "@aaw/aaw/fragments/types";
 import type { DataRecord } from "@aaw/core/schema/types";
 import type { SourceReference } from "@aaw/core/source/types";
 
@@ -15,28 +15,28 @@ export type GrammarEdgeKind = (typeof edgeKinds)[number];
 export type ResolutionStage = (typeof resolutionStages)[number];
 
 export type GrammarArtifact = {
-  schemaVersion: "grammar/v0";
-  fragments: SourceFragment[];
-  nodes: GrammarNode[];
-  edges: GrammarEdge[];
+  readonly schemaVersion: "grammar/v0";
+  readonly fragments: readonly SourceFragment[];
+  readonly nodes: readonly GrammarNode[];
+  readonly edges: readonly GrammarEdge[];
 };
 
 export type GrammarNode = {
-  id: string;
-  kind: GrammarNodeKind;
-  source: SourceReference;
-  text: string;
-  fragment: string;
-  resolve: ResolutionStage;
-  parent?: string;
-  meta?: DataRecord;
+  readonly id: string;
+  readonly kind: GrammarNodeKind;
+  readonly source: SourceReference;
+  readonly text: string;
+  readonly fragment: string;
+  readonly resolve: ResolutionStage;
+  readonly parent?: string;
+  readonly meta?: DataRecord;
 };
 
 export type GrammarEdge = {
-  id: string;
-  kind: GrammarEdgeKind;
-  source: SourceReference;
-  from: string;
-  to: string;
-  meta?: DataRecord;
+  readonly id: string;
+  readonly kind: GrammarEdgeKind;
+  readonly source: SourceReference;
+  readonly from: string;
+  readonly to: string;
+  readonly meta?: DataRecord;
 };

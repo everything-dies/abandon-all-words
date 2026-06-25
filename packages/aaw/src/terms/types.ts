@@ -1,96 +1,96 @@
-import type { SourceAnchor, SourceDocument } from "@aaw/markdown/surface/types";
 import type { severities } from "@aaw/core/schema/primitives";
+import type { SourceAnchor, SourceDocument } from "@aaw/markdown/surface/types";
 
 export type TermDiagnosticSeverity = (typeof severities)[number];
 
 export type IndexInput = {
-  documents: SourceDocument[];
-  language?: string;
+  readonly documents: readonly SourceDocument[];
+  readonly language?: string;
 };
 
 export type TermIndex = {
-  schemaVersion: "terms/v0";
-  language: string;
-  diagnostics: TermDiagnostic[];
-  entries: TermEntry[];
-  aliases: TermAlias[];
-  relationships: TermRelationship[];
-  links: TermLink[];
+  readonly schemaVersion: "terms/v0";
+  readonly language: string;
+  readonly diagnostics: readonly TermDiagnostic[];
+  readonly entries: readonly TermEntry[];
+  readonly aliases: readonly TermAlias[];
+  readonly relationships: readonly TermRelationship[];
+  readonly links: readonly TermLink[];
 };
 
 export type TermDiagnostic = {
-  id: string;
-  severity: TermDiagnosticSeverity;
-  code: string;
-  message: string;
-  anchor?: SourceAnchor;
-  entries: string[];
+  readonly id: string;
+  readonly severity: TermDiagnosticSeverity;
+  readonly code: string;
+  readonly message: string;
+  readonly anchor?: SourceAnchor;
+  readonly entries: readonly string[];
 };
 
 export type TermEntry = {
-  id: string;
-  term: string;
-  normalized: string;
-  aliases: string[];
-  source: TermSource;
-  sections: TermSection[];
-  relationships: TermRelationship[];
-  links: TermLink[];
-  definition?: string;
+  readonly id: string;
+  readonly term: string;
+  readonly normalized: string;
+  readonly aliases: readonly string[];
+  readonly source: TermSource;
+  readonly sections: readonly TermSection[];
+  readonly relationships: readonly TermRelationship[];
+  readonly links: readonly TermLink[];
+  readonly definition?: string;
 };
 
 export type TermSource = {
-  path: string;
-  anchor: SourceAnchor;
+  readonly path: string;
+  readonly anchor: SourceAnchor;
 };
 
 export type TermSection = {
-  title: string;
-  anchor: SourceAnchor;
-  text: string;
-  role?: string;
+  readonly title: string;
+  readonly anchor: SourceAnchor;
+  readonly text: string;
+  readonly role?: string;
 };
 
 export type TermRelationship = {
-  id: string;
-  sourceId: string;
-  label: string;
-  text: string;
-  targetText: string;
-  targetUrl: string;
-  anchor: SourceAnchor;
-  targetId?: string;
-  targetTerm?: string;
-  description?: string;
+  readonly id: string;
+  readonly sourceId: string;
+  readonly label: string;
+  readonly text: string;
+  readonly targetText: string;
+  readonly targetUrl: string;
+  readonly anchor: SourceAnchor;
+  readonly targetId?: string;
+  readonly targetTerm?: string;
+  readonly description?: string;
 };
 
 export type TermLink = {
-  id: string;
-  sourceId: string;
-  text: string;
-  url: string;
-  anchor: SourceAnchor;
-  targetId?: string;
-  targetTerm?: string;
+  readonly id: string;
+  readonly sourceId: string;
+  readonly text: string;
+  readonly url: string;
+  readonly anchor: SourceAnchor;
+  readonly targetId?: string;
+  readonly targetTerm?: string;
 };
 
 export type TermAlias = {
-  termId: string;
-  term: string;
-  text: string;
-  normalized: string;
-  source: TermAliasSource;
-  anchor?: SourceAnchor;
+  readonly termId: string;
+  readonly term: string;
+  readonly text: string;
+  readonly normalized: string;
+  readonly source: TermAliasSource;
+  readonly anchor?: SourceAnchor;
 };
 
 export type TermAliasSource = "canonical" | "aliases" | "reference";
 
 export type TermMatch = {
-  termId: string;
-  term: string;
-  alias: string;
-  text: string;
-  start: number;
-  end: number;
-  source: TermAliasSource;
+  readonly termId: string;
+  readonly term: string;
+  readonly alias: string;
+  readonly text: string;
+  readonly start: number;
+  readonly end: number;
+  readonly source: TermAliasSource;
 };

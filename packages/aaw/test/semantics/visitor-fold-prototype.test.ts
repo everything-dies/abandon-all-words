@@ -1,9 +1,7 @@
-import assert from "node:assert/strict";
-import test from "node:test";
-
-import { createFlatBinding, termIds } from "../fixtures/create-flat.js";
-import { resolveHandler, resolveTerm } from "@aaw/aaw/execution/binding";
 import { runner } from "@aaw/aaw";
+import type { ClassificationArtifact, ClassifiedNode } from "@aaw/aaw/classification/types";
+import { resolveHandler, resolveTerm } from "@aaw/aaw/execution/binding";
+import type { DispatchCandidate, DispatchSpecificity } from "@aaw/aaw/semantics/dispatch-prototype";
 import {
   foldVisitorTree,
   foldVisitors,
@@ -18,10 +16,11 @@ import {
   type VisitorTraceEntry,
   type VisitorTreeNode,
 } from "@aaw/aaw/semantics/visitor-fold-prototype";
-
-import type { ClassificationArtifact, ClassifiedNode } from "@aaw/aaw/classification/types";
-import type { DispatchCandidate, DispatchSpecificity } from "@aaw/aaw/semantics/dispatch-prototype";
 import type { SemanticNode, SemanticTree } from "@aaw/markdown/tree/types";
+
+import { createFlatBinding, termIds } from "#test/fixtures/create-flat";
+import assert from "node:assert/strict";
+import test from "node:test";
 
 const createFlatSpec = "specs/price-schemes/components/delivery-fee/create-flat.spec.md";
 
@@ -259,7 +258,9 @@ void test("synthetic incoherent nodes are skipped from the effect program", () =
   assert.equal(requireTrace(outcome.trace, "visitor.coherence.lineage").matched, "rejected");
 });
 
-function createFlatVisitors(input?: { worldHandle?: string | undefined }): Visitor[] {
+function createFlatVisitors(input?: {
+  readonly worldHandle?: string | undefined;
+}): readonly Visitor[] {
   return [
     containVerbVisitor({
       contributesSectionContext: true,
@@ -296,7 +297,9 @@ function createFlatVisitors(input?: { worldHandle?: string | undefined }): Visit
   ];
 }
 
-function createFlatTreeVisitors(input?: { sectionWorldHandle?: string | undefined }): Visitor[] {
+function createFlatTreeVisitors(input?: {
+  readonly sectionWorldHandle?: string | undefined;
+}): readonly Visitor[] {
   return [
     expectedOutcomeSectionVisitor({
       worldHandle: input?.sectionWorldHandle ?? "expected-outcome",
@@ -336,8 +339,8 @@ function createFlatTreeVisitors(input?: { sectionWorldHandle?: string | undefine
 }
 
 function expectedOutcomeSectionVisitor(input: {
-  worldHandle: string;
-}): Extract<Visitor, { role: "accumulator" }> {
+  readonly worldHandle: string;
+}): Extract<Visitor, { readonly role: "accumulator" }> {
   return {
     id: "bindings/sections/expected-outcome.ts",
     kind: "accumulator",
@@ -369,9 +372,9 @@ function expectedOutcomeSectionVisitor(input: {
 }
 
 function containVerbVisitor(input: {
-  contributesSectionContext: boolean;
-  worldHandle?: string | undefined;
-}): Extract<Visitor, { role: "accumulator" }> {
+  readonly contributesSectionContext: boolean;
+  readonly worldHandle?: string | undefined;
+}): Extract<Visitor, { readonly role: "accumulator" }> {
   return {
     id: "bindings/verbs/contain.ts",
     kind: "accumulator",
@@ -420,7 +423,7 @@ function containVerbVisitor(input: {
   };
 }
 
-function genericTermAccumulator(): Extract<Visitor, { role: "accumulator" }> {
+function genericTermAccumulator(): Extract<Visitor, { readonly role: "accumulator" }> {
   return {
     id: "glossary/terms/_any.ts",
     kind: "accumulator",
@@ -478,12 +481,12 @@ function coherenceVisitor(): Visitor {
 }
 
 function deliveryFeeTableResolver(input: {
-  id: string;
-  match: DispatchSpecificity;
-  reason: string;
-  selector: string;
-  sourceOrder: number;
-  visitorId: string;
+  readonly id: string;
+  readonly match: DispatchSpecificity;
+  readonly reason: string;
+  readonly selector: string;
+  readonly sourceOrder: number;
+  readonly visitorId: string;
 }): Visitor {
   return {
     id: input.visitorId,
@@ -641,17 +644,17 @@ function visitorNodeFromSemantic(node: SemanticNode): VisitorNode {
   };
 }
 
-function flattenTree(tree: SemanticTree): SemanticNode[] {
+function flattenTree(tree: SemanticTree): readonly SemanticNode[] {
   return flattenNode(tree.root);
 }
 
-function flattenNode(node: SemanticNode): SemanticNode[] {
+function flattenNode(node: SemanticNode): readonly SemanticNode[] {
   return [node, ...node.children.flatMap(flattenNode)];
 }
 
 function bundleOracle(): {
-  interaction: "assertText";
-  selector: string;
+  readonly interaction: "assertText";
+  readonly selector: string;
 } {
   const plan = resolveHandler({
     binding: createFlatBinding,
@@ -680,9 +683,9 @@ function bundleOracle(): {
 }
 
 function candidate(input: {
-  id: string;
-  match: DispatchSpecificity;
-  sourceOrder: number;
+  readonly id: string;
+  readonly match: DispatchSpecificity;
+  readonly sourceOrder: number;
 }): DispatchCandidate {
   return {
     declarationId: input.id,
@@ -709,8 +712,8 @@ function specificity(
 }
 
 function hasOperation(input: {
-  node: VisitorNode;
-  operationId: VisitorOperationIntent["operationId"];
+  readonly node: VisitorNode;
+  readonly operationId: VisitorOperationIntent["operationId"];
 }) {
   return input.node.operations.some((operation) => operation.operationId === input.operationId);
 }
@@ -720,7 +723,7 @@ function quotedValue(text: string): string | undefined {
 }
 
 function requireOutcome(result: VisitorFoldResult) {
-  const outcome = result.outcomes[0];
+  const [outcome] = result.outcomes;
 
   if (outcome === undefined) {
     assert.fail("Expected one visitor-fold outcome.");
@@ -729,7 +732,7 @@ function requireOutcome(result: VisitorFoldResult) {
   return outcome;
 }
 
-function requireTrace(trace: VisitorTraceEntry[], visitorId: string): VisitorTraceEntry {
+function requireTrace(trace: readonly VisitorTraceEntry[], visitorId: string): VisitorTraceEntry {
   const entry = trace.find((candidateEntry) => candidateEntry.visitorId === visitorId);
 
   if (entry === undefined) {

@@ -1,6 +1,4 @@
-import path from "node:path";
-
-import { groupBy, sortBy, uniq, uniqBy } from "lodash-es";
+import { ascend, descend, groupBy, sortBy, sortWith, uniq, uniqBy } from "ramda";
 
 import { sectionize } from "@aaw/markdown/tree/sectionize";
 import type { SemanticNode, SemanticTree } from "@aaw/markdown/tree/types";
@@ -17,14 +15,16 @@ import type {
   TermSection,
 } from "./types.js";
 
+import path from "node:path";
+
 type EntryDraft = TermEntry;
 
 type TargetIndex = ReadonlyMap<string, Pick<TermEntry, "id" | "term">>;
 
 type OccurrencesInput = {
-  haystack: string;
-  needle: string;
-  from?: number;
+  readonly haystack: string;
+  readonly needle: string;
+  readonly from?: number;
 };
 
 type ScanAlias = TermAlias;
@@ -48,20 +48,23 @@ export function index(input: IndexInput): TermIndex {
     schemaVersion: "terms/v0",
     language,
     diagnostics: diagnostics({ aliases, entries }),
-    entries: sortBy(entries, (entry) => entry.term.toLowerCase()),
-    aliases: sortBy(aliases, (alias) => alias.normalized),
+    entries: sortBy((entry) => entry.term.toLowerCase(), entries),
+    aliases: sortBy((alias) => alias.normalized, aliases),
     relationships: sortBy(
-      entries.flatMap((entry) => entry.relationships),
       (relationship) => relationship.id,
+      entries.flatMap((entry) => entry.relationships),
     ),
     links: sortBy(
-      entries.flatMap((entry) => entry.links),
       (link) => link.id,
+      entries.flatMap((entry) => entry.links),
     ),
   };
 }
 
-export function find(input: { index: TermIndex; text: string }): TermEntry[] {
+export function find(input: {
+  readonly index: TermIndex;
+  readonly text: string;
+}): readonly TermEntry[] {
   const normalized = normalize(input.text);
   const termIds = uniq(
     input.index.aliases
@@ -72,14 +75,17 @@ export function find(input: { index: TermIndex; text: string }): TermEntry[] {
   return input.index.entries.filter((entry) => termIds.includes(entry.id));
 }
 
-export function scan(input: { index: TermIndex; text: string }): TermMatch[] {
+export function scan(input: {
+  readonly index: TermIndex;
+  readonly text: string;
+}): readonly TermMatch[] {
   const haystack = input.text.toLowerCase();
-  const aliases = sortBy(
-    uniqBy(
-      input.index.aliases.flatMap(scanAliases),
-      (alias) => `${alias.termId}:${alias.normalized}`,
-    ),
+  const aliases = sortBy<ScanAlias>(
     (alias) => -alias.text.length,
+    uniqBy<ScanAlias, string>(
+      (alias) => `${alias.termId}:${alias.normalized}`,
+      input.index.aliases.flatMap(scanAliases),
+    ),
   ).filter((alias) => alias.text.length > 0);
   const candidates = aliases.flatMap((alias) =>
     occurrences({ haystack, needle: alias.text.toLowerCase() })
@@ -101,18 +107,21 @@ export function scan(input: { index: TermIndex; text: string }): TermMatch[] {
       })),
   );
 
-  return sortBy(longest(candidates), [
-    (match) => match.start,
-    (match) => -(match.end - match.start),
-    (match) => match.term,
-  ]);
+  return sortWith(
+    [
+      ascend((match) => match.start),
+      descend((match) => match.end - match.start),
+      ascend((match) => match.term),
+    ],
+    longest(candidates),
+  );
 }
 
 export function normalize(text: string): string {
   return text.trim().toLowerCase().replace(/\s+/gu, " ");
 }
 
-function scanAliases(alias: TermAlias): ScanAlias[] {
+function scanAliases(alias: TermAlias): readonly ScanAlias[] {
   const plural = pluralAlias(alias);
 
   return plural === undefined ? [alias] : [alias, plural];
@@ -156,7 +165,7 @@ function pluralWord(word: string): string {
   return `${word}s`;
 }
 
-function entryDraft(tree: SemanticTree): EntryDraft[] {
+function entryDraft(tree: SemanticTree): readonly EntryDraft[] {
   const concept = firstSection(tree.root);
 
   if (concept === undefined || ignored(tree)) {
@@ -196,7 +205,10 @@ function entryDraft(tree: SemanticTree): EntryDraft[] {
   ];
 }
 
-function linkTargets(input: { entry: EntryDraft; targets: TargetIndex }): TermEntry {
+function linkTargets(input: {
+  readonly entry: EntryDraft;
+  readonly targets: TargetIndex;
+}): TermEntry {
   return {
     ...input.entry,
     relationships: input.entry.relationships.map((relationship) =>
@@ -212,7 +224,10 @@ function linkTargets(input: { entry: EntryDraft; targets: TargetIndex }): TermEn
   };
 }
 
-function aliasesFromReference(input: { tree: SemanticTree; targets: TargetIndex }): TermAlias[] {
+function aliasesFromReference(input: {
+  readonly tree: SemanticTree;
+  readonly targets: TargetIndex;
+}): readonly TermAlias[] {
   if (!reference(input.tree)) {
     return [];
   }
@@ -229,10 +244,10 @@ function aliasesFromReference(input: { tree: SemanticTree; targets: TargetIndex 
 }
 
 function referenceAlias(input: {
-  statement: SemanticNode;
-  targets: TargetIndex;
-  tree: SemanticTree;
-}): TermAlias[] {
+  readonly statement: SemanticNode;
+  readonly targets: TargetIndex;
+  readonly tree: SemanticTree;
+}): readonly TermAlias[] {
   const target = firstLink(input.statement);
   const url = target === undefined ? undefined : urlFor(target);
   const resolved =
@@ -261,16 +276,19 @@ function referenceAlias(input: {
   ];
 }
 
-function aliasesFor(input: { entries: TermEntry[]; referenceAliases: TermAlias[] }): TermAlias[] {
+function aliasesFor(input: {
+  readonly entries: readonly TermEntry[];
+  readonly referenceAliases: readonly TermAlias[];
+}): readonly TermAlias[] {
   return uniqBy(
+    (alias) => `${alias.termId}:${alias.normalized}:${alias.source}`,
     [...input.entries.flatMap(entryAliasRecords), ...input.referenceAliases].filter(
       (alias) => alias.text.length > 0,
     ),
-    (alias) => `${alias.termId}:${alias.normalized}:${alias.source}`,
   );
 }
 
-function entryAliasRecords(entry: TermEntry): TermAlias[] {
+function entryAliasRecords(entry: TermEntry): readonly TermAlias[] {
   return [
     {
       termId: entry.id,
@@ -291,29 +309,36 @@ function entryAliasRecords(entry: TermEntry): TermAlias[] {
   ];
 }
 
-function withAliases(input: { aliases: TermAlias[]; entry: TermEntry }): TermEntry {
+function withAliases(input: {
+  readonly aliases: readonly TermAlias[];
+  readonly entry: TermEntry;
+}): TermEntry {
   return {
     ...input.entry,
     aliases: sortBy(
+      (alias) => alias.toLowerCase(),
       uniq(
         input.aliases
           .filter((alias) => alias.termId === input.entry.id && alias.source !== "canonical")
           .map((alias) => alias.text),
       ),
-      (alias) => alias.toLowerCase(),
     ),
   };
 }
 
-function diagnostics(input: { aliases: TermAlias[]; entries: TermEntry[] }): TermDiagnostic[] {
+function diagnostics(input: {
+  readonly aliases: readonly TermAlias[];
+  readonly entries: readonly TermEntry[];
+}): readonly TermDiagnostic[] {
   return [...duplicateTerms(input.entries), ...conflictingAliases(input.aliases)];
 }
 
-function duplicateTerms(entries: TermEntry[]): TermDiagnostic[] {
-  return Object.values(groupBy(entries, (entry) => entry.normalized))
+function duplicateTerms(entries: readonly TermEntry[]): readonly TermDiagnostic[] {
+  return Object.values(groupBy((entry) => entry.normalized, entries))
+    .filter(defined)
     .filter((group) => group.length > 1)
     .flatMap((group) => {
-      const first = group[0];
+      const [first] = group;
 
       return first === undefined
         ? []
@@ -330,11 +355,12 @@ function duplicateTerms(entries: TermEntry[]): TermDiagnostic[] {
     });
 }
 
-function conflictingAliases(aliases: TermAlias[]): TermDiagnostic[] {
-  return Object.values(groupBy(aliases, (alias) => alias.normalized))
+function conflictingAliases(aliases: readonly TermAlias[]): readonly TermDiagnostic[] {
+  return Object.values(groupBy((alias) => alias.normalized, aliases))
+    .filter(defined)
     .filter((group) => uniq(group.map((alias) => alias.termId)).length > 1)
     .flatMap((group) => {
-      const first = group[0];
+      const [first] = group;
 
       return first === undefined
         ? []
@@ -351,7 +377,10 @@ function conflictingAliases(aliases: TermAlias[]): TermDiagnostic[] {
     });
 }
 
-function relationship(input: { sourceId: string; statement: SemanticNode }): TermRelationship[] {
+function relationship(input: {
+  readonly sourceId: string;
+  readonly statement: SemanticNode;
+}): readonly TermRelationship[] {
   const target = firstLink(input.statement);
   const targetUrl = target === undefined ? undefined : urlFor(target);
 
@@ -375,9 +404,12 @@ function relationship(input: { sourceId: string; statement: SemanticNode }): Ter
   ];
 }
 
-function relationshipDetails(input: { statement: SemanticNode; target: SemanticNode }): {
-  label: string;
-  description?: string;
+function relationshipDetails(input: {
+  readonly statement: SemanticNode;
+  readonly target: SemanticNode;
+}): {
+  readonly label: string;
+  readonly description?: string;
 } {
   const index = input.statement.text.indexOf(input.target.text);
   const start = index < 0 ? 0 : index;
@@ -392,9 +424,9 @@ function relationshipDetails(input: { statement: SemanticNode; target: SemanticN
 }
 
 function resolveRelationship(input: {
-  relationship: TermRelationship;
-  sourcePath: string;
-  targets: TargetIndex;
+  readonly relationship: TermRelationship;
+  readonly sourcePath: string;
+  readonly targets: TargetIndex;
 }): TermRelationship {
   const target = input.targets.get(
     targetPath({ sourcePath: input.sourcePath, url: input.relationship.targetUrl }),
@@ -407,9 +439,9 @@ function resolveRelationship(input: {
 }
 
 function resolveLink(input: {
-  link: TermLink;
-  sourcePath: string;
-  targets: TargetIndex;
+  readonly link: TermLink;
+  readonly sourcePath: string;
+  readonly targets: TargetIndex;
 }): TermLink {
   const target = input.targets.get(
     targetPath({ sourcePath: input.sourcePath, url: input.link.url }),
@@ -421,7 +453,7 @@ function resolveLink(input: {
   };
 }
 
-function link(input: { node: SemanticNode; sourceId: string }): TermLink {
+function link(input: { readonly node: SemanticNode; readonly sourceId: string }): TermLink {
   const url = urlFor(input.node);
 
   return {
@@ -446,11 +478,11 @@ function sectionRecord(section: SemanticNode): TermSection {
   };
 }
 
-function targetIndex(entries: TermEntry[]): TargetIndex {
+function targetIndex(entries: readonly TermEntry[]): TargetIndex {
   return new Map(entries.map((entry) => [pathKey(entry.source.path), entry]));
 }
 
-function targetPath(input: { sourcePath: string; url: string }): string {
+function targetPath(input: { readonly sourcePath: string; readonly url: string }): string {
   return pathKey(
     path.posix.join(path.posix.dirname(pathKey(input.sourcePath)), stripHash(input.url)),
   );
@@ -464,13 +496,16 @@ function stripHash(url: string): string {
   return url.split("#")[0] ?? url;
 }
 
-function entryAliases(input: { aliases: string[]; term: string }): string[] {
+function entryAliases(input: {
+  readonly aliases: readonly string[];
+  readonly term: string;
+}): readonly string[] {
   const normalizedTerm = normalize(input.term);
 
-  return uniqBy(input.aliases, normalize).filter((alias) => normalize(alias) !== normalizedTerm);
+  return uniqBy(normalize, input.aliases).filter((alias) => normalize(alias) !== normalizedTerm);
 }
 
-function splitAliases(text: string): string[] {
+function splitAliases(text: string): readonly string[] {
   return text
     .slice(aliasPrefix.length)
     .split(",")
@@ -478,7 +513,7 @@ function splitAliases(text: string): string[] {
     .filter((alias) => alias.length > 0);
 }
 
-function definitionText(statements: SemanticNode[]): string | undefined {
+function definitionText(statements: readonly SemanticNode[]): string | undefined {
   const aliasIndex = statements.findIndex((statement) => aliasLine(statement.text));
   const definition = statements
     .slice(0, aliasIndex < 0 ? statements.length : aliasIndex)
@@ -493,21 +528,21 @@ function firstSection(node: SemanticNode): SemanticNode | undefined {
   return node.children.find((child) => child.kind === "section");
 }
 
-function childSections(node: SemanticNode): SemanticNode[] {
+function childSections(node: SemanticNode): readonly SemanticNode[] {
   return node.children.filter((child) => child.kind === "section");
 }
 
-function relationshipSection(node: SemanticNode): SemanticNode[] {
+function relationshipSection(node: SemanticNode): readonly SemanticNode[] {
   return childSections(node).filter((section) => normalize(section.text) === "relationships");
 }
 
-function directStatements(node: SemanticNode): SemanticNode[] {
+function directStatements(node: SemanticNode): readonly SemanticNode[] {
   return node.children
     .filter((child) => child.kind === "statementList")
     .flatMap((list) => list.children.filter((child) => child.kind === "statement"));
 }
 
-function descendants(node: SemanticNode): SemanticNode[] {
+function descendants(node: SemanticNode): readonly SemanticNode[] {
   return [node, ...node.children.flatMap(descendants)];
 }
 
@@ -552,7 +587,7 @@ function toPosix(filePath: string): string {
   return filePath.split(path.sep).join(path.posix.sep);
 }
 
-function occurrences(input: OccurrencesInput): number[] {
+function occurrences(input: OccurrencesInput): readonly number[] {
   const from = input.from ?? 0;
   const index = input.haystack.indexOf(input.needle, from);
 
@@ -568,10 +603,11 @@ function occurrences(input: OccurrencesInput): number[] {
       ];
 }
 
-function longest(matches: TermMatch[]): TermMatch[] {
-  return sortBy(matches, [(match) => -(match.end - match.start), (match) => match.start]).reduce<
-    TermMatch[]
-  >(
+function longest(matches: readonly TermMatch[]): readonly TermMatch[] {
+  return sortWith(
+    [descend((match) => match.end - match.start), ascend((match) => match.start)],
+    matches,
+  ).reduce<readonly TermMatch[]>(
     (accepted, match) =>
       accepted.some((item) => overlaps(item, match)) ? accepted : [...accepted, match],
     [],
@@ -586,10 +622,18 @@ function sameSpan(left: TermMatch, right: TermMatch): boolean {
   return left.start === right.start && left.end === right.end;
 }
 
-function bounded(input: { text: string; start: number; end: number }): boolean {
+function bounded(input: {
+  readonly text: string;
+  readonly start: number;
+  readonly end: number;
+}): boolean {
   return !word(input.text[input.start - 1]) && !word(input.text[input.end]);
 }
 
 function word(char: string | undefined): boolean {
   return char === undefined ? false : /[\p{L}\p{N}_]/u.test(char);
+}
+
+function defined<TValue>(value: TValue | undefined): value is TValue {
+  return value !== undefined;
 }

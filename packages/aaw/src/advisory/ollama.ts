@@ -1,6 +1,7 @@
-import { schema } from "./json-schema.js";
 import type { Result } from "@aaw/core/schema/result";
+
 import { malformed, modelMissing, request, retry, unavailable } from "./failure.js";
+import { schema } from "./json-schema.js";
 import { stamp } from "./metadata.js";
 import { safeParse } from "./parse.js";
 import { build } from "./prompt.js";
@@ -37,8 +38,8 @@ export function ollama(options: OllamaOptions): AdvisoryProvider {
 }
 
 async function suggest(input: {
-  input: AdvisoryInput;
-  options: OllamaOptions;
+  readonly input: AdvisoryInput;
+  readonly options: OllamaOptions;
 }): Promise<AdvisoryResult> {
   return retry({
     attempt: () => once(input),
@@ -47,8 +48,8 @@ async function suggest(input: {
 }
 
 async function once(input: {
-  input: AdvisoryInput;
-  options: OllamaOptions;
+  readonly input: AdvisoryInput;
+  readonly options: OllamaOptions;
 }): Promise<AdvisoryResult> {
   const prompt = build(input.input, localLimits);
   const response = await request({
@@ -106,7 +107,10 @@ async function once(input: {
       };
 }
 
-async function read(input: { model: string; response: Response }): Promise<AdvisoryResult> {
+async function read(input: {
+  readonly model: string;
+  readonly response: Response;
+}): Promise<AdvisoryResult> {
   const payload = await json({ provider: "ollama", response: input.response });
 
   if (!payload.ok) {
@@ -147,8 +151,8 @@ async function read(input: { model: string; response: Response }): Promise<Advis
 }
 
 async function json(input: {
-  provider: string;
-  response: Response;
+  readonly provider: string;
+  readonly response: Response;
 }): Promise<Result<unknown, AdvisoryError>> {
   return input.response
     .json()
@@ -162,7 +166,10 @@ async function json(input: {
     }));
 }
 
-function parseJson(input: { provider: string; text: string }): Result<unknown, AdvisoryError> {
+function parseJson(input: {
+  readonly provider: string;
+  readonly text: string;
+}): Result<unknown, AdvisoryError> {
   try {
     return {
       ok: true,

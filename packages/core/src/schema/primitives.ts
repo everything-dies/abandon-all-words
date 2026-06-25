@@ -11,9 +11,8 @@ import {
   string,
 } from "valibot";
 
-import type { DataRecord } from "./types.js";
-
 import { isRecord } from "./data.js";
+import type { DataRecord } from "./types.js";
 
 export const nonEmptyString = pipe(string(), nonEmpty());
 export const oneBasedInteger = pipe(number(), integer(), minValue(1));

@@ -1,7 +1,6 @@
-import { pathToFileURL } from "node:url";
+import { change } from "@aaw/aaw/change";
+import { find } from "@aaw/aaw/files";
 
-import { change } from "../change.js";
-import { find } from "../files.js";
 import {
   families,
   type CollectInput,
@@ -10,26 +9,28 @@ import {
   type VisitorRegistry,
 } from "./types.js";
 
+import { pathToFileURL } from "node:url";
+
 type ExportInput = {
-  path: string;
-  name: string;
-  value: unknown;
+  readonly path: string;
+  readonly name: string;
+  readonly value: unknown;
 };
 
 type VisitorInput = ExportInput & {
-  visitor: string;
-  fn: unknown;
+  readonly visitor: string;
+  readonly fn: unknown;
 };
 
 type AppendInput = {
-  registry: VisitorRegistry;
-  module: ModuleInput;
-  family: VisitorFamily;
+  readonly registry: VisitorRegistry;
+  readonly module: ModuleInput;
+  readonly family: VisitorFamily;
 };
 
 type ModuleInput = {
-  path: string;
-  module: Record<string, unknown>;
+  readonly path: string;
+  readonly module: Record<string, unknown>;
 };
 
 const extensions = [".js", ".mjs"] as const;
@@ -82,7 +83,7 @@ function empty(): VisitorRegistry {
   };
 }
 
-function exportErrors(input: ExportInput): string[] {
+function exportErrors(input: ExportInput): readonly string[] {
   if (!isFamily(input.name)) {
     return [
       `Unknown visitor export group "${input.name}" in ${
@@ -100,7 +101,7 @@ function exportErrors(input: ExportInput): string[] {
   );
 }
 
-function visitorErrors(input: VisitorInput): string[] {
+function visitorErrors(input: VisitorInput): readonly string[] {
   if (typeof input.fn === "function") {
     return [];
   }

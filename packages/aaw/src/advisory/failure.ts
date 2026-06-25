@@ -10,16 +10,16 @@ import type {
 } from "./types.js";
 
 type RequestInput = {
-  fetch: AdvisoryFetch;
-  init: RequestInit;
-  provider: string;
-  timeoutMs: number;
-  url: string;
+  readonly fetch: AdvisoryFetch;
+  readonly init: RequestInit;
+  readonly provider: string;
+  readonly timeoutMs: number;
+  readonly url: string;
 };
 
 type RetryInput<Success> = {
-  attempt: () => Promise<Result<Success, AdvisoryError>>;
-  retries: number;
+  readonly attempt: () => Promise<Result<Success, AdvisoryError>>;
+  readonly retries: number;
 };
 
 class TimeoutError extends Error {
@@ -29,8 +29,8 @@ class TimeoutError extends Error {
 }
 
 export function artifact(input: {
-  provider: AdvisoryProviderMeta;
-  result: AdvisoryResult;
+  readonly provider: AdvisoryProviderMeta;
+  readonly result: AdvisoryResult;
 }): AdvisoryArtifact {
   return input.result.ok
     ? input.result.value
@@ -42,7 +42,7 @@ export function artifact(input: {
       };
 }
 
-export function diagnostics(error: AdvisoryError): AdvisoryDiagnostic[] {
+export function diagnostics(error: AdvisoryError): readonly AdvisoryDiagnostic[] {
   return [
     {
       severity: "warning",
@@ -78,7 +78,7 @@ export async function request(input: RequestInput): Promise<Result<Response, Adv
 export async function retry<Success>(
   input: RetryInput<Success>,
 ): Promise<Result<Success, AdvisoryError>> {
-  const attempt = input.attempt;
+  const { attempt } = input;
 
   return attempt().then((result) =>
     result.ok || input.retries <= 0 || !retryable(result.error)
@@ -91,9 +91,9 @@ export async function retry<Success>(
 }
 
 export function unavailable(input: {
-  provider: string;
-  reason?: AdvisoryErrorReason;
-  status?: number;
+  readonly provider: string;
+  readonly reason?: AdvisoryErrorReason;
+  readonly status?: number;
 }): AdvisoryError {
   return {
     kind: "provider-unavailable",
@@ -104,9 +104,9 @@ export function unavailable(input: {
 }
 
 export function modelMissing(input: {
-  model: string;
-  provider: string;
-  status?: number;
+  readonly model: string;
+  readonly provider: string;
+  readonly status?: number;
 }): AdvisoryError {
   return {
     kind: "model-missing",
@@ -116,7 +116,7 @@ export function modelMissing(input: {
   };
 }
 
-export function timeout(input: { ms: number; provider: string }): AdvisoryError {
+export function timeout(input: { readonly ms: number; readonly provider: string }): AdvisoryError {
   return {
     kind: "timeout",
     ms: input.ms,
@@ -124,19 +124,22 @@ export function timeout(input: { ms: number; provider: string }): AdvisoryError 
   };
 }
 
-export function malformed(input: { provider: string }): AdvisoryError {
+export function malformed(input: { readonly provider: string }): AdvisoryError {
   return {
     kind: "malformed-response",
     provider: input.provider,
   };
 }
 
-type AdvisoryErrorReason = Extract<AdvisoryError, { kind: "provider-unavailable" }>["reason"];
+type AdvisoryErrorReason = Extract<
+  AdvisoryError,
+  { readonly kind: "provider-unavailable" }
+>["reason"];
 
 function withTimeout<Success>(input: {
-  controller: AbortController;
-  ms: number;
-  promise: Promise<Success>;
+  readonly controller: AbortController;
+  readonly ms: number;
+  readonly promise: Promise<Success>;
 }): Promise<Success> {
   const timeout = new Promise<never>((_, reject) => {
     const id = setTimeout(() => {
@@ -205,7 +208,7 @@ function message(error: AdvisoryError): string {
 }
 
 function providerUnavailableMessage(
-  error: Extract<AdvisoryError, { kind: "provider-unavailable" }>,
+  error: Extract<AdvisoryError, { readonly kind: "provider-unavailable" }>,
 ): string {
   if (error.reason === "missing-api-key") {
     return `The ${error.provider} advisory provider is missing credentials.`;
@@ -217,7 +220,7 @@ function providerUnavailableMessage(
 }
 
 function providerUnavailableCode(
-  error: Extract<AdvisoryError, { kind: "provider-unavailable" }>,
+  error: Extract<AdvisoryError, { readonly kind: "provider-unavailable" }>,
 ): string {
   if (error.reason === "http-error") {
     return "advisory.provider.http";

@@ -1,6 +1,3 @@
-import assert from "node:assert/strict";
-import test from "node:test";
-
 import { Effect } from "effect";
 
 import {
@@ -16,12 +13,15 @@ import {
   type WorldService,
 } from "@aaw/aaw/execution/world";
 
+import assert from "node:assert/strict";
+import test from "node:test";
+
 void test("internal world binding routes role targets through the supplied world", async () => {
   const seen: {
-    head: string;
-    role: string;
-    selector: string;
-    value: string;
+    readonly head: string;
+    readonly role: string;
+    readonly selector: string;
+    readonly value: string;
   }[] = [];
   const program = contain({
     object: literal("expected text"),
@@ -65,8 +65,8 @@ void test("internal world binding fails loud for unbound roles", async () => {
 });
 
 function contain(input: {
-  object: Effect.Effect<Literal>;
-  subject: Effect.Effect<Denotation, BindingError, WorldService>;
+  readonly object: Effect.Effect<Literal>;
+  readonly subject: Effect.Effect<Denotation, BindingError, WorldService>;
 }): Effect.Effect<ActionResult, BindingError, WorldService> {
   return Effect.gen(function* () {
     const subject = yield* input.subject;
@@ -78,15 +78,19 @@ function contain(input: {
 }
 
 function fakeWorld(input: {
-  seen: {
-    head: string;
-    role: string;
-    selector: string;
-    value: string;
+  readonly seen: {
+    readonly head: string;
+    readonly role: string;
+    readonly selector: string;
+    readonly value: string;
   }[];
 }): World {
   return {
-    target: (targetInput: { head: string; role: string; target: RoleTarget }) => ({
+    target: (targetInput: {
+      readonly head: string;
+      readonly role: string;
+      readonly target: RoleTarget;
+    }) => ({
       shows: (value) =>
         Effect.succeed({
           description: `${targetInput.head}.as("${targetInput.role}").shows("${value.value}")`,

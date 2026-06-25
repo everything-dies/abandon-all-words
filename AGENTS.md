@@ -15,14 +15,15 @@ exports. **Python:** `ruff` + `mypy --strict`; comprehensions over loops; `snake
 
 ## Architecture — composability & clear seams
 
-Build for **composability and decoupling**. The big modules (the prose-ast parser especially) will be
-**promoted to standalone `@everything-dies/*` packages**, so design every layer to come apart cleanly:
+Build for **composability and decoupling**. The big modules (the prose-ast parser especially) will
+be **promoted to standalone `@everything-dies/*` packages**, so design every layer to come apart
+cleanly:
 
 - **Respect the package DAG** (`core ← markdown ← prose-ast ← {cli, aaw}`) — dependencies point one
   way, no cycles; a layer never reaches sideways or upward.
-- **Depend on a package's public entry (`@aaw/<pkg>`), not its internals** — so a module can be lifted
-  out whole.
-- **Keep a clear cut even before a split:** if a concern *might* become its own package, give it its
+- **Depend on a package's public entry (`@aaw/<pkg>`), not its internals** — so a module can be
+  lifted out whole.
+- **Keep a clear cut even before a split:** if a concern _might_ become its own package, give it its
   own module boundary now with explicit inputs/outputs, so moving it later is a `git mv`, not a
   refactor.
 - Own the domain; bridge external tools as data. The seams are where we stay flexible.

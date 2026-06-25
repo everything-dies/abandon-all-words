@@ -1,4 +1,4 @@
-import { groupBy, sortBy, uniqBy } from "lodash-es";
+import { ascend, groupBy, sortWith, uniqBy } from "ramda";
 
 import type { SourceReference } from "@aaw/core/source/types";
 
@@ -7,88 +7,88 @@ export const dependencyKinds = ["after", "requires", "waitsFor", "uses", "guards
 export type DependencyKind = (typeof dependencyKinds)[number];
 
 export type DependencyUnit = {
-  id: string;
-  text: string;
-  source: SourceReference;
-  operationIds: string[];
+  readonly id: string;
+  readonly text: string;
+  readonly source: SourceReference;
+  readonly operationIds: readonly string[];
 };
 
 export type DependencyLabel = {
-  id: string;
-  from: string;
-  to: string;
-  kind: DependencyKind;
-  note?: string;
+  readonly id: string;
+  readonly from: string;
+  readonly to: string;
+  readonly kind: DependencyKind;
+  readonly note?: string;
 };
 
 export type DependencyGroundTruthArtifact = {
-  schemaVersion: "dependency-ground-truth/v0";
-  adjudication: {
-    by: string;
-    notes?: string;
+  readonly schemaVersion: "dependency-ground-truth/v0";
+  readonly adjudication: {
+    readonly by: string;
+    readonly notes?: string;
   };
-  edgeKinds: DependencyKind[];
-  direction: {
-    from: string;
-    to: string;
+  readonly edgeKinds: readonly DependencyKind[];
+  readonly direction: {
+    readonly from: string;
+    readonly to: string;
   };
-  units: DependencyUnit[];
-  dependencies: DependencyLabel[];
+  readonly units: readonly DependencyUnit[];
+  readonly dependencies: readonly DependencyLabel[];
 };
 
 export type DependencyPrediction = {
-  from: string;
-  to: string;
-  kind: DependencyKind;
-  reason?: string;
+  readonly from: string;
+  readonly to: string;
+  readonly kind: DependencyKind;
+  readonly reason?: string;
 };
 
 export type DependencyEvaluationInput = {
-  advisory?: DependencyPrediction[];
-  deterministic?: DependencyPrediction[];
-  truth: DependencyGroundTruthArtifact;
+  readonly advisory?: readonly DependencyPrediction[];
+  readonly deterministic?: readonly DependencyPrediction[];
+  readonly truth: DependencyGroundTruthArtifact;
 };
 
 export type DependencyEvaluationArtifact = {
-  schemaVersion: "dependency-evaluation/v0";
-  inputs: {
-    truth: {
-      schemaVersion: "dependency-ground-truth/v0";
-      adjudication: DependencyGroundTruthArtifact["adjudication"];
+  readonly schemaVersion: "dependency-evaluation/v0";
+  readonly inputs: {
+    readonly truth: {
+      readonly schemaVersion: "dependency-ground-truth/v0";
+      readonly adjudication: DependencyGroundTruthArtifact["adjudication"];
     };
   };
-  summary: {
-    advisory?: DependencyScore;
-    deterministic: DependencyScore;
-    expected: number;
+  readonly summary: {
+    readonly advisory?: DependencyScore;
+    readonly deterministic: DependencyScore;
+    readonly expected: number;
   };
-  outcomes: DependencyOutcome[];
+  readonly outcomes: readonly DependencyOutcome[];
 };
 
 export type DependencyScore = {
-  correct: number;
-  extra: number;
-  missing: number;
-  predicted: number;
-  wrong: number;
+  readonly correct: number;
+  readonly extra: number;
+  readonly missing: number;
+  readonly predicted: number;
+  readonly wrong: number;
 };
 
 export type DependencyOutcome = {
-  id: string;
-  expected?: DependencyLabel;
-  prediction?: DependencyPrediction;
-  source: "advisory" | "deterministic";
-  status: "correct" | "extra" | "missing" | "wrong";
+  readonly id: string;
+  readonly expected?: DependencyLabel;
+  readonly prediction?: DependencyPrediction;
+  readonly source: "advisory" | "deterministic";
+  readonly status: "correct" | "extra" | "missing" | "wrong";
 };
 
 type UnitInput = {
-  truth: DependencyGroundTruthArtifact;
+  readonly truth: DependencyGroundTruthArtifact;
 };
 
 type ScoreInput = {
-  expected: DependencyLabel[];
-  predictions: DependencyPrediction[];
-  source: DependencyOutcome["source"];
+  readonly expected: readonly DependencyLabel[];
+  readonly predictions: readonly DependencyPrediction[];
+  readonly source: DependencyOutcome["source"];
 };
 
 const workflowOperations = ["appear", "choose", "create", "open", "save", "write"];
@@ -127,7 +127,7 @@ export function from(input: DependencyEvaluationInput): DependencyEvaluationArti
   };
 }
 
-export function deterministicDependencies(input: UnitInput): DependencyPrediction[] {
+export function deterministicDependencies(input: UnitInput): readonly DependencyPrediction[] {
   const units = sorted(input.truth.units);
 
   return unique([
@@ -140,8 +140,8 @@ export function deterministicDependencies(input: UnitInput): DependencyPredictio
   ]);
 }
 
-function outcomes(input: ScoreInput): DependencyOutcome[] {
-  const expected = input.expected;
+function outcomes(input: ScoreInput): readonly DependencyOutcome[] {
+  const { expected } = input;
   const predictions = unique(input.predictions);
   const exact = new Set(expected.map(edgeKey));
   const pair = new Set(expected.map(pairKey));
@@ -179,19 +179,19 @@ function outcomes(input: ScoreInput): DependencyOutcome[] {
   return [...expectedOutcomes, ...extraOutcomes];
 }
 
-function score(outcomes: DependencyOutcome[]): DependencyScore {
-  const grouped = groupBy(outcomes, (outcome) => outcome.status);
+function score(outcomes: readonly DependencyOutcome[]): DependencyScore {
+  const grouped = groupBy((outcome) => outcome.status, outcomes);
 
   return {
-    correct: grouped["correct"]?.length ?? 0,
-    extra: grouped["extra"]?.length ?? 0,
-    missing: grouped["missing"]?.length ?? 0,
+    correct: grouped.correct?.length ?? 0,
+    extra: grouped.extra?.length ?? 0,
+    missing: grouped.missing?.length ?? 0,
     predicted: outcomes.filter((outcome) => outcome.prediction !== undefined).length,
-    wrong: grouped["wrong"]?.length ?? 0,
+    wrong: grouped.wrong?.length ?? 0,
   };
 }
 
-function workflowSequence(units: DependencyUnit[]): DependencyPrediction[] {
+function workflowSequence(units: readonly DependencyUnit[]): readonly DependencyPrediction[] {
   const start = units.find((unit) => hasOperation(unit, "open"));
 
   if (start === undefined) {
@@ -222,7 +222,7 @@ function workflowSequence(units: DependencyUnit[]): DependencyPrediction[] {
   });
 }
 
-function formValueUses(units: DependencyUnit[]): DependencyPrediction[] {
+function formValueUses(units: readonly DependencyUnit[]): readonly DependencyPrediction[] {
   const create = units.find(
     (unit) =>
       hasOperation(unit, "create") &&
@@ -256,7 +256,7 @@ function formValueUses(units: DependencyUnit[]): DependencyPrediction[] {
     );
 }
 
-function createPreconditions(units: DependencyUnit[]): DependencyPrediction[] {
+function createPreconditions(units: readonly DependencyUnit[]): readonly DependencyPrediction[] {
   const create = units.find((unit) => hasOperation(unit, "create") && quoted(unit));
   const missing = units.find((unit) => /\bno\b/iu.test(unit.text) && hasOperation(unit, "exist"));
   const save = units.find((unit) => /^save\b/iu.test(unit.text) && hasOperation(unit, "save"));
@@ -286,7 +286,7 @@ function createPreconditions(units: DependencyUnit[]): DependencyPrediction[] {
   ];
 }
 
-function assertionAfterSave(units: DependencyUnit[]): DependencyPrediction[] {
+function assertionAfterSave(units: readonly DependencyUnit[]): readonly DependencyPrediction[] {
   const save = units.find((unit) => /^save the component\b/iu.test(unit.text));
 
   if (save === undefined) {
@@ -310,42 +310,44 @@ function assertionAfterSave(units: DependencyUnit[]): DependencyPrediction[] {
     );
 }
 
-function tableRowDataflow(units: DependencyUnit[]): DependencyPrediction[] {
-  const byLine = groupBy(units, (unit) => String(line(unit)));
+function tableRowDataflow(units: readonly DependencyUnit[]): readonly DependencyPrediction[] {
+  const byLine = groupBy((unit) => String(line(unit)), units);
 
-  return Object.values(byLine).flatMap((lineUnits) =>
-    lineUnits.flatMap((unit) => {
-      const previous = lineUnits.filter((candidate) => before({ candidate, unit }));
-      const empty = previous.find((candidate) => hasOperation(candidate, "be-empty"));
-      const provider = previous.find((candidate) => hasOperation(candidate, "provide"));
+  return Object.values(byLine)
+    .filter(defined)
+    .flatMap((lineUnits) =>
+      lineUnits.flatMap((unit) => {
+        const previous = lineUnits.filter((candidate) => before({ candidate, unit }));
+        const empty = previous.find((candidate) => hasOperation(candidate, "be-empty"));
+        const provider = previous.find((candidate) => hasOperation(candidate, "provide"));
 
-      return [
-        ...(hasOperation(unit, "use") && empty !== undefined
-          ? [
-              edge({
-                from: unit,
-                kind: "requires",
-                reason: "row use requires empty slot",
-                to: empty,
-              }),
-            ]
-          : []),
-        ...(hasOperation(unit, "use") && provider !== undefined
-          ? [
-              edge({
-                from: unit,
-                kind: "uses",
-                reason: "row use consumes provider",
-                to: provider,
-              }),
-            ]
-          : []),
-      ];
-    }),
-  );
+        return [
+          ...(hasOperation(unit, "use") && empty !== undefined
+            ? [
+                edge({
+                  from: unit,
+                  kind: "requires",
+                  reason: "row use requires empty slot",
+                  to: empty,
+                }),
+              ]
+            : []),
+          ...(hasOperation(unit, "use") && provider !== undefined
+            ? [
+                edge({
+                  from: unit,
+                  kind: "uses",
+                  reason: "row use consumes provider",
+                  to: provider,
+                }),
+              ]
+            : []),
+        ];
+      }),
+    );
 }
 
-function resultDataflow(units: DependencyUnit[]): DependencyPrediction[] {
+function resultDataflow(units: readonly DependencyUnit[]): readonly DependencyPrediction[] {
   return units.flatMap((unit) => {
     const key = componentKey(unit);
     const previous = units.filter(
@@ -404,10 +406,10 @@ function resultDataflow(units: DependencyUnit[]): DependencyPrediction[] {
 }
 
 function edge(input: {
-  from: DependencyUnit;
-  kind: DependencyKind;
-  reason: string;
-  to: DependencyUnit;
+  readonly from: DependencyUnit;
+  readonly kind: DependencyKind;
+  readonly reason: string;
+  readonly to: DependencyUnit;
 }): DependencyPrediction {
   return {
     from: input.from.id,
@@ -435,7 +437,10 @@ function componentKey(unit: DependencyUnit): string | undefined {
   return undefined;
 }
 
-function sameLineTableCell(input: { unit: DependencyUnit; units: DependencyUnit[] }): boolean {
+function sameLineTableCell(input: {
+  readonly unit: DependencyUnit;
+  readonly units: readonly DependencyUnit[];
+}): boolean {
   return input.units.filter((unit) => line(unit) === line(input.unit)).length > 2;
 }
 
@@ -451,7 +456,10 @@ function hasOperation(unit: DependencyUnit, operation: string): boolean {
   return unit.operationIds.includes(operation);
 }
 
-function before(input: { candidate: DependencyUnit; unit: DependencyUnit }): boolean {
+function before(input: {
+  readonly candidate: DependencyUnit;
+  readonly unit: DependencyUnit;
+}): boolean {
   return (
     line(input.candidate) < line(input.unit) ||
     (line(input.candidate) === line(input.unit) &&
@@ -463,29 +471,43 @@ function line(unit: DependencyUnit): number {
   return unit.source.anchor.start.line;
 }
 
-function sorted(units: DependencyUnit[]): DependencyUnit[] {
-  return sortBy(units, [
-    (unit) => unit.source.anchor.start.line,
-    (unit) => unit.source.anchor.start.column,
-    (unit) => unit.id,
-  ]);
-}
-
-function unique(predictions: DependencyPrediction[]): DependencyPrediction[] {
-  return uniqBy(
-    sortBy(predictions, [
-      (prediction) => prediction.from,
-      (prediction) => prediction.to,
-      (prediction) => prediction.kind,
-    ]),
-    edgeKey,
+function sorted(units: readonly DependencyUnit[]): readonly DependencyUnit[] {
+  return sortWith(
+    [
+      ascend((unit) => unit.source.anchor.start.line),
+      ascend((unit) => unit.source.anchor.start.column),
+      ascend((unit) => unit.id),
+    ],
+    units,
   );
 }
 
-function edgeKey(edge: { from: string; kind: string; to: string }): string {
+function unique(predictions: readonly DependencyPrediction[]): readonly DependencyPrediction[] {
+  return uniqBy(
+    edgeKey,
+    sortWith(
+      [
+        ascend((prediction) => prediction.from),
+        ascend((prediction) => prediction.to),
+        ascend((prediction) => prediction.kind),
+      ],
+      predictions,
+    ),
+  );
+}
+
+function edgeKey(edge: {
+  readonly from: string;
+  readonly kind: string;
+  readonly to: string;
+}): string {
   return [edge.from, edge.kind, edge.to].join(":");
 }
 
-function pairKey(edge: { from: string; to: string }): string {
+function pairKey(edge: { readonly from: string; readonly to: string }): string {
   return [edge.from, edge.to].join(":");
+}
+
+function defined<TValue>(value: TValue | undefined): value is TValue {
+  return value !== undefined;
 }

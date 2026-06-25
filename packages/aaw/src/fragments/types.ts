@@ -14,19 +14,19 @@ export const kinds = [
 export type FragmentKind = (typeof kinds)[number];
 
 export type FragmentArtifact = {
-  schemaVersion: "fragments/v0";
-  source: SurfaceArtifact["source"];
-  fragments: SourceFragment[];
+  readonly schemaVersion: "fragments/v0";
+  readonly source: SurfaceArtifact["source"];
+  readonly fragments: readonly SourceFragment[];
 };
 
 export type SourceFragment = {
-  id: string;
-  kind: FragmentKind;
-  source: SourceReference;
-  text: string;
-  headingPath: string[];
-  ordinal: number;
-  parent?: string;
-  role?: string;
-  meta?: DataRecord;
+  readonly id: string;
+  readonly kind: FragmentKind;
+  readonly source: SourceReference;
+  readonly text: string;
+  readonly headingPath: readonly string[];
+  readonly ordinal: number;
+  readonly parent?: string;
+  readonly role?: string;
+  readonly meta?: DataRecord;
 };

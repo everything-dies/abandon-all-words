@@ -117,5 +117,5 @@ export type ParseMappedStatementInput = {
   source: string;
   sourceSpan?: ProseAstSpan | undefined;
   text: string;
-  textMap?: SourcePoint[] | undefined;
+  textMap?: readonly SourcePoint[] | undefined;
 };

@@ -1,12 +1,10 @@
-import { createHash } from "node:crypto";
+import { ascend, groupBy, sortWith, uniq } from "ramda";
 
-import { groupBy, sortBy, uniq } from "lodash-es";
-
-import { scan as scanOperations } from "../operations/vocabulary.js";
-import type { OperationMatch } from "../operations/types.js";
+import type { OperationMatch } from "@aaw/aaw/operations/types";
+import { scan as scanOperations } from "@aaw/aaw/operations/vocabulary";
+import { scan as scanTerms } from "@aaw/aaw/terms/index";
+import type { TermMatch } from "@aaw/aaw/terms/types";
 import { isRecord } from "@aaw/core/schema/data";
-import { scan as scanTerms } from "../terms/index.js";
-import type { TermMatch } from "../terms/types.js";
 import { rangeAnchor } from "@aaw/markdown/tree/positions";
 import type { SemanticNode, SourcePoint } from "@aaw/markdown/tree/types";
 
@@ -22,28 +20,30 @@ import type {
   SpanProvenance,
 } from "./types.js";
 
+import { createHash } from "node:crypto";
+
 type SpanGroup = {
-  input: ClassifiedInput;
-  matches: TermMatch[];
+  readonly input: ClassifiedInput;
+  readonly matches: readonly TermMatch[];
 };
 
 type OperationSpanGroup = {
-  input: ClassifiedInput;
-  matches: OperationMatch[];
+  readonly input: ClassifiedInput;
+  readonly matches: readonly OperationMatch[];
 };
 
 type ClassifiedInput = {
-  node: ClassifiedNode;
-  textMap?: SourcePoint[];
+  readonly node: ClassifiedNode;
+  readonly textMap?: readonly SourcePoint[];
 };
 
 type TextRange = {
-  start: number;
-  end: number;
+  readonly start: number;
+  readonly end: number;
 };
 
 type SpanKeyInput = TextRange & {
-  text: string;
+  readonly text: string;
 };
 
 export function from(input: ClassifyInput): ClassificationArtifact {
@@ -89,11 +89,12 @@ export function from(input: ClassifyInput): ClassificationArtifact {
 }
 
 function spansFor(input: {
-  inputHashes: SpanProvenance["inputHashes"];
-  source: ClassifiedInput;
-  terms: ClassifyInput["terms"];
-}): ClassifiedSpan[] {
-  return sortBy(
+  readonly inputHashes: SpanProvenance["inputHashes"];
+  readonly source: ClassifiedInput;
+  readonly terms: ClassifyInput["terms"];
+}): readonly ClassifiedSpan[] {
+  return sortWith(
+    [ascend((span) => span.start), ascend((span) => span.kind)],
     [
       ...termSpansFor({
         inputHashes: input.inputHashes,
@@ -105,20 +106,20 @@ function spansFor(input: {
         source: input.source,
       }),
     ],
-    [(span) => span.start, (span) => span.kind],
   );
 }
 
 function termSpansFor(input: {
-  inputHashes: SpanProvenance["inputHashes"];
-  source: ClassifiedInput;
-  terms: ClassifyInput["terms"];
-}): ClassifiedSpan[] {
-  const text = input.source.node.source.text;
+  readonly inputHashes: SpanProvenance["inputHashes"];
+  readonly source: ClassifiedInput;
+  readonly terms: ClassifyInput["terms"];
+}): readonly ClassifiedSpan[] {
+  const { text } = input.source.node.source;
   const literals = quotedLiterals(text);
 
   return Object.values(
     groupBy(
+      (match) => spanKey(match),
       scanTerms({
         index: input.terms,
         text,
@@ -130,41 +131,44 @@ function termSpansFor(input: {
           text,
         }),
       ),
-      (match) => spanKey(match),
     ),
-  ).map((matches) =>
-    termSpan({
-      matches,
-      input: input.source,
-      inputHashes: input.inputHashes,
-    }),
-  );
+  )
+    .filter(present)
+    .map((matches) =>
+      termSpan({
+        matches,
+        input: input.source,
+        inputHashes: input.inputHashes,
+      }),
+    );
 }
 
 function operationSpansFor(input: {
-  inputHashes: SpanProvenance["inputHashes"];
-  source: ClassifiedInput;
-}): ClassifiedSpan[] {
+  readonly inputHashes: SpanProvenance["inputHashes"];
+  readonly source: ClassifiedInput;
+}): readonly ClassifiedSpan[] {
   return Object.values(
     groupBy(
+      (match) => spanKey(match),
       scanOperations({
         text: input.source.node.source.text,
       }),
-      (match) => spanKey(match),
     ),
-  ).map((matches) =>
-    operationSpan({
-      matches,
-      input: input.source,
-      inputHashes: input.inputHashes,
-    }),
-  );
+  )
+    .filter(present)
+    .map((matches) =>
+      operationSpan({
+        matches,
+        input: input.source,
+        inputHashes: input.inputHashes,
+      }),
+    );
 }
 
 function termSpan(
-  input: SpanGroup & { inputHashes: SpanProvenance["inputHashes"] },
+  input: SpanGroup & { readonly inputHashes: SpanProvenance["inputHashes"] },
 ): ClassifiedSpan {
-  const first = input.matches[0];
+  const [first] = input.matches;
 
   if (first === undefined) {
     throw new Error("Expected at least one term match for a classified span.");
@@ -210,9 +214,9 @@ function termSpan(
 }
 
 function operationSpan(
-  input: OperationSpanGroup & { inputHashes: SpanProvenance["inputHashes"] },
+  input: OperationSpanGroup & { readonly inputHashes: SpanProvenance["inputHashes"] },
 ): ClassifiedSpan {
-  const first = input.matches[0];
+  const [first] = input.matches;
 
   if (first === undefined) {
     throw new Error("Expected at least one operation match for a classified span.");
@@ -257,8 +261,9 @@ function operationSpan(
   };
 }
 
-function candidatesFor(matches: TermMatch[]): ClassifiedTermCandidate[] {
-  return sortBy(
+function candidatesFor(matches: readonly TermMatch[]): readonly ClassifiedTermCandidate[] {
+  return sortWith(
+    [ascend((candidate) => candidate.term), ascend((candidate) => candidate.alias)],
     matches.map((match) => ({
       termId: match.termId,
       term: match.term,
@@ -266,12 +271,12 @@ function candidatesFor(matches: TermMatch[]): ClassifiedTermCandidate[] {
       aliasSource: match.source,
       confidence: 1 as const,
     })),
-    [(candidate) => candidate.term, (candidate) => candidate.alias],
   );
 }
 
-function operationCandidatesFor(matches: OperationMatch[]) {
-  return sortBy(
+function operationCandidatesFor(matches: readonly OperationMatch[]) {
+  return sortWith(
+    [ascend((candidate) => candidate.operationId), ascend((candidate) => candidate.form)],
     matches.map((match) => ({
       operationId: match.operationId,
       category: match.category,
@@ -279,7 +284,6 @@ function operationCandidatesFor(matches: OperationMatch[]) {
       partialGroup: match.partialGroup,
       confidence: 1 as const,
     })),
-    [(candidate) => candidate.operationId, (candidate) => candidate.form],
   );
 }
 
@@ -294,7 +298,9 @@ function provenanceForArtifact(
   };
 }
 
-function provenanceForTermSpan(inputHashes: SpanProvenance["inputHashes"]): SpanProvenance[] {
+function provenanceForTermSpan(
+  inputHashes: SpanProvenance["inputHashes"],
+): readonly SpanProvenance[] {
   return [
     {
       origin: "deterministic",
@@ -305,7 +311,9 @@ function provenanceForTermSpan(inputHashes: SpanProvenance["inputHashes"]): Span
   ];
 }
 
-function provenanceForOperationSpan(inputHashes: SpanProvenance["inputHashes"]): SpanProvenance[] {
+function provenanceForOperationSpan(
+  inputHashes: SpanProvenance["inputHashes"],
+): readonly SpanProvenance[] {
   return [
     {
       origin: "deterministic",
@@ -316,7 +324,7 @@ function provenanceForOperationSpan(inputHashes: SpanProvenance["inputHashes"]):
   ];
 }
 
-function diagnostics(spans: ClassifiedSpan[]): ClassificationDiagnostic[] {
+function diagnostics(spans: readonly ClassifiedSpan[]): readonly ClassificationDiagnostic[] {
   return spans
     .filter((span) => span.kind === "term")
     .filter((span) => uniq(span.candidates.map((candidate) => candidate.termId)).length > 1)
@@ -353,12 +361,12 @@ function classifiedInput(node: ClassifiableNode): ClassifiedInput {
   };
 }
 
-function classifiableNodes(node: SemanticNode): ClassifiableNode[] {
+function classifiableNodes(node: SemanticNode): readonly ClassifiableNode[] {
   return [...(classifiable(node) ? [node] : []), ...node.children.flatMap(classifiableNodes)];
 }
 
 type ClassifiableNode = SemanticNode & {
-  kind: ClassifiedNode["nodeKind"];
+  readonly kind: ClassifiedNode["nodeKind"];
 };
 
 function classifiable(node: SemanticNode): node is ClassifiableNode {
@@ -374,10 +382,10 @@ function spanKey(match: SpanKeyInput): string {
 }
 
 function meaningful(input: {
-  literals: TextRange[];
-  match: TermMatch;
-  source: ClassifiedInput;
-  text: string;
+  readonly literals: readonly TextRange[];
+  readonly match: TermMatch;
+  readonly source: ClassifiedInput;
+  readonly text: string;
 }): boolean {
   return !input.literals.some(
     (literal) =>
@@ -391,9 +399,9 @@ function meaningful(input: {
 }
 
 function meaningfulQuotedTerm(input: {
-  literal: TextRange;
-  match: TermMatch;
-  source: ClassifiedInput;
+  readonly literal: TextRange;
+  readonly match: TermMatch;
+  readonly source: ClassifiedInput;
 }): boolean {
   return (
     sameRange(input.literal, input.match) &&
@@ -412,11 +420,11 @@ function literalValueCell(node: ClassifiedNode): boolean {
   return node.nodeKind === "tableCell" && node.meta?.["column"] === "Value";
 }
 
-function quotedLiterals(text: string): TextRange[] {
+function quotedLiterals(text: string): readonly TextRange[] {
   return quotePairs(Array.from(text.matchAll(/"/gu)).map((match) => match.index ?? 0));
 }
 
-function quotePairs(indices: number[]): TextRange[] {
+function quotePairs(indices: readonly number[]): readonly TextRange[] {
   const [start, end, ...rest] = indices;
 
   return start === undefined || end === undefined
@@ -424,7 +432,7 @@ function quotePairs(indices: number[]): TextRange[] {
     : [{ start: start + 1, end }, ...quotePairs(rest)];
 }
 
-function trimmed(input: { range: TextRange; text: string }): TextRange {
+function trimmed(input: { readonly range: TextRange; readonly text: string }): TextRange {
   const value = input.text.slice(input.range.start, input.range.end);
   const leading = /^\s*/u.exec(value)?.[0].length ?? 0;
   const trailing = /\s*$/u.exec(value)?.[0].length ?? 0;
@@ -435,7 +443,7 @@ function trimmed(input: { range: TextRange; text: string }): TextRange {
   };
 }
 
-function contains(input: { container: TextRange; range: TextRange }): boolean {
+function contains(input: { readonly container: TextRange; readonly range: TextRange }): boolean {
   return input.range.start >= input.container.start && input.range.end <= input.container.end;
 }
 
@@ -465,4 +473,8 @@ function stable(value: unknown): string {
     .sort(([left], [right]) => left.localeCompare(right))
     .map(([key, item]) => `${JSON.stringify(key)}:${stable(item)}`)
     .join(",")}}`;
+}
+
+function present<TValue>(value: TValue | undefined): value is TValue {
+  return value !== undefined;
 }

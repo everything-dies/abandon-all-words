@@ -1,22 +1,24 @@
+import { sortBy } from "ramda";
+
 export type ShardInput<Item, Output> = {
-  concurrency: number;
-  items: Item[];
-  run: (item: Item) => Promise<Output>;
+  readonly concurrency: number;
+  readonly items: readonly Item[];
+  readonly run: (item: Item) => Promise<Output>;
 };
 
 type IndexedOutput<Output> = {
-  index: number;
-  output: Output;
+  readonly index: number;
+  readonly output: Output;
 };
 
 type IndexedItem<Item> = {
-  index: number;
-  item: Item;
+  readonly index: number;
+  readonly item: Item;
 };
 
 export async function runDocumentShards<Item, Output>(
   input: ShardInput<Item, Output>,
-): Promise<Output[]> {
+): Promise<readonly Output[]> {
   const indexed = input.items.map((item, index) => ({ index, item }));
   const shards = shardItems({
     concurrency: input.concurrency,
@@ -31,16 +33,13 @@ export async function runDocumentShards<Item, Output>(
     ),
   );
 
-  return results
-    .flat()
-    .sort((left, right) => left.index - right.index)
-    .map((result) => result.output);
+  return sortBy((result) => result.index, results.flat()).map((result) => result.output);
 }
 
 function runShard<Item, Output>(input: {
-  items: IndexedItem<Item>[];
-  run: (item: Item) => Promise<Output>;
-}): Promise<IndexedOutput<Output>[]> {
+  readonly items: readonly IndexedItem<Item>[];
+  readonly run: (item: Item) => Promise<Output>;
+}): Promise<readonly IndexedOutput<Output>[]> {
   const [head, ...tail] = input.items;
 
   if (head === undefined) {
@@ -56,15 +55,15 @@ function runShard<Item, Output>(input: {
 }
 
 function shardItems<Item>(input: {
-  concurrency: number;
-  items: IndexedItem<Item>[];
-}): IndexedItem<Item>[][] {
+  readonly concurrency: number;
+  readonly items: readonly IndexedItem<Item>[];
+}): readonly (readonly IndexedItem<Item>[])[] {
   const size = Math.max(1, Math.min(input.concurrency, input.items.length || 1));
-  const empty: IndexedItem<Item>[][] = Array.from({ length: size }, () => []);
+  const empty: readonly (readonly IndexedItem<Item>[])[] = Array.from({ length: size }, () => []);
 
   return input.items
     .reduce<
-      IndexedItem<Item>[][]
+      readonly (readonly IndexedItem<Item>[])[]
     >((shards, item, index) => shards.map((shard, shardIndex) => (shardIndex === index % size ? [...shard, item] : shard)), empty)
     .filter((shard) => shard.length > 0);
 }

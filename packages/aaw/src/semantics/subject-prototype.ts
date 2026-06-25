@@ -1,105 +1,105 @@
-import { compact, sortBy } from "lodash-es";
+import { sortBy } from "ramda";
 
 export const subjectCardinalities = ["one", "optionalOne", "many", "atLeastOne"] as const;
 
 export type SubjectCardinality = (typeof subjectCardinalities)[number];
 
 export type SubjectPrototypeArtifact = {
-  schemaVersion: "subject-prototype/v0";
-  source: {
-    text: string;
+  readonly schemaVersion: "subject-prototype/v0";
+  readonly source: {
+    readonly text: string;
   };
-  queries: SubjectQuery[];
-  sets: SubjectSet[];
-  diagnostics: SubjectDiagnostic[];
+  readonly queries: readonly SubjectQuery[];
+  readonly sets: readonly SubjectSet[];
+  readonly diagnostics: readonly SubjectDiagnostic[];
 };
 
 export type SubjectQuery = {
-  id: string;
-  text: string;
-  head: SubjectHead;
-  facet?: SubjectFacet;
-  modifiers: string[];
-  filters: SubjectFilter[];
-  relations: SubjectRelation[];
-  cardinality: SubjectCardinalityRequirement;
-  span: TextSpan;
+  readonly id: string;
+  readonly text: string;
+  readonly head: SubjectHead;
+  readonly facet?: SubjectFacet;
+  readonly modifiers: readonly string[];
+  readonly filters: readonly SubjectFilter[];
+  readonly relations: readonly SubjectRelation[];
+  readonly cardinality: SubjectCardinalityRequirement;
+  readonly span: TextSpan;
 };
 
 export type SubjectHead =
   | {
-      kind: "term";
-      termId: string;
-      text: string;
+      readonly kind: "term";
+      readonly termId: string;
+      readonly text: string;
     }
   | {
-      kind: "implicit";
-      text: string;
+      readonly kind: "implicit";
+      readonly text: string;
     };
 
 export type SubjectFacet = "component" | "slot";
 
 export type SubjectFilter =
   | {
-      kind: "state";
-      state: "empty" | "explicitZero" | "selected";
-      polarity: "is" | "isNot";
+      readonly kind: "state";
+      readonly state: "empty" | "explicitZero" | "selected";
+      readonly polarity: "is" | "isNot";
     }
   | {
-      kind: "ordinal";
-      value: "first";
+      readonly kind: "ordinal";
+      readonly value: "first";
     };
 
 export type SubjectRelation = {
-  kind: "by" | "for";
-  target: SubjectQuery;
+  readonly kind: "by" | "for";
+  readonly target: SubjectQuery;
 };
 
 export type SubjectCardinalityRequirement = {
-  required: SubjectCardinality;
-  possible: SubjectCardinality;
+  readonly required: SubjectCardinality;
+  readonly possible: SubjectCardinality;
 };
 
 export type SubjectSet = {
-  queryId: string;
-  cardinality: SubjectCardinalityRequirement;
-  status: "query";
-  diagnostics: SubjectDiagnostic[];
+  readonly queryId: string;
+  readonly cardinality: SubjectCardinalityRequirement;
+  readonly status: "query";
+  readonly diagnostics: readonly SubjectDiagnostic[];
 };
 
 export type SubjectDiagnostic = {
-  id: string;
-  severity: "error" | "warning" | "info";
-  code: string;
-  message: string;
-  queryId?: string;
-  span: TextSpan;
+  readonly id: string;
+  readonly severity: "error" | "warning" | "info";
+  readonly code: string;
+  readonly message: string;
+  readonly queryId?: string;
+  readonly span: TextSpan;
 };
 
 export type TextSpan = {
-  start: number;
-  end: number;
-  text: string;
+  readonly start: number;
+  readonly end: number;
+  readonly text: string;
 };
 
 type TermDefinition = {
-  aliases: string[];
-  facet?: SubjectFacet;
-  head: Extract<SubjectHead, { kind: "term" }>;
+  readonly aliases: readonly string[];
+  readonly facet?: SubjectFacet;
+  readonly head: Extract<SubjectHead, { readonly kind: "term" }>;
 };
 
 type ParseResult = {
-  query: SubjectQuery;
-  consumed: string[];
+  readonly query: SubjectQuery;
+  readonly consumed: readonly string[];
 };
 
 type RelationCandidate = {
-  kind: SubjectRelation["kind"];
-  subjectTokens: string[];
-  targetTokens: string[];
+  readonly kind: SubjectRelation["kind"];
+  readonly subjectTokens: readonly string[];
+  readonly targetTokens: readonly string[];
 };
 
-const termDefinitions: TermDefinition[] = [
+const termDefinitions: readonly TermDefinition[] = [
   {
     aliases: ["component"],
     head: termHead({
@@ -165,7 +165,7 @@ const comparativePhrases = [
 ] as const;
 const termAliases = termDefinitions.flatMap((term) => term.aliases);
 
-export function analyze(input: { text: string }): SubjectPrototypeArtifact {
+export function analyze(input: { readonly text: string }): SubjectPrototypeArtifact {
   const span = {
     start: 0,
     end: input.text.length,
@@ -193,18 +193,21 @@ export function analyze(input: { text: string }): SubjectPrototypeArtifact {
   };
 }
 
-function blockingDiagnostics(input: { span: TextSpan; tokens: string[] }): SubjectDiagnostic[] {
-  return compact([
+function blockingDiagnostics(input: {
+  readonly span: TextSpan;
+  readonly tokens: readonly string[];
+}): readonly SubjectDiagnostic[] {
+  return [
     unsupportedNegativeExistential(input),
     unsupportedConjunction(input),
     unsupportedComparative(input),
     unsupportedTermSlot(input),
-  ]);
+  ].filter(present);
 }
 
 function unsupportedNegativeExistential(input: {
-  span: TextSpan;
-  tokens: string[];
+  readonly span: TextSpan;
+  readonly tokens: readonly string[];
 }): SubjectDiagnostic | undefined {
   return input.tokens.includes("no")
     ? blockingDiagnostic({
@@ -216,8 +219,8 @@ function unsupportedNegativeExistential(input: {
 }
 
 function unsupportedConjunction(input: {
-  span: TextSpan;
-  tokens: string[];
+  readonly span: TextSpan;
+  readonly tokens: readonly string[];
 }): SubjectDiagnostic | undefined {
   return input.tokens.includes("and")
     ? blockingDiagnostic({
@@ -229,8 +232,8 @@ function unsupportedConjunction(input: {
 }
 
 function unsupportedComparative(input: {
-  span: TextSpan;
-  tokens: string[];
+  readonly span: TextSpan;
+  readonly tokens: readonly string[];
 }): SubjectDiagnostic | undefined {
   return comparativePhrase(input.tokens) === undefined
     ? undefined
@@ -242,8 +245,8 @@ function unsupportedComparative(input: {
 }
 
 function unsupportedTermSlot(input: {
-  span: TextSpan;
-  tokens: string[];
+  readonly span: TextSpan;
+  readonly tokens: readonly string[];
 }): SubjectDiagnostic | undefined {
   const term = nonComponentTermBeforeSlot(input.tokens);
 
@@ -256,13 +259,13 @@ function unsupportedTermSlot(input: {
       });
 }
 
-function comparativePhrase(tokens: string[]): string | undefined {
+function comparativePhrase(tokens: readonly string[]): string | undefined {
   const normalized = phrase(tokens);
 
   return comparativePhrases.find((candidate) => normalized.includes(candidate));
 }
 
-function nonComponentTermBeforeSlot(tokens: string[]): string | undefined {
+function nonComponentTermBeforeSlot(tokens: readonly string[]): string | undefined {
   const slotIndex = tokens.findIndex((token) => token === "slot" || token === "slots");
   const beforeSlot = slotIndex < 0 ? [] : tokens.slice(0, slotIndex);
   const normalized = phrase(beforeSlot);
@@ -271,12 +274,12 @@ function nonComponentTermBeforeSlot(tokens: string[]): string | undefined {
   return slotIndex < 0 || componentSlot
     ? undefined
     : sortBy(
-        termAliases.filter((alias) => alias !== "component" && normalized.includes(alias)),
         (alias) => -alias.length,
+        termAliases.filter((alias) => alias !== "component" && normalized.includes(alias)),
       )[0];
 }
 
-function parseSubject(input: { span: TextSpan }): ParseResult | undefined {
+function parseSubject(input: { readonly span: TextSpan }): ParseResult | undefined {
   const tokens = tokenize(input.span.text);
   const relation = relationCandidate(tokens);
   const parsed = parseSimpleSubject({
@@ -307,7 +310,10 @@ function parseSubject(input: { span: TextSpan }): ParseResult | undefined {
       };
 }
 
-function parseSimpleSubject(input: { span: TextSpan; tokens: string[] }): ParseResult | undefined {
+function parseSimpleSubject(input: {
+  readonly span: TextSpan;
+  readonly tokens: readonly string[];
+}): ParseResult | undefined {
   const stripped = stripDeterminer(input.tokens);
   const quantifier = quantifierFor(stripped.tokens);
   const withoutQuantifier = stripQuantifier({
@@ -330,14 +336,14 @@ function parseSimpleSubject(input: { span: TextSpan; tokens: string[] }): ParseR
 }
 
 function queryFor(input: {
-  head: {
-    consumed: string[];
-    facet?: SubjectFacet;
-    head: SubjectHead;
+  readonly head: {
+    readonly consumed: readonly string[];
+    readonly facet?: SubjectFacet;
+    readonly head: SubjectHead;
   };
-  quantifier: string | undefined;
-  span: TextSpan;
-  tokens: string[];
+  readonly quantifier: string | undefined;
+  readonly span: TextSpan;
+  readonly tokens: readonly string[];
 }): SubjectQuery {
   const queryFilters = filters(input.tokens);
 
@@ -358,7 +364,7 @@ function queryFor(input: {
   };
 }
 
-function relationCandidate(tokens: string[]): RelationCandidate | undefined {
+function relationCandidate(tokens: readonly string[]): RelationCandidate | undefined {
   const possessive = possessiveCandidate(tokens);
 
   return (
@@ -369,7 +375,7 @@ function relationCandidate(tokens: string[]): RelationCandidate | undefined {
   );
 }
 
-function possessiveCandidate(tokens: string[]): RelationCandidate | undefined {
+function possessiveCandidate(tokens: readonly string[]): RelationCandidate | undefined {
   const index = tokens.findIndex((token) => token.endsWith("'s"));
 
   return index < 0
@@ -382,8 +388,8 @@ function possessiveCandidate(tokens: string[]): RelationCandidate | undefined {
 }
 
 function explicitRelationCandidate(input: {
-  tokens: string[];
-  word: (typeof relationWords)[number];
+  readonly tokens: readonly string[];
+  readonly word: (typeof relationWords)[number];
 }): RelationCandidate | undefined {
   const index = input.tokens.indexOf(input.word);
 
@@ -397,9 +403,9 @@ function explicitRelationCandidate(input: {
 }
 
 function nestedRelationTarget(input: {
-  kind: SubjectRelation["kind"];
-  subject: SubjectQuery;
-  tokens: string[];
+  readonly kind: SubjectRelation["kind"];
+  readonly subject: SubjectQuery;
+  readonly tokens: readonly string[];
 }): SubjectQuery {
   const targetText = phrase(input.tokens);
   const parsed = parseSimpleSubject({
@@ -435,11 +441,11 @@ function nestedRelationTarget(input: {
   );
 }
 
-function headFor(tokens: string[]):
+function headFor(tokens: readonly string[]):
   | {
-      consumed: string[];
-      facet?: SubjectFacet;
-      head: SubjectHead;
+      readonly consumed: readonly string[];
+      readonly facet?: SubjectFacet;
+      readonly head: SubjectHead;
     }
   | undefined {
   const normalized = phrase(tokens);
@@ -474,16 +480,17 @@ function headFor(tokens: string[]):
           };
 }
 
-function termFor(tokens: string[]):
+function termFor(tokens: readonly string[]):
   | {
-      alias: string;
-      facet?: SubjectFacet;
-      head: SubjectHead;
+      readonly alias: string;
+      readonly facet?: SubjectFacet;
+      readonly head: SubjectHead;
     }
   | undefined {
   const normalized = phrase(tokens);
 
   return sortBy(
+    (term) => -term.alias.length,
     termDefinitions
       .flatMap((term) =>
         term.aliases.map((alias) => ({
@@ -493,14 +500,13 @@ function termFor(tokens: string[]):
         })),
       )
       .filter((term) => normalized.includes(term.alias)),
-    (term) => -term.alias.length,
   )[0];
 }
 
 function implicitHead(text: string):
   | {
-      consumed: string[];
-      head: SubjectHead;
+      readonly consumed: readonly string[];
+      readonly head: SubjectHead;
     }
   | undefined {
   return text.length === 0
@@ -514,16 +520,16 @@ function implicitHead(text: string):
       };
 }
 
-function filters(tokens: string[]): SubjectFilter[] {
-  return compact([
+function filters(tokens: readonly string[]): readonly SubjectFilter[] {
+  return [
     emptyFilter(tokens),
     explicitZeroFilter(tokens),
     selectedFilter(tokens),
     ordinalFilter(tokens),
-  ]);
+  ].filter(present);
 }
 
-function emptyFilter(tokens: string[]): SubjectFilter | undefined {
+function emptyFilter(tokens: readonly string[]): SubjectFilter | undefined {
   return tokens.includes("empty")
     ? {
         kind: "state",
@@ -533,7 +539,7 @@ function emptyFilter(tokens: string[]): SubjectFilter | undefined {
     : undefined;
 }
 
-function explicitZeroFilter(tokens: string[]): SubjectFilter | undefined {
+function explicitZeroFilter(tokens: readonly string[]): SubjectFilter | undefined {
   return tokens.includes("explicit")
     ? {
         kind: "state",
@@ -543,7 +549,7 @@ function explicitZeroFilter(tokens: string[]): SubjectFilter | undefined {
     : undefined;
 }
 
-function selectedFilter(tokens: string[]): SubjectFilter | undefined {
+function selectedFilter(tokens: readonly string[]): SubjectFilter | undefined {
   return tokens.includes("selected")
     ? {
         kind: "state",
@@ -553,7 +559,7 @@ function selectedFilter(tokens: string[]): SubjectFilter | undefined {
     : undefined;
 }
 
-function ordinalFilter(tokens: string[]): SubjectFilter | undefined {
+function ordinalFilter(tokens: readonly string[]): SubjectFilter | undefined {
   return tokens.includes("first")
     ? {
         kind: "ordinal",
@@ -562,19 +568,19 @@ function ordinalFilter(tokens: string[]): SubjectFilter | undefined {
     : undefined;
 }
 
-function modifiers(tokens: string | string[]): string[] {
+function modifiers(tokens: string | readonly string[]): readonly string[] {
   const values = typeof tokens === "string" ? tokenize(tokens) : tokens;
 
-  return compact([
+  return [
     values.includes("explicit") ? "explicit" : undefined,
     values.includes("selected") ? "selected" : undefined,
-  ]);
+  ].filter(present);
 }
 
 function cardinality(input: {
-  filters: SubjectFilter[];
-  quantifier: string | undefined;
-  tokens: string[];
+  readonly filters: readonly SubjectFilter[];
+  readonly quantifier: string | undefined;
+  readonly tokens: readonly string[];
 }): SubjectCardinalityRequirement {
   const required =
     input.quantifier === undefined && input.tokens.includes("slots")
@@ -600,9 +606,9 @@ function requiredCardinality(quantifier: string | undefined): SubjectCardinality
 }
 
 function possibleCardinality(input: {
-  filters: SubjectFilter[];
-  required: SubjectCardinality;
-  tokens: string[];
+  readonly filters: readonly SubjectFilter[];
+  readonly required: SubjectCardinality;
+  readonly tokens: readonly string[];
 }): SubjectCardinality {
   const positiveEmpty = input.filters.some(
     (filter) => filter.kind === "state" && filter.state === "empty" && filter.polarity === "is",
@@ -626,7 +632,7 @@ function subjectSet(query: SubjectQuery): SubjectSet {
   };
 }
 
-function cardinalityDiagnostics(query: SubjectQuery): SubjectDiagnostic[] {
+function cardinalityDiagnostics(query: SubjectQuery): readonly SubjectDiagnostic[] {
   return query.cardinality.required === "one" &&
     query.cardinality.possible === "many" &&
     query.facet === "slot" &&
@@ -662,9 +668,9 @@ function unparsedDiagnostic(text: string): SubjectDiagnostic {
 }
 
 function blockingDiagnostic(input: {
-  code: string;
-  message: string;
-  span: TextSpan;
+  readonly code: string;
+  readonly message: string;
+  readonly span: TextSpan;
 }): SubjectDiagnostic {
   return {
     id: [input.code, String(input.span.start), String(input.span.end)].join(":"),
@@ -675,8 +681,11 @@ function blockingDiagnostic(input: {
   };
 }
 
-function stripDeterminer(tokens: string[]): { consumed: string[]; tokens: string[] } {
-  const first = tokens[0];
+function stripDeterminer(tokens: readonly string[]): {
+  readonly consumed: readonly string[];
+  readonly tokens: readonly string[];
+} {
+  const [first] = tokens;
 
   return first !== undefined && determiners.includes(first as (typeof determiners)[number])
     ? {
@@ -689,9 +698,9 @@ function stripDeterminer(tokens: string[]): { consumed: string[]; tokens: string
       };
 }
 
-function quantifierFor(tokens: string[]): string | undefined {
+function quantifierFor(tokens: readonly string[]): string | undefined {
   const firstTwo = tokens.slice(0, 2).join(" ");
-  const first = tokens[0];
+  const [first] = tokens;
 
   return quantifiers.includes(firstTwo as (typeof quantifiers)[number])
     ? firstTwo
@@ -700,9 +709,12 @@ function quantifierFor(tokens: string[]): string | undefined {
       : undefined;
 }
 
-function stripQuantifier(input: { quantifier: string | undefined; tokens: string[] }): {
-  consumed: string[];
-  tokens: string[];
+function stripQuantifier(input: {
+  readonly quantifier: string | undefined;
+  readonly tokens: readonly string[];
+}): {
+  readonly consumed: readonly string[];
+  readonly tokens: readonly string[];
 } {
   return input.quantifier === undefined
     ? {
@@ -715,7 +727,7 @@ function stripQuantifier(input: { quantifier: string | undefined; tokens: string
       };
 }
 
-function takeUntilBoundary(tokens: string[]): string[] {
+function takeUntilBoundary(tokens: readonly string[]): readonly string[] {
   const index = tokens.findIndex((token) =>
     ["are", "because", "can", "do", "does", "is", "must", "should", "was", "were"].includes(token),
   );
@@ -723,18 +735,21 @@ function takeUntilBoundary(tokens: string[]): string[] {
   return index < 0 ? tokens : tokens.slice(0, index);
 }
 
-function tokenize(text: string): string[] {
+function tokenize(text: string): readonly string[] {
   return normalize(text)
     .replace(/[^a-z0-9'\s]/gu, " ")
     .split(/\s+/u)
     .filter((token) => token.length > 0);
 }
 
-function phrase(tokens: string[]): string {
+function phrase(tokens: readonly string[]): string {
   return tokens.join(" ");
 }
 
-function termHead(input: { termId: string; text: string }): Extract<SubjectHead, { kind: "term" }> {
+function termHead(input: {
+  readonly termId: string;
+  readonly text: string;
+}): Extract<SubjectHead, { readonly kind: "term" }> {
   return {
     kind: "term",
     termId: input.termId,
@@ -742,10 +757,14 @@ function termHead(input: { termId: string; text: string }): Extract<SubjectHead,
   };
 }
 
-function idFor(input: { kind: string; span: TextSpan }): string {
+function idFor(input: { readonly kind: string; readonly span: TextSpan }): string {
   return [input.kind, String(input.span.start), String(input.span.end)].join(":");
 }
 
 function normalize(text: string): string {
   return text.trim().toLowerCase();
+}
+
+function present<T>(value: T | undefined): value is T {
+  return value !== undefined;
 }

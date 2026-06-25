@@ -5,43 +5,43 @@ import type {
   ExecutionOutcomeStatus,
   ExecutionProgram,
   ExecutionRollup,
-} from "../execution/effect-program.js";
+} from "@aaw/aaw/execution/effect-program";
 
 export type ReportDiagnosticOwner = "author" | "product" | "dev" | "dialect-data";
 
 export type ReportDiagnostic = ExecutionDiagnostic & {
-  owner: ReportDiagnosticOwner;
+  readonly owner: ReportDiagnosticOwner;
 };
 
 export type ReportEffect = ExecutionEffect;
 
 export type ReportOutcome = {
-  diagnostics: readonly ReportDiagnostic[];
-  lineageId: string;
-  status: ExecutionOutcomeStatus;
-  traceDelta: readonly string[];
-  blockedBy?: readonly string[] | undefined;
-  effect?: ReportEffect | undefined;
-  section?: string | undefined;
-  text?: string | undefined;
+  readonly diagnostics: readonly ReportDiagnostic[];
+  readonly lineageId: string;
+  readonly status: ExecutionOutcomeStatus;
+  readonly traceDelta: readonly string[];
+  readonly blockedBy?: readonly string[] | undefined;
+  readonly effect?: ReportEffect | undefined;
+  readonly section?: string | undefined;
+  readonly text?: string | undefined;
 };
 
 export type ReportSpec = {
-  diagnostics: Readonly<Record<ReportDiagnosticOwner, readonly ReportDiagnostic[]>>;
-  outcomes: readonly ReportOutcome[];
-  rollup: ExecutionRollup;
-  specId: string;
+  readonly diagnostics: Readonly<Record<ReportDiagnosticOwner, readonly ReportDiagnostic[]>>;
+  readonly outcomes: readonly ReportOutcome[];
+  readonly rollup: ExecutionRollup;
+  readonly specId: string;
 };
 
 export type Report = {
-  diagnostics: Readonly<Record<ReportDiagnosticOwner, readonly ReportDiagnostic[]>>;
-  rollup: ExecutionRollup;
-  specs: readonly ReportSpec[];
+  readonly diagnostics: Readonly<Record<ReportDiagnosticOwner, readonly ReportDiagnostic[]>>;
+  readonly rollup: ExecutionRollup;
+  readonly specs: readonly ReportSpec[];
 };
 
 export type ReportInput = {
-  program: ExecutionProgram;
-  specId: string;
+  readonly program: ExecutionProgram;
+  readonly specId: string;
 };
 
 const diagnosticOwners: readonly ReportDiagnosticOwner[] = [

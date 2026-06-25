@@ -1,72 +1,72 @@
-import { take } from "lodash-es";
+import { take } from "ramda";
 
-import type { SourceFragment } from "../fragments/types.js";
-import type { GrammarEdge, GrammarNode } from "../grammar/types.js";
-import type { OperationDefinition } from "../operations/types.js";
-import { vocabulary as operationVocabulary } from "../operations/vocabulary.js";
+import type { SourceFragment } from "@aaw/aaw/fragments/types";
+import type { GrammarEdge, GrammarNode } from "@aaw/aaw/grammar/types";
+import type { OperationDefinition } from "@aaw/aaw/operations/types";
+import { vocabulary as operationVocabulary } from "@aaw/aaw/operations/vocabulary";
+import type { TermEntry } from "@aaw/aaw/terms/types";
 import type { SourceReference } from "@aaw/core/source/types";
-import type { TermEntry } from "../terms/types.js";
 
 import type { AdvisoryInput } from "./types.js";
 
 type Prompt = {
-  developer: string;
-  user: string;
+  readonly developer: string;
+  readonly user: string;
 };
 
 type PromptFragment = {
-  id: string;
-  kind: string;
-  role: string;
-  text: string;
-  headingPath: string[];
-  source: SourceReference;
+  readonly id: string;
+  readonly kind: string;
+  readonly role: string;
+  readonly text: string;
+  readonly headingPath: readonly string[];
+  readonly source: SourceReference;
 };
 
 type PromptNode = {
-  id: string;
-  kind: string;
-  text: string;
-  fragment: string;
-  parent: string;
-  resolve: string;
-  meta: unknown;
+  readonly id: string;
+  readonly kind: string;
+  readonly text: string;
+  readonly fragment: string;
+  readonly parent: string;
+  readonly resolve: string;
+  readonly meta: unknown;
 };
 
 type PromptEdge = {
-  id: string;
-  kind: string;
-  from: string;
-  to: string;
+  readonly id: string;
+  readonly kind: string;
+  readonly from: string;
+  readonly to: string;
 };
 
 type PromptTerm = {
-  id: string;
-  term: string;
-  aliases: string[];
+  readonly id: string;
+  readonly term: string;
+  readonly aliases: readonly string[];
 };
 
 type PromptOperation = {
-  id: string;
-  category: string;
-  forms: readonly string[];
-  partialGroup: string;
+  readonly id: string;
+  readonly category: string;
+  readonly forms: readonly string[];
+  readonly partialGroup: string;
 };
 
 type BuildOptions = {
-  alternatives?: number;
-  glossary?: number;
-  operations?: number;
-  suggestions?: number;
-  terms?: number;
+  readonly alternatives?: number;
+  readonly glossary?: number;
+  readonly operations?: number;
+  readonly suggestions?: number;
+  readonly terms?: number;
 };
 
 type Limits = {
-  alternatives: number;
-  glossary: number;
-  operations: number;
-  suggestions: number;
-  terms: number;
+  readonly alternatives: number;
+  readonly glossary: number;
+  readonly operations: number;
+  readonly suggestions: number;
+  readonly terms: number;
 };
 
 export function build(input: AdvisoryInput, options: BuildOptions = {}): Prompt {
@@ -103,7 +103,7 @@ function limits(options: BuildOptions): Limits {
   };
 }
 
-function payload(value: { input: AdvisoryInput; limits: Limits }) {
+function payload(value: { readonly input: AdvisoryInput; readonly limits: Limits }) {
   return {
     task: "Analyze this Human Spec and return advisory suggestions for later deterministic resolution.",
     constraints: [
@@ -127,11 +127,11 @@ function payload(value: { input: AdvisoryInput; limits: Limits }) {
       nodes: value.input.grammar.nodes.map(node),
       edges: value.input.grammar.edges.map(edge),
     },
-    termIndex: take(value.input.terms?.entries ?? [], value.limits.terms).map(term),
-    operationVocabulary: take(operationVocabulary, value.limits.operations).map(operation),
+    termIndex: take(value.limits.terms, value.input.terms?.entries ?? []).map(term),
+    operationVocabulary: take(value.limits.operations, operationVocabulary).map(operation),
     glossary: take(
-      value.input.glossary.flatMap((artifact) => artifact.fragments.map(fragment)),
       value.limits.glossary,
+      value.input.glossary.flatMap((artifact) => artifact.fragments.map(fragment)),
     ),
   };
 }

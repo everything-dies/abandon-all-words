@@ -1,6 +1,3 @@
-import assert from "node:assert/strict";
-import test from "node:test";
-
 import {
   advisory,
   classification,
@@ -14,6 +11,9 @@ import {
   type SourceAnchor,
   type SourceReference,
 } from "@aaw/aaw";
+
+import assert from "node:assert/strict";
+import test from "node:test";
 
 const sourcePath = "specs/eval.md";
 
@@ -471,7 +471,7 @@ void test("counts labeled negative spans as extra predictions", () => {
       ],
     },
   });
-  const outcome = artifact.outcomes[0];
+  const [outcome] = artifact.outcomes;
 
   assert.equal(outcome?.kind, "labeled");
   assert.equal(outcome?.deterministic.status, "extra");
@@ -520,7 +520,7 @@ void test("counts advisory term suggestions without term ids on negative labels 
       ],
     },
   });
-  const outcome = artifact.outcomes[0];
+  const [outcome] = artifact.outcomes;
 
   assert.equal(outcome?.kind, "labeled");
   assert.equal(outcome?.advisory?.status, "extra");
@@ -642,7 +642,7 @@ void test("does not score advisory term ids hidden in generic details", () => {
       labels: [label("delivery-fee")],
     },
   });
-  const outcome = artifact.outcomes[0];
+  const [outcome] = artifact.outcomes;
 
   assert.equal(outcome?.agreement, "conflict");
   assert.equal(outcome?.advisory?.status, "wrong");
@@ -768,11 +768,11 @@ function label(id: "cost" | "customer-fee" | "delivery-fee" | "service-fee") {
 }
 
 function suggestion(input: {
-  details?: AdvisorySuggestion["details"];
-  id: string;
-  label?: ReturnType<typeof label>;
-  source?: SourceReference;
-  termId?: string;
+  readonly details?: AdvisorySuggestion["details"];
+  readonly id: string;
+  readonly label?: ReturnType<typeof label>;
+  readonly source?: SourceReference;
+  readonly termId?: string;
 }): AdvisorySuggestion {
   const source = input.source ?? input.label?.source;
 
@@ -797,9 +797,9 @@ function suggestion(input: {
 }
 
 function operationSuggestion(input: {
-  id: string;
-  label: { source: SourceReference } & Record<string, unknown>;
-  operationId?: OperationId;
+  readonly id: string;
+  readonly label: { readonly source: SourceReference } & Record<string, unknown>;
+  readonly operationId?: OperationId;
 }): AdvisorySuggestion {
   return {
     id: input.id,
@@ -817,7 +817,11 @@ function operationSuggestion(input: {
   };
 }
 
-function negativeLabel(input: { id: string; line: number; text: string }) {
+function negativeLabel(input: {
+  readonly id: string;
+  readonly line: number;
+  readonly text: string;
+}) {
   return {
     id: input.id,
     kind: "term" as const,
@@ -854,7 +858,12 @@ function operationLabel(id: "appear" | "open" | "save") {
     },
   } satisfies Record<
     string,
-    { column: number; line: number; operationId: OperationId; text: string }
+    {
+      readonly column: number;
+      readonly line: number;
+      readonly operationId: OperationId;
+      readonly text: string;
+    }
   >;
   const item = labels[id];
 
@@ -873,7 +882,9 @@ function operationLabel(id: "appear" | "open" | "save") {
   };
 }
 
-function advisoryArtifact(input: { suggestions: AdvisorySuggestion[] }): AdvisoryArtifact {
+function advisoryArtifact(input: {
+  readonly suggestions: readonly AdvisorySuggestion[];
+}): AdvisoryArtifact {
   return {
     schemaVersion: "advisory/v0",
     provider: {
@@ -885,7 +896,11 @@ function advisoryArtifact(input: { suggestions: AdvisorySuggestion[] }): Advisor
   };
 }
 
-function term(input: { aliases?: string[]; id: string; term: string }) {
+function term(input: {
+  readonly aliases?: readonly string[];
+  readonly id: string;
+  readonly term: string;
+}) {
   return {
     path: `glossary/${input.id}.md`,
     content: [
@@ -898,7 +913,7 @@ function term(input: { aliases?: string[]; id: string; term: string }) {
   };
 }
 
-function anchor(input: { line: number; text: string }): SourceAnchor {
+function anchor(input: { readonly line: number; readonly text: string }): SourceAnchor {
   return anchorAt({
     column: 5,
     line: input.line,
@@ -906,7 +921,11 @@ function anchor(input: { line: number; text: string }): SourceAnchor {
   });
 }
 
-function anchorAt(input: { column: number; line: number; text: string }): SourceAnchor {
+function anchorAt(input: {
+  readonly column: number;
+  readonly line: number;
+  readonly text: string;
+}): SourceAnchor {
   return {
     path: sourcePath,
     start: {
@@ -920,7 +939,11 @@ function anchorAt(input: { column: number; line: number; text: string }): Source
   };
 }
 
-function sourceReference(input: { column?: number; line: number; text: string }): SourceReference {
+function sourceReference(input: {
+  readonly column?: number;
+  readonly line: number;
+  readonly text: string;
+}): SourceReference {
   return {
     text: input.text,
     anchor:

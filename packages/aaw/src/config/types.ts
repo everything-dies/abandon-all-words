@@ -1,15 +1,15 @@
 export type RawConfig = {
-  binding?: string;
-  glossary: string | string[];
-  specs: string | string[];
-  visitors: string | string[];
+  readonly binding?: string;
+  readonly glossary: string | readonly string[];
+  readonly specs: string | readonly string[];
+  readonly visitors: string | readonly string[];
 };
 
 export type ProjectConfig = {
-  binding?: string | undefined;
-  path: string;
-  root: string;
-  glossary: string[];
-  specs: string[];
-  visitors: string[];
+  readonly binding?: string | undefined;
+  readonly path: string;
+  readonly root: string;
+  readonly glossary: readonly string[];
+  readonly specs: readonly string[];
+  readonly visitors: readonly string[];
 };

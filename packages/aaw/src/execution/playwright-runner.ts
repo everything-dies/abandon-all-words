@@ -1,12 +1,13 @@
-import { pathToFileURL } from "node:url";
-
 import { expect, test } from "@playwright/test";
-
-import { createFlat } from "./spike.js";
-import { load } from "../runner/load.js";
-import type { BindingBundle } from "./binding.js";
 import type { Page } from "@playwright/test";
+
+import { load } from "@aaw/aaw/runner/load";
+
+import type { BindingBundle } from "./binding.js";
+import { createFlat } from "./spike.js";
 import type { ExecutionDiagnostic, SpikeAction } from "./spike.js";
+
+import { pathToFileURL } from "node:url";
 
 const config = process.env["AAW_CONFIG"] ?? ".aaw/e2i.json";
 const project = await load({ config });
@@ -20,13 +21,19 @@ projections.forEach((projection) => {
   register(projection);
 });
 
-function registerDiagnosticTest(input: { diagnostics: ExecutionDiagnostic[]; name: string }): void {
+function registerDiagnosticTest(input: {
+  readonly diagnostics: readonly ExecutionDiagnostic[];
+  readonly name: string;
+}): void {
   test(input.name, () => {
     throw new Error(formatDiagnostics(input.diagnostics));
   });
 }
 
-function registerWorkflowTest(input: { actions: SpikeAction[]; name: string }): void {
+function registerWorkflowTest(input: {
+  readonly actions: readonly SpikeAction[];
+  readonly name: string;
+}): void {
   test(input.name, async ({ page }) => {
     await input.actions.reduce(
       (previous, action) => previous.then(() => dispatch({ action, page })),
@@ -35,7 +42,7 @@ function registerWorkflowTest(input: { actions: SpikeAction[]; name: string }): 
   });
 }
 
-function formatDiagnostics(diagnostics: ExecutionDiagnostic[]): string {
+function formatDiagnostics(diagnostics: readonly ExecutionDiagnostic[]): string {
   return diagnostics
     .map((diagnostic) =>
       [
@@ -51,7 +58,7 @@ function formatDiagnostics(diagnostics: ExecutionDiagnostic[]): string {
     .join("\n");
 }
 
-function dispatch(input: { action: SpikeAction; page: Page }): Promise<void> {
+function dispatch(input: { readonly action: SpikeAction; readonly page: Page }): Promise<void> {
   switch (input.action.kind) {
     case "goto":
       return input.page.goto(input.action.url).then(() => undefined);
@@ -72,7 +79,7 @@ async function bindingFromProject(): Promise<BindingBundle> {
   }
 
   const module = (await import(pathToFileURL(project.config.binding).href)) as {
-    createFlatBinding?: BindingBundle | undefined;
+    readonly createFlatBinding?: BindingBundle | undefined;
   };
 
   if (module.createFlatBinding === undefined) {

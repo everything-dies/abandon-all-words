@@ -1,4 +1,4 @@
-import { take } from "lodash-es";
+import { take } from "ramda";
 
 import { ok } from "@aaw/core/schema/result";
 
@@ -30,8 +30,8 @@ function suggest(input: AdvisoryInput): AdvisoryArtifact {
     schemaVersion: "advisory/v0",
     provider,
     suggestions: [
-      ...take(terms, 3).map((node, index) => suggestion({ kind: "term", index, input, node })),
-      ...take(operations, 3).map((node, index) =>
+      ...take(3, terms).map((node, index) => suggestion({ kind: "term", index, input, node })),
+      ...take(3, operations).map((node, index) =>
         suggestion({ kind: "operation", index, input, node }),
       ),
     ],
@@ -40,10 +40,10 @@ function suggest(input: AdvisoryInput): AdvisoryArtifact {
 }
 
 function suggestion(input: {
-  kind: AdvisorySuggestion["kind"];
-  index: number;
-  input: AdvisoryInput;
-  node: AdvisoryInput["grammar"]["nodes"][number];
+  readonly kind: AdvisorySuggestion["kind"];
+  readonly index: number;
+  readonly input: AdvisoryInput;
+  readonly node: AdvisoryInput["grammar"]["nodes"][number];
 }): AdvisorySuggestion {
   const fragment = input.input.fragments.fragments.find(
     (candidate) => candidate.id === input.node.fragment,

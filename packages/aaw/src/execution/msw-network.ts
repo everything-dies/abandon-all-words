@@ -1,3 +1,5 @@
+/* eslint-disable functional/immutable-data, functional/prefer-readonly-type -- Effectful Playwright/MSW driver owns retained handler state. */
+
 import type { Page, Route } from "@playwright/test";
 import { Effect } from "effect";
 import { getResponse, type RequestHandler } from "msw";
@@ -6,8 +8,8 @@ import type { BindingError, NetworkDriver } from "./world.js";
 
 // PROVISIONAL INTERNAL DRIVER: endpoint knowledge stays in consumer-supplied MSW handlers.
 export function mswNetwork(input: {
-  page: Page;
-  trace?: readonly string[] | undefined;
+  readonly page: Page;
+  readonly trace?: readonly string[] | undefined;
 }): NetworkDriver {
   const handlers: RequestHandler[] = [];
   const state: {
@@ -65,7 +67,10 @@ export function mswNetwork(input: {
   };
 }
 
-async function fulfillFromResponse(input: { response: Response; route: Route }): Promise<void> {
+async function fulfillFromResponse(input: {
+  readonly response: Response;
+  readonly route: Route;
+}): Promise<void> {
   await input.route.fulfill({
     body: Buffer.from(await input.response.arrayBuffer()),
     headers: Object.fromEntries(input.response.headers.entries()),
@@ -85,8 +90,8 @@ function requestFromRoute(route: Route): Request {
 }
 
 function networkError(input: {
-  error: unknown;
-  trace?: readonly string[] | undefined;
+  readonly error: unknown;
+  readonly trace?: readonly string[] | undefined;
 }): BindingError {
   return {
     code: "world.msw.error",

@@ -1,43 +1,44 @@
-import type { ActionResult, ActionStep, BindingError } from "./world.js";
 import type {
   VisitorEffect,
   VisitorFoldResult,
   VisitorOutcome,
   VisitorOutcomeStatus,
-} from "../semantics/visitor-fold-prototype.js";
+} from "@aaw/aaw/semantics/visitor-fold-prototype";
+
+import type { ActionResult, ActionStep, BindingError } from "./world.js";
 
 export type ExecutionOutcomeStatus = "ambiguous" | "blocked" | "failed" | "passed" | "skipped";
 
 export type ExecutionDiagnostic = {
-  code: string;
-  message: string;
-  owner?: string | undefined;
-  severity?: string | undefined;
-  trace?: readonly string[] | undefined;
+  readonly code: string;
+  readonly message: string;
+  readonly owner?: string | undefined;
+  readonly severity?: string | undefined;
+  readonly trace?: readonly string[] | undefined;
 };
 
 export type ExecutionEffect = {
-  description: string;
-  steps: readonly ActionStep[];
+  readonly description: string;
+  readonly steps: readonly ActionStep[];
 };
 
 export type ExecutionOutcome = {
-  diagnostics: readonly ExecutionDiagnostic[];
-  nodeId: string;
-  status: ExecutionOutcomeStatus;
-  text?: string | undefined;
-  section?: string | undefined;
-  blockedBy?: readonly string[] | undefined;
-  effect?: ExecutionEffect | undefined;
-  trace: readonly string[];
+  readonly diagnostics: readonly ExecutionDiagnostic[];
+  readonly nodeId: string;
+  readonly status: ExecutionOutcomeStatus;
+  readonly text?: string | undefined;
+  readonly section?: string | undefined;
+  readonly blockedBy?: readonly string[] | undefined;
+  readonly effect?: ExecutionEffect | undefined;
+  readonly trace: readonly string[];
 };
 
 export type ExecutionRollup = Record<ExecutionOutcomeStatus, number>;
 
 export type ExecutionProgram = {
-  effects: readonly ExecutionEffect[];
-  outcomes: readonly ExecutionOutcome[];
-  rollup: ExecutionRollup;
+  readonly effects: readonly ExecutionEffect[];
+  readonly outcomes: readonly ExecutionOutcome[];
+  readonly rollup: ExecutionRollup;
 };
 
 export function executionProgramFromOutcomes(
@@ -51,10 +52,10 @@ export function executionProgramFromOutcomes(
 }
 
 export function outcomeFromActionResult(input: {
-  nodeId: string;
-  result: ActionResult;
-  section?: string | undefined;
-  text?: string | undefined;
+  readonly nodeId: string;
+  readonly result: ActionResult;
+  readonly section?: string | undefined;
+  readonly text?: string | undefined;
 }): ExecutionOutcome {
   const status = input.result.status ?? "passed";
   const effect = status === "passed" ? effectFromActionResult(input.result) : undefined;
@@ -71,10 +72,10 @@ export function outcomeFromActionResult(input: {
 }
 
 export function failedOutcome(input: {
-  error: BindingError;
-  nodeId: string;
-  section?: string | undefined;
-  text?: string | undefined;
+  readonly error: BindingError;
+  readonly nodeId: string;
+  readonly section?: string | undefined;
+  readonly text?: string | undefined;
 }): ExecutionOutcome {
   return {
     diagnostics: [diagnosticFromBindingError(input.error)],
@@ -87,10 +88,10 @@ export function failedOutcome(input: {
 }
 
 export function blockedOutcome(input: {
-  blockedBy: readonly string[];
-  nodeId: string;
-  section?: string | undefined;
-  text?: string | undefined;
+  readonly blockedBy: readonly string[];
+  readonly nodeId: string;
+  readonly section?: string | undefined;
+  readonly text?: string | undefined;
 }): ExecutionOutcome {
   const message = `Blocked by unresolved dependency: ${input.blockedBy.join(", ")}.`;
 

@@ -1,7 +1,8 @@
-import type { ClassifiedNode, ClassifiedSpan } from "../classification/types.js";
-import type { InteractionKind, ResourceRole } from "../execution/binding.js";
-import type { OperationId } from "../operations/types.js";
+import type { ClassifiedNode, ClassifiedSpan } from "@aaw/aaw/classification/types";
+import type { InteractionKind, ResourceRole } from "@aaw/aaw/execution/binding";
+import type { OperationId } from "@aaw/aaw/operations/types";
 import type { SourceAnchor } from "@aaw/markdown/surface/types";
+
 import { dispatch, type DispatchCandidate, type DispatchDecision } from "./dispatch-prototype.js";
 
 export type VisitorOutcomeStatus =
@@ -14,110 +15,110 @@ export type VisitorOutcomeStatus =
 export type VisitorDiagnosticOwner = "author" | "dev" | "dialect/data" | "product";
 
 export type VisitorDiagnostic = {
-  code: string;
-  message: string;
-  owner: VisitorDiagnosticOwner;
-  severity: "error" | "info" | "warning";
-  anchor?: SourceAnchor;
+  readonly code: string;
+  readonly message: string;
+  readonly owner: VisitorDiagnosticOwner;
+  readonly severity: "error" | "info" | "warning";
+  readonly anchor?: SourceAnchor;
 };
 
 export type VisitorEffect =
   | {
-      kind: "Assertion";
-      interaction: Extract<InteractionKind, "assertText">;
-      resource: VisitorResource;
-      text: string;
+      readonly kind: "Assertion";
+      readonly interaction: Extract<InteractionKind, "assertText">;
+      readonly resource: VisitorResource;
+      readonly text: string;
     }
   | {
-      kind: "PlaywrightAction";
-      interaction: Exclude<InteractionKind, "assertText">;
-      resource: VisitorResource;
-      value?: string;
+      readonly kind: "PlaywrightAction";
+      readonly interaction: Exclude<InteractionKind, "assertText">;
+      readonly resource: VisitorResource;
+      readonly value?: string;
     };
 
 export type VisitorResource = {
-  abstractHandle: string;
-  role: ResourceRole;
-  termId: string;
+  readonly abstractHandle: string;
+  readonly role: ResourceRole;
+  readonly termId: string;
 };
 
 export type VisitorFoldResult = {
-  effects: VisitorEffect[];
-  outcomes: VisitorOutcome[];
-  rollup: VisitorRollup;
+  readonly effects: readonly VisitorEffect[];
+  readonly outcomes: readonly VisitorOutcome[];
+  readonly rollup: VisitorRollup;
 };
 
 export type VisitorOutcome = {
-  diagnostics: VisitorDiagnostic[];
-  effect?: VisitorEffect;
-  nodeId: string;
-  status: VisitorOutcomeStatus;
-  trace: VisitorTraceEntry[];
+  readonly diagnostics: readonly VisitorDiagnostic[];
+  readonly effect?: VisitorEffect;
+  readonly nodeId: string;
+  readonly status: VisitorOutcomeStatus;
+  readonly trace: readonly VisitorTraceEntry[];
 };
 
 export type VisitorRollup = Record<VisitorOutcomeStatus, number>;
 
 export type VisitorTraceEntry = {
-  contextAfter: VisitorContext;
-  contextBefore: VisitorContext;
-  contribution?: ContextContribution;
-  decision?: DispatchDecision;
-  diagnostics: VisitorDiagnostic[];
-  matched: "matched" | "rejected" | "skipped";
-  node: {
-    id: string;
-    kind: VisitorNode["kind"];
-    particle: string;
-    path: string[];
+  readonly contextAfter: VisitorContext;
+  readonly contextBefore: VisitorContext;
+  readonly contribution?: ContextContribution;
+  readonly decision?: DispatchDecision;
+  readonly diagnostics: readonly VisitorDiagnostic[];
+  readonly matched: "matched" | "rejected" | "skipped";
+  readonly node: {
+    readonly id: string;
+    readonly kind: VisitorNode["kind"];
+    readonly particle: string;
+    readonly path: readonly string[];
   };
-  reason: string;
-  synthesized?: unknown;
-  visitorId: string;
-  visitorRole: Visitor["role"];
+  readonly reason: string;
+  readonly synthesized?: unknown;
+  readonly visitorId: string;
+  readonly visitorRole: Visitor["role"];
 };
 
 export type VisitorNode = {
-  anchor: SourceAnchor;
-  headingPath: string[];
-  id: string;
-  kind: "classified" | "synthetic" | "tree";
-  operations: ClassifiedOperationView[];
-  role?: string;
-  terms: ClassifiedTermView[];
-  text: string;
+  readonly anchor: SourceAnchor;
+  readonly headingPath: readonly string[];
+  readonly id: string;
+  readonly kind: "classified" | "synthetic" | "tree";
+  readonly operations: readonly ClassifiedOperationView[];
+  readonly role?: string;
+  readonly terms: readonly ClassifiedTermView[];
+  readonly text: string;
 };
 
 export type ClassifiedOperationView = {
-  operationId: OperationId;
-  text: string;
+  readonly operationId: OperationId;
+  readonly text: string;
 };
 
 export type ClassifiedTermView = {
-  termId: string;
-  text: string;
+  readonly termId: string;
+  readonly text: string;
 };
 
 export type VisitorContext = {
-  diagnostics: VisitorDiagnostic[];
-  facts: string[];
-  lineage: string[];
-  operation?: VisitorOperationIntent;
-  references: string[];
-  role?: string;
-  scope: {
-    constraints: string[];
+  readonly diagnostics: readonly VisitorDiagnostic[];
+  readonly facts: readonly string[];
+  readonly lineage: readonly string[];
+  readonly operation?: VisitorOperationIntent;
+  readonly references: readonly string[];
+  readonly role?: string;
+  readonly scope: {
+    readonly constraints: readonly string[];
   };
-  world: {
-    handle: string;
+  readonly world: {
+    readonly handle: string;
   };
 };
 
 export type VisitorOperationIntent = {
-  family: "action" | "assertion";
-  interaction: InteractionKind;
-  operationId: OperationId;
-  role: ResourceRole;
-  text?: string;
+  readonly family: "action" | "assertion";
+  readonly interaction: InteractionKind;
+  readonly operationId: OperationId;
+  readonly role: ResourceRole;
+  readonly text?: string;
 };
 
 export type ContextField = keyof ContextContribution;
@@ -127,99 +128,99 @@ export type MergePolicy = "append" | "intersect-narrow" | "replaceByDescent" | "
 export type MergePolicies = Partial<Record<ContextField, MergePolicy>>;
 
 export type ContextContribution = {
-  diagnostics?: VisitorDiagnostic[];
-  facts?: string[];
-  operation?: VisitorOperationIntent;
-  references?: string[];
-  role?: string;
-  scope?: {
-    constraints: string[];
+  readonly diagnostics?: readonly VisitorDiagnostic[];
+  readonly facts?: readonly string[];
+  readonly operation?: VisitorOperationIntent;
+  readonly references?: readonly string[];
+  readonly role?: string;
+  readonly scope?: {
+    readonly constraints: readonly string[];
   };
-  world?: {
-    handle: string;
+  readonly world?: {
+    readonly handle: string;
   };
 };
 
 export type Visitor =
   | {
-      id: string;
-      kind: "coherence";
-      role: "coherence";
-      visit: (input: VisitorVisitInput) => CoherenceVisit;
+      readonly id: string;
+      readonly kind: "coherence";
+      readonly role: "coherence";
+      readonly visit: (input: VisitorVisitInput) => CoherenceVisit;
     }
   | {
-      id: string;
-      kind: "accumulator";
-      role: "accumulator";
-      visit: (input: VisitorVisitInput) => AccumulatorVisit;
+      readonly id: string;
+      readonly kind: "accumulator";
+      readonly role: "accumulator";
+      readonly visit: (input: VisitorVisitInput) => AccumulatorVisit;
     }
   | {
-      id: string;
-      kind: "resolver";
-      role: "resolver";
-      visit: (input: VisitorVisitInput) => ResolverVisit;
+      readonly id: string;
+      readonly kind: "resolver";
+      readonly role: "resolver";
+      readonly visit: (input: VisitorVisitInput) => ResolverVisit;
     };
 
 export type VisitorVisitInput = {
-  context: VisitorContext;
-  node: VisitorNode;
+  readonly context: VisitorContext;
+  readonly node: VisitorNode;
 };
 
 export type AccumulatorVisit =
   | {
-      contribution: ContextContribution;
-      matched: true;
-      reason: string;
-      synthesized?: unknown;
+      readonly contribution: ContextContribution;
+      readonly matched: true;
+      readonly reason: string;
+      readonly synthesized?: unknown;
     }
   | {
-      matched: false;
-      reason: string;
+      readonly matched: false;
+      readonly reason: string;
     };
 
 export type CoherenceVisit =
   | {
-      diagnostics: VisitorDiagnostic[];
-      matched: true;
-      reason: string;
-      status: "skipped-incoherent";
+      readonly diagnostics: readonly VisitorDiagnostic[];
+      readonly matched: true;
+      readonly reason: string;
+      readonly status: "skipped-incoherent";
     }
   | {
-      matched: false;
-      reason: string;
+      readonly matched: false;
+      readonly reason: string;
     };
 
 export type ResolverVisit =
   | {
-      candidate: ResolverCandidate;
-      matched: true;
-      reason: string;
-      synthesized?: unknown;
+      readonly candidate: ResolverCandidate;
+      readonly matched: true;
+      readonly reason: string;
+      readonly synthesized?: unknown;
     }
   | {
-      matched: false;
-      reason: string;
+      readonly matched: false;
+      readonly reason: string;
     };
 
 export type ResolverCandidate = {
-  dispatch: DispatchCandidate;
-  resource: VisitorResource;
+  readonly dispatch: DispatchCandidate;
+  readonly resource: VisitorResource;
 };
 
 export type VisitorFoldInput = {
-  mergePolicies: MergePolicies;
-  nodes: VisitorNode[];
-  visitors: Visitor[];
+  readonly mergePolicies: MergePolicies;
+  readonly nodes: readonly VisitorNode[];
+  readonly visitors: readonly Visitor[];
 };
 
 export type VisitorTreeNode = {
-  children: VisitorTreeNode[];
-  node: VisitorNode;
+  readonly children: readonly VisitorTreeNode[];
+  readonly node: VisitorNode;
 };
 
 export function visitorNodeFromClassification(input: {
-  node: ClassifiedNode;
-  spans: ClassifiedSpan[];
+  readonly node: ClassifiedNode;
+  readonly spans: readonly ClassifiedSpan[];
 }): VisitorNode {
   return {
     anchor: input.node.source.anchor,
@@ -261,9 +262,9 @@ export function foldVisitors(input: VisitorFoldInput): VisitorFoldResult {
 }
 
 export function foldVisitorTree(input: {
-  mergePolicies: MergePolicies;
-  root: VisitorTreeNode;
-  visitors: Visitor[];
+  readonly mergePolicies: MergePolicies;
+  readonly root: VisitorTreeNode;
+  readonly visitors: readonly Visitor[];
 }): VisitorFoldResult {
   return resultFromOutcomes(
     visitTreeNode({
@@ -278,7 +279,7 @@ export function foldVisitorTree(input: {
   );
 }
 
-function resultFromOutcomes(outcomes: VisitorOutcome[]): VisitorFoldResult {
+function resultFromOutcomes(outcomes: readonly VisitorOutcome[]): VisitorFoldResult {
   return {
     effects: outcomes.flatMap((outcome) => (outcome.effect === undefined ? [] : [outcome.effect])),
     outcomes,
@@ -287,13 +288,13 @@ function resultFromOutcomes(outcomes: VisitorOutcome[]): VisitorFoldResult {
 }
 
 function visitTreeNode(input: {
-  inheritedContext: VisitorContext;
-  mergePolicies: MergePolicies;
-  tree: VisitorTreeNode;
-  visitors: Visitor[];
+  readonly inheritedContext: VisitorContext;
+  readonly mergePolicies: MergePolicies;
+  readonly tree: VisitorTreeNode;
+  readonly visitors: readonly Visitor[];
 }): {
-  context: VisitorContext;
-  outcomes: VisitorOutcome[];
+  readonly context: VisitorContext;
+  readonly outcomes: readonly VisitorOutcome[];
 } {
   const visited = visitNodeWithContext({
     allowPassThrough: input.tree.children.length > 0,
@@ -320,7 +321,7 @@ function visitTreeNode(input: {
   };
 }
 
-export function summarizeOutcomes(outcomes: VisitorOutcome[]): VisitorRollup {
+export function summarizeOutcomes(outcomes: readonly VisitorOutcome[]): VisitorRollup {
   return outcomes.reduce<VisitorRollup>(
     (summary, outcome) => ({
       ...summary,
@@ -337,10 +338,10 @@ export function summarizeOutcomes(outcomes: VisitorOutcome[]): VisitorRollup {
 }
 
 function visitNode(input: {
-  inheritedContext: VisitorContext;
-  mergePolicies: MergePolicies;
-  node: VisitorNode;
-  visitors: Visitor[];
+  readonly inheritedContext: VisitorContext;
+  readonly mergePolicies: MergePolicies;
+  readonly node: VisitorNode;
+  readonly visitors: readonly Visitor[];
 }): VisitorOutcome {
   return (
     visitNodeWithContext({
@@ -356,14 +357,14 @@ function visitNode(input: {
 }
 
 function visitNodeWithContext(input: {
-  allowPassThrough: boolean;
-  inheritedContext: VisitorContext;
-  mergePolicies: MergePolicies;
-  node: VisitorNode;
-  visitors: Visitor[];
+  readonly allowPassThrough: boolean;
+  readonly inheritedContext: VisitorContext;
+  readonly mergePolicies: MergePolicies;
+  readonly node: VisitorNode;
+  readonly visitors: readonly Visitor[];
 }): {
-  context: VisitorContext;
-  outcomes: VisitorOutcome[];
+  readonly context: VisitorContext;
+  readonly outcomes: readonly VisitorOutcome[];
 } {
   const accumulated = accumulateContext(input);
 
@@ -395,10 +396,10 @@ function visitNodeWithContext(input: {
     trace: coherent.trace,
     visitors: input.visitors,
   });
-  const context = resolved.context;
+  const { context } = resolved;
   const resolverCandidates = resolved.candidates;
-  const diagnostics = coherent.diagnostics;
-  const trace = resolved.trace;
+  const { diagnostics } = coherent;
+  const { trace } = resolved;
 
   if (
     input.allowPassThrough &&
@@ -432,7 +433,7 @@ function visitNodeWithContext(input: {
     severity: "warning" as const,
     anchor: input.node.anchor,
   }));
-  diagnostics.push(...decisionDiagnostics);
+  const diagnosticsWithDecision = [...diagnostics, ...decisionDiagnostics];
 
   const decisionTrace = traceEntry({
     contextAfter: context,
@@ -463,7 +464,7 @@ function visitNodeWithContext(input: {
       context,
       outcomes: [
         {
-          diagnostics,
+          diagnostics: diagnosticsWithDecision,
           nodeId: input.node.id,
           status: "ambiguous",
           trace: traceWithDecision,
@@ -485,7 +486,7 @@ function visitNodeWithContext(input: {
       context,
       outcomes: [
         {
-          diagnostics: [...diagnostics, diagnostic],
+          diagnostics: [...diagnosticsWithDecision, diagnostic],
           nodeId: input.node.id,
           status: "failed",
           trace: [
@@ -522,7 +523,7 @@ function visitNodeWithContext(input: {
     context,
     outcomes: [
       {
-        diagnostics,
+        diagnostics: diagnosticsWithDecision,
         effect,
         nodeId: input.node.id,
         status: "passed",
@@ -552,21 +553,21 @@ function visitNodeWithContext(input: {
 }
 
 type AccumulatedState = {
-  context: VisitorContext;
-  diagnostics: VisitorDiagnostic[];
-  outcome?: VisitorOutcome;
-  trace: VisitorTraceEntry[];
+  readonly context: VisitorContext;
+  readonly diagnostics: readonly VisitorDiagnostic[];
+  readonly outcome?: VisitorOutcome;
+  readonly trace: readonly VisitorTraceEntry[];
 };
 
 function accumulateContext(input: {
-  inheritedContext: VisitorContext;
-  mergePolicies: MergePolicies;
-  node: VisitorNode;
-  visitors: Visitor[];
+  readonly inheritedContext: VisitorContext;
+  readonly mergePolicies: MergePolicies;
+  readonly node: VisitorNode;
+  readonly visitors: readonly Visitor[];
 }): AccumulatedState {
   return input.visitors
     .filter(
-      (visitor): visitor is Extract<Visitor, { role: "accumulator" }> =>
+      (visitor): visitor is Extract<Visitor, { readonly role: "accumulator" }> =>
         visitor.role === "accumulator",
     )
     .reduce<AccumulatedState>(
@@ -588,10 +589,10 @@ function accumulateContext(input: {
 }
 
 function visitAccumulator(input: {
-  mergePolicies: MergePolicies;
-  node: VisitorNode;
-  state: AccumulatedState;
-  visitor: Extract<Visitor, { role: "accumulator" }>;
+  readonly mergePolicies: MergePolicies;
+  readonly node: VisitorNode;
+  readonly state: AccumulatedState;
+  readonly visitor: Extract<Visitor, { readonly role: "accumulator" }>;
 }): AccumulatedState {
   const before = input.state.context;
   const result = input.visitor.visit({
@@ -679,22 +680,23 @@ function visitAccumulator(input: {
 }
 
 type CoherenceState = {
-  context: VisitorContext;
-  diagnostics: VisitorDiagnostic[];
-  outcome?: VisitorOutcome;
-  trace: VisitorTraceEntry[];
+  readonly context: VisitorContext;
+  readonly diagnostics: readonly VisitorDiagnostic[];
+  readonly outcome?: VisitorOutcome;
+  readonly trace: readonly VisitorTraceEntry[];
 };
 
 function checkCoherence(input: {
-  context: VisitorContext;
-  diagnostics: VisitorDiagnostic[];
-  node: VisitorNode;
-  trace: VisitorTraceEntry[];
-  visitors: Visitor[];
+  readonly context: VisitorContext;
+  readonly diagnostics: readonly VisitorDiagnostic[];
+  readonly node: VisitorNode;
+  readonly trace: readonly VisitorTraceEntry[];
+  readonly visitors: readonly Visitor[];
 }): CoherenceState {
   return input.visitors
     .filter(
-      (visitor): visitor is Extract<Visitor, { role: "coherence" }> => visitor.role === "coherence",
+      (visitor): visitor is Extract<Visitor, { readonly role: "coherence" }> =>
+        visitor.role === "coherence",
     )
     .reduce<CoherenceState>(
       (state, visitor) =>
@@ -714,9 +716,9 @@ function checkCoherence(input: {
 }
 
 function visitCoherence(input: {
-  node: VisitorNode;
-  state: CoherenceState;
-  visitor: Extract<Visitor, { role: "coherence" }>;
+  readonly node: VisitorNode;
+  readonly state: CoherenceState;
+  readonly visitor: Extract<Visitor, { readonly role: "coherence" }>;
 }): CoherenceState {
   const before = input.state.context;
   const result = input.visitor.visit({
@@ -769,20 +771,21 @@ function visitCoherence(input: {
 }
 
 type ResolverState = {
-  candidates: ResolverCandidate[];
-  context: VisitorContext;
-  trace: VisitorTraceEntry[];
+  readonly candidates: readonly ResolverCandidate[];
+  readonly context: VisitorContext;
+  readonly trace: readonly VisitorTraceEntry[];
 };
 
 function collectResolverCandidates(input: {
-  context: VisitorContext;
-  node: VisitorNode;
-  trace: VisitorTraceEntry[];
-  visitors: Visitor[];
+  readonly context: VisitorContext;
+  readonly node: VisitorNode;
+  readonly trace: readonly VisitorTraceEntry[];
+  readonly visitors: readonly Visitor[];
 }): ResolverState {
   return input.visitors
     .filter(
-      (visitor): visitor is Extract<Visitor, { role: "resolver" }> => visitor.role === "resolver",
+      (visitor): visitor is Extract<Visitor, { readonly role: "resolver" }> =>
+        visitor.role === "resolver",
     )
     .reduce<ResolverState>(
       (state, visitor) =>
@@ -800,9 +803,9 @@ function collectResolverCandidates(input: {
 }
 
 function visitResolver(input: {
-  node: VisitorNode;
-  state: ResolverState;
-  visitor: Extract<Visitor, { role: "resolver" }>;
+  readonly node: VisitorNode;
+  readonly state: ResolverState;
+  readonly visitor: Extract<Visitor, { readonly role: "resolver" }>;
 }): ResolverState {
   const before = input.state.context;
   const result = input.visitor.visit({
@@ -844,8 +847,8 @@ function visitResolver(input: {
 }
 
 function effectFor(input: {
-  operation: VisitorOperationIntent;
-  resource: VisitorResource;
+  readonly operation: VisitorOperationIntent;
+  readonly resource: VisitorResource;
 }): VisitorEffect {
   if (input.operation.interaction === "assertText") {
     return {
@@ -866,20 +869,20 @@ function effectFor(input: {
 
 type MergeResult =
   | {
-      context: VisitorContext;
-      ok: true;
+      readonly context: VisitorContext;
+      readonly ok: true;
     }
   | {
-      message: string;
-      ok: false;
+      readonly message: string;
+      readonly ok: false;
     };
 
 function applyContribution(input: {
-  context: VisitorContext;
-  contribution: ContextContribution;
-  mergePolicies: MergePolicies;
+  readonly context: VisitorContext;
+  readonly contribution: ContextContribution;
+  readonly mergePolicies: MergePolicies;
 }): MergeResult {
-  const fields = Object.keys(input.contribution) as ContextField[];
+  const fields = Object.keys(input.contribution) as readonly ContextField[];
   const fieldWithoutPolicy = fields.find((field) => input.mergePolicies[field] === undefined);
 
   if (fieldWithoutPolicy !== undefined) {
@@ -909,10 +912,10 @@ function applyContribution(input: {
 }
 
 function mergeField(input: {
-  context: VisitorContext;
-  contribution: ContextContribution;
-  field: ContextField;
-  policy: MergePolicy;
+  readonly context: VisitorContext;
+  readonly contribution: ContextContribution;
+  readonly field: ContextField;
+  readonly policy: MergePolicy;
 }): VisitorContext {
   switch (input.field) {
     case "diagnostics":
@@ -989,9 +992,9 @@ function mergeField(input: {
 }
 
 function assertPolicy(input: {
-  expected: MergePolicy;
-  field: ContextField;
-  policy: MergePolicy;
+  readonly expected: MergePolicy;
+  readonly field: ContextField;
+  readonly policy: MergePolicy;
 }): void {
   if (input.policy !== input.expected) {
     throw new Error(
@@ -1001,16 +1004,16 @@ function assertPolicy(input: {
 }
 
 function traceEntry(input: {
-  contextAfter: VisitorContext;
-  contextBefore: VisitorContext;
-  contribution?: ContextContribution | undefined;
-  decision?: DispatchDecision | undefined;
-  diagnostics?: VisitorDiagnostic[] | undefined;
-  matched: VisitorTraceEntry["matched"];
-  node: VisitorNode;
-  reason: string;
-  synthesized?: unknown;
-  visitor: Visitor;
+  readonly contextAfter: VisitorContext;
+  readonly contextBefore: VisitorContext;
+  readonly contribution?: ContextContribution | undefined;
+  readonly decision?: DispatchDecision | undefined;
+  readonly diagnostics?: readonly VisitorDiagnostic[] | undefined;
+  readonly matched: VisitorTraceEntry["matched"];
+  readonly node: VisitorNode;
+  readonly reason: string;
+  readonly synthesized?: unknown;
+  readonly visitor: Visitor;
 }): VisitorTraceEntry {
   return {
     contextAfter: input.contextAfter,

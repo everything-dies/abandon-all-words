@@ -37,16 +37,16 @@ for (const i of items) {
 Effect is **available, but picked only for specific effectful surfaces — never for stylistics or
 stack-coherence.** ([ADR-0004](../adr/0004-effect-scoped-to-effectful-surfaces.md).)
 
-- **Use Effect where the effect is real:** async/IO, **typed failures** (instead of `throw`), resource
-  lifecycle, dependency injection (the `R` channel), concurrency / worker pools, retries/scheduling —
-  i.e. the pipeline/runtime layer.
+- **Use Effect where the effect is real:** async/IO, **typed failures** (instead of `throw`),
+  resource lifecycle, dependency injection (the `R` channel), concurrency / worker pools,
+  retries/scheduling — i.e. the pipeline/runtime layer.
 - **Not in the pure core.** AST transforms stay plain, synchronous, deterministic functions. **Don't
   wrap pure logic in Effect** — that's ceremony.
-- **Pure data utilities are not "Effect adoption."** `pipe`/`flow` and pure helpers (Effect's `Array`/
-  `Record`/`Option` _or_ Ramda) are fine **as plain utilities** — but don't pull the Effect runtime
-  (`Effect<A,E,R>`, layers, fibers) into pure code just to use them.
-- **Ancillary concerns use the marketshare leader, not an Effect wrapper** (the CLI uses `commander`,
-  not `@effect/cli`).
+- **Pure data utilities are not "Effect adoption."** `pipe`/`flow` and pure helpers (Effect's
+  `Array`/ `Record`/`Option` _or_ Ramda) are fine **as plain utilities** — but don't pull the Effect
+  runtime (`Effect<A,E,R>`, layers, fibers) into pure code just to use them.
+- **Ancillary concerns use the marketshare leader, not an Effect wrapper** (the CLI uses
+  `commander`, not `@effect/cli`).
 - **Errors as values:** typed `E` channel _where Effect is used_; elsewhere surface failures as
   values/diagnostics (no `throw`).
 
@@ -64,8 +64,9 @@ stack-coherence.** ([ADR-0004](../adr/0004-effect-scoped-to-effectful-surfaces.m
   hand-rolled version. Owned code is reserved for **the domain**: the human-spec → Playwright bridge
   and AST precision, not infrastructure.
 - Pick the **marketshare leader** for the concern — e.g. the CLI uses **`commander`**, _not_
-  `@effect/cli` (don't couple an ancillary layer to Effect for style; [ADR-0004](../adr/0004-effect-scoped-to-effectful-surfaces.md)).
-  Still **one** util lib (Ramda); Effect's _pure_ data modules are fine too.
+  `@effect/cli` (don't couple an ancillary layer to Effect for style;
+  [ADR-0004](../adr/0004-effect-scoped-to-effectful-surfaces.md)). Still **one** util lib (Ramda);
+  Effect's _pure_ data modules are fine too.
 - Bridge external best-of-breed tools **as data** (subprocess/stdio, or a native binary) rather than
   porting them (see `prose-ast/04-any-english/plan.md` → _Language bridge & binaries_).
 

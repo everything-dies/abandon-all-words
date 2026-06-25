@@ -1,40 +1,40 @@
+import { sortBy } from "ramda";
+
 import { Dirent, promises as fs } from "node:fs";
 import path from "node:path";
 
-import { flatMap, sortBy } from "lodash-es";
-
 export type FindInput = {
-  roots: string[];
-  extensions: string[];
+  readonly roots: readonly string[];
+  readonly extensions: readonly string[];
 };
 
 type WalkInput = {
-  directory: string;
-  extensions: string[];
+  readonly directory: string;
+  readonly extensions: readonly string[];
 };
 
 type EntryInput = WalkInput & {
-  entry: Dirent;
+  readonly entry: Dirent;
 };
 
-export async function find(input: FindInput): Promise<string[]> {
+export async function find(input: FindInput): Promise<readonly string[]> {
   const nested = await Promise.all(
     input.roots.map((root) =>
       walk({ directory: path.resolve(root), extensions: input.extensions }),
     ),
   );
 
-  return sortBy(flatMap(nested));
+  return sortBy((file) => file, nested.flat());
 }
 
-async function walk(input: WalkInput): Promise<string[]> {
+async function walk(input: WalkInput): Promise<readonly string[]> {
   const entries = await fs.readdir(input.directory, { withFileTypes: true });
   const nested = await Promise.all(entries.map((entry) => filesFor({ ...input, entry })));
 
-  return flatMap(nested);
+  return nested.flat();
 }
 
-async function filesFor(input: EntryInput): Promise<string[]> {
+async function filesFor(input: EntryInput): Promise<readonly string[]> {
   if (ignored(input.entry)) {
     return [];
   }

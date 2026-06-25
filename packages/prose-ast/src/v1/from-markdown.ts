@@ -43,9 +43,9 @@ export function fromMarkdownDocument(document: SourceDocument): ProseAstV1Docume
 }
 
 function sentenceNode(input: {
-  document: SourceDocument;
-  index: number;
-  statement: SemanticNode;
+  readonly document: SourceDocument;
+  readonly index: number;
+  readonly statement: SemanticNode;
 }): ProseAstV1Node {
   const span = spanFromAnchor(input.statement.anchor);
   const sourceRanges = sourceRangesFor({
@@ -71,8 +71,8 @@ function sentenceNode(input: {
 }
 
 function statementAttrs(input: {
-  index: number;
-  statement: SemanticNode;
+  readonly index: number;
+  readonly statement: SemanticNode;
 }): ProseAstV1StatementMeta {
   return {
     headingPath: input.statement.headingPath,
@@ -84,11 +84,11 @@ function statementAttrs(input: {
 }
 
 function sourceRangesFor(input: {
-  source: string;
-  sourceSpan: ProseAstV1Span | null;
-  statement: SemanticNode;
-}): ProseAstV1Span[] | undefined {
-  const textMap = input.statement.textMap;
+  readonly source: string;
+  readonly sourceSpan: ProseAstV1Span | null;
+  readonly statement: SemanticNode;
+}): readonly ProseAstV1Span[] | undefined {
+  const { textMap } = input.statement;
 
   if (input.sourceSpan === null || textMap === undefined) {
     return undefined;
@@ -110,7 +110,7 @@ function sourceRangesFor(input: {
   }));
 }
 
-function sourceOffsets(points: SourcePoint[]): number[] {
+function sourceOffsets(points: readonly SourcePoint[]): readonly number[] {
   return points.flatMap((point) => (point.offset === undefined ? [] : [point.offset]));
 }
 
@@ -121,7 +121,7 @@ function spanFromAnchor(anchor: SourceAnchor): ProseAstV1Span | null {
   return start === undefined || end === undefined ? null : { start, end };
 }
 
-function statementNodes(node: SemanticNode): SemanticNode[] {
+function statementNodes(node: SemanticNode): readonly SemanticNode[] {
   return [
     ...(isStatementNode(node) ? [node] : []),
     ...node.children.flatMap((child) => statementNodes(child)),

@@ -17,34 +17,34 @@ export const structuralKinds = [
 export type StructuralNodeKind = (typeof structuralKinds)[number];
 
 export type SemanticTree = {
-  schemaVersion: "tree/v0";
-  source: {
-    path: string;
-    lineCount: number;
+  readonly schemaVersion: "tree/v0";
+  readonly source: {
+    readonly path: string;
+    readonly lineCount: number;
   };
-  language: string;
-  root: SemanticNode;
+  readonly language: string;
+  readonly root: SemanticNode;
 };
 
 export type SemanticNode = {
-  id: string;
-  kind: StructuralNodeKind;
-  anchor: SourceAnchor;
-  headingPath: string[];
-  text: string;
+  readonly id: string;
+  readonly kind: StructuralNodeKind;
+  readonly anchor: SourceAnchor;
+  readonly headingPath: readonly string[];
+  readonly text: string;
   /**
    * Internal positional aid for mapping rendered text offsets back to source anchors.
    * It is derived from Markdown source, not semantic metadata.
    *
    * @internal
    */
-  textMap?: SourcePoint[];
-  children: SemanticNode[];
-  role?: string;
-  meta?: DataRecord;
+  readonly textMap?: readonly SourcePoint[];
+  readonly children: readonly SemanticNode[];
+  readonly role?: string;
+  readonly meta?: DataRecord;
 };
 
 export type SectionizeInput = {
-  document: SourceDocument;
-  language?: string;
+  readonly document: SourceDocument;
+  readonly language?: string;
 };

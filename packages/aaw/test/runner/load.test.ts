@@ -1,8 +1,8 @@
+import { runner } from "@aaw/aaw";
+
 import assert from "node:assert/strict";
 import path from "node:path";
 import test from "node:test";
-
-import { runner } from "@aaw/aaw";
 
 void test("loads a configured lab project", async () => {
   const project = await runner.load({ config: ".lab/dps/.aaw/e2i.json" });

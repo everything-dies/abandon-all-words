@@ -5,12 +5,12 @@ import { openai } from "./openai.js";
 import type { AdvisoryProvider } from "./types.js";
 
 type Options = {
-  baseUrl?: string;
-  provider: string;
-  apiKey?: string;
-  model?: string;
-  retries?: number;
-  timeoutMs?: number;
+  readonly baseUrl?: string;
+  readonly provider: string;
+  readonly apiKey?: string;
+  readonly model?: string;
+  readonly retries?: number;
+  readonly timeoutMs?: number;
 };
 
 const defaultOllamaBaseUrl = "http://localhost:11434";
@@ -70,7 +70,7 @@ export function baseUrl(): string {
   return process.env["AAW_OLLAMA_BASE_URL"] ?? defaultOllamaBaseUrl;
 }
 
-export function model(input: { provider?: string } = {}): string {
+export function model(input: { readonly provider?: string } = {}): string {
   switch (input.provider) {
     case "mock":
       return "deterministic";

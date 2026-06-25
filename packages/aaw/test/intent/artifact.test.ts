@@ -1,42 +1,42 @@
+import { intent } from "@aaw/aaw";
+import { change } from "@aaw/aaw/change";
+
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { change } from "@aaw/aaw/change";
-import { intent } from "@aaw/aaw";
-
 type Fixture = {
-  schemaVersion: string;
-  groups: FixtureGroup[];
-  intents: FixtureIntent[];
-  edges: FixtureEdge[];
-  diagnostics: unknown[];
+  readonly schemaVersion: string;
+  readonly groups: readonly FixtureGroup[];
+  readonly intents: readonly FixtureIntent[];
+  readonly edges: readonly FixtureEdge[];
+  readonly diagnostics: readonly unknown[];
 };
 
 type FixtureGroup = {
-  id: string;
-  kind: string;
-  title?: string;
-  source: FixtureSource;
-  meta?: Record<string, unknown>;
+  readonly id: string;
+  readonly kind: string;
+  readonly title?: string;
+  readonly source: FixtureSource;
+  readonly meta?: Record<string, unknown>;
 };
 
 type FixtureIntent = {
-  id: string;
-  kind: string;
-  status: string;
-  group?: string;
-  source: FixtureSource;
-  summary?: string;
-  payload: Record<string, unknown>;
-  meta?: Record<string, unknown>;
+  readonly id: string;
+  readonly kind: string;
+  readonly status: string;
+  readonly group?: string;
+  readonly source: FixtureSource;
+  readonly summary?: string;
+  readonly payload: Record<string, unknown>;
+  readonly meta?: Record<string, unknown>;
 };
 
 type FixtureEdge = {
-  id: string;
-  kind: string;
-  from: string;
-  to: string;
-  source: FixtureSource;
+  readonly id: string;
+  readonly kind: string;
+  readonly from: string;
+  readonly to: string;
+  readonly source: FixtureSource;
 };
 
 type FixtureSource = ReturnType<typeof source>;

@@ -1,8 +1,8 @@
+import { tree, type SemanticNode, type SemanticTree } from "@aaw/markdown";
+
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-
-import { tree, type SemanticNode, type SemanticTree } from "@aaw/markdown";
 
 void test("sectionizes a journey spec into explicit section containment", async () => {
   const artifact = await sectionized(
@@ -279,25 +279,25 @@ async function sectionized(path: string): Promise<SemanticTree> {
   });
 }
 
-function section(input: { root: SemanticNode; text: string }): SemanticNode {
+function section(input: { readonly root: SemanticNode; readonly text: string }): SemanticNode {
   return requireNode(
     descendants(input.root).find((node) => node.kind === "section" && node.text === input.text),
     `Expected section "${input.text}".`,
   );
 }
 
-function childSections(node: SemanticNode): SemanticNode[] {
+function childSections(node: SemanticNode): readonly SemanticNode[] {
   return node.children.filter((child) => child.kind === "section");
 }
 
-function linkUrls(node: SemanticNode): unknown[] {
+function linkUrls(node: SemanticNode): readonly unknown[] {
   return node.children.filter((child) => child.kind === "link").map((child) => child.meta?.["url"]);
 }
 
 function sourceForRenderedSpan(input: {
-  content: string;
-  node: SemanticNode;
-  text: string;
+  readonly content: string;
+  readonly node: SemanticNode;
+  readonly text: string;
 }): string {
   const start = input.node.text.indexOf(input.text);
 
@@ -316,7 +316,7 @@ function sourceForRenderedSpan(input: {
   return input.content.slice(first, last + 1);
 }
 
-function descendants(node: SemanticNode): SemanticNode[] {
+function descendants(node: SemanticNode): readonly SemanticNode[] {
   return [node, ...node.children.flatMap(descendants)];
 }
 

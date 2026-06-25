@@ -1,9 +1,9 @@
+import type { OperationCategory, OperationId } from "@aaw/aaw/operations/types";
+import type { TermAliasSource, TermIndex } from "@aaw/aaw/terms/types";
 import type { severities } from "@aaw/core/schema/primitives";
 import type { DataRecord } from "@aaw/core/schema/types";
 import type { SourceReference } from "@aaw/core/source/types";
 import type { SourceAnchor } from "@aaw/markdown/surface/types";
-import type { OperationCategory, OperationId } from "../operations/types.js";
-import type { TermAliasSource, TermIndex } from "../terms/types.js";
 import type { SemanticTree } from "@aaw/markdown/tree/types";
 
 export type ContentHash = `sha256:${string}`;
@@ -11,113 +11,113 @@ export type ContentHash = `sha256:${string}`;
 export type ClassificationSeverity = (typeof severities)[number];
 
 export type ClassifyInput = {
-  tree: SemanticTree;
-  terms: TermIndex;
+  readonly tree: SemanticTree;
+  readonly terms: TermIndex;
 };
 
 export type ClassificationArtifact = {
-  schemaVersion: "classification/v0";
-  hash: ContentHash;
-  source: ClassificationSource;
-  inputs: ClassificationInputs;
-  provenance: ClassificationProvenance;
-  nodes: ClassifiedNode[];
-  spans: ClassifiedSpan[];
-  diagnostics: ClassificationDiagnostic[];
+  readonly schemaVersion: "classification/v0";
+  readonly hash: ContentHash;
+  readonly source: ClassificationSource;
+  readonly inputs: ClassificationInputs;
+  readonly provenance: ClassificationProvenance;
+  readonly nodes: readonly ClassifiedNode[];
+  readonly spans: readonly ClassifiedSpan[];
+  readonly diagnostics: readonly ClassificationDiagnostic[];
 };
 
 export type ClassificationSource = {
-  path: string;
-  lineCount: number;
+  readonly path: string;
+  readonly lineCount: number;
 };
 
 export type ClassificationInputs = {
-  tree: ClassificationInputArtifact<"tree/v0">;
-  terms: ClassificationInputArtifact<"terms/v0">;
+  readonly tree: ClassificationInputArtifact<"tree/v0">;
+  readonly terms: ClassificationInputArtifact<"terms/v0">;
 };
 
 export type ClassificationInputArtifact<TSchemaVersion extends string> = {
-  schemaVersion: TSchemaVersion;
-  hash: ContentHash;
+  readonly schemaVersion: TSchemaVersion;
+  readonly hash: ContentHash;
 };
 
 export type ClassificationProvenance = {
-  origin: "deterministic";
-  stage: "classification";
-  source: "classification.from";
-  inputHashes: {
-    tree: ContentHash;
-    terms: ContentHash;
+  readonly origin: "deterministic";
+  readonly stage: "classification";
+  readonly source: "classification.from";
+  readonly inputHashes: {
+    readonly tree: ContentHash;
+    readonly terms: ContentHash;
   };
 };
 
 export type SpanProvenance = {
-  origin: "deterministic";
-  stage: "operation-scan" | "term-scan";
-  source: "operations.scan" | "terms.scan";
-  inputHashes: {
-    tree: ContentHash;
-    terms: ContentHash;
+  readonly origin: "deterministic";
+  readonly stage: "operation-scan" | "term-scan";
+  readonly source: "operations.scan" | "terms.scan";
+  readonly inputHashes: {
+    readonly tree: ContentHash;
+    readonly terms: ContentHash;
   };
 };
 
 export type ClassifiedNode = {
-  id: string;
-  nodeKind: "section" | "statement" | "tableCell";
-  hash: ContentHash;
-  source: SourceReference;
-  headingPath: string[];
-  role?: string;
-  meta?: DataRecord;
+  readonly id: string;
+  readonly nodeKind: "section" | "statement" | "tableCell";
+  readonly hash: ContentHash;
+  readonly source: SourceReference;
+  readonly headingPath: readonly string[];
+  readonly role?: string;
+  readonly meta?: DataRecord;
 };
 
 export type ClassifiedSpan = ClassifiedOperationSpan | ClassifiedTermSpan;
 
 export type ClassifiedSpanBase = {
-  id: string;
-  hash: ContentHash;
-  sourceHash: ContentHash;
-  contentHash: ContentHash;
-  nodeId: string;
-  text: string;
-  source: SourceReference;
-  start: number;
-  end: number;
-  provenance: SpanProvenance[];
+  readonly id: string;
+  readonly hash: ContentHash;
+  readonly sourceHash: ContentHash;
+  readonly contentHash: ContentHash;
+  readonly nodeId: string;
+  readonly text: string;
+  readonly source: SourceReference;
+  readonly start: number;
+  readonly end: number;
+  readonly provenance: readonly SpanProvenance[];
 };
 
 export type ClassifiedTermSpan = ClassifiedSpanBase & {
-  kind: "term";
-  candidates: ClassifiedTermCandidate[];
+  readonly kind: "term";
+  readonly candidates: readonly ClassifiedTermCandidate[];
 };
 
 export type ClassifiedOperationSpan = ClassifiedSpanBase & {
-  kind: "operation";
-  candidates: ClassifiedOperationCandidate[];
+  readonly kind: "operation";
+  readonly candidates: readonly ClassifiedOperationCandidate[];
 };
 
 export type ClassifiedTermCandidate = {
-  termId: string;
-  term: string;
-  alias: string;
-  aliasSource: TermAliasSource;
-  confidence: 1;
+  readonly termId: string;
+  readonly term: string;
+  readonly alias: string;
+  readonly aliasSource: TermAliasSource;
+  readonly confidence: 1;
 };
 
 export type ClassifiedOperationCandidate = {
-  operationId: OperationId;
-  category: OperationCategory;
-  form: string;
-  partialGroup: string;
-  confidence: 1;
+  readonly operationId: OperationId;
+  readonly category: OperationCategory;
+  readonly form: string;
+  readonly partialGroup: string;
+  readonly confidence: 1;
 };
 
 export type ClassificationDiagnostic = {
-  id: string;
-  severity: ClassificationSeverity;
-  code: string;
-  message: string;
-  nodeId?: string;
-  spanId?: string;
-  anchor?: SourceAnchor;
+  readonly id: string;
+  readonly severity: ClassificationSeverity;
+  readonly code: string;
+  readonly message: string;
+  readonly nodeId?: string;
+  readonly spanId?: string;
+  readonly anchor?: SourceAnchor;
 };

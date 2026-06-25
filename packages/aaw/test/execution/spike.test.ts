@@ -1,16 +1,15 @@
+import { classification, runner, tree } from "@aaw/aaw";
+import type { ClassificationArtifact, SourceDocument } from "@aaw/aaw";
+import type { BindingBundle, ResourceBundle, ResourceRole } from "@aaw/aaw/execution/binding";
+import { createFlat, fromClassification, fromControlFlowEffect } from "@aaw/aaw/execution/spike";
+import type { SpikeAction } from "@aaw/aaw/execution/spike";
+import { analyze as controlFlow } from "@aaw/aaw/semantics/control-flow-prototype";
+import type { ControlFlowEffect } from "@aaw/aaw/semantics/control-flow-prototype";
+
+import { createFlatBinding, termIds } from "#test/fixtures/create-flat";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-
-import { createFlatBinding, termIds } from "../fixtures/create-flat.js";
-import { createFlat, fromClassification, fromControlFlowEffect } from "@aaw/aaw/execution/spike";
-import { classification, runner, tree } from "@aaw/aaw";
-import { analyze as controlFlow } from "@aaw/aaw/semantics/control-flow-prototype";
-
-import type { SpikeAction } from "@aaw/aaw/execution/spike";
-import type { ControlFlowEffect } from "@aaw/aaw/semantics/control-flow-prototype";
-import type { BindingBundle, ResourceBundle, ResourceRole } from "@aaw/aaw/execution/binding";
-import type { ClassificationArtifact, SourceDocument } from "@aaw/aaw";
 
 void test("projects create-flat into one Delivery Fee workflow", async () => {
   const project = await runner.load({ config: ".lab/dps/.aaw/e2i.json" });
@@ -390,29 +389,33 @@ void test("reports dispatch ambiguity for competing affordance bindings with sou
   });
 });
 
-function fillAction(action: SpikeAction): action is Extract<SpikeAction, { kind: "fill" }> {
+function fillAction(
+  action: SpikeAction,
+): action is Extract<SpikeAction, { readonly kind: "fill" }> {
   return action.kind === "fill";
 }
 
 function assertTextAction(
   action: SpikeAction,
-): action is Extract<SpikeAction, { kind: "assertText" }> {
+): action is Extract<SpikeAction, { readonly kind: "assertText" }> {
   return action.kind === "assertText";
 }
 
 function firstClick(
-  actions: SpikeAction[] | undefined,
-): Extract<SpikeAction, { kind: "click" }> | undefined {
+  actions: readonly SpikeAction[] | undefined,
+): Extract<SpikeAction, { readonly kind: "click" }> | undefined {
   return (actions ?? []).find(clickAction);
 }
 
-function clickAction(action: SpikeAction): action is Extract<SpikeAction, { kind: "click" }> {
+function clickAction(
+  action: SpikeAction,
+): action is Extract<SpikeAction, { readonly kind: "click" }> {
   return action.kind === "click";
 }
 
 function lastAssertText(
-  actions: SpikeAction[] | undefined,
-): Extract<SpikeAction, { kind: "assertText" }> | undefined {
+  actions: readonly SpikeAction[] | undefined,
+): Extract<SpikeAction, { readonly kind: "assertText" }> | undefined {
   return (actions ?? []).filter(assertTextAction).at(-1);
 }
 
@@ -496,7 +499,10 @@ function overrideBinding(input: ResourceBundle["terms"]): BindingBundle {
   };
 }
 
-function withoutTermRole(input: { role: ResourceRole; termId: string }): BindingBundle {
+function withoutTermRole(input: {
+  readonly role: ResourceRole;
+  readonly termId: string;
+}): BindingBundle {
   return {
     ...createFlatBinding,
     resources: {
@@ -512,7 +518,10 @@ function withoutTermRole(input: { role: ResourceRole; termId: string }): Binding
   };
 }
 
-function withoutAffordanceRole(input: { affordanceId: string; role: ResourceRole }): BindingBundle {
+function withoutAffordanceRole(input: {
+  readonly affordanceId: string;
+  readonly role: ResourceRole;
+}): BindingBundle {
   const affordance = createFlatBinding.resources.affordances[input.affordanceId];
 
   assert.ok(affordance);
@@ -550,7 +559,7 @@ function withoutProvideHandler(): BindingBundle {
 }
 
 function withAmbiguousSavedConfirmationAffordance(): BindingBundle {
-  const savedConfirmation = createFlatBinding.resources.affordances["savedConfirmation"];
+  const { savedConfirmation } = createFlatBinding.resources.affordances;
 
   assert.ok(savedConfirmation);
 
@@ -597,8 +606,8 @@ function withAmbiguousSavedConfirmationAffordance(): BindingBundle {
 }
 
 function omitRole(input: {
-  role: ResourceRole;
-  roles: Partial<Record<ResourceRole, ResourceBundle["terms"][string][ResourceRole]>>;
+  readonly role: ResourceRole;
+  readonly roles: Partial<Record<ResourceRole, ResourceBundle["terms"][string][ResourceRole]>>;
 }): ResourceBundle["terms"][string] {
   return Object.fromEntries(Object.entries(input.roles).filter(([role]) => role !== input.role));
 }

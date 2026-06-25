@@ -1,11 +1,11 @@
 export type Result<Success, Failure> =
   | {
-      ok: true;
-      value: Success;
+      readonly ok: true;
+      readonly value: Success;
     }
   | {
-      ok: false;
-      error: Failure;
+      readonly ok: false;
+      readonly error: Failure;
     };
 
 export function ok<Success, Failure = never>(value: Success): Result<Success, Failure> {

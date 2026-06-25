@@ -1,135 +1,80 @@
 #!/usr/bin/env node
-import { realpathSync } from "node:fs";
-import { pathToFileURL } from "node:url";
+import { Command, CommanderError, InvalidArgumentError } from "commander";
 
 import { parseMarkdownSpecs, type ParseOptions } from "./parse.js";
 
+import { realpathSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+
 export type CliIo = {
-  stderr: Pick<NodeJS.WriteStream, "write">;
-  stdout: Pick<NodeJS.WriteStream, "write">;
+  readonly stderr: Pick<NodeJS.WriteStream, "write">;
+  readonly stdout: Pick<NodeJS.WriteStream, "write">;
 };
 
-type ParseArgs = {
-  command: "parse";
-  options: ParseOptions;
+type ParseCommandOptions = {
+  readonly concurrency?: number | undefined;
+  readonly out: string;
 };
-
-type ParseArgsDraft = {
-  concurrency?: number | undefined;
-  inputPath?: string | undefined;
-  outDir?: string | undefined;
-};
-
-const usage = [
-  "Usage:",
-  "  prose-ast parse <specs-dir-or-file> --out <dir> [--concurrency <n>]",
-].join("\n");
 
 export async function main(
-  argv: string[] = process.argv.slice(2),
+  argv: readonly string[] = process.argv.slice(2),
   io: CliIo = { stderr: process.stderr, stdout: process.stdout },
 ): Promise<number> {
-  return run(argv, io).then(
-    () => 0,
-    (error: unknown) => {
-      io.stderr.write(`${messageFor(error)}\n`);
-      io.stderr.write(`${usage}\n`);
+  try {
+    await run(argv, io);
 
-      return 1;
+    return 0;
+  } catch (error: unknown) {
+    if (error instanceof CommanderError) {
+      return error.exitCode;
+    }
+
+    io.stderr.write(`${messageFor(error)}\n`);
+
+    return 1;
+  }
+}
+
+export async function run(argv: readonly string[], io: CliIo): Promise<void> {
+  await createProgram(io).parseAsync(argv, { from: "user" });
+}
+
+function createProgram(io: CliIo): Command {
+  const program = new Command("prose-ast");
+
+  program.exitOverride();
+  program.showHelpAfterError();
+  program.configureOutput({
+    writeErr: (chunk) => {
+      io.stderr.write(chunk);
     },
-  );
-}
-
-export async function run(argv: string[], io: CliIo): Promise<void> {
-  const args = parseCliArgs(argv);
-
-  if (args.command === "parse") {
-    const outputs = await parseMarkdownSpecs(args.options);
-
-    io.stdout.write(`wrote ${String(outputs.length)} prose-ast/v1 document(s)\n`);
-  }
-}
-
-function parseCliArgs(argv: string[]): ParseArgs {
-  const [command, ...rest] = argv;
-
-  if (command !== "parse") {
-    throw new Error(`Unknown command "${command ?? ""}".`);
-  }
-
-  const options = finishParseArgs(readParseArgs(rest));
-
-  return {
-    command,
-    options,
-  };
-}
-
-function readParseArgs(args: string[], draft: ParseArgsDraft = {}): ParseArgsDraft {
-  const [head, ...tail] = args;
-
-  if (head === undefined) {
-    return draft;
-  }
-
-  if (head === "--out") {
-    const value = optionValue({ name: head, tail });
-
-    return readParseArgs(value.tail, {
-      ...draft,
-      outDir: value.value,
-    });
-  }
-
-  if (head === "--concurrency") {
-    const value = optionValue({ name: head, tail });
-
-    return readParseArgs(value.tail, {
-      ...draft,
-      concurrency: parseConcurrency(value.value),
-    });
-  }
-
-  if (head.startsWith("-")) {
-    throw new Error(`Unknown option "${head}".`);
-  }
-
-  if (draft.inputPath !== undefined) {
-    throw new Error(`Unexpected positional argument "${head}".`);
-  }
-
-  return readParseArgs(tail, {
-    ...draft,
-    inputPath: head,
+    writeOut: (chunk) => {
+      io.stdout.write(chunk);
+    },
   });
+
+  program
+    .command("parse")
+    .argument("<specs-dir-or-file>")
+    .requiredOption("--out <dir>", "output directory")
+    .option("--concurrency <n>", "number of parse jobs to run in parallel", parseConcurrency)
+    .action(async (inputPath: string, options: ParseCommandOptions) => {
+      const outputs = await parseMarkdownSpecs(parseOptions({ inputPath, options }));
+
+      io.stdout.write(`wrote ${String(outputs.length)} prose-ast/v1 document(s)\n`);
+    });
+
+  return program;
 }
 
-function finishParseArgs(draft: ParseArgsDraft): ParseOptions {
-  if (draft.inputPath === undefined) {
-    throw new Error("Missing specs path.");
-  }
-
-  if (draft.outDir === undefined) {
-    throw new Error("Missing --out <dir>.");
-  }
-
+function parseOptions(input: {
+  readonly inputPath: string;
+  readonly options: ParseCommandOptions;
+}): ParseOptions {
   return {
-    ...(draft.concurrency === undefined ? {} : { concurrency: draft.concurrency }),
-    inputPath: draft.inputPath,
-    outDir: draft.outDir,
-  };
-}
-
-function optionValue(input: { name: string; tail: string[] }): { tail: string[]; value: string } {
-  const [value, ...remaining] = input.tail;
-
-  if (value === undefined || value.startsWith("-")) {
-    throw new Error(`Missing value for ${input.name}.`);
-  }
-
-  return {
-    tail: remaining,
-    value,
+    ...(input.options.concurrency === undefined ? {} : { concurrency: input.options.concurrency }),
+    inputPath: input.inputPath,
+    outDir: input.options.out,
   };
 }
 
@@ -137,7 +82,7 @@ function parseConcurrency(value: string): number {
   const parsed = Number.parseInt(value, 10);
 
   if (!Number.isInteger(parsed) || parsed < 1) {
-    throw new Error(`Invalid --concurrency value "${value}".`);
+    throw new InvalidArgumentError(`Invalid --concurrency value "${value}".`);
   }
 
   return parsed;
@@ -148,7 +93,7 @@ function messageFor(error: unknown): string {
 }
 
 function isDirectEntrypoint(): boolean {
-  const entrypoint = process.argv[1];
+  const [, entrypoint] = process.argv;
 
   return entrypoint !== undefined && import.meta.url === entrypointUrl(entrypoint);
 }
@@ -163,6 +108,8 @@ function entrypointUrl(path: string): string {
 
 if (isDirectEntrypoint()) {
   void main().then((code) => {
-    process.exitCode = code;
+    if (code !== 0) {
+      process.exit(code);
+    }
   });
 }

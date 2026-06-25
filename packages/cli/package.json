@@ -22,6 +22,8 @@
   },
   "dependencies": {
     "@aaw/core": "workspace:*",
-    "@aaw/prose-ast": "workspace:*"
+    "@aaw/prose-ast": "workspace:*",
+    "commander": "^15.0.0",
+    "ramda": "^0.32.0"
   }
 }

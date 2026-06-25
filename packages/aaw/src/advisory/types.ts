@@ -1,10 +1,10 @@
-import type { FragmentArtifact } from "../fragments/types.js";
-import type { GrammarArtifact } from "../grammar/types.js";
+import type { FragmentArtifact } from "@aaw/aaw/fragments/types";
+import type { GrammarArtifact } from "@aaw/aaw/grammar/types";
+import type { TermIndex } from "@aaw/aaw/terms/types";
+import { severities } from "@aaw/core/schema/primitives";
 import type { Result } from "@aaw/core/schema/result";
 import type { ValidationIssue } from "@aaw/core/schema/types";
 import type { SourceReference } from "@aaw/core/source/types";
-import type { TermIndex } from "../terms/types.js";
-import { severities } from "@aaw/core/schema/primitives";
 
 export const suggestionKinds = [
   "term",
@@ -23,15 +23,15 @@ export type SuggestionKind = (typeof suggestionKinds)[number];
 export type DiagnosticSeverity = (typeof diagnosticSeverities)[number];
 
 export type AdvisoryInput = {
-  fragments: FragmentArtifact;
-  grammar: GrammarArtifact;
-  glossary: FragmentArtifact[];
-  terms?: TermIndex;
-  focus?: string;
+  readonly fragments: FragmentArtifact;
+  readonly grammar: GrammarArtifact;
+  readonly glossary: readonly FragmentArtifact[];
+  readonly terms?: TermIndex;
+  readonly focus?: string;
 };
 
 export type AdvisoryProvider = {
-  provider: AdvisoryProviderMeta;
+  readonly provider: AdvisoryProviderMeta;
   suggest(input: AdvisoryInput): Promise<AdvisoryResult>;
 };
 
@@ -41,99 +41,99 @@ export type AdvisoryResult = Result<AdvisoryArtifact, AdvisoryError>;
 
 export type AdvisoryError =
   | {
-      kind: "provider-unavailable";
-      provider: string;
-      status?: number;
-      reason?: "fetch-failed" | "http-error" | "missing-api-key";
+      readonly kind: "provider-unavailable";
+      readonly provider: string;
+      readonly status?: number;
+      readonly reason?: "fetch-failed" | "http-error" | "missing-api-key";
     }
   | {
-      kind: "model-missing";
-      provider: string;
-      model: string;
-      status?: number;
+      readonly kind: "model-missing";
+      readonly provider: string;
+      readonly model: string;
+      readonly status?: number;
     }
   | {
-      kind: "timeout";
-      provider: string;
-      ms: number;
+      readonly kind: "timeout";
+      readonly provider: string;
+      readonly ms: number;
     }
   | {
-      kind: "malformed-response";
-      provider: string;
+      readonly kind: "malformed-response";
+      readonly provider: string;
     }
   | {
-      kind: "schema-invalid";
-      provider: string;
-      issues: ValidationIssue[];
+      readonly kind: "schema-invalid";
+      readonly provider: string;
+      readonly issues: readonly ValidationIssue[];
     }
   | {
-      kind: "output-rejected";
-      provider: string;
-      reason: string;
+      readonly kind: "output-rejected";
+      readonly provider: string;
+      readonly reason: string;
     }
   | {
-      kind: "egress-disallowed";
-      provider: string;
+      readonly kind: "egress-disallowed";
+      readonly provider: string;
     };
 
 export type AdvisoryArtifact = {
-  schemaVersion: "advisory/v0";
-  provider: AdvisoryProviderMeta;
-  suggestions: AdvisorySuggestion[];
-  diagnostics: AdvisoryDiagnostic[];
+  readonly schemaVersion: "advisory/v0";
+  readonly provider: AdvisoryProviderMeta;
+  readonly suggestions: readonly AdvisorySuggestion[];
+  readonly diagnostics: readonly AdvisoryDiagnostic[];
 };
 
 export type AdvisoryProviderMeta = {
-  name: string;
-  model: string;
+  readonly name: string;
+  readonly model: string;
 };
 
 export type AdvisorySuggestion = {
-  id: string;
-  kind: SuggestionKind;
-  fragment: string;
-  node: string;
-  source: SourceReference;
-  sourceText: string;
-  confidence: number;
-  operationId?: string | undefined;
-  termId?: string | undefined;
-  title: string;
-  rationale: string;
-  details: AdvisoryDetail[];
-  alternatives: AdvisoryAlternative[];
+  readonly id: string;
+  readonly kind: SuggestionKind;
+  readonly fragment: string;
+  readonly node: string;
+  readonly source: SourceReference;
+  readonly sourceText: string;
+  readonly confidence: number;
+  readonly operationId?: string | undefined;
+  readonly termId?: string | undefined;
+  readonly title: string;
+  readonly rationale: string;
+  readonly details: readonly AdvisoryDetail[];
+  readonly alternatives: readonly AdvisoryAlternative[];
 };
 
 export type AdvisoryDetail = {
-  name: string;
-  value: string;
+  readonly name: string;
+  readonly value: string;
 };
 
 export type AdvisoryAlternative = {
-  label: string;
-  rationale: string;
-  confidence: number;
+  readonly label: string;
+  readonly rationale: string;
+  readonly confidence: number;
 };
 
 export type AdvisoryDiagnostic = {
-  severity: DiagnosticSeverity;
-  code: string;
-  message: string;
-  fragment: string;
+  readonly severity: DiagnosticSeverity;
+  readonly code: string;
+  readonly message: string;
+  readonly fragment: string;
 };
 
 export type OpenAIOptions = {
-  apiKey?: string;
-  fetch?: AdvisoryFetch;
-  model: string;
-  retries?: number;
-  timeoutMs?: number;
+  readonly apiKey?: string;
+  readonly fetch?: AdvisoryFetch;
+  readonly model: string;
+  readonly retries?: number;
+  readonly timeoutMs?: number;
 };
 
 export type OllamaOptions = {
-  baseUrl: string;
-  fetch?: AdvisoryFetch;
-  model: string;
-  retries?: number;
-  timeoutMs?: number;
+  readonly baseUrl: string;
+  readonly fetch?: AdvisoryFetch;
+  readonly model: string;
+  readonly retries?: number;
+  readonly timeoutMs?: number;
 };

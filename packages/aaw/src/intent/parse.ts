@@ -11,7 +11,7 @@ export function safeParse(value: unknown): ValidationResult<IntentArtifact> {
     return result;
   }
 
-  const output: IntentArtifact = result.output;
+  const { output } = result;
   const issues = validate(output);
 
   return issues.length === 0

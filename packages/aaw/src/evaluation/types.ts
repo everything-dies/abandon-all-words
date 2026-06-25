@@ -1,5 +1,5 @@
-import type { AdvisoryArtifact } from "../advisory/types.js";
-import type { ClassificationArtifact } from "../classification/types.js";
+import type { AdvisoryArtifact } from "@aaw/aaw/advisory/types";
+import type { ClassificationArtifact } from "@aaw/aaw/classification/types";
 import type { SourceReference } from "@aaw/core/source/types";
 
 export type EvaluationAgreement = "agreement" | "deterministic-only" | "advisory-only" | "conflict";
@@ -7,100 +7,100 @@ export type EvaluationAgreement = "agreement" | "deterministic-only" | "advisory
 export type EvaluationStatus = "correct" | "partial" | "missing" | "wrong" | "extra";
 
 export type EvaluationInput = {
-  advisory?: AdvisoryArtifact;
-  classification: ClassificationArtifact;
-  truth: GroundTruthArtifact;
+  readonly advisory?: AdvisoryArtifact;
+  readonly classification: ClassificationArtifact;
+  readonly truth: GroundTruthArtifact;
 };
 
 export type EvaluationArtifact = {
-  schemaVersion: "evaluation/v0";
-  source: ClassificationArtifact["source"];
-  inputs: {
-    advisory?: {
-      schemaVersion: "advisory/v0";
-      provider: AdvisoryArtifact["provider"];
+  readonly schemaVersion: "evaluation/v0";
+  readonly source: ClassificationArtifact["source"];
+  readonly inputs: {
+    readonly advisory?: {
+      readonly schemaVersion: "advisory/v0";
+      readonly provider: AdvisoryArtifact["provider"];
     };
-    classification: {
-      schemaVersion: "classification/v0";
-      hash: ClassificationArtifact["hash"];
+    readonly classification: {
+      readonly schemaVersion: "classification/v0";
+      readonly hash: ClassificationArtifact["hash"];
     };
-    truth: {
-      schemaVersion: "ground-truth/v0";
-      adjudication: GroundTruthArtifact["adjudication"];
+    readonly truth: {
+      readonly schemaVersion: "ground-truth/v0";
+      readonly adjudication: GroundTruthArtifact["adjudication"];
     };
   };
-  summary: EvaluationSummary;
-  outcomes: EvaluationOutcome[];
-  diagnostics: EvaluationDiagnostic[];
+  readonly summary: EvaluationSummary;
+  readonly outcomes: readonly EvaluationOutcome[];
+  readonly diagnostics: readonly EvaluationDiagnostic[];
 };
 
 export type GroundTruthArtifact = {
-  schemaVersion: "ground-truth/v0";
-  adjudication: GroundTruthAdjudication;
-  labels: GroundTruthLabel[];
+  readonly schemaVersion: "ground-truth/v0";
+  readonly adjudication: GroundTruthAdjudication;
+  readonly labels: readonly GroundTruthLabel[];
 };
 
 export type GroundTruthAdjudication = {
-  by: string;
-  notes?: string;
+  readonly by: string;
+  readonly notes?: string;
 };
 
 export type GroundTruthLabel = GroundTruthOperationLabel | GroundTruthTermLabel;
 
 export type GroundTruthTermLabel = {
-  id: string;
-  kind: "term";
-  source: SourceReference;
-  termIds: string[];
+  readonly id: string;
+  readonly kind: "term";
+  readonly source: SourceReference;
+  readonly termIds: readonly string[];
 };
 
 export type GroundTruthOperationLabel = {
-  id: string;
-  kind: "operation";
-  source: SourceReference;
-  operationIds: string[];
+  readonly id: string;
+  readonly kind: "operation";
+  readonly source: SourceReference;
+  readonly operationIds: readonly string[];
 };
 
 export type EvaluationSummary = {
-  agreement: Record<EvaluationAgreement, number>;
-  advisory?: EvaluationScore;
-  deterministic: EvaluationScore;
-  labels: number;
-  outcomes: number;
+  readonly agreement: Record<EvaluationAgreement, number>;
+  readonly advisory?: EvaluationScore;
+  readonly deterministic: EvaluationScore;
+  readonly labels: number;
+  readonly outcomes: number;
 };
 
 export type EvaluationScore = Record<EvaluationStatus, number>;
 
 export type EvaluationOutcome = {
-  id: string;
-  agreement: EvaluationAgreement;
-  advisory?: EvaluationPrediction;
-  deterministic: EvaluationPrediction;
-  expectedOperationIds: string[];
-  expectedTermIds: string[];
-  kind: "labeled" | "unlabeled";
-  labelId?: string;
-  labelKind: GroundTruthLabel["kind"];
-  source: SourceReference;
+  readonly id: string;
+  readonly agreement: EvaluationAgreement;
+  readonly advisory?: EvaluationPrediction;
+  readonly deterministic: EvaluationPrediction;
+  readonly expectedOperationIds: readonly string[];
+  readonly expectedTermIds: readonly string[];
+  readonly kind: "labeled" | "unlabeled";
+  readonly labelId?: string;
+  readonly labelKind: GroundTruthLabel["kind"];
+  readonly source: SourceReference;
 };
 
 export type EvaluationPrediction = {
-  correctOperationIds: string[];
-  correctTermIds: string[];
-  extraOperationIds: string[];
-  extraTermIds: string[];
-  missingOperationIds: string[];
-  missingTermIds: string[];
-  operationIds: string[];
-  partialOperationIds: string[];
-  status: EvaluationStatus;
-  termIds: string[];
-  unresolved: number;
+  readonly correctOperationIds: readonly string[];
+  readonly correctTermIds: readonly string[];
+  readonly extraOperationIds: readonly string[];
+  readonly extraTermIds: readonly string[];
+  readonly missingOperationIds: readonly string[];
+  readonly missingTermIds: readonly string[];
+  readonly operationIds: readonly string[];
+  readonly partialOperationIds: readonly string[];
+  readonly status: EvaluationStatus;
+  readonly termIds: readonly string[];
+  readonly unresolved: number;
 };
 
 export type EvaluationDiagnostic = {
-  id: string;
-  code: string;
-  message: string;
-  source?: SourceReference;
+  readonly id: string;
+  readonly code: string;
+  readonly message: string;
+  readonly source?: SourceReference;
 };

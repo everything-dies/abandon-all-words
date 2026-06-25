@@ -1,8 +1,8 @@
+import { fragments, surface } from "@aaw/aaw";
+
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-
-import { fragments, surface } from "@aaw/aaw";
 
 void test("extracts prose-first source fragments from a human spec", async () => {
   const path = ".lab/dps/specs/price-schemes/components/delivery-fee/create-flat.spec.md";

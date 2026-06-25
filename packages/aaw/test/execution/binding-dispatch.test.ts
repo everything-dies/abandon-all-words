@@ -1,8 +1,8 @@
-import assert from "node:assert/strict";
-import test from "node:test";
-
 import { resolveAffordance, resolveHandler, type BindingBundle } from "@aaw/aaw/execution/binding";
 import type { DispatchSpecificity } from "@aaw/aaw/semantics/dispatch-prototype";
+
+import assert from "node:assert/strict";
+import test from "node:test";
 
 void test("binding dispatch lets consumer handlers suppress default browser handlers", () => {
   const result = resolveHandler({
@@ -104,7 +104,7 @@ function binding(input?: Partial<Pick<BindingBundle, "__dispatch" | "handlers">>
 }
 
 function ambiguousAffordanceBinding(input?: {
-  sectionPriority?: number | undefined;
+  readonly sectionPriority?: number | undefined;
 }): BindingBundle {
   return {
     __dispatch: {
@@ -140,7 +140,7 @@ function ambiguousAffordanceBinding(input?: {
 }
 
 function affordance(input: {
-  selector: string;
+  readonly selector: string;
 }): BindingBundle["resources"]["affordances"][string] {
   return {
     phrases: ["saved confirmation"],

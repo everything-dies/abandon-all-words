@@ -1,9 +1,9 @@
 import type { AdvisoryArtifact } from "./types.js";
 
 export function stamp(input: {
-  artifact: AdvisoryArtifact;
-  model: string;
-  name: string;
+  readonly artifact: AdvisoryArtifact;
+  readonly model: string;
+  readonly name: string;
 }): AdvisoryArtifact {
   return {
     ...input.artifact,

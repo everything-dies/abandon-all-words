@@ -1,7 +1,3 @@
-import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-import test from "node:test";
-
 import {
   classification,
   surface,
@@ -11,6 +7,10 @@ import {
   type SemanticTree,
   type TermIndex,
 } from "@aaw/aaw";
+
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
 
 void test("classifies deterministic glossary term spans in DPS statements", async () => {
   const artifact = classification.from({
@@ -553,7 +553,7 @@ function requireSpan<T>(span: T | undefined, message: string): T {
 function requireTermSpan(
   span: ClassificationArtifact["spans"][number],
   message: string,
-): Extract<ClassificationArtifact["spans"][number], { kind: "term" }> {
+): Extract<ClassificationArtifact["spans"][number], { readonly kind: "term" }> {
   if (span.kind !== "term") {
     assert.fail(message);
   }

@@ -2,70 +2,70 @@ import { analyze as analyzeSubject } from "./subject-prototype.js";
 import type { SubjectDiagnostic, SubjectQuery } from "./subject-prototype.js";
 
 export type ControlFlowPrototypeArtifact = {
-  schemaVersion: "control-flow-prototype/v0";
-  source: {
-    text: string;
+  readonly schemaVersion: "control-flow-prototype/v0";
+  readonly source: {
+    readonly text: string;
   };
-  nodes: ControlFlowNode[];
-  diagnostics: ControlFlowDiagnostic[];
+  readonly nodes: readonly ControlFlowNode[];
+  readonly diagnostics: readonly ControlFlowDiagnostic[];
 };
 
 export type ControlFlowNode = BranchNode | WithinNode;
 
 export type BranchNode = {
-  id: string;
-  kind: "branch";
-  operator: "ifThen";
-  condition: ControlFlowCondition;
-  consequent: ControlFlowConsequent;
-  span: TextSpan;
+  readonly id: string;
+  readonly kind: "branch";
+  readonly operator: "ifThen";
+  readonly condition: ControlFlowCondition;
+  readonly consequent: ControlFlowConsequent;
+  readonly span: TextSpan;
 };
 
 export type WithinNode = {
-  id: string;
-  kind: "temporal";
-  operator: "within";
-  duration: Duration;
-  body: ControlFlowClause;
-  span: TextSpan;
+  readonly id: string;
+  readonly kind: "temporal";
+  readonly operator: "within";
+  readonly duration: Duration;
+  readonly body: ControlFlowClause;
+  readonly span: TextSpan;
 };
 
 export type Duration = {
-  amount: number;
-  unit: "second" | "minute";
+  readonly amount: number;
+  readonly unit: "second" | "minute";
 };
 
 export type ControlFlowClause = {
-  text: string;
-  span: TextSpan;
+  readonly text: string;
+  readonly span: TextSpan;
 };
 
 export type ControlFlowCondition = ControlFlowClause & {
-  diagnostics: ControlFlowDiagnostic[];
-  subject?: SubjectQuery;
-  predicate?: ControlFlowPredicate;
+  readonly diagnostics: readonly ControlFlowDiagnostic[];
+  readonly subject?: SubjectQuery;
+  readonly predicate?: ControlFlowPredicate;
 };
 
 export type ControlFlowConsequent = ControlFlowClause & {
-  diagnostics: ControlFlowDiagnostic[];
-  effect?: ControlFlowEffect;
+  readonly diagnostics: readonly ControlFlowDiagnostic[];
+  readonly effect?: ControlFlowEffect;
 };
 
 export type ControlFlowEffect = {
-  actor: SubjectQuery;
-  operation: "provide";
-  object: SubjectQuery;
-  modality?: ControlFlowEffectModality;
-  references?: ControlFlowReference[];
+  readonly actor: SubjectQuery;
+  readonly operation: "provide";
+  readonly object: SubjectQuery;
+  readonly modality?: ControlFlowEffectModality;
+  readonly references?: readonly ControlFlowReference[];
 };
 
 export type ControlFlowReference = {
-  antecedent: "condition.predicate.object" | "condition.subject";
-  antecedentId: string;
-  kind: "anaphora";
-  marker: "that";
-  span: TextSpan;
-  target: "object";
+  readonly antecedent: "condition.predicate.object" | "condition.subject";
+  readonly antecedentId: string;
+  readonly kind: "anaphora";
+  readonly marker: "that";
+  readonly span: TextSpan;
+  readonly target: "object";
 };
 
 export type ControlFlowEffectModality = "can" | "should" | "must" | "will";
@@ -73,74 +73,74 @@ export type ControlFlowEffectModality = "can" | "should" | "must" | "will";
 export type ControlFlowPredicate = ControlFlowStatePredicate | ControlFlowTransitivePredicate;
 
 export type ControlFlowStatePredicate = {
-  operator: "state";
-  polarity: "is" | "isNot";
-  value?: "active" | "empty" | "explicitZero" | "off" | "on" | "selected";
+  readonly operator: "state";
+  readonly polarity: "is" | "isNot";
+  readonly value?: "active" | "empty" | "explicitZero" | "off" | "on" | "selected";
 };
 
 export type ControlFlowTransitivePredicate = {
-  operator: "transitive";
-  verb: "leave";
-  object: SubjectQuery;
-  complement: ControlFlowStatePredicate;
+  readonly operator: "transitive";
+  readonly verb: "leave";
+  readonly object: SubjectQuery;
+  readonly complement: ControlFlowStatePredicate;
 };
 
 export type ControlFlowDiagnostic = {
-  id: string;
-  severity: "error" | "warning" | "info";
-  code: string;
-  message: string;
-  span: TextSpan;
+  readonly id: string;
+  readonly severity: "error" | "warning" | "info";
+  readonly code: string;
+  readonly message: string;
+  readonly span: TextSpan;
 };
 
 export type TextSpan = {
-  start: number;
-  end: number;
-  text: string;
+  readonly start: number;
+  readonly end: number;
+  readonly text: string;
 };
 
 type PredicateParts = {
-  subject: TextSpan;
-  predicate: PredicateDraft;
+  readonly subject: TextSpan;
+  readonly predicate: PredicateDraft;
 };
 
 type PredicateDraft = ControlFlowStatePredicate | ControlFlowTransitivePredicateDraft;
 
 type ControlFlowTransitivePredicateDraft = {
-  operator: "transitive";
-  verb: "leave";
-  object: TextSpan;
-  complement: ControlFlowStatePredicate;
+  readonly operator: "transitive";
+  readonly verb: "leave";
+  readonly object: TextSpan;
+  readonly complement: ControlFlowStatePredicate;
 };
 
 type PredicateResult = {
-  diagnostics: ControlFlowDiagnostic[];
-  predicate?: ControlFlowPredicate;
+  readonly diagnostics: readonly ControlFlowDiagnostic[];
+  readonly predicate?: ControlFlowPredicate;
 };
 
 type EffectParts = {
-  actor: TextSpan;
-  object: TextSpan;
-  operation: ControlFlowEffect["operation"];
-  modality?: ControlFlowEffectModality;
+  readonly actor: TextSpan;
+  readonly object: TextSpan;
+  readonly operation: ControlFlowEffect["operation"];
+  readonly modality?: ControlFlowEffectModality;
 };
 
 type EffectSubjectResult = {
-  diagnostics: ControlFlowDiagnostic[];
-  query?: SubjectQuery;
+  readonly diagnostics: readonly ControlFlowDiagnostic[];
+  readonly query?: SubjectQuery;
 };
 
 type EffectReferenceResult = {
-  diagnostics: ControlFlowDiagnostic[];
-  reference?: ControlFlowReference;
+  readonly diagnostics: readonly ControlFlowDiagnostic[];
+  readonly reference?: ControlFlowReference;
 };
 
 type EffectResult = {
-  diagnostics: ControlFlowDiagnostic[];
-  effect?: ControlFlowEffect;
+  readonly diagnostics: readonly ControlFlowDiagnostic[];
+  readonly effect?: ControlFlowEffect;
 };
 
-export function analyze(input: { text: string }): ControlFlowPrototypeArtifact {
+export function analyze(input: { readonly text: string }): ControlFlowPrototypeArtifact {
   const nodes = [...ifThenNodes(input.text), ...withinNodes(input.text)];
   const diagnostics =
     nodes.length === 0 ? diagnosticsFor(input.text) : nodes.flatMap(controlFlowNodeDiagnostics);
@@ -155,7 +155,7 @@ export function analyze(input: { text: string }): ControlFlowPrototypeArtifact {
   };
 }
 
-function ifThenNodes(text: string): BranchNode[] {
+function ifThenNodes(text: string): readonly BranchNode[] {
   return matches(/\bIf\s+(.+?),\s+then\s+(.+?)(?:\.|$)/giu, text).map((match) => {
     const condition = conditionClause(groupClause({ group: 1, match }));
     const consequent = consequentClause({
@@ -176,10 +176,10 @@ function ifThenNodes(text: string): BranchNode[] {
 }
 
 function consequentClause(input: {
-  clause: ControlFlowClause;
-  condition: ControlFlowCondition;
+  readonly clause: ControlFlowClause;
+  readonly condition: ControlFlowCondition;
 }): ControlFlowConsequent {
-  const clause = input.clause;
+  const { clause } = input;
   const parts = effectParts(clause);
   const result =
     parts === undefined
@@ -320,7 +320,10 @@ function transitivePredicateParts(clause: ControlFlowClause): PredicateParts | u
       };
 }
 
-function predicateFromParts(input: { offset: number; parts: PredicateParts }): PredicateResult {
+function predicateFromParts(input: {
+  readonly offset: number;
+  readonly parts: PredicateParts;
+}): PredicateResult {
   return input.parts.predicate.operator === "state"
     ? {
         diagnostics: [],
@@ -364,9 +367,9 @@ function effectParts(clause: ControlFlowClause): EffectParts | undefined {
 }
 
 function effectFromParts(input: {
-  condition: ControlFlowCondition;
-  offset: number;
-  parts: EffectParts;
+  readonly condition: ControlFlowCondition;
+  readonly offset: number;
+  readonly parts: EffectParts;
 }): EffectResult {
   const actor = effectSubject({
     offset: input.offset,
@@ -405,8 +408,8 @@ function effectFromParts(input: {
 }
 
 function objectReference(input: {
-  condition: ControlFlowCondition;
-  object: SubjectQuery;
+  readonly condition: ControlFlowCondition;
+  readonly object: SubjectQuery;
 }): EffectReferenceResult {
   return anaphoraMarker(input.object) === undefined
     ? {
@@ -416,8 +419,8 @@ function objectReference(input: {
 }
 
 function anaphoraReference(input: {
-  condition: ControlFlowCondition;
-  object: SubjectQuery;
+  readonly condition: ControlFlowCondition;
+  readonly object: SubjectQuery;
 }): EffectReferenceResult {
   const objectTermId = input.object.head.kind === "term" ? input.object.head.termId : undefined;
   const antecedent =
@@ -445,9 +448,9 @@ function anaphoraReference(input: {
       };
 }
 
-function conditionAntecedents(condition: ControlFlowCondition): {
-  kind: ControlFlowReference["antecedent"];
-  query: SubjectQuery;
+function conditionAntecedents(condition: ControlFlowCondition): readonly {
+  readonly kind: ControlFlowReference["antecedent"];
+  readonly query: SubjectQuery;
 }[] {
   return [
     condition.predicate?.operator === "transitive"
@@ -469,7 +472,10 @@ function anaphoraMarker(query: SubjectQuery): "that" | undefined {
   return /^that\b/iu.test(query.text.trim()) ? "that" : undefined;
 }
 
-function effectSubject(input: { offset: number; span: TextSpan }): EffectSubjectResult {
+function effectSubject(input: {
+  readonly offset: number;
+  readonly span: TextSpan;
+}): EffectSubjectResult {
   const artifact = analyzeSubject({ text: input.span.text });
   const offset = input.offset + input.span.start;
   const diagnostics = subjectDiagnostics({
@@ -492,8 +498,8 @@ function effectSubject(input: { offset: number; span: TextSpan }): EffectSubject
 }
 
 function transitivePredicateFromDraft(input: {
-  draft: ControlFlowTransitivePredicateDraft;
-  offset: number;
+  readonly draft: ControlFlowTransitivePredicateDraft;
+  readonly offset: number;
 }): PredicateResult {
   const objectArtifact = analyzeSubject({ text: input.draft.object.text });
   const objectOffset = input.offset + input.draft.object.start;
@@ -534,9 +540,9 @@ function predicateValue(value: string): NonNullable<ControlFlowStatePredicate["v
 }
 
 function subjectDiagnostics(input: {
-  artifact: ReturnType<typeof analyzeSubject>;
-  offset: number;
-}): ControlFlowDiagnostic[] {
+  readonly artifact: ReturnType<typeof analyzeSubject>;
+  readonly offset: number;
+}): readonly ControlFlowDiagnostic[] {
   return input.artifact.diagnostics.map((diagnostic) =>
     controlFlowDiagnosticFromSubject({
       diagnostic,
@@ -546,8 +552,8 @@ function subjectDiagnostics(input: {
 }
 
 function controlFlowDiagnosticFromSubject(input: {
-  diagnostic: SubjectDiagnostic;
-  offset: number;
+  readonly diagnostic: SubjectDiagnostic;
+  readonly offset: number;
 }): ControlFlowDiagnostic {
   const span = shiftSpan({
     offset: input.offset,
@@ -563,7 +569,10 @@ function controlFlowDiagnosticFromSubject(input: {
   };
 }
 
-function shiftSubjectQuery(input: { offset: number; query: SubjectQuery }): SubjectQuery {
+function shiftSubjectQuery(input: {
+  readonly offset: number;
+  readonly query: SubjectQuery;
+}): SubjectQuery {
   const span = shiftSpan({
     offset: input.offset,
     span: input.query.span,
@@ -576,7 +585,7 @@ function shiftSubjectQuery(input: { offset: number; query: SubjectQuery }): Subj
   };
 }
 
-function shiftSpan(input: { offset: number; span: TextSpan }): TextSpan {
+function shiftSpan(input: { readonly offset: number; readonly span: TextSpan }): TextSpan {
   return {
     start: input.span.start + input.offset,
     end: input.span.end + input.offset,
@@ -584,13 +593,13 @@ function shiftSpan(input: { offset: number; span: TextSpan }): TextSpan {
   };
 }
 
-function controlFlowNodeDiagnostics(node: ControlFlowNode): ControlFlowDiagnostic[] {
+function controlFlowNodeDiagnostics(node: ControlFlowNode): readonly ControlFlowDiagnostic[] {
   return node.kind === "branch"
     ? [...node.condition.diagnostics, ...node.consequent.diagnostics]
     : [];
 }
 
-function withinNodes(text: string): WithinNode[] {
+function withinNodes(text: string): readonly WithinNode[] {
   return matches(/\bWithin\s+(\d+)\s+(seconds?|minutes?),\s+(.+?)(?:\.|$)/giu, text).map(
     (match) => {
       const amount = Number(match[1] ?? "0");
@@ -613,7 +622,7 @@ function withinNodes(text: string): WithinNode[] {
   );
 }
 
-function diagnosticsFor(text: string): ControlFlowDiagnostic[] {
+function diagnosticsFor(text: string): readonly ControlFlowDiagnostic[] {
   return startsWithIf(text)
     ? [
         {
@@ -663,13 +672,16 @@ function startsWithIf(text: string): boolean {
   return /^if\b/iu.test(text.trim());
 }
 
-function controlWords(text: string): string[] {
+function controlWords(text: string): readonly string[] {
   return [...text.matchAll(/\b(if|within|after|until|for each)\b/giu)].map((match) =>
     normalize(match[0]),
   );
 }
 
-function groupClause(input: { group: number; match: RegExpMatchArray }): ControlFlowClause {
+function groupClause(input: {
+  readonly group: number;
+  readonly match: RegExpMatchArray;
+}): ControlFlowClause {
   const text = input.match[input.group] ?? "";
   const start = groupStart({
     group: input.group,
@@ -687,8 +699,12 @@ function groupClause(input: { group: number; match: RegExpMatchArray }): Control
   };
 }
 
-function groupStart(input: { group: number; match: RegExpMatchArray; text: string }): number {
-  const source = input.match[0];
+function groupStart(input: {
+  readonly group: number;
+  readonly match: RegExpMatchArray;
+  readonly text: string;
+}): number {
+  const [source] = input.match;
   const precedingGroups = range(input.group - 1).map((index) => input.match[index + 1] ?? "");
   const precedingLength = precedingGroups.reduce(
     (length, group) => source.indexOf(group, length) + group.length,
@@ -699,7 +715,7 @@ function groupStart(input: { group: number; match: RegExpMatchArray; text: strin
   return (input.match.index ?? 0) + localStart;
 }
 
-function range(length: number): number[] {
+function range(length: number): readonly number[] {
   return Array.from({ length }, (_, index) => index);
 }
 
@@ -707,18 +723,18 @@ function singularUnit(unit: string): Duration["unit"] {
   return normalize(unit).startsWith("minute") ? "minute" : "second";
 }
 
-function matches(pattern: RegExp, text: string): RegExpMatchArray[] {
+function matches(pattern: RegExp, text: string): readonly RegExpMatchArray[] {
   return [...text.matchAll(pattern)];
 }
 
 function spanFor(match: RegExpMatchArray): TextSpan {
   const start = match.index ?? 0;
-  const text = match[0];
+  const [text] = match;
 
   return {
     start,
-    end: start + text.length,
-    text,
+    end: start + (text?.length ?? 0),
+    text: text ?? "",
   };
 }
 
@@ -730,7 +746,7 @@ function fullSpan(text: string): TextSpan {
   };
 }
 
-function idFor(input: { kind: string; span: TextSpan }): string {
+function idFor(input: { readonly kind: string; readonly span: TextSpan }): string {
   return [input.kind, String(input.span.start), String(input.span.end)].join(":");
 }
 

@@ -796,7 +796,7 @@ function mapper(input: {
   rendered: string;
   source: string;
   sourceSpan?: ProseAstSpan | undefined;
-  textMap?: SourcePoint[] | undefined;
+  textMap?: readonly SourcePoint[] | undefined;
 }): (span: ProseAstSpan) => MappedSpan {
   if (input.textMap === undefined) {
     return (span) => ({ span });

@@ -19,32 +19,32 @@ import {
 } from "./world.js";
 
 export type SentenceProgram = {
-  id: string;
-  program: Effect.Effect<ActionResult, BindingError, WorldService>;
-  dependsOn?: readonly string[] | undefined;
-  section?: string | undefined;
-  text?: string | undefined;
+  readonly id: string;
+  readonly program: Effect.Effect<ActionResult, BindingError, WorldService>;
+  readonly dependsOn?: readonly string[] | undefined;
+  readonly section?: string | undefined;
+  readonly text?: string | undefined;
 };
 
 export type SentenceFoldResult = ExecutionProgram & {
-  effects: readonly ExecutionEffect[];
-  finalWorld: World;
-  outcomes: readonly ExecutionOutcome[];
-  rollup: ExecutionRollup;
+  readonly effects: readonly ExecutionEffect[];
+  readonly finalWorld: World;
+  readonly outcomes: readonly ExecutionOutcome[];
+  readonly rollup: ExecutionRollup;
 };
 
 export type SentenceFoldInput = {
-  initialWorld: World;
-  sentences: readonly SentenceProgram[];
-  settle?: ((input: SentenceSettleInput) => World) | undefined;
+  readonly initialWorld: World;
+  readonly sentences: readonly SentenceProgram[];
+  readonly settle?: ((input: SentenceSettleInput) => World) | undefined;
 };
 
 export type SentenceSettleInput = {
-  outcome: ExecutionOutcome;
-  sentence: SentenceProgram;
-  world: World;
-  error?: BindingError | undefined;
-  result?: ActionResult | undefined;
+  readonly outcome: ExecutionOutcome;
+  readonly sentence: SentenceProgram;
+  readonly world: World;
+  readonly error?: BindingError | undefined;
+  readonly result?: ActionResult | undefined;
 };
 
 export type SentenceMergePolicy = "append" | "reset" | "rideForward";
@@ -56,8 +56,8 @@ export type SentenceMergePolicies<Field extends string = string> = Readonly<
 export async function foldSentences(input: SentenceFoldInput): Promise<SentenceFoldResult> {
   const folded = await input.sentences.reduce<
     Promise<{
-      outcomes: ExecutionOutcome[];
-      world: World;
+      readonly outcomes: readonly ExecutionOutcome[];
+      readonly world: World;
     }>
   >(
     async (previous, sentence) => {
@@ -133,8 +133,12 @@ export async function foldSentences(input: SentenceFoldInput): Promise<SentenceF
 export function applySentenceMergePolicies<
   State extends Record<string, unknown>,
   Field extends Extract<keyof State, string>,
->(input: { baseline: State; next: State; policies: SentenceMergePolicies<Field> }): State {
-  return (Object.keys(input.policies) as Field[]).reduce<State>(
+>(input: {
+  readonly baseline: State;
+  readonly next: State;
+  readonly policies: SentenceMergePolicies<Field>;
+}): State {
+  return (Object.keys(input.policies) as unknown as readonly Field[]).reduce<State>(
     (settled, field) =>
       input.policies[field] === "reset"
         ? {
@@ -147,9 +151,9 @@ export function applySentenceMergePolicies<
 }
 
 function blockedDependencies(input: {
-  outcomes: readonly ExecutionOutcome[];
-  sentence: SentenceProgram;
-}): string[] {
+  readonly outcomes: readonly ExecutionOutcome[];
+  readonly sentence: SentenceProgram;
+}): readonly string[] {
   return (input.sentence.dependsOn ?? []).filter((dependency) => {
     const outcome = input.outcomes.find((candidate) => candidate.nodeId === dependency);
 
@@ -158,12 +162,12 @@ function blockedDependencies(input: {
 }
 
 function settle(input: {
-  input: SentenceFoldInput;
-  outcome: ExecutionOutcome;
-  sentence: SentenceProgram;
-  world: World;
-  error?: BindingError | undefined;
-  result?: ActionResult | undefined;
+  readonly input: SentenceFoldInput;
+  readonly outcome: ExecutionOutcome;
+  readonly sentence: SentenceProgram;
+  readonly world: World;
+  readonly error?: BindingError | undefined;
+  readonly result?: ActionResult | undefined;
 }): World {
   return (
     input.input.settle?.({

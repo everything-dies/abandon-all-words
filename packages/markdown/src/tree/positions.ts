@@ -6,37 +6,37 @@ import type { SourceAnchor } from "@aaw/core/source/types";
 import type { SourcePoint } from "./types.js";
 
 type Entry = {
-  char: string;
-  point: SourcePoint;
+  readonly char: string;
+  readonly point: SourcePoint;
 };
 
 export type RenderedText = {
-  text: string;
-  points: SourcePoint[];
+  readonly text: string;
+  readonly points: readonly SourcePoint[];
 };
 
 export type SentenceSpan = {
-  text: string;
-  index: number;
-  start: number;
-  end: number;
-  anchor: SourceAnchor;
-  points: SourcePoint[];
+  readonly text: string;
+  readonly index: number;
+  readonly start: number;
+  readonly end: number;
+  readonly anchor: SourceAnchor;
+  readonly points: readonly SourcePoint[];
 };
 
 type Segment = {
-  segment: string;
-  index: number;
+  readonly segment: string;
+  readonly index: number;
 };
 
 type RawValueState = {
-  entries: Entry[];
-  point: SourcePoint;
+  readonly entries: readonly Entry[];
+  readonly point: SourcePoint;
 };
 
 export function anchorFor(input: {
-  node: { position?: Position | undefined };
-  sourcePath: string;
+  readonly node: { readonly position?: Position | undefined };
+  readonly sourcePath: string;
 }): SourceAnchor {
   if (!input.node.position) {
     throw new Error(`Markdown node in ${input.sourcePath} is missing source position metadata.`);
@@ -54,8 +54,8 @@ export function render(node: Nodes): RenderedText {
 }
 
 export function renderedAnchor(input: {
-  anchor: SourceAnchor;
-  rendered: RenderedText;
+  readonly anchor: SourceAnchor;
+  readonly rendered: RenderedText;
 }): SourceAnchor {
   return rangeAnchor({
     anchor: input.anchor,
@@ -67,11 +67,11 @@ export function renderedAnchor(input: {
 }
 
 export function rangeAnchor(input: {
-  anchor: SourceAnchor;
-  end: number;
-  points: SourcePoint[] | undefined;
-  start: number;
-  text: string;
+  readonly anchor: SourceAnchor;
+  readonly end: number;
+  readonly points: readonly SourcePoint[] | undefined;
+  readonly start: number;
+  readonly text: string;
 }): SourceAnchor {
   const start = input.points?.[input.start];
   const lastPoint = input.points?.[input.end - 1];
@@ -89,10 +89,10 @@ export function rangeAnchor(input: {
 }
 
 export function sentenceSpans(input: {
-  anchor: SourceAnchor;
-  language: string;
-  rendered: RenderedText;
-}): SentenceSpan[] {
+  readonly anchor: SourceAnchor;
+  readonly language: string;
+  readonly rendered: RenderedText;
+}): readonly SentenceSpan[] {
   const segmenter = new Intl.Segmenter(input.language, { granularity: "sentence" });
 
   return Array.from(segmenter.segment(input.rendered.text)).flatMap((segment, index) =>
@@ -105,7 +105,10 @@ export function sentenceSpans(input: {
   );
 }
 
-export function startsInside(input: { inner: SourceAnchor; outer: SourceAnchor }): boolean {
+export function startsInside(input: {
+  readonly inner: SourceAnchor;
+  readonly outer: SourceAnchor;
+}): boolean {
   return (
     compare(input.outer.start, input.inner.start) <= 0 &&
     compare(input.inner.start, input.outer.end) < 0
@@ -128,11 +131,11 @@ export function pointFor(point: Point): SourcePoint {
 }
 
 function sentenceSpan(input: {
-  anchor: SourceAnchor;
-  index: number;
-  rendered: RenderedText;
-  segment: Segment;
-}): SentenceSpan[] {
+  readonly anchor: SourceAnchor;
+  readonly index: number;
+  readonly rendered: RenderedText;
+  readonly segment: Segment;
+}): readonly SentenceSpan[] {
   const bounds = trimmed({
     start: input.segment.index,
     text: input.segment.segment,
@@ -160,7 +163,10 @@ function sentenceSpan(input: {
   ];
 }
 
-function trimmed(input: { start: number; text: string }): { start: number; end: number } {
+function trimmed(input: { readonly start: number; readonly text: string }): {
+  readonly start: number;
+  readonly end: number;
+} {
   const prefix = /^\s*/u.exec(input.text)?.[0].length ?? 0;
   const suffix = /\s*$/u.exec(input.text)?.[0].length ?? 0;
 
@@ -170,7 +176,7 @@ function trimmed(input: { start: number; text: string }): { start: number; end: 
   };
 }
 
-function rendered(entries: Entry[]): RenderedText {
+function rendered(entries: readonly Entry[]): RenderedText {
   const cleaned = trimRight(
     entries.reduce(append, { text: "", points: [] } satisfies RenderedText),
   );
@@ -191,7 +197,10 @@ function append(result: RenderedText, entry: Entry): RenderedText {
   };
 }
 
-function appendSpace(input: { entry: Entry; result: RenderedText }): RenderedText {
+function appendSpace(input: {
+  readonly entry: Entry;
+  readonly result: RenderedText;
+}): RenderedText {
   if (input.result.text.length === 0 || input.result.text.endsWith(" ")) {
     return input.result;
   }
@@ -203,8 +212,8 @@ function appendSpace(input: { entry: Entry; result: RenderedText }): RenderedTex
 }
 
 function withoutSpaceBeforePunctuation(input: {
-  char: string;
-  result: RenderedText;
+  readonly char: string;
+  readonly result: RenderedText;
 }): RenderedText {
   return punctuation(input.char) && input.result.text.endsWith(" ")
     ? trimRight(input.result)
@@ -224,7 +233,7 @@ function punctuation(char: string): boolean {
   return [",", ".", ";", ":", "!", "?"].includes(char);
 }
 
-function raw(node: Nodes): Entry[] {
+function raw(node: Nodes): readonly Entry[] {
   if ("value" in node && typeof node.value === "string") {
     return rawValue({
       position: node.position,
@@ -237,10 +246,10 @@ function raw(node: Nodes): Entry[] {
 }
 
 function rawValue(input: {
-  position?: Position | undefined;
-  startShift?: number | undefined;
-  value: string;
-}): Entry[] {
+  readonly position?: Position | undefined;
+  readonly startShift?: number | undefined;
+  readonly value: string;
+}): readonly Entry[] {
   if (!input.position) {
     return [];
   }
@@ -268,7 +277,7 @@ function rawValue(input: {
   ).entries;
 }
 
-function valueStartShift(node: Nodes & { value: string }): number {
+function valueStartShift(node: Nodes & { readonly value: string }): number {
   if (node.type !== "inlineCode" || node.position === undefined) {
     return 0;
   }
@@ -297,11 +306,13 @@ function positionedLength(position: Position): number | undefined {
   return undefined;
 }
 
-function children(node: Nodes): Nodes[] {
-  return "children" in node && Array.isArray(node.children) ? (node.children as Nodes[]) : [];
+function children(node: Nodes): readonly Nodes[] {
+  return "children" in node && Array.isArray(node.children)
+    ? (node.children as readonly Nodes[])
+    : [];
 }
 
-function shift(input: { amount: number; point: SourcePoint }): SourcePoint {
+function shift(input: { readonly amount: number; readonly point: SourcePoint }): SourcePoint {
   return input.amount <= 0
     ? input.point
     : Array.from({ length: input.amount }).reduce<SourcePoint>(
@@ -310,7 +321,7 @@ function shift(input: { amount: number; point: SourcePoint }): SourcePoint {
       );
 }
 
-function advance(input: { point: SourcePoint; char: string }): SourcePoint {
+function advance(input: { readonly point: SourcePoint; readonly char: string }): SourcePoint {
   return {
     line: input.char === "\n" ? input.point.line + 1 : input.point.line,
     column: input.char === "\n" ? 1 : input.point.column + 1,

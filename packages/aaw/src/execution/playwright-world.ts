@@ -12,9 +12,9 @@ import type {
 } from "./world.js";
 
 export function playwrightWorld(input: {
-  network?: NetworkDriver | undefined;
-  page: Page;
-  trace?: string[] | undefined;
+  readonly network?: NetworkDriver | undefined;
+  readonly page: Page;
+  readonly trace?: readonly string[] | undefined;
 }): World {
   return {
     network: input.network,
@@ -24,10 +24,10 @@ export function playwrightWorld(input: {
 }
 
 function playwrightTarget(input: {
-  head: string;
-  page: Page;
-  role: string;
-  target: RoleTarget;
+  readonly head: string;
+  readonly page: Page;
+  readonly role: string;
+  readonly target: RoleTarget;
 }): Target {
   return {
     shows: (value) => shows({ ...input, value }),
@@ -35,11 +35,11 @@ function playwrightTarget(input: {
 }
 
 function shows(input: {
-  head: string;
-  page: Page;
-  role: string;
-  target: RoleTarget;
-  value: Literal;
+  readonly head: string;
+  readonly page: Page;
+  readonly role: string;
+  readonly target: RoleTarget;
+  readonly value: Literal;
 }): Effect.Effect<ActionResult, BindingError> {
   return Effect.tryPromise({
     catch: (error) => ({

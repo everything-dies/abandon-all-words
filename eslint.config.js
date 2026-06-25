@@ -1,4 +1,7 @@
+import { fixupPluginRules } from "@eslint/compat";
 import js from "@eslint/js";
+import functional from "eslint-plugin-functional";
+import importPlugin from "eslint-plugin-import";
 import tseslint from "typescript-eslint";
 
 const restrictedSyntax = [
@@ -38,6 +41,91 @@ export default tseslint.config(
       "@typescript-eslint/no-unnecessary-condition": "off",
       "no-restricted-syntax": ["error", ...restrictedSyntax],
       "prefer-const": "error",
+    },
+  },
+  {
+    files: ["packages/**/*.ts"],
+    plugins: {
+      functional,
+      import: fixupPluginRules(importPlugin),
+    },
+    rules: {
+      "functional/immutable-data": [
+        "error",
+        {
+          ignoreClasses: false,
+          ignoreImmediateMutation: true,
+          ignoreMapsAndSets: false,
+          ignoreNonConstDeclarations: false,
+        },
+      ],
+      "functional/prefer-readonly-type": [
+        "error",
+        {
+          allowLocalMutation: false,
+          allowMutableReturnType: false,
+          checkImplicit: false,
+          ignoreClass: false,
+          ignoreCollections: false,
+          ignoreInterface: false,
+        },
+      ],
+      "import/no-relative-parent-imports": "error",
+      "import/order": [
+        "error",
+        {
+          alphabetize: {
+            caseInsensitive: true,
+            order: "asc",
+          },
+          groups: ["external", "internal", ["parent", "sibling", "index"]],
+          "newlines-between": "always",
+          pathGroups: [
+            {
+              group: "internal",
+              pattern: "@aaw/**",
+              position: "after",
+            },
+          ],
+          pathGroupsExcludedImportTypes: ["builtin"],
+        },
+      ],
+      "prefer-destructuring": [
+        "error",
+        {
+          AssignmentExpression: {
+            array: false,
+            object: true,
+          },
+          VariableDeclarator: {
+            array: true,
+            object: true,
+          },
+        },
+        {
+          enforceForRenamedProperties: false,
+        },
+      ],
+    },
+  },
+  {
+    files: ["packages/**/*.test.ts"],
+    rules: {
+      "functional/immutable-data": "off",
+      "functional/prefer-readonly-type": "off",
+    },
+  },
+  {
+    files: [
+      "packages/prose-ast/src/prose-ast/**/*.ts",
+      "packages/prose-ast/test/prose-ast/**/*.ts",
+    ],
+    rules: {
+      "functional/immutable-data": "off",
+      "functional/prefer-readonly-type": "off",
+      "import/no-relative-parent-imports": "off",
+      "import/order": "off",
+      "prefer-destructuring": "off",
     },
   },
 );

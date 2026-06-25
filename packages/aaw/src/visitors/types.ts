@@ -11,9 +11,9 @@ export const families = [
 export type VisitorFamily = (typeof families)[number];
 
 export type VisitorContext = {
-  state?: unknown;
-  meta?: unknown;
-  methods?: unknown;
+  readonly state?: unknown;
+  readonly meta?: unknown;
+  readonly methods?: unknown;
 };
 
 export type VisitorFunction = (context: VisitorContext) => unknown;
@@ -21,12 +21,12 @@ export type VisitorFunction = (context: VisitorContext) => unknown;
 export type VisitorGroup = Record<string, VisitorFunction>;
 
 export type VisitorEntry = {
-  path: string;
-  group: VisitorGroup;
+  readonly path: string;
+  readonly group: VisitorGroup;
 };
 
-export type VisitorRegistry = Record<VisitorFamily, VisitorEntry[]>;
+export type VisitorRegistry = Record<VisitorFamily, readonly VisitorEntry[]>;
 
 export type CollectInput = {
-  roots: string[];
+  readonly roots: readonly string[];
 };

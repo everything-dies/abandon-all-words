@@ -1,8 +1,8 @@
-import { groupBy, sortBy, sumBy, uniq } from "lodash-es";
+import { ascend, groupBy, sortBy, sortWith, sum, uniq } from "ramda";
 
-import type { AdvisoryDiagnostic, AdvisorySuggestion } from "../advisory/types.js";
-import type { ClassifiedSpan } from "../classification/types.js";
-import { vocabulary as operationVocabulary } from "../operations/vocabulary.js";
+import type { AdvisoryDiagnostic, AdvisorySuggestion } from "@aaw/aaw/advisory/types";
+import type { ClassifiedSpan } from "@aaw/aaw/classification/types";
+import { vocabulary as operationVocabulary } from "@aaw/aaw/operations/vocabulary";
 import type { SourceReference } from "@aaw/core/source/types";
 
 import type {
@@ -20,25 +20,25 @@ import type {
 type PredictionKind = GroundTruthLabel["kind"];
 
 type PredictionSource = {
-  kind: PredictionKind;
-  source: SourceReference;
-  values: string[];
-  unresolved: number;
+  readonly kind: PredictionKind;
+  readonly source: SourceReference;
+  readonly values: readonly string[];
+  readonly unresolved: number;
 };
 
 type UnlabeledSource = {
-  kind: PredictionKind;
-  source: SourceReference;
+  readonly kind: PredictionKind;
+  readonly source: SourceReference;
 };
 
-const agreements: EvaluationAgreement[] = [
+const agreements: readonly EvaluationAgreement[] = [
   "agreement",
   "deterministic-only",
   "advisory-only",
   "conflict",
 ];
 
-const statuses: EvaluationStatus[] = ["correct", "partial", "missing", "wrong", "extra"];
+const statuses: readonly EvaluationStatus[] = ["correct", "partial", "missing", "wrong", "extra"];
 const operationPartialGroups: ReadonlyMap<string, string> = new Map(
   operationVocabulary.map((operation) => [operation.id, operation.partialGroup]),
 );
@@ -97,9 +97,9 @@ export function from(input: EvaluationInput): EvaluationArtifact {
 }
 
 function outcome(input: {
-  advisory: PredictionSource[];
-  deterministic: PredictionSource[];
-  label: GroundTruthLabel;
+  readonly advisory: readonly PredictionSource[];
+  readonly deterministic: readonly PredictionSource[];
+  readonly label: GroundTruthLabel;
 }): EvaluationOutcome {
   const expected = expectedValues(input.label);
   const deterministic = sourcePrediction({
@@ -130,17 +130,19 @@ function outcome(input: {
 }
 
 function unlabeledOutcomes(input: {
-  advisory: PredictionSource[];
-  deterministic: PredictionSource[];
-  labels: GroundTruthLabel[];
-}): EvaluationOutcome[] {
+  readonly advisory: readonly PredictionSource[];
+  readonly deterministic: readonly PredictionSource[];
+  readonly labels: readonly GroundTruthLabel[];
+}): readonly EvaluationOutcome[] {
   const activeKinds = activeLabelKinds({
     labels: input.labels,
     sources: [...input.deterministic, ...input.advisory],
   });
-  const sources: UnlabeledSource[] = sortBy(
-    Object.values(
+  const sources: readonly UnlabeledSource[] = sortWith(
+    [ascend((source) => source.kind), ascend((source) => sourceKey(source.source))],
+    groupedValues(
       groupBy(
+        predictionKey,
         [...input.deterministic, ...input.advisory].filter(
           (source) =>
             activeKinds.includes(source.kind) &&
@@ -149,10 +151,9 @@ function unlabeledOutcomes(input: {
               source,
             }),
         ),
-        predictionKey,
       ),
     ).map((group) => {
-      const first = group[0];
+      const [first] = group;
 
       if (first === undefined) {
         throw new Error("Expected at least one prediction source.");
@@ -163,7 +164,6 @@ function unlabeledOutcomes(input: {
         source: first.source,
       };
     }),
-    [(source) => source.kind, (source) => sourceKey(source.source)],
   );
 
   return sources.map((item, index) =>
@@ -178,13 +178,13 @@ function unlabeledOutcomes(input: {
 }
 
 function unlabeledOutcome(input: {
-  advisory: PredictionSource[];
-  deterministic: PredictionSource[];
-  index: number;
-  source: SourceReference;
-  kind: PredictionKind;
+  readonly advisory: readonly PredictionSource[];
+  readonly deterministic: readonly PredictionSource[];
+  readonly index: number;
+  readonly source: SourceReference;
+  readonly kind: PredictionKind;
 }): EvaluationOutcome {
-  const expected: string[] = [];
+  const expected: readonly string[] = [];
   const deterministic = sourcePrediction({
     expected,
     kind: input.kind,
@@ -213,9 +213,10 @@ function unlabeledOutcome(input: {
   };
 }
 
-function deterministicSources(spans: ClassifiedSpan[]): PredictionSource[] {
-  return Object.values(
+function deterministicSources(spans: readonly ClassifiedSpan[]): readonly PredictionSource[] {
+  return groupedValues(
     groupBy(
+      predictionKey,
       spans.map((span) =>
         span.kind === "term"
           ? {
@@ -231,18 +232,17 @@ function deterministicSources(spans: ClassifiedSpan[]): PredictionSource[] {
               unresolved: 0,
             },
       ),
-      predictionKey,
     ),
   ).map(combineSources);
 }
 
-function advisorySources(suggestions: AdvisorySuggestion[]): PredictionSource[] {
-  return Object.values(groupBy(suggestions.flatMap(advisorySource), predictionKey)).map(
+function advisorySources(suggestions: readonly AdvisorySuggestion[]): readonly PredictionSource[] {
+  return groupedValues(groupBy(predictionKey, suggestions.flatMap(advisorySource))).map(
     combineSources,
   );
 }
 
-function advisorySource(suggestion: AdvisorySuggestion): PredictionSource[] {
+function advisorySource(suggestion: AdvisorySuggestion): readonly PredictionSource[] {
   return suggestion.kind === "term" || suggestion.kind === "operation"
     ? [
         {
@@ -255,8 +255,8 @@ function advisorySource(suggestion: AdvisorySuggestion): PredictionSource[] {
     : [];
 }
 
-function combineSources(sources: PredictionSource[]): PredictionSource {
-  const first = sources[0];
+function combineSources(sources: readonly PredictionSource[]): PredictionSource {
+  const [first] = sources;
 
   if (first === undefined) {
     throw new Error("Expected at least one prediction source.");
@@ -266,16 +266,16 @@ function combineSources(sources: PredictionSource[]): PredictionSource {
     kind: first.kind,
     source: first.source,
     values: ids(sources.flatMap((source) => source.values)),
-    unresolved: sumBy(sources, (source) => source.unresolved),
+    unresolved: sum(sources.map((source) => source.unresolved)),
   };
 }
 
 function sourcePrediction(input: {
-  expected: string[];
-  kind: PredictionKind;
-  source: SourceReference;
-  sources: PredictionSource[];
-  unlabeled?: boolean;
+  readonly expected: readonly string[];
+  readonly kind: PredictionKind;
+  readonly source: SourceReference;
+  readonly sources: readonly PredictionSource[];
+  readonly unlabeled?: boolean;
 }): EvaluationPrediction {
   const sources = input.sources.filter(
     (source) =>
@@ -292,11 +292,11 @@ function sourcePrediction(input: {
     kind: input.kind,
     unlabeled: input.unlabeled ?? false,
     values: sources.flatMap((source) => source.values),
-    unresolved: sumBy(sources, (source) => source.unresolved),
+    unresolved: sum(sources.map((source) => source.unresolved)),
   });
 }
 
-function suggestionValues(suggestion: AdvisorySuggestion): string[] {
+function suggestionValues(suggestion: AdvisorySuggestion): readonly string[] {
   if (suggestion.kind === "operation") {
     return suggestion.operationId === undefined ? [] : [suggestion.operationId];
   }
@@ -313,11 +313,11 @@ function unresolved(suggestion: AdvisorySuggestion): number {
 }
 
 function prediction(input: {
-  expected: string[];
-  kind: PredictionKind;
-  unlabeled: boolean;
-  values: string[];
-  unresolved: number;
+  readonly expected: readonly string[];
+  readonly kind: PredictionKind;
+  readonly unlabeled: boolean;
+  readonly values: readonly string[];
+  readonly unresolved: number;
 }): EvaluationPrediction {
   const values = ids(input.values);
   const expected = ids(input.expected);
@@ -355,14 +355,14 @@ function prediction(input: {
 }
 
 function status(input: {
-  correct: string[];
-  expected: string[];
-  extra: string[];
-  missing: string[];
-  partial: string[];
-  unlabeled: boolean;
-  values: string[];
-  unresolved: number;
+  readonly correct: readonly string[];
+  readonly expected: readonly string[];
+  readonly extra: readonly string[];
+  readonly missing: readonly string[];
+  readonly partial: readonly string[];
+  readonly unlabeled: boolean;
+  readonly values: readonly string[];
+  readonly unresolved: number;
 }): EvaluationStatus {
   const hasPrediction = input.values.length > 0 || input.unresolved > 0;
 
@@ -386,8 +386,8 @@ function status(input: {
 }
 
 function agreement(input: {
-  advisory: EvaluationPrediction;
-  deterministic: EvaluationPrediction;
+  readonly advisory: EvaluationPrediction;
+  readonly deterministic: EvaluationPrediction;
 }): EvaluationAgreement {
   const advisoryPresent = present(input.advisory);
   const deterministicPresent = present(input.deterministic);
@@ -421,27 +421,39 @@ function present(prediction: EvaluationPrediction): boolean {
   return predictedValues(prediction).length > 0 || prediction.unresolved > 0;
 }
 
-function predictedValues(prediction: EvaluationPrediction): string[] {
+function groupedValues<TValue>(
+  groups: Partial<Record<string, readonly TValue[]>>,
+): readonly (readonly TValue[])[] {
+  return Object.values(groups).filter(defined);
+}
+
+function defined<TValue>(value: TValue | undefined): value is TValue {
+  return value !== undefined;
+}
+
+function predictedValues(prediction: EvaluationPrediction): readonly string[] {
   return [...prediction.operationIds, ...prediction.termIds];
 }
 
-function agreementSummary(outcomes: EvaluationOutcome[]): Record<EvaluationAgreement, number> {
-  const grouped = groupBy(outcomes, (outcome) => outcome.agreement);
+function agreementSummary(
+  outcomes: readonly EvaluationOutcome[],
+): Record<EvaluationAgreement, number> {
+  const grouped = groupBy((outcome) => outcome.agreement, outcomes);
 
   return Object.fromEntries(
     agreements.map((bucket) => [bucket, grouped[bucket]?.length ?? 0]),
   ) as Record<EvaluationAgreement, number>;
 }
 
-function score(predictions: EvaluationPrediction[]): EvaluationScore {
-  const grouped = groupBy(predictions, (prediction) => prediction.status);
+function score(predictions: readonly EvaluationPrediction[]): EvaluationScore {
+  const grouped = groupBy((prediction) => prediction.status, predictions);
 
   return Object.fromEntries(
     statuses.map((status) => [status, grouped[status]?.length ?? 0]),
   ) as EvaluationScore;
 }
 
-function diagnostics(items: AdvisoryDiagnostic[]): EvaluationDiagnostic[] {
+function diagnostics(items: readonly AdvisoryDiagnostic[]): readonly EvaluationDiagnostic[] {
   return items.map((item, index) => ({
     id: `advisory-diagnostic-${String(index + 1)}`,
     code: `evaluation.advisory.${item.code}`,
@@ -454,9 +466,9 @@ function sameSource(left: SourceReference, right: SourceReference): boolean {
 }
 
 function sourceMatchesLabel(input: {
-  kind: PredictionKind;
-  label: SourceReference;
-  prediction: SourceReference;
+  readonly kind: PredictionKind;
+  readonly label: SourceReference;
+  readonly prediction: SourceReference;
 }): boolean {
   return input.kind === "operation"
     ? containsSource({
@@ -466,7 +478,10 @@ function sourceMatchesLabel(input: {
     : sameSource(input.prediction, input.label);
 }
 
-function labeledSource(input: { labels: GroundTruthLabel[]; source: PredictionSource }): boolean {
+function labeledSource(input: {
+  readonly labels: readonly GroundTruthLabel[];
+  readonly source: PredictionSource;
+}): boolean {
   return input.labels.some(
     (label) =>
       label.kind === input.source.kind &&
@@ -478,7 +493,10 @@ function labeledSource(input: { labels: GroundTruthLabel[]; source: PredictionSo
   );
 }
 
-function containsSource(input: { container: SourceReference; source: SourceReference }): boolean {
+function containsSource(input: {
+  readonly container: SourceReference;
+  readonly source: SourceReference;
+}): boolean {
   return (
     input.container.anchor.path === input.source.anchor.path &&
     comparePoint(input.source.anchor.start, input.container.anchor.start) >= 0 &&
@@ -497,19 +515,22 @@ function sourceKey(value: SourceReference): string {
   return `${anchorKey(value)}:${value.text}`;
 }
 
-function predictionKey(value: { kind: PredictionKind; source: SourceReference }): string {
+function predictionKey(value: {
+  readonly kind: PredictionKind;
+  readonly source: SourceReference;
+}): string {
   return `${value.kind}:${sourceKey(value.source)}`;
 }
 
-function expectedValues(label: GroundTruthLabel): string[] {
+function expectedValues(label: GroundTruthLabel): readonly string[] {
   return label.kind === "term" ? ids(label.termIds) : ids(label.operationIds);
 }
 
 function partialValues(input: {
-  expected: string[];
-  kind: PredictionKind;
-  values: string[];
-}): string[] {
+  readonly expected: readonly string[];
+  readonly kind: PredictionKind;
+  readonly values: readonly string[];
+}): readonly string[] {
   if (input.kind !== "operation") {
     return [];
   }
@@ -533,14 +554,14 @@ function partialValues(input: {
 }
 
 function activeLabelKinds(input: {
-  labels: GroundTruthLabel[];
-  sources: PredictionSource[];
-}): PredictionKind[] {
-  const kinds = ids(input.labels.map((label) => label.kind)) as PredictionKind[];
+  readonly labels: readonly GroundTruthLabel[];
+  readonly sources: readonly PredictionSource[];
+}): readonly PredictionKind[] {
+  const kinds = ids(input.labels.map((label) => label.kind)) as readonly PredictionKind[];
 
   return kinds.length > 0
     ? kinds
-    : (ids(input.sources.map((source) => source.kind)) as PredictionKind[]);
+    : (ids(input.sources.map((source) => source.kind)) as readonly PredictionKind[]);
 }
 
 function anchorKey(value: SourceReference): string {
@@ -553,18 +574,24 @@ function anchorKey(value: SourceReference): string {
   ].join(":");
 }
 
-function sameSet(left: string[], right: string[]): boolean {
+function sameSet(left: readonly string[], right: readonly string[]): boolean {
   return left.length === right.length && difference({ left, right }).length === 0;
 }
 
-function intersection(input: { left: string[]; right: string[] }): string[] {
+function intersection(input: {
+  readonly left: readonly string[];
+  readonly right: readonly string[];
+}): readonly string[] {
   return input.left.filter((item) => input.right.includes(item));
 }
 
-function difference(input: { left: string[]; right: string[] }): string[] {
+function difference(input: {
+  readonly left: readonly string[];
+  readonly right: readonly string[];
+}): readonly string[] {
   return input.left.filter((item) => !input.right.includes(item));
 }
 
-function ids(values: string[]): string[] {
-  return sortBy(uniq(values));
+function ids(values: readonly string[]): readonly string[] {
+  return sortBy((value) => value, uniq(values));
 }

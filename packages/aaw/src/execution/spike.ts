@@ -1,8 +1,33 @@
-import { pathToFileURL } from "node:url";
-import path from "node:path";
+import { ascend, groupBy, sortWith } from "ramda";
 
-import { groupBy, sortBy } from "lodash-es";
+import type {
+  ClassificationArtifact,
+  ClassifiedNode,
+  ClassifiedOperationSpan,
+  ClassifiedTermSpan,
+} from "@aaw/aaw/classification/types";
+import type { OperationId } from "@aaw/aaw/operations/types";
+import type { Project } from "@aaw/aaw/runner/types";
+import { analyze as controlFlow } from "@aaw/aaw/semantics/control-flow-prototype";
+import type {
+  ControlFlowDiagnostic,
+  ControlFlowEffect,
+  ControlFlowNode,
+} from "@aaw/aaw/semantics/control-flow-prototype";
+import type {
+  DispatchDecision,
+  DispatchDiagnostic,
+  DispatchSpecificity,
+} from "@aaw/aaw/semantics/dispatch-prototype";
+import type { SourceAnchor } from "@aaw/markdown/surface/types";
 
+import type {
+  BindingBundle,
+  BindingResult,
+  HandlerFamily,
+  HandlerPlan,
+  ResourceRole,
+} from "./binding.js";
 import {
   affordance as affordanceBinding,
   affordances,
@@ -11,129 +36,105 @@ import {
   resolveHandler,
   resolveTerm,
 } from "./binding.js";
-import type {
-  ClassificationArtifact,
-  ClassifiedNode,
-  ClassifiedOperationSpan,
-  ClassifiedTermSpan,
-} from "../classification/types.js";
-import type { OperationId } from "../operations/types.js";
-import type { Project } from "../runner/types.js";
-import { analyze as controlFlow } from "../semantics/control-flow-prototype.js";
-import type {
-  ControlFlowDiagnostic,
-  ControlFlowEffect,
-  ControlFlowNode,
-} from "../semantics/control-flow-prototype.js";
-import type { SourceAnchor } from "@aaw/markdown/surface/types";
-import type {
-  BindingBundle,
-  BindingResult,
-  HandlerFamily,
-  HandlerPlan,
-  ResourceRole,
-} from "./binding.js";
-import type {
-  DispatchDecision,
-  DispatchDiagnostic,
-  DispatchSpecificity,
-} from "../semantics/dispatch-prototype.js";
+
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 export type SpikeAction =
   | {
-      kind: "goto";
-      url: string;
+      readonly kind: "goto";
+      readonly url: string;
     }
   | {
-      kind: "click";
-      selector: string;
+      readonly kind: "click";
+      readonly selector: string;
     }
   | {
-      kind: "fill";
-      selector: string;
-      value: string;
+      readonly kind: "fill";
+      readonly selector: string;
+      readonly value: string;
     }
   | {
-      kind: "check";
-      selector: string;
+      readonly kind: "check";
+      readonly selector: string;
     }
   | {
-      kind: "assertText";
-      selector: string;
-      text: string;
+      readonly kind: "assertText";
+      readonly selector: string;
+      readonly text: string;
     };
 
 export type SpikeProjection = {
-  name: string;
-  actions: SpikeAction[];
-  diagnostics: ExecutionDiagnostic[];
-  source: {
-    path: string;
+  readonly name: string;
+  readonly actions: readonly SpikeAction[];
+  readonly diagnostics: readonly ExecutionDiagnostic[];
+  readonly source: {
+    readonly path: string;
   };
 };
 
 export type ExecutionDiagnostic = {
-  id: string;
-  severity: "error" | "warning" | "info";
-  code: string;
-  message: string;
-  anchor: SourceAnchor;
-  candidateIds?: string[];
-  nodeId: string;
-  operationId?: OperationId;
-  role?: ResourceRole;
-  specificity?: Record<string, DispatchSpecificity>;
-  termId?: string;
-  affordanceId?: string;
+  readonly id: string;
+  readonly severity: "error" | "warning" | "info";
+  readonly code: string;
+  readonly message: string;
+  readonly anchor: SourceAnchor;
+  readonly candidateIds?: readonly string[];
+  readonly nodeId: string;
+  readonly operationId?: OperationId;
+  readonly role?: ResourceRole;
+  readonly specificity?: Record<string, DispatchSpecificity>;
+  readonly termId?: string;
+  readonly affordanceId?: string;
 };
 
 export type ProjectionInput = {
-  binding: BindingBundle;
-  project: Project;
+  readonly binding: BindingBundle;
+  readonly project: Project;
 };
 
 export type ClassificationProjectionInput = {
-  binding: BindingBundle;
-  classification: ClassificationArtifact;
-  root: string;
+  readonly binding: BindingBundle;
+  readonly classification: ClassificationArtifact;
+  readonly root: string;
 };
 
 type PositionedAction = {
-  action: SpikeAction;
-  column: number;
-  line: number;
-  ordinal: number;
+  readonly action: SpikeAction;
+  readonly column: number;
+  readonly line: number;
+  readonly ordinal: number;
 };
 
 type StatementActionInput = {
-  binding: BindingBundle;
-  classification: ClassificationArtifact;
-  node: ClassifiedNode;
+  readonly binding: BindingBundle;
+  readonly classification: ClassificationArtifact;
+  readonly node: ClassifiedNode;
 };
 
 type FieldActionInput = {
-  binding: BindingBundle;
-  classification: ClassificationArtifact;
-  field: ClassifiedNode;
-  value: ClassifiedNode;
+  readonly binding: BindingBundle;
+  readonly classification: ClassificationArtifact;
+  readonly field: ClassifiedNode;
+  readonly value: ClassifiedNode;
 };
 
 type ExecutionNode = {
-  id: string;
-  source: {
-    anchor: SourceAnchor;
+  readonly id: string;
+  readonly source: {
+    readonly anchor: SourceAnchor;
   };
 };
 
 type EffectActionInput = {
-  binding: BindingBundle;
-  effect: ControlFlowEffect;
-  node: ExecutionNode;
+  readonly binding: BindingBundle;
+  readonly effect: ControlFlowEffect;
+  readonly node: ExecutionNode;
 };
 
 type ClassifiedNodeInput = {
-  classification: ClassificationArtifact;
-  node: ClassifiedNode;
+  readonly classification: ClassificationArtifact;
+  readonly node: ClassifiedNode;
 };
 
 const targetSpec = "specs/price-schemes/components/delivery-fee/create-flat.spec.md";
@@ -150,7 +151,7 @@ const leadingStatementActions: Partial<
 };
 
 const leadingStatementDiagnostics: Partial<
-  Record<OperationId, (input: StatementActionInput) => ExecutionDiagnostic[]>
+  Record<OperationId, (input: StatementActionInput) => readonly ExecutionDiagnostic[]>
 > = {
   create: (input) => termActionDiagnostics({ ...input, family: "action", operationId: "create" }),
   choose: (input) => termActionDiagnostics({ ...input, family: "action", operationId: "choose" }),
@@ -158,7 +159,7 @@ const leadingStatementDiagnostics: Partial<
   save: (input) => saveActionDiagnostics(input),
 };
 
-export function createFlat(input: ProjectionInput): SpikeProjection[] {
+export function createFlat(input: ProjectionInput): readonly SpikeProjection[] {
   const classification = input.project.classifications.find(
     (artifact) => artifact.source.path === targetSpec,
   );
@@ -172,7 +173,9 @@ export function createFlat(input: ProjectionInput): SpikeProjection[] {
       });
 }
 
-export function fromClassification(input: ClassificationProjectionInput): SpikeProjection[] {
+export function fromClassification(
+  input: ClassificationProjectionInput,
+): readonly SpikeProjection[] {
   const diagnostics = projectionDiagnostics(input);
   const actions = [
     {
@@ -208,20 +211,22 @@ export function fromClassification(input: ClassificationProjectionInput): SpikeP
 }
 
 export type ControlFlowEffectProjectionInput = {
-  binding: BindingBundle;
-  effect: ControlFlowEffect;
-  root: string;
-  source: {
-    anchor: SourceAnchor;
-    name?: string;
-    nodeId: string;
-    path: string;
+  readonly binding: BindingBundle;
+  readonly effect: ControlFlowEffect;
+  readonly root: string;
+  readonly source: {
+    readonly anchor: SourceAnchor;
+    readonly name?: string;
+    readonly nodeId: string;
+    readonly path: string;
   };
 };
 
 // PROVISIONAL EFFECT PROOF: this exports the narrow lowered-effect seam for tests.
 // It is not the consumer-facing execution API.
-export function fromControlFlowEffect(input: ControlFlowEffectProjectionInput): SpikeProjection[] {
+export function fromControlFlowEffect(
+  input: ControlFlowEffectProjectionInput,
+): readonly SpikeProjection[] {
   const node = {
     id: input.source.nodeId,
     source: {
@@ -260,7 +265,9 @@ export function fromControlFlowEffect(input: ControlFlowEffectProjectionInput): 
       ];
 }
 
-function projectionDiagnostics(input: ClassificationProjectionInput): ExecutionDiagnostic[] {
+function projectionDiagnostics(
+  input: ClassificationProjectionInput,
+): readonly ExecutionDiagnostic[] {
   return [
     ...visibleWorkflowDiagnostics({
       binding: input.binding,
@@ -282,10 +289,15 @@ function fixtureUrl(root: string): string {
 }
 
 function visibleWorkflowActions(input: {
-  binding: BindingBundle;
-  classification: ClassificationArtifact;
-}): SpikeAction[] {
-  return sortBy(
+  readonly binding: BindingBundle;
+  readonly classification: ClassificationArtifact;
+}): readonly SpikeAction[] {
+  return sortWith(
+    [
+      ascend((entry) => entry.line),
+      ascend((entry) => entry.column),
+      ascend((entry) => entry.ordinal),
+    ],
     [
       ...roleNodes({
         classification: input.classification,
@@ -301,11 +313,10 @@ function visibleWorkflowActions(input: {
         ),
       ...fieldTableActions(input),
     ],
-    [(entry) => entry.line, (entry) => entry.column, (entry) => entry.ordinal],
   ).map((entry) => entry.action);
 }
 
-function visibleStatementActions(input: StatementActionInput): PositionedAction[] {
+function visibleStatementActions(input: StatementActionInput): readonly PositionedAction[] {
   return [
     ...leadingOperationIds(input)
       .map((operationId) => leadingStatementActions[operationId]?.(input))
@@ -315,9 +326,9 @@ function visibleStatementActions(input: StatementActionInput): PositionedAction[
 }
 
 function visibleWorkflowDiagnostics(input: {
-  binding: BindingBundle;
-  classification: ClassificationArtifact;
-}): ExecutionDiagnostic[] {
+  readonly binding: BindingBundle;
+  readonly classification: ClassificationArtifact;
+}): readonly ExecutionDiagnostic[] {
   return [
     ...roleNodes({
       classification: input.classification,
@@ -335,7 +346,7 @@ function visibleWorkflowDiagnostics(input: {
   ];
 }
 
-function visibleStatementDiagnostics(input: StatementActionInput): ExecutionDiagnostic[] {
+function visibleStatementDiagnostics(input: StatementActionInput): readonly ExecutionDiagnostic[] {
   return [
     ...leadingOperationIds(input).flatMap(
       (operationId) => leadingStatementDiagnostics[operationId]?.(input) ?? [],
@@ -345,17 +356,18 @@ function visibleStatementDiagnostics(input: StatementActionInput): ExecutionDiag
 }
 
 function fieldTableActions(input: {
-  binding: BindingBundle;
-  classification: ClassificationArtifact;
-}): PositionedAction[] {
+  readonly binding: BindingBundle;
+  readonly classification: ClassificationArtifact;
+}): readonly PositionedAction[] {
   return Object.values(
     groupBy(
+      (node) => rowKey(node),
       roleNodes({ classification: input.classification, role: "visible-workflow" })
         .filter(tableCellNode)
         .filter(bodyTableCell),
-      (node) => rowKey(node),
     ),
   )
+    .filter(present)
     .map((cells) =>
       fieldRowAction({
         binding: input.binding,
@@ -367,29 +379,31 @@ function fieldTableActions(input: {
 }
 
 function fieldTableDiagnostics(input: {
-  binding: BindingBundle;
-  classification: ClassificationArtifact;
-}): ExecutionDiagnostic[] {
+  readonly binding: BindingBundle;
+  readonly classification: ClassificationArtifact;
+}): readonly ExecutionDiagnostic[] {
   return Object.values(
     groupBy(
+      (node) => rowKey(node),
       roleNodes({ classification: input.classification, role: "visible-workflow" })
         .filter(tableCellNode)
         .filter(bodyTableCell),
-      (node) => rowKey(node),
     ),
-  ).flatMap((cells) =>
-    fieldRowDiagnostics({
-      binding: input.binding,
-      cells,
-      classification: input.classification,
-    }),
-  );
+  )
+    .filter(present)
+    .flatMap((cells) =>
+      fieldRowDiagnostics({
+        binding: input.binding,
+        cells,
+        classification: input.classification,
+      }),
+    );
 }
 
 function fieldRowAction(input: {
-  binding: BindingBundle;
-  cells: ClassifiedNode[];
-  classification: ClassificationArtifact;
+  readonly binding: BindingBundle;
+  readonly cells: readonly ClassifiedNode[];
+  readonly classification: ClassificationArtifact;
 }): PositionedAction | undefined {
   const field = input.cells.find((cell) => cell.meta?.["column"] === "Field or option");
   const value = input.cells.find((cell) => cell.meta?.["column"] === "Value");
@@ -413,10 +427,10 @@ function fieldRowAction(input: {
 }
 
 function fieldRowDiagnostics(input: {
-  binding: BindingBundle;
-  cells: ClassifiedNode[];
-  classification: ClassificationArtifact;
-}): ExecutionDiagnostic[] {
+  readonly binding: BindingBundle;
+  readonly cells: readonly ClassifiedNode[];
+  readonly classification: ClassificationArtifact;
+}): readonly ExecutionDiagnostic[] {
   const field = input.cells.find((cell) => cell.meta?.["column"] === "Field or option");
   const value = input.cells.find((cell) => cell.meta?.["column"] === "Value");
 
@@ -431,9 +445,9 @@ function fieldRowDiagnostics(input: {
 }
 
 function expectedOutcomeActions(input: {
-  binding: BindingBundle;
-  classification: ClassificationArtifact;
-}): SpikeAction[] {
+  readonly binding: BindingBundle;
+  readonly classification: ClassificationArtifact;
+}): readonly SpikeAction[] {
   return roleNodes({ classification: input.classification, role: "expected-outcome" })
     .filter(statementNode)
     .flatMap((node) =>
@@ -470,9 +484,9 @@ function expectedOutcomeActions(input: {
 }
 
 function expectedOutcomeDiagnostics(input: {
-  binding: BindingBundle;
-  classification: ClassificationArtifact;
-}): ExecutionDiagnostic[] {
+  readonly binding: BindingBundle;
+  readonly classification: ClassificationArtifact;
+}): readonly ExecutionDiagnostic[] {
   return roleNodes({ classification: input.classification, role: "expected-outcome" })
     .filter(statementNode)
     .flatMap((node) =>
@@ -509,9 +523,9 @@ function expectedOutcomeDiagnostics(input: {
 }
 
 function controlFlowEffectActions(input: {
-  binding: BindingBundle;
-  classification: ClassificationArtifact;
-}): SpikeAction[] {
+  readonly binding: BindingBundle;
+  readonly classification: ClassificationArtifact;
+}): readonly SpikeAction[] {
   return roleNodes({ classification: input.classification, role: "expected-outcome" })
     .filter(statementNode)
     .flatMap((node) =>
@@ -528,9 +542,9 @@ function controlFlowEffectActions(input: {
 }
 
 function controlFlowEffectDiagnostics(input: {
-  binding: BindingBundle;
-  classification: ClassificationArtifact;
-}): ExecutionDiagnostic[] {
+  readonly binding: BindingBundle;
+  readonly classification: ClassificationArtifact;
+}): readonly ExecutionDiagnostic[] {
   return roleNodes({ classification: input.classification, role: "expected-outcome" })
     .filter(statementNode)
     .flatMap((node) => {
@@ -556,7 +570,7 @@ function controlFlowEffectDiagnostics(input: {
     });
 }
 
-function controlFlowEffects(node: ClassifiedNode): ControlFlowEffect[] {
+function controlFlowEffects(node: ClassifiedNode): readonly ControlFlowEffect[] {
   return controlFlow({ text: node.source.text })
     .nodes.filter(branchNode)
     .map((branch) => branch.consequent.effect)
@@ -586,7 +600,7 @@ function fieldAction(input: FieldActionInput): SpikeAction | undefined {
       });
 }
 
-function fieldActionDiagnostics(input: FieldActionInput): ExecutionDiagnostic[] {
+function fieldActionDiagnostics(input: FieldActionInput): readonly ExecutionDiagnostic[] {
   return hasOperation({
     classification: input.classification,
     node: input.value,
@@ -616,7 +630,7 @@ function saveAction(input: StatementActionInput): SpikeAction | undefined {
   );
 }
 
-function saveActionDiagnostics(input: StatementActionInput): ExecutionDiagnostic[] {
+function saveActionDiagnostics(input: StatementActionInput): readonly ExecutionDiagnostic[] {
   return saveAction(input) === undefined
     ? [
         ...affordanceActionDiagnostics({ ...input, family: "action", operationId: "save" }),
@@ -625,7 +639,7 @@ function saveActionDiagnostics(input: StatementActionInput): ExecutionDiagnostic
     : [];
 }
 
-function writeActions(input: StatementActionInput): SpikeAction[] {
+function writeActions(input: StatementActionInput): readonly SpikeAction[] {
   const value = quotedValue(input.node.source.text);
 
   return hasOperation({
@@ -639,7 +653,7 @@ function writeActions(input: StatementActionInput): SpikeAction[] {
     : [];
 }
 
-function writeActionDiagnostics(input: StatementActionInput): ExecutionDiagnostic[] {
+function writeActionDiagnostics(input: StatementActionInput): readonly ExecutionDiagnostic[] {
   const value = quotedValue(input.node.source.text);
 
   return hasOperation({
@@ -653,9 +667,9 @@ function writeActionDiagnostics(input: StatementActionInput): ExecutionDiagnosti
 
 function termAction(
   input: StatementActionInput & {
-    family: HandlerFamily;
-    operationId: OperationId;
-    value?: string | undefined;
+    readonly family: HandlerFamily;
+    readonly operationId: OperationId;
+    readonly value?: string | undefined;
   },
 ): SpikeAction | undefined {
   const plan = handler(input);
@@ -688,11 +702,11 @@ function termAction(
 
 function termActionDiagnostics(
   input: StatementActionInput & {
-    family: HandlerFamily;
-    operationId: OperationId;
-    value?: string | undefined;
+    readonly family: HandlerFamily;
+    readonly operationId: OperationId;
+    readonly value?: string | undefined;
   },
-): ExecutionDiagnostic[] {
+): readonly ExecutionDiagnostic[] {
   const planResolution = resolveHandler(input);
   const plan = planResolution.value;
   const ids = termIds(input);
@@ -742,9 +756,9 @@ function termActionDiagnostics(
 
 function affordanceAction(
   input: StatementActionInput & {
-    family: HandlerFamily;
-    operationId: OperationId;
-    value?: string | undefined;
+    readonly family: HandlerFamily;
+    readonly operationId: OperationId;
+    readonly value?: string | undefined;
   },
 ): SpikeAction | undefined {
   const plan = handler(input);
@@ -774,11 +788,11 @@ function affordanceAction(
 
 function affordanceActionDiagnostics(
   input: StatementActionInput & {
-    family: HandlerFamily;
-    operationId: OperationId;
-    value?: string | undefined;
+    readonly family: HandlerFamily;
+    readonly operationId: OperationId;
+    readonly value?: string | undefined;
   },
-): ExecutionDiagnostic[] {
+): readonly ExecutionDiagnostic[] {
   const planResolution = resolveHandler(input);
   const plan = planResolution.value;
   const candidates = affordances({
@@ -840,7 +854,7 @@ function affordanceActionDiagnostics(
               );
 }
 
-function effectActions(input: EffectActionInput): SpikeAction[] {
+function effectActions(input: EffectActionInput): readonly SpikeAction[] {
   return [effectActorAction(input), effectObjectAction(input)].filter(present);
 }
 
@@ -886,7 +900,7 @@ function effectObjectAction(input: EffectActionInput): SpikeAction | undefined {
       });
 }
 
-function effectActionDiagnostics(input: EffectActionInput): ExecutionDiagnostic[] {
+function effectActionDiagnostics(input: EffectActionInput): readonly ExecutionDiagnostic[] {
   const actorTermId = effectActorTermId(input.effect);
   const planResolution = resolveHandler({
     binding: input.binding,
@@ -996,9 +1010,9 @@ function effectActorTermId(effect: ControlFlowEffect): string | undefined {
 
 function handler(
   input: StatementActionInput & {
-    family: HandlerFamily;
-    operationId: OperationId;
-    value?: string | undefined;
+    readonly family: HandlerFamily;
+    readonly operationId: OperationId;
+    readonly value?: string | undefined;
   },
 ): HandlerPlan | undefined {
   return bindingHandler({
@@ -1010,12 +1024,12 @@ function handler(
 }
 
 function dispatchExecutionDiagnostics(input: {
-  decision: DispatchDecision;
-  input: {
-    node: ExecutionNode;
-    operationId: OperationId;
+  readonly decision: DispatchDecision;
+  readonly input: {
+    readonly node: ExecutionNode;
+    readonly operationId: OperationId;
   };
-}): ExecutionDiagnostic[] {
+}): readonly ExecutionDiagnostic[] {
   return input.decision.diagnostics
     .filter((diagnostic) => diagnostic.code === "dispatch.ambiguous")
     .map((diagnostic) =>
@@ -1027,10 +1041,10 @@ function dispatchExecutionDiagnostics(input: {
 }
 
 function diagnosticFromDispatch(input: {
-  diagnostic: DispatchDiagnostic;
-  input: {
-    node: ExecutionNode;
-    operationId: OperationId;
+  readonly diagnostic: DispatchDiagnostic;
+  readonly input: {
+    readonly node: ExecutionNode;
+    readonly operationId: OperationId;
   };
 }): ExecutionDiagnostic {
   return diagnostic({
@@ -1043,9 +1057,9 @@ function diagnosticFromDispatch(input: {
 }
 
 function actionFor(input: {
-  plan: HandlerPlan;
-  result: BindingResult;
-  value?: string | undefined;
+  readonly plan: HandlerPlan;
+  readonly result: BindingResult;
+  readonly value?: string | undefined;
 }): SpikeAction | undefined {
   const value = input.value ?? input.plan.value ?? input.result.value;
 
@@ -1077,8 +1091,8 @@ function actionFor(input: {
 
 function missingHandlerDiagnostic(
   input: StatementActionInput & {
-    family: HandlerFamily;
-    operationId: OperationId;
+    readonly family: HandlerFamily;
+    readonly operationId: OperationId;
   },
 ): ExecutionDiagnostic {
   return diagnostic({
@@ -1090,7 +1104,7 @@ function missingHandlerDiagnostic(
 
 function missingTermDiagnostic(
   input: StatementActionInput & {
-    operationId: OperationId;
+    readonly operationId: OperationId;
   },
 ): ExecutionDiagnostic {
   return diagnostic({
@@ -1102,9 +1116,9 @@ function missingTermDiagnostic(
 
 function missingTermRoleDiagnostic(
   input: StatementActionInput & {
-    operationId: OperationId;
-    role: ResourceRole;
-    termId: string;
+    readonly operationId: OperationId;
+    readonly role: ResourceRole;
+    readonly termId: string;
   },
 ): ExecutionDiagnostic {
   return diagnostic({
@@ -1118,7 +1132,7 @@ function missingTermRoleDiagnostic(
 
 function missingAffordanceDiagnostic(
   input: StatementActionInput & {
-    operationId: OperationId;
+    readonly operationId: OperationId;
   },
 ): ExecutionDiagnostic {
   return diagnostic({
@@ -1130,9 +1144,9 @@ function missingAffordanceDiagnostic(
 
 function missingAffordanceRoleDiagnostic(
   input: StatementActionInput & {
-    affordanceId: string;
-    operationId: OperationId;
-    role: ResourceRole;
+    readonly affordanceId: string;
+    readonly operationId: OperationId;
+    readonly role: ResourceRole;
   },
 ): ExecutionDiagnostic {
   return diagnostic({
@@ -1179,8 +1193,8 @@ function missingEffectActorTermDiagnostic(input: EffectActionInput): ExecutionDi
 
 function missingEffectActorTermRoleDiagnostic(
   input: EffectActionInput & {
-    role: ResourceRole;
-    termId: string;
+    readonly role: ResourceRole;
+    readonly termId: string;
   },
 ): ExecutionDiagnostic {
   return diagnostic({
@@ -1197,8 +1211,8 @@ function missingEffectActorTermRoleDiagnostic(
 
 function missingEffectTermRoleDiagnostic(
   input: EffectActionInput & {
-    role: ResourceRole;
-    termId: string;
+    readonly role: ResourceRole;
+    readonly termId: string;
   },
 ): ExecutionDiagnostic {
   return diagnostic({
@@ -1214,8 +1228,8 @@ function missingEffectTermRoleDiagnostic(
 }
 
 function controlFlowDiagnostic(input: {
-  diagnostic: ControlFlowDiagnostic;
-  node: ClassifiedNode;
+  readonly diagnostic: ControlFlowDiagnostic;
+  readonly node: ClassifiedNode;
 }): ExecutionDiagnostic {
   return {
     anchor: input.node.source.anchor,
@@ -1233,17 +1247,17 @@ function controlFlowDiagnostic(input: {
 }
 
 function diagnostic(input: {
-  affordanceId?: string | undefined;
-  candidateIds?: string[] | undefined;
-  code: string;
-  input: {
-    node: ExecutionNode;
-    operationId: OperationId;
+  readonly affordanceId?: string | undefined;
+  readonly candidateIds?: readonly string[] | undefined;
+  readonly code: string;
+  readonly input: {
+    readonly node: ExecutionNode;
+    readonly operationId: OperationId;
   };
-  message: string;
-  role?: ResourceRole | undefined;
-  specificity?: Record<string, DispatchSpecificity> | undefined;
-  termId?: string | undefined;
+  readonly message: string;
+  readonly role?: ResourceRole | undefined;
+  readonly specificity?: Record<string, DispatchSpecificity> | undefined;
+  readonly termId?: string | undefined;
 }): ExecutionDiagnostic {
   return {
     anchor: input.input.node.source.anchor,
@@ -1278,8 +1292,8 @@ function clickAction(selector: string): SpikeAction {
 }
 
 function fillAction(input: {
-  selector: string;
-  value: string | undefined;
+  readonly selector: string;
+  readonly value: string | undefined;
 }): SpikeAction | undefined {
   return input.value === undefined
     ? undefined
@@ -1291,9 +1305,9 @@ function fillAction(input: {
 }
 
 function positioned(input: {
-  action: SpikeAction;
-  node: ClassifiedNode;
-  ordinal: number;
+  readonly action: SpikeAction;
+  readonly node: ClassifiedNode;
+  readonly ordinal: number;
 }): PositionedAction {
   return {
     action: input.action,
@@ -1304,51 +1318,53 @@ function positioned(input: {
 }
 
 function roleNodes(input: {
-  classification: ClassificationArtifact;
-  role: string;
-}): ClassifiedNode[] {
+  readonly classification: ClassificationArtifact;
+  readonly role: string;
+}): readonly ClassifiedNode[] {
   return input.classification.nodes.filter((node) => node.role === input.role);
 }
 
 function operationSpans(input: {
-  classification: ClassificationArtifact;
-  node: ClassifiedNode;
-}): ClassifiedOperationSpan[] {
+  readonly classification: ClassificationArtifact;
+  readonly node: ClassifiedNode;
+}): readonly ClassifiedOperationSpan[] {
   return input.classification.spans
     .filter((span): span is ClassifiedOperationSpan => span.kind === "operation")
     .filter((span) => span.nodeId === input.node.id);
 }
 
 function termSpans(input: {
-  classification: ClassificationArtifact;
-  node: ClassifiedNode;
-}): ClassifiedTermSpan[] {
+  readonly classification: ClassificationArtifact;
+  readonly node: ClassifiedNode;
+}): readonly ClassifiedTermSpan[] {
   return input.classification.spans
     .filter((span): span is ClassifiedTermSpan => span.kind === "term")
     .filter((span) => span.nodeId === input.node.id);
 }
 
-function operationIds(input: ClassifiedNodeInput): OperationId[] {
+function operationIds(input: ClassifiedNodeInput): readonly OperationId[] {
   return operationSpans(input).flatMap((span) =>
     span.candidates.map((candidate) => candidate.operationId),
   );
 }
 
-function termIds(input: ClassifiedNodeInput): string[] {
+function termIds(input: ClassifiedNodeInput): readonly string[] {
   return termSpans(input).flatMap((span) => span.candidates.map((candidate) => candidate.termId));
 }
 
-function leadingOperationIds(input: ClassifiedNodeInput): OperationId[] {
+function leadingOperationIds(input: ClassifiedNodeInput): readonly OperationId[] {
   return operationSpans(input)
     .filter((span) => span.start === 0)
     .flatMap((span) => span.candidates.map((candidate) => candidate.operationId));
 }
 
-function hasOperation(input: ClassifiedNodeInput & { operationId: OperationId }): boolean {
+function hasOperation(input: ClassifiedNodeInput & { readonly operationId: OperationId }): boolean {
   return operationIds(input).includes(input.operationId);
 }
 
-function branchNode(node: ControlFlowNode): node is Extract<ControlFlowNode, { kind: "branch" }> {
+function branchNode(
+  node: ControlFlowNode,
+): node is Extract<ControlFlowNode, { readonly kind: "branch" }> {
   return node.kind === "branch";
 }
 
@@ -1360,7 +1376,7 @@ function rowKey(node: ClassifiedNode): string {
   ].join(":");
 }
 
-function metaText(input: { key: string; node: ClassifiedNode }): string {
+function metaText(input: { readonly key: string; readonly node: ClassifiedNode }): string {
   const value = input.node.meta?.[input.key];
 
   return typeof value === "number" || typeof value === "string" ? String(value) : "";

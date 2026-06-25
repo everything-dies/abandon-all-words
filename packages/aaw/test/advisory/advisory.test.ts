@@ -1,10 +1,10 @@
+import { advisory, fragments, grammar, surface } from "@aaw/aaw";
+import type { AdvisoryArtifact, AdvisoryInput, AdvisoryProvider } from "@aaw/aaw";
+import { constrain } from "@aaw/aaw/advisory/constrain";
+
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-
-import { constrain } from "@aaw/aaw/advisory/constrain";
-import { advisory, fragments, grammar, surface } from "@aaw/aaw";
-import type { AdvisoryArtifact, AdvisoryInput, AdvisoryProvider } from "@aaw/aaw";
 
 void test("accepts a valid advisory artifact", () => {
   const result = advisory.safeParse(validArtifact());
@@ -294,8 +294,8 @@ void test("openai provider maps missing credentials to diagnostics without fetch
 });
 
 type RecordedRequest = {
-  url: string;
-  body: Record<string, unknown>;
+  readonly url: string;
+  readonly body: Record<string, unknown>;
 };
 
 async function advisoryInput(path: string) {
@@ -390,8 +390,8 @@ function termIndex() {
 }
 
 async function suggest(input: {
-  input: AdvisoryInput;
-  provider: AdvisoryProvider;
+  readonly input: AdvisoryInput;
+  readonly provider: AdvisoryProvider;
 }): Promise<AdvisoryArtifact> {
   return advisory.artifact({
     provider: input.provider.provider,
@@ -410,8 +410,8 @@ function ollamaResponse(value: AdvisoryArtifact | string | Record<string, unknow
   );
 }
 
-function first<T>(items: T[]): T {
-  const item = items[0];
+function first<T>(items: readonly T[]): T {
+  const [item] = items;
 
   if (item === undefined) {
     throw new Error("Expected at least one item.");
@@ -426,7 +426,7 @@ function asRecord(value: unknown): Record<string, unknown> {
     : {};
 }
 
-function asArray(value: unknown): unknown[] {
+function asArray(value: unknown): readonly unknown[] {
   return Array.isArray(value) ? value : [];
 }
 

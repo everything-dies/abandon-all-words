@@ -1,37 +1,38 @@
 #!/usr/bin/env node
-import { readFile } from "node:fs/promises";
 
-import { chunk, mapValues } from "lodash-es";
+import { map, splitEvery } from "ramda";
 
-import { advisory, config, fragments, grammar, runner, surface, terms } from "./index.js";
 import type { FragmentArtifact } from "./fragments/types.js";
+import { advisory, config, fragments, grammar, runner, surface, terms } from "./index.js";
 import type { Project } from "./runner/types.js";
 import type { TermIndex } from "./terms/types.js";
 
+import { readFile } from "node:fs/promises";
+
 type ArgOptions = {
-  baseUrl: string | undefined;
-  configPath: string;
-  configProvided: boolean;
-  focus: string;
-  model: string | undefined;
-  provider: string;
-  specPath: string;
-  specsRoot: string;
+  readonly baseUrl: string | undefined;
+  readonly configPath: string;
+  readonly configProvided: boolean;
+  readonly focus: string;
+  readonly model: string | undefined;
+  readonly provider: string;
+  readonly specPath: string;
+  readonly specsRoot: string;
 };
 
 type ParsedArgs = {
-  baseUrl: string | undefined;
-  command: string | undefined;
-  configPath: string;
-  configProvided: boolean;
-  focus: string;
-  model: string | undefined;
-  provider: string;
-  specPath: string;
-  specsRoot: string;
+  readonly baseUrl: string | undefined;
+  readonly command: string | undefined;
+  readonly configPath: string;
+  readonly configProvided: boolean;
+  readonly focus: string;
+  readonly model: string | undefined;
+  readonly provider: string;
+  readonly specPath: string;
+  readonly specsRoot: string;
 };
 
-async function main(argv: string[]): Promise<void> {
+async function main(argv: readonly string[]): Promise<void> {
   const args = parseArgs(argv);
 
   switch (args.command) {
@@ -46,7 +47,7 @@ async function main(argv: string[]): Promise<void> {
       return;
     default:
       printUsage();
-      process.exitCode = 1;
+      process.exit(1);
   }
 }
 
@@ -92,9 +93,9 @@ async function runProject(args: ParsedArgs): Promise<void> {
   process.stdout.write(`${JSON.stringify(summary(project), null, 2)}\n`);
 }
 
-function parseArgs(argv: string[]): ParsedArgs {
+function parseArgs(argv: readonly string[]): ParsedArgs {
   const [command, ...rest] = argv;
-  const options = chunk(rest, 2).reduce(parseOption, {
+  const options = splitEvery(2, rest).reduce(parseOption, {
     baseUrl: undefined,
     configPath: ".aaw/e2i.json",
     configProvided: false,
@@ -111,7 +112,7 @@ function parseArgs(argv: string[]): ParsedArgs {
   };
 }
 
-function parseOption(options: ArgOptions, pair: string[]): ArgOptions {
+function parseOption(options: ArgOptions, pair: readonly string[]): ArgOptions {
   const [name, value] = pair;
 
   switch (name) {
@@ -157,8 +158,8 @@ function parseOption(options: ArgOptions, pair: string[]): ArgOptions {
 }
 
 async function glossary(args: ParsedArgs): Promise<{
-  fragments: FragmentArtifact[];
-  terms?: TermIndex;
+  readonly fragments: readonly FragmentArtifact[];
+  readonly terms?: TermIndex;
 }> {
   if (!args.configProvided) {
     return {
@@ -197,7 +198,7 @@ function summary(project: Project) {
     counts: {
       glossary: project.glossary.length,
       specs: project.specs.length,
-      visitors: mapValues(project.visitors, (entries) => entries.length),
+      visitors: map((entries) => entries.length, project.visitors),
     },
   };
 }
@@ -216,7 +217,7 @@ function printUsage(): void {
 
 await main(process.argv.slice(2)).catch((error: unknown) => {
   process.stderr.write(`${message(error)}\n`);
-  process.exitCode = 1;
+  process.exit(1);
 });
 
 function message(error: unknown): string {

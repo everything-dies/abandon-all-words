@@ -1,44 +1,47 @@
+import { sortBy } from "ramda";
+
+import { find } from "@aaw/aaw/files";
+
+import type { DriverFactory, PublicConfig } from "./define.js";
+
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { find } from "../files.js";
-import type { PublicConfig, DriverFactory } from "./define.js";
-
 export type ConfigDiagnostic = {
-  code: string;
-  message: string;
-  severity: "error" | "warning";
-  source?: string | undefined;
+  readonly code: string;
+  readonly message: string;
+  readonly severity: "error" | "warning";
+  readonly source?: string | undefined;
 };
 
 export type LoadedConsumerConfig = {
-  bindings: LoadedBindingModule[];
-  config: PublicConfig;
-  diagnostics: ConfigDiagnostic[];
-  drivers: Readonly<Record<string, DriverFactory>>;
-  english: EnglishGrammarPack;
-  glossary: LoadedGlossaryTerm[];
-  path: string;
-  root: string;
-  specs: string[];
+  readonly bindings: readonly LoadedBindingModule[];
+  readonly config: PublicConfig;
+  readonly diagnostics: readonly ConfigDiagnostic[];
+  readonly drivers: Readonly<Record<string, DriverFactory>>;
+  readonly english: EnglishGrammarPack;
+  readonly glossary: readonly LoadedGlossaryTerm[];
+  readonly path: string;
+  readonly root: string;
+  readonly specs: readonly string[];
 };
 
 export type LoadedBindingModule = {
-  kind: "particle" | "term";
-  module: Record<string, unknown>;
-  path: string;
-  termId?: string | undefined;
+  readonly kind: "particle" | "term";
+  readonly module: Record<string, unknown>;
+  readonly path: string;
+  readonly termId?: string | undefined;
 };
 
 export type LoadedGlossaryTerm = {
-  bindingPath?: string | undefined;
-  definitionPath: string;
-  id: string;
+  readonly bindingPath?: string | undefined;
+  readonly definitionPath: string;
+  readonly id: string;
 };
 
 export type EnglishGrammarPack = {
-  particles: Readonly<Record<string, readonly string[]>>;
+  readonly particles: Readonly<Record<string, readonly string[]>>;
 };
 
 const defaultSpecExtensions = [".md"];
@@ -106,9 +109,9 @@ async function importConfig(filePath: string): Promise<PublicConfig> {
 }
 
 async function resolveSpecs(input: {
-  root: string;
-  patterns: readonly string[];
-}): Promise<string[]> {
+  readonly root: string;
+  readonly patterns: readonly string[];
+}): Promise<readonly string[]> {
   const nested = await Promise.all(
     input.patterns.map((pattern) => resolveSpecPattern({ root: input.root, pattern })),
   );
@@ -116,7 +119,10 @@ async function resolveSpecs(input: {
   return [...new Set(nested.flat())].sort();
 }
 
-async function resolveSpecPattern(input: { root: string; pattern: string }): Promise<string[]> {
+async function resolveSpecPattern(input: {
+  readonly root: string;
+  readonly pattern: string;
+}): Promise<readonly string[]> {
   const absolute = path.resolve(input.root, input.pattern);
 
   if (!globLike(input.pattern)) {
@@ -134,7 +140,9 @@ async function resolveSpecPattern(input: { root: string; pattern: string }): Pro
   return files.filter((file) => regex.test(toPosix(file)));
 }
 
-async function loadGlossary(input: { roots: readonly string[] }): Promise<LoadedGlossaryTerm[]> {
+async function loadGlossary(input: {
+  readonly roots: readonly string[];
+}): Promise<readonly LoadedGlossaryTerm[]> {
   const nested = await Promise.all(
     input.roots.map(async (root) => {
       const definitions = await find({ roots: [root], extensions: ["definition.md"] });
@@ -153,15 +161,15 @@ async function loadGlossary(input: { roots: readonly string[] }): Promise<Loaded
     }),
   );
 
-  return nested.flat().sort((left, right) => left.id.localeCompare(right.id));
+  return sortBy((item) => item.id, nested.flat());
 }
 
 async function loadTermBindings(
   glossary: readonly LoadedGlossaryTerm[],
-): Promise<LoadedBindingModule[]> {
+): Promise<readonly LoadedBindingModule[]> {
   const nested = await Promise.all(
     glossary.map(async (term) => {
-      const bindingPath = term.bindingPath;
+      const { bindingPath } = term;
 
       return bindingPath === undefined || !(await exists(bindingPath))
         ? []
@@ -180,21 +188,22 @@ async function loadTermBindings(
 }
 
 async function loadParticleBindings(input: {
-  root: string;
-  roots: readonly string[];
-}): Promise<LoadedBindingModule[]> {
-  const files = (
-    await Promise.all(
-      input.roots.map((root) =>
-        find({
-          roots: [path.resolve(input.root, root)],
-          extensions: [".ts", ".mjs"],
-        }),
-      ),
-    )
-  )
-    .flat()
-    .sort();
+  readonly root: string;
+  readonly roots: readonly string[];
+}): Promise<readonly LoadedBindingModule[]> {
+  const files = sortBy(
+    (filePath) => filePath,
+    (
+      await Promise.all(
+        input.roots.map((root) =>
+          find({
+            roots: [path.resolve(input.root, root)],
+            extensions: [".ts", ".mjs"],
+          }),
+        ),
+      )
+    ).flat(),
+  );
   const modules = await Promise.all(
     files.map(async (filePath) => ({
       kind: "particle" as const,
@@ -206,7 +215,7 @@ async function loadParticleBindings(input: {
   return modules;
 }
 
-function diagnosticsForConfig(config: PublicConfig): ConfigDiagnostic[] {
+function diagnosticsForConfig(config: PublicConfig): readonly ConfigDiagnostic[] {
   return [
     ...pathDiagnostics({ field: "specs", value: config.specs }),
     ...pathDiagnostics({ field: "glossary", value: config.glossary }),
@@ -215,9 +224,9 @@ function diagnosticsForConfig(config: PublicConfig): ConfigDiagnostic[] {
 }
 
 async function bindingDiagnosticsFor(input: {
-  glossary: readonly LoadedGlossaryTerm[];
-  roots: readonly string[];
-}): Promise<ConfigDiagnostic[]> {
+  readonly glossary: readonly LoadedGlossaryTerm[];
+  readonly roots: readonly string[];
+}): Promise<readonly ConfigDiagnostic[]> {
   const definitionFolders = new Set(
     input.glossary.map((term) => path.dirname(term.definitionPath)),
   );
@@ -237,9 +246,9 @@ async function bindingDiagnosticsFor(input: {
 }
 
 function coverageDiagnosticsFor(input: {
-  glossary: readonly LoadedGlossaryTerm[];
-  specs: readonly string[];
-}): ConfigDiagnostic[] {
+  readonly glossary: readonly LoadedGlossaryTerm[];
+  readonly specs: readonly string[];
+}): readonly ConfigDiagnostic[] {
   const emptyDiagnostics =
     input.glossary.length === 0 || input.specs.length === 0
       ? [
@@ -266,7 +275,7 @@ function coverageDiagnosticsFor(input: {
   return [...emptyDiagnostics, ...unboundDiagnostics];
 }
 
-function driverDiagnosticsFor(drivers: PublicConfig["drivers"]): ConfigDiagnostic[] {
+function driverDiagnosticsFor(drivers: PublicConfig["drivers"]): readonly ConfigDiagnostic[] {
   return drivers["dom"] === undefined
     ? [
         {
@@ -279,9 +288,9 @@ function driverDiagnosticsFor(drivers: PublicConfig["drivers"]): ConfigDiagnosti
 }
 
 function pathDiagnostics(input: {
-  field: string;
-  value: string | readonly string[];
-}): ConfigDiagnostic[] {
+  readonly field: string;
+  readonly value: string | readonly string[];
+}): readonly ConfigDiagnostic[] {
   return toArray(input.value).flatMap((value) =>
     value.length === 0
       ? [
@@ -328,7 +337,7 @@ async function exists(filePath: string): Promise<boolean> {
     .catch(() => false);
 }
 
-function toArray(value: string | readonly string[]): string[] {
+function toArray(value: string | readonly string[]): readonly string[] {
   return typeof value === "string" ? [value] : [...value];
 }
 

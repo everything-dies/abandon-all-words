@@ -1,5 +1,3 @@
-import { kebabCase } from "lodash-es";
-
 import type { DataRecord } from "@aaw/core/schema/types";
 import type {
   SurfaceArtifact,
@@ -17,14 +15,14 @@ import type { FragmentArtifact, SourceFragment } from "./types.js";
 type Draft = Omit<SourceFragment, "ordinal">;
 
 type RowInput = {
-  table: SurfaceTable;
-  row: SurfaceTableRow;
-  index: number;
+  readonly table: SurfaceTable;
+  readonly row: SurfaceTableRow;
+  readonly index: number;
 };
 
 type CellInput = RowInput & {
-  cell: SurfaceTableCell;
-  cellIndex: number;
+  readonly cell: SurfaceTableCell;
+  readonly cellIndex: number;
 };
 
 export function from(surface: SurfaceArtifact): FragmentArtifact {
@@ -35,7 +33,7 @@ export function from(surface: SurfaceArtifact): FragmentArtifact {
   };
 }
 
-function block(value: SurfaceBlock): Draft[] {
+function block(value: SurfaceBlock): readonly Draft[] {
   switch (value.kind) {
     case "heading":
       return [text(value)];
@@ -79,7 +77,7 @@ function listItem(value: SurfaceListItem): Draft {
   };
 }
 
-function table(value: SurfaceTable): Draft[] {
+function table(value: SurfaceTable): readonly Draft[] {
   return [
     {
       id: value.id,
@@ -99,7 +97,7 @@ function table(value: SurfaceTable): Draft[] {
   ];
 }
 
-function rowFragments(input: RowInput): Draft[] {
+function rowFragments(input: RowInput): readonly Draft[] {
   return [
     {
       id: input.row.id,
@@ -156,15 +154,26 @@ function column(input: Pick<CellInput, "cellIndex" | "table">): string {
   return input.table.header[input.cellIndex]?.text ?? `Column ${String(input.cellIndex + 1)}`;
 }
 
-function header(table: SurfaceTable): string[] {
+function header(table: SurfaceTable): readonly string[] {
   return table.header.map((cell) => cell.text);
 }
 
-function role(headingPath: string[]): string {
-  return headingPath.length === 0 ? "" : kebabCase(headingPath.at(-1));
+function role(headingPath: readonly string[]): string {
+  return headingPath.length === 0 ? "" : roleKey(headingPath.at(-1) ?? "");
 }
 
-function ordinals(fragments: Draft[]): SourceFragment[] {
+function roleKey(text: string): string {
+  return text
+    .trim()
+    .replace(/([a-z\d])([A-Z])/gu, "$1-$2")
+    .replace(/[\s_]+/gu, "-")
+    .replace(/[^a-z\d-]/giu, "")
+    .replace(/-+/gu, "-")
+    .replace(/^-|-$/gu, "")
+    .toLowerCase();
+}
+
+function ordinals(fragments: readonly Draft[]): readonly SourceFragment[] {
   return fragments.map((fragment, index) => ({
     ...fragment,
     ordinal: index + 1,

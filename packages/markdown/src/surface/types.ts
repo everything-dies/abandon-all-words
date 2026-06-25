@@ -3,54 +3,54 @@ import type { SourceAnchor } from "@aaw/core/source/types";
 export type { SourceAnchor, SourceDocument } from "@aaw/core/source/types";
 
 export type SurfaceArtifact = {
-  schemaVersion: "surface/v0";
-  source: {
-    path: string;
-    lineCount: number;
+  readonly schemaVersion: "surface/v0";
+  readonly source: {
+    readonly path: string;
+    readonly lineCount: number;
   };
-  blocks: SurfaceBlock[];
+  readonly blocks: readonly SurfaceBlock[];
 };
 
 export type SurfaceBlock = SurfaceHeading | SurfaceParagraph | SurfaceListItem | SurfaceTable;
 
 type SurfaceBase = {
-  id: string;
-  anchor: SourceAnchor;
-  headingPath: string[];
+  readonly id: string;
+  readonly anchor: SourceAnchor;
+  readonly headingPath: readonly string[];
 };
 
 export type SurfaceHeading = SurfaceBase & {
-  kind: "heading";
-  depth: number;
-  text: string;
-  headingPath: string[];
+  readonly kind: "heading";
+  readonly depth: number;
+  readonly text: string;
+  readonly headingPath: readonly string[];
 };
 
 export type SurfaceParagraph = SurfaceBase & {
-  kind: "paragraph";
-  text: string;
+  readonly kind: "paragraph";
+  readonly text: string;
 };
 
 export type SurfaceListItem = SurfaceBase & {
-  kind: "listItem";
-  text: string;
-  ordered: boolean;
+  readonly kind: "listItem";
+  readonly text: string;
+  readonly ordered: boolean;
 };
 
 export type SurfaceTable = SurfaceBase & {
-  kind: "table";
-  header: SurfaceTableCell[];
-  rows: SurfaceTableRow[];
+  readonly kind: "table";
+  readonly header: readonly SurfaceTableCell[];
+  readonly rows: readonly SurfaceTableRow[];
 };
 
 export type SurfaceTableRow = {
-  id: string;
-  anchor: SourceAnchor;
-  cells: SurfaceTableCell[];
+  readonly id: string;
+  readonly anchor: SourceAnchor;
+  readonly cells: readonly SurfaceTableCell[];
 };
 
 export type SurfaceTableCell = {
-  id: string;
-  anchor: SourceAnchor;
-  text: string;
+  readonly id: string;
+  readonly anchor: SourceAnchor;
+  readonly text: string;
 };

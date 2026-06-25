@@ -1,17 +1,17 @@
-import { sortBy, uniqBy } from "lodash-es";
+import { ascend, descend, sortWith, uniqBy } from "ramda";
 
 import type { OperationDefinition, OperationId, OperationMatch } from "./types.js";
 import { operationIds } from "./types.js";
 
 type MatchInput = {
-  definition: OperationDefinition;
-  form: string;
-  text: string;
+  readonly definition: OperationDefinition;
+  readonly form: string;
+  readonly text: string;
 };
 
 type ScanInput = {
-  text: string;
-  vocabulary?: readonly OperationDefinition[];
+  readonly text: string;
+  readonly vocabulary?: readonly OperationDefinition[];
 };
 
 export const vocabulary = [
@@ -423,28 +423,31 @@ export const vocabulary = [
 
 export const ids = operationIds;
 
-export function find(input: { id: OperationId }): OperationDefinition {
+export function find(input: { readonly id: OperationId }): OperationDefinition {
   return vocabulary.find((item) => item.id === input.id) ?? missing(input.id);
 }
 
-export function scan(input: ScanInput): OperationMatch[] {
+export function scan(input: ScanInput): readonly OperationMatch[] {
   const source = input.vocabulary ?? vocabulary;
   const matches = source.flatMap((item) =>
     item.forms.flatMap((form) => matchesFor({ definition: item, form, text: input.text })),
   );
 
-  return sortBy(longest(uniqBy(matches, key)), [
-    (match) => match.start,
-    (match) => -(match.end - match.start),
-    (match) => match.operationId,
-  ]);
+  return sortWith(
+    [
+      ascend((match) => match.start),
+      descend((match) => match.end - match.start),
+      ascend((match) => match.operationId),
+    ],
+    longest(uniqBy(key, matches)),
+  );
 }
 
 function definition(input: OperationDefinition): OperationDefinition {
   return input;
 }
 
-function matchesFor(input: MatchInput): OperationMatch[] {
+function matchesFor(input: MatchInput): readonly OperationMatch[] {
   return Array.from(input.text.matchAll(pattern(input.form))).flatMap((match) =>
     match.index === undefined
       ? []
@@ -479,10 +482,11 @@ function key(match: OperationMatch): string {
   return [match.operationId, match.start, match.end, match.text.toLocaleLowerCase()].join(":");
 }
 
-function longest(matches: OperationMatch[]): OperationMatch[] {
-  return sortBy(matches, [(match) => match.start, (match) => -(match.end - match.start)]).reduce<
-    OperationMatch[]
-  >(
+function longest(matches: readonly OperationMatch[]): readonly OperationMatch[] {
+  return sortWith(
+    [ascend((match) => match.start), descend((match) => match.end - match.start)],
+    matches,
+  ).reduce<readonly OperationMatch[]>(
     (selected, match) =>
       selected.some((item) => overlaps({ left: item, right: match }))
         ? selected
@@ -491,7 +495,10 @@ function longest(matches: OperationMatch[]): OperationMatch[] {
   );
 }
 
-function overlaps(input: { left: OperationMatch; right: OperationMatch }): boolean {
+function overlaps(input: {
+  readonly left: OperationMatch;
+  readonly right: OperationMatch;
+}): boolean {
   return input.left.start < input.right.end && input.right.start < input.left.end;
 }
 

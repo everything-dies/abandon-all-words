@@ -1,27 +1,41 @@
-import { mock } from "./advisory/mock.js";
-import { ollama } from "./advisory/ollama.js";
-import { openai } from "./advisory/openai.js";
+import { parse } from "@aaw/markdown/surface/analyze";
+import { discover, read } from "@aaw/markdown/surface/discover";
+import { sectionize } from "@aaw/markdown/tree/sectionize";
+import { structuralKinds } from "@aaw/markdown/tree/types";
+import {
+  diagnosticSeverities as proseAstDiagnosticSeverities,
+  edgeRels as proseAstEdgeRels,
+  fromDocument as proseAstFromDocument,
+  nodeKinds as proseAstNodeKinds,
+  parseStatement as proseAstParseStatement,
+  provenances as proseAstProvenances,
+  schemaVersion as proseAstSchemaVersion,
+} from "@aaw/prose-ast";
+
 import {
   artifact as advisoryArtifact,
   diagnostics as advisoryDiagnostics,
 } from "./advisory/failure.js";
+import { mock } from "./advisory/mock.js";
+import { ollama } from "./advisory/ollama.js";
+import { openai } from "./advisory/openai.js";
+import { parse as parseAdvisory, safeParse as safeParseAdvisory } from "./advisory/parse.js";
 import {
   apiKey,
   baseUrl as advisoryBaseUrl,
   from as advisoryFrom,
   model as advisoryModel,
 } from "./advisory/provider.js";
-import { parse as parseAdvisory, safeParse as safeParseAdvisory } from "./advisory/parse.js";
 import { diagnosticSeverities, suggestionKinds } from "./advisory/types.js";
 import { from as classificationFrom } from "./classification/from.js";
-import { load as loadConfig } from "./config/load.js";
 import { defineConfig, msw, playwright } from "./config/define.js";
-import { from as evaluationFrom } from "./evaluation/from.js";
+import { load as loadConfig } from "./config/load.js";
 import {
   dependencyKinds,
   deterministicDependencies,
   from as dependencyEvaluationFrom,
 } from "./evaluation/dependencies.js";
+import { from as evaluationFrom } from "./evaluation/from.js";
 import { from as fragmentsFrom } from "./fragments/from.js";
 import { kinds as fragmentKinds } from "./fragments/types.js";
 import { analyze as analyzeGrammar } from "./grammar/analyze.js";
@@ -44,24 +58,11 @@ import {
   scan as scanOperations,
   vocabulary as operationVocabulary,
 } from "./operations/vocabulary.js";
-import {
-  diagnosticSeverities as proseAstDiagnosticSeverities,
-  edgeRels as proseAstEdgeRels,
-  fromDocument as proseAstFromDocument,
-  nodeKinds as proseAstNodeKinds,
-  parseStatement as proseAstParseStatement,
-  provenances as proseAstProvenances,
-  schemaVersion as proseAstSchemaVersion,
-} from "@aaw/prose-ast";
-import { parse } from "@aaw/markdown/surface/analyze";
-import { discover, read } from "@aaw/markdown/surface/discover";
-import { find as findTerm, index as indexTerms, scan as scanTerms } from "./terms/index.js";
-import { sectionize } from "@aaw/markdown/tree/sectionize";
-import { structuralKinds } from "@aaw/markdown/tree/types";
-import { load as loadRunner } from "./runner/load.js";
-import { collect } from "./visitors/collect.js";
 import { from as reportFrom, run as reportRun } from "./report/from.js";
 import { terminal as reportTerminal } from "./report/render.js";
+import { load as loadRunner } from "./runner/load.js";
+import { find as findTerm, index as indexTerms, scan as scanTerms } from "./terms/index.js";
+import { collect } from "./visitors/collect.js";
 
 export const config = {
   defineConfig,

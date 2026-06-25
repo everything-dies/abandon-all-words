@@ -23,7 +23,7 @@ export function terminal(report: Report): string {
   ].join("\n");
 }
 
-function renderSpec(spec: ReportSpec): string[] {
+function renderSpec(spec: ReportSpec): readonly string[] {
   return [
     `spec: ${spec.specId}`,
     `  rollup: ${renderRollup(spec.rollup)}`,

@@ -11,8 +11,8 @@ import type { ValidationIssue, ValidationResult } from "./types.js";
 type Schema = BaseSchema<unknown, unknown, BaseIssue<unknown>>;
 
 type Input<TSchema extends Schema> = {
-  schema: TSchema;
-  value: unknown;
+  readonly schema: TSchema;
+  readonly value: unknown;
 };
 
 export function safeParse<TSchema extends Schema>(
@@ -42,7 +42,7 @@ export function parse<TSchema extends Schema>(input: Input<TSchema>): InferOutpu
   throw new Error(result.issues.map(format).join("\n"));
 }
 
-function flatten(issue: BaseIssue<unknown>): BaseIssue<unknown>[] {
+function flatten(issue: BaseIssue<unknown>): readonly BaseIssue<unknown>[] {
   return [issue, ...(issue.issues?.flatMap(flatten) ?? [])];
 }
 

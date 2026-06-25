@@ -7,64 +7,68 @@ export class WorldService extends Context.Tag("aaw.execution.WorldService")<
 >() {}
 
 export type ActionResult = {
-  description: string;
-  nextWorld?: World | undefined;
-  status?: ActionStatus | undefined;
-  steps?: readonly ActionStep[] | undefined;
-  trace: string[];
+  readonly description: string;
+  readonly nextWorld?: World | undefined;
+  readonly status?: ActionStatus | undefined;
+  readonly steps?: readonly ActionStep[] | undefined;
+  readonly trace: readonly string[];
 };
 
 export type ActionStatus = "passed" | "skipped";
 
 export type ActionStep = {
-  description: string;
-  kind: "action" | "query";
-  order: number;
-  trace?: readonly string[] | undefined;
+  readonly description: string;
+  readonly kind: "action" | "query";
+  readonly order: number;
+  readonly trace?: readonly string[] | undefined;
 };
 
 export type BindingError = {
-  code: string;
-  message: string;
-  trace: string[];
+  readonly code: string;
+  readonly message: string;
+  readonly trace: readonly string[];
 };
 
 export type Denotation = {
-  as: (role: string) => Effect.Effect<Target, BindingError, WorldService>;
-  head: string;
+  readonly as: (role: string) => Effect.Effect<Target, BindingError, WorldService>;
+  readonly head: string;
 };
 
 export type Literal = {
-  value: string;
+  readonly value: string;
 };
 
 export type NetworkDriver = {
-  seed: (input: NetworkSeed) => Effect.Effect<ActionResult, BindingError>;
+  readonly seed: (input: NetworkSeed) => Effect.Effect<ActionResult, BindingError>;
 };
 
 export type NetworkSeed = {
-  description: string;
-  handlers: readonly RequestHandler[];
-  trace?: readonly string[] | undefined;
+  readonly description: string;
+  readonly handlers: readonly RequestHandler[];
+  readonly trace?: readonly string[] | undefined;
 };
 
 export type RoleTarget = {
-  selector: string;
+  readonly selector: string;
 };
 
 export type Target = {
-  shows: (value: Literal) => Effect.Effect<ActionResult, BindingError, WorldService>;
+  readonly shows: (value: Literal) => Effect.Effect<ActionResult, BindingError, WorldService>;
 };
 
 export type TermBinding = {
-  head: string;
-  roles: Readonly<Record<string, RoleTarget | undefined>>;
+  readonly head: string;
+  readonly roles: Readonly<Record<string, RoleTarget | undefined>>;
 };
 
 export type World = {
-  network?: NetworkDriver | undefined;
-  target: (input: { head: string; role: string; target: RoleTarget }) => Target;
-  trace: string[];
+  readonly network?: NetworkDriver | undefined;
+  readonly target: (input: {
+    readonly head: string;
+    readonly role: string;
+    readonly target: RoleTarget;
+  }) => Target;
+  readonly trace: readonly string[];
 };
 
 // PROVISIONAL INTERNAL PRIMITIVE: not exported from src/index.ts.
@@ -96,9 +100,9 @@ export function binding(input: TermBinding): Effect.Effect<Denotation, never, Wo
 }
 
 export function fail(input: {
-  code: string;
-  message: string;
-  trace: string[];
+  readonly code: string;
+  readonly message: string;
+  readonly trace: readonly string[];
 }): Effect.Effect<never, BindingError> {
   return Effect.fail(input);
 }

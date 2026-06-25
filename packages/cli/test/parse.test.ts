@@ -1,12 +1,12 @@
+import { main } from "@aaw/cli";
+import type { ProseAstV1Document } from "@aaw/prose-ast/v1/index";
+
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 import test from "node:test";
-
-import { main } from "@aaw/cli";
-import type { ProseAstV1Document } from "@aaw/prose-ast/v1/index";
+import { fileURLToPath } from "node:url";
 
 void test("prose-ast parse writes stub prose-ast/v1 JSON for markdown specs", async () => {
   const fixture = fileURLToPath(new URL("../../fixtures/a0", import.meta.url));
@@ -36,7 +36,7 @@ void test("prose-ast parse writes stub prose-ast/v1 JSON for markdown specs", as
   }
 });
 
-function writable(): Pick<NodeJS.WriteStream, "write"> & { value: () => string } {
+function writable(): Pick<NodeJS.WriteStream, "write"> & { readonly value: () => string } {
   const chunks: string[] = [];
 
   return {

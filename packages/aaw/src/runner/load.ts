@@ -1,10 +1,10 @@
-import { from as classify } from "../classification/from.js";
-import { load as loadConfig } from "../config/load.js";
+import { from as classify } from "@aaw/aaw/classification/from";
+import { load as loadConfig } from "@aaw/aaw/config/load";
+import { index } from "@aaw/aaw/terms/index";
+import { collect } from "@aaw/aaw/visitors/collect";
 import { parse } from "@aaw/markdown/surface/analyze";
 import { discover, read } from "@aaw/markdown/surface/discover";
-import { index } from "../terms/index.js";
 import { sectionize } from "@aaw/markdown/tree/sectionize";
-import { collect } from "../visitors/collect.js";
 
 import type { LoadInput, Project } from "./types.js";
 
@@ -26,7 +26,7 @@ export async function load(input: LoadInput): Promise<Project> {
   };
 }
 
-async function sourceDocuments(roots: string[]) {
+async function sourceDocuments(roots: readonly string[]) {
   const nested = await Promise.all(
     roots.map(async (root) =>
       read({

@@ -21,52 +21,52 @@ import { anchorFor, render, renderedAnchor, sentenceSpans, startsInside } from "
 import type { SectionizeInput, SemanticNode, SemanticTree, SourcePoint } from "./types.js";
 
 type SectionFrame = {
-  id: string;
-  depth: number;
-  headingPath: string[];
-  role?: string;
+  readonly id: string;
+  readonly depth: number;
+  readonly headingPath: readonly string[];
+  readonly role?: string;
 };
 
 type WalkState = {
-  root: SemanticNode;
-  stack: SectionFrame[];
-  sourcePath: string;
-  language: string;
+  readonly root: SemanticNode;
+  readonly stack: readonly SectionFrame[];
+  readonly sourcePath: string;
+  readonly language: string;
 };
 
 type NodeContext = {
-  sourcePath: string;
-  headingPath: string[];
-  role?: string;
+  readonly sourcePath: string;
+  readonly headingPath: readonly string[];
+  readonly role?: string;
 };
 
 type Sentence = {
-  text: string;
-  index: number;
-  anchor: SourceAnchor;
-  points: SourcePoint[];
+  readonly text: string;
+  readonly index: number;
+  readonly anchor: SourceAnchor;
+  readonly points: readonly SourcePoint[];
 };
 
 type PositionedLink = {
-  link: SemanticNode;
-  ownership: SourceAnchor;
+  readonly link: SemanticNode;
+  readonly ownership: SourceAnchor;
 };
 
 type TableInput = {
-  context: NodeContext;
-  node: Table;
+  readonly context: NodeContext;
+  readonly node: Table;
 };
 
 type TableRowInput = TableInput & {
-  header: boolean;
-  row: TableRow;
-  index: number;
-  columns: string[];
+  readonly header: boolean;
+  readonly row: TableRow;
+  readonly index: number;
+  readonly columns: readonly string[];
 };
 
 type TableCellInput = TableRowInput & {
-  cell: TableCell;
-  cellIndex: number;
+  readonly cell: TableCell;
+  readonly cellIndex: number;
 };
 
 const defaultLanguage = "en";
@@ -115,9 +115,9 @@ export function sectionize(input: SectionizeInput): SemanticTree {
 }
 
 function state(input: {
-  document: SectionizeInput["document"];
-  language: string;
-  root: SemanticNode;
+  readonly document: SectionizeInput["document"];
+  readonly language: string;
+  readonly root: SemanticNode;
 }): WalkState {
   return {
     root: input.root,
@@ -127,7 +127,7 @@ function state(input: {
   };
 }
 
-function root(input: { document: SectionizeInput["document"] }): SemanticNode {
+function root(input: { readonly document: SectionizeInput["document"] }): SemanticNode {
   return {
     id: `${input.document.path}:1:1:document`,
     kind: "document",
@@ -156,9 +156,9 @@ function visit(state: WalkState, node: Root["children"][number]): WalkState {
   }
 }
 
-function section(input: { node: Heading; state: WalkState }): WalkState {
+function section(input: { readonly node: Heading; readonly state: WalkState }): WalkState {
   const rendered = render(input.node);
-  const text = rendered.text;
+  const { text } = rendered;
   const anchor = anchorFor({ node: input.node, sourcePath: input.state.sourcePath });
   const ancestors = input.state.stack.filter((frame) => frame.depth < input.node.depth);
   const parent = ancestors.at(-1);
@@ -196,7 +196,7 @@ function section(input: { node: Heading; state: WalkState }): WalkState {
   };
 }
 
-function statementList(input: { node: List; state: WalkState }): SemanticNode {
+function statementList(input: { readonly node: List; readonly state: WalkState }): SemanticNode {
   const inherited = context(input.state);
   const anchor = anchorFor({ node: input.node, sourcePath: input.state.sourcePath });
   const children = input.node.children.flatMap((item, index) =>
@@ -219,10 +219,10 @@ function statementList(input: { node: List; state: WalkState }): SemanticNode {
 }
 
 function listStatements(input: {
-  context: NodeContext;
-  index: number;
-  item: ListItem;
-}): SemanticNode[] {
+  readonly context: NodeContext;
+  readonly index: number;
+  readonly item: ListItem;
+}): readonly SemanticNode[] {
   const ownItem = withoutNestedLists(input.item);
   const ownRendered = render(ownItem);
   const own =
@@ -248,9 +248,9 @@ function listStatements(input: {
 }
 
 function listStatement(input: {
-  context: NodeContext;
-  index: number;
-  item: ListItem;
+  readonly context: NodeContext;
+  readonly index: number;
+  readonly item: ListItem;
 }): SemanticNode {
   const rendered = render(input.item);
   const anchor = renderedAnchor({
@@ -281,7 +281,10 @@ function withoutNestedLists(item: ListItem): ListItem {
   };
 }
 
-function paragraphList(input: { node: Paragraph; state: WalkState }): SemanticNode {
+function paragraphList(input: {
+  readonly node: Paragraph;
+  readonly state: WalkState;
+}): SemanticNode {
   const inherited = context(input.state);
   const anchor = anchorFor({ node: input.node, sourcePath: input.state.sourcePath });
   const allLinks = positionedLinks({ node: input.node, context: inherited });
@@ -304,9 +307,9 @@ function paragraphList(input: { node: Paragraph; state: WalkState }): SemanticNo
 }
 
 function paragraphStatement(input: {
-  inherited: NodeContext;
-  links: PositionedLink[];
-  sentence: Sentence;
+  readonly inherited: NodeContext;
+  readonly links: readonly PositionedLink[];
+  readonly sentence: Sentence;
 }): SemanticNode {
   return node({
     anchor: input.sentence.anchor,
@@ -329,7 +332,7 @@ function paragraphStatement(input: {
 function table(input: TableInput): SemanticNode {
   const anchor = anchorFor({ node: input.node, sourcePath: input.context.sourcePath });
   const columns = tableColumns(input.node);
-  const header = input.node.children[0];
+  const [header] = input.node.children;
   const headerRows =
     header === undefined
       ? []
@@ -424,14 +427,20 @@ function tableCell(input: TableCellInput): SemanticNode {
   });
 }
 
-function links(input: { node: Nodes; context: NodeContext }): SemanticNode[] {
+function links(input: {
+  readonly node: Nodes;
+  readonly context: NodeContext;
+}): readonly SemanticNode[] {
   return [
     ...(input.node.type === "link" ? [link({ node: input.node, context: input.context })] : []),
     ...children(input.node).flatMap((child) => links({ node: child, context: input.context })),
   ];
 }
 
-function positionedLinks(input: { node: Nodes; context: NodeContext }): PositionedLink[] {
+function positionedLinks(input: {
+  readonly node: Nodes;
+  readonly context: NodeContext;
+}): readonly PositionedLink[] {
   return [
     ...(input.node.type === "link"
       ? [positionedLink({ node: input.node, context: input.context })]
@@ -442,7 +451,10 @@ function positionedLinks(input: { node: Nodes; context: NodeContext }): Position
   ];
 }
 
-function positionedLink(input: { node: Link; context: NodeContext }): PositionedLink {
+function positionedLink(input: {
+  readonly node: Link;
+  readonly context: NodeContext;
+}): PositionedLink {
   const child = link({ node: input.node, context: input.context });
 
   return {
@@ -454,7 +466,7 @@ function positionedLink(input: { node: Link; context: NodeContext }): Positioned
   };
 }
 
-function link(input: { node: Link; context: NodeContext }): SemanticNode {
+function link(input: { readonly node: Link; readonly context: NodeContext }): SemanticNode {
   const anchor = anchorFor({ node: input.node, sourcePath: input.context.sourcePath });
   const rendered = render(input.node);
 
@@ -470,7 +482,7 @@ function link(input: { node: Link; context: NodeContext }): SemanticNode {
   });
 }
 
-function append(input: { state: WalkState; child: SemanticNode }): WalkState {
+function append(input: { readonly state: WalkState; readonly child: SemanticNode }): WalkState {
   return {
     ...input.state,
     root: appendChild({
@@ -482,9 +494,9 @@ function append(input: { state: WalkState; child: SemanticNode }): WalkState {
 }
 
 function appendChild(input: {
-  node: SemanticNode;
-  parentId: string;
-  child: SemanticNode;
+  readonly node: SemanticNode;
+  readonly parentId: string;
+  readonly child: SemanticNode;
 }): SemanticNode {
   if (input.node.id === input.parentId) {
     return {
@@ -502,15 +514,15 @@ function appendChild(input: {
 }
 
 function node(input: {
-  anchor: SourceAnchor;
-  children: SemanticNode[];
-  headingPath: string[];
-  kind: SemanticNode["kind"];
-  meta?: DataRecord | undefined;
-  role?: string | undefined;
-  suffix?: string | undefined;
-  text: string;
-  textMap?: SourcePoint[] | undefined;
+  readonly anchor: SourceAnchor;
+  readonly children: readonly SemanticNode[];
+  readonly headingPath: readonly string[];
+  readonly kind: SemanticNode["kind"];
+  readonly meta?: DataRecord | undefined;
+  readonly role?: string | undefined;
+  readonly suffix?: string | undefined;
+  readonly text: string;
+  readonly textMap?: readonly SourcePoint[] | undefined;
 }): SemanticNode {
   return {
     id: id({ anchor: input.anchor, kind: input.kind, suffix: input.suffix }),
@@ -526,9 +538,9 @@ function node(input: {
 }
 
 function id(input: {
-  anchor: SourceAnchor;
-  kind: SemanticNode["kind"];
-  suffix?: string | undefined;
+  readonly anchor: SourceAnchor;
+  readonly kind: SemanticNode["kind"];
+  readonly suffix?: string | undefined;
 }): string {
   return [
     input.anchor.path,
@@ -579,7 +591,7 @@ function linkMeta(node: Link): DataRecord {
   };
 }
 
-function tableColumns(node: Table): string[] {
+function tableColumns(node: Table): readonly string[] {
   return node.children[0]?.children.map(nodeText) ?? [];
 }
 
@@ -597,8 +609,10 @@ function sourceText(content: string): string {
   return content.trim().replace(/\s+/gu, " ");
 }
 
-function children(node: Nodes): Nodes[] {
-  return "children" in node && Array.isArray(node.children) ? (node.children as Nodes[]) : [];
+function children(node: Nodes): readonly Nodes[] {
+  return "children" in node && Array.isArray(node.children)
+    ? (node.children as readonly Nodes[])
+    : [];
 }
 
 function listNode(node: Nodes): node is List {

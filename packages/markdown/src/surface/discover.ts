@@ -1,32 +1,34 @@
-import { promises as fs } from "node:fs";
-import path from "node:path";
+import { sortBy } from "ramda";
 
 import type { SourceDocument } from "./types.js";
 
+import { promises as fs } from "node:fs";
+import path from "node:path";
+
 export type ReadInput =
-  | string[]
+  | readonly string[]
   | {
-      paths: string[];
-      prefix?: string;
-      root?: string;
+      readonly paths: readonly string[];
+      readonly prefix?: string;
+      readonly root?: string;
     };
 
 type ReadOptions = {
-  paths: string[];
-  prefix?: string;
-  root?: string;
+  readonly paths: readonly string[];
+  readonly prefix?: string;
+  readonly root?: string;
 };
 
 type WalkInput = {
-  directory: string;
-  extensions: string[];
+  readonly directory: string;
+  readonly extensions: readonly string[];
 };
 
-export async function discover(root: string): Promise<string[]> {
+export async function discover(root: string): Promise<readonly string[]> {
   return walk({ directory: path.resolve(root), extensions: [".md"] });
 }
 
-export async function read(input: ReadInput): Promise<SourceDocument[]> {
+export async function read(input: ReadInput): Promise<readonly SourceDocument[]> {
   const options = readOptions(input);
 
   return Promise.all(
@@ -38,10 +40,10 @@ export async function read(input: ReadInput): Promise<SourceDocument[]> {
 }
 
 function readOptions(input: ReadInput): ReadOptions {
-  return Array.isArray(input) ? { paths: input } : input;
+  return "paths" in input ? input : { paths: input };
 }
 
-function sourcePath(input: { filePath: string; options: ReadOptions }): string {
+function sourcePath(input: { readonly filePath: string; readonly options: ReadOptions }): string {
   if (input.options.root === undefined) {
     return input.filePath;
   }
@@ -57,7 +59,7 @@ function toPosix(filePath: string): string {
   return filePath.split(path.sep).join(path.posix.sep);
 }
 
-async function walk(input: WalkInput): Promise<string[]> {
+async function walk(input: WalkInput): Promise<readonly string[]> {
   const entries = await fs.readdir(input.directory, { withFileTypes: true });
   const nested = await Promise.all(
     entries.map(async (entry) => {
@@ -79,5 +81,5 @@ async function walk(input: WalkInput): Promise<string[]> {
     }),
   );
 
-  return nested.flat().sort();
+  return sortBy((filePath) => filePath, nested.flat());
 }

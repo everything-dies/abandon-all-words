@@ -1,23 +1,23 @@
 export type SourceAnchor = {
-  path: string;
-  start: {
-    line: number;
-    column: number;
-    offset?: number;
+  readonly path: string;
+  readonly start: {
+    readonly line: number;
+    readonly column: number;
+    readonly offset?: number;
   };
-  end: {
-    line: number;
-    column: number;
-    offset?: number;
+  readonly end: {
+    readonly line: number;
+    readonly column: number;
+    readonly offset?: number;
   };
 };
 
 export type SourceDocument = {
-  path: string;
-  content: string;
+  readonly path: string;
+  readonly content: string;
 };
 
 export type SourceReference = {
-  anchor: SourceAnchor;
-  text: string;
+  readonly anchor: SourceAnchor;
+  readonly text: string;
 };

@@ -21,27 +21,27 @@ export type ScopeSpecificity = "node" | "section" | "document" | "project" | "gl
 
 export type GuardSpecificity =
   | {
-      level: "any";
+      readonly level: "any";
     }
   | {
-      level: "value-presence";
+      readonly level: "value-presence";
     }
   | {
-      level: "predicate-kind";
-      predicate: "subject" | "value";
+      readonly level: "predicate-kind";
+      readonly predicate: "subject" | "value";
     }
   | {
-      level: "exact-predicate";
-      predicate: "subject" | "value";
-      value: string;
+      readonly level: "exact-predicate";
+      readonly predicate: "subject" | "value";
+      readonly value: string;
     };
 
 export type DispatchSpecificity = {
-  guard: GuardSpecificity;
-  operation: OperationSpecificity;
-  role: RoleSpecificity;
-  scope: ScopeSpecificity;
-  subject: SubjectSpecificity;
+  readonly guard: GuardSpecificity;
+  readonly operation: OperationSpecificity;
+  readonly role: RoleSpecificity;
+  readonly scope: ScopeSpecificity;
+  readonly subject: SubjectSpecificity;
 };
 
 export type DispatchCandidate = {
@@ -49,51 +49,51 @@ export type DispatchCandidate = {
    * Prototype-only static-analysis marker. Current-dispatch dominance is reported in explain.rejected;
    * dispatch.shadowed is reserved for candidates known to be unreachable across the declaration set.
    */
-  alwaysShadowedBy?: string;
-  declarationId: string;
-  id: string;
-  layer: DispatchLayer;
-  match: DispatchSpecificity;
-  matches?: boolean;
-  moduleId: string;
-  priority?: number;
-  sourceOrder: number;
+  readonly alwaysShadowedBy?: string;
+  readonly declarationId: string;
+  readonly id: string;
+  readonly layer: DispatchLayer;
+  readonly match: DispatchSpecificity;
+  readonly matches?: boolean;
+  readonly moduleId: string;
+  readonly priority?: number;
+  readonly sourceOrder: number;
 };
 
 export type DispatchDiagnostic = {
-  candidateIds: string[];
-  code: DispatchDiagnosticCode;
-  message: string;
-  specificity?: Record<string, DispatchSpecificity>;
+  readonly candidateIds: readonly string[];
+  readonly code: DispatchDiagnosticCode;
+  readonly message: string;
+  readonly specificity?: Record<string, DispatchSpecificity>;
 };
 
 export type DispatchRejection = {
-  id: string;
-  reason: string;
+  readonly id: string;
+  readonly reason: string;
 };
 
 export type DispatchExplain = {
-  ambiguous: string[];
-  rejected: DispatchRejection[];
-  selected?: string;
-  selectedReason?: string;
-  specificity: Record<string, DispatchSpecificity>;
+  readonly ambiguous: readonly string[];
+  readonly rejected: readonly DispatchRejection[];
+  readonly selected?: string;
+  readonly selectedReason?: string;
+  readonly specificity: Record<string, DispatchSpecificity>;
 };
 
 export type DispatchDecision = {
-  diagnostics: DispatchDiagnostic[];
-  explain: DispatchExplain;
-  selected?: string;
-  status: DispatchStatus;
+  readonly diagnostics: readonly DispatchDiagnostic[];
+  readonly explain: DispatchExplain;
+  readonly selected?: string;
+  readonly status: DispatchStatus;
 };
 
 export type DispatchSummary = {
-  ambiguous: number;
-  ambiguityRate: string;
-  noMatch: number;
-  overrideUsed: number;
-  selected: number;
-  total: number;
+  readonly ambiguous: number;
+  readonly ambiguityRate: string;
+  readonly noMatch: number;
+  readonly overrideUsed: number;
+  readonly selected: number;
+  readonly total: number;
 };
 
 const operationOrder = ["any", "family", "group", "exact"] as const;
@@ -101,7 +101,9 @@ const subjectOrder = ["any", "kind", "facet", "term", "exact-subject"] as const;
 const roleOrder = ["any", "role-family", "exact-role"] as const;
 const scopeOrder = ["global", "project", "document", "section", "node"] as const;
 
-export function dispatch(input: { candidates: DispatchCandidate[] }): DispatchDecision {
+export function dispatch(input: {
+  readonly candidates: readonly DispatchCandidate[];
+}): DispatchDecision {
   const matching = input.candidates.filter((candidate) => candidate.matches !== false);
   const activeLayer = matching.some((candidate) => candidate.layer === "consumer")
     ? "consumer"
@@ -174,7 +176,7 @@ export function dispatch(input: { candidates: DispatchCandidate[] }): DispatchDe
       });
 }
 
-export function summarize(decisions: DispatchDecision[]): DispatchSummary {
+export function summarize(decisions: readonly DispatchDecision[]): DispatchSummary {
   const ambiguous = decisions.filter((decision) => decision.status === "ambiguous").length;
   const total = decisions.length;
 
@@ -191,12 +193,12 @@ export function summarize(decisions: DispatchDecision[]): DispatchSummary {
 }
 
 function selectedDecision(input: {
-  candidate: DispatchCandidate;
-  diagnostics: DispatchDiagnostic[];
-  explainSpecificity: Record<string, DispatchSpecificity>;
-  inactiveRejections: DispatchRejection[];
-  reason: string;
-  rejected: DispatchRejection[];
+  readonly candidate: DispatchCandidate;
+  readonly diagnostics: readonly DispatchDiagnostic[];
+  readonly explainSpecificity: Record<string, DispatchSpecificity>;
+  readonly inactiveRejections: readonly DispatchRejection[];
+  readonly reason: string;
+  readonly rejected: readonly DispatchRejection[];
 }): DispatchDecision {
   const defaultDiagnostic =
     input.candidate.layer === "default"
@@ -224,11 +226,11 @@ function selectedDecision(input: {
 }
 
 function ambiguousDecision(input: {
-  diagnostics: DispatchDiagnostic[];
-  explainSpecificity: Record<string, DispatchSpecificity>;
-  inactiveRejections: DispatchRejection[];
-  nonDominated: DispatchCandidate[];
-  rejected: DispatchRejection[];
+  readonly diagnostics: readonly DispatchDiagnostic[];
+  readonly explainSpecificity: Record<string, DispatchSpecificity>;
+  readonly inactiveRejections: readonly DispatchRejection[];
+  readonly nonDominated: readonly DispatchCandidate[];
+  readonly rejected: readonly DispatchRejection[];
 }): DispatchDecision {
   const candidateIds = input.nonDominated.map((candidate) => candidate.id);
 
@@ -252,9 +254,9 @@ function ambiguousDecision(input: {
 }
 
 function shadowedDiagnostics(input: {
-  candidates: DispatchCandidate[];
-  dominators: DispatchCandidate[];
-}): DispatchDiagnostic[] {
+  readonly candidates: readonly DispatchCandidate[];
+  readonly dominators: readonly DispatchCandidate[];
+}): readonly DispatchDiagnostic[] {
   return input.candidates.flatMap((candidate) => {
     const shadowedBy = candidate.alwaysShadowedBy;
     if (shadowedBy === undefined) {
@@ -280,11 +282,11 @@ function shadowedDiagnostics(input: {
   });
 }
 
-function sourceOrderSelection(candidates: DispatchCandidate[]):
+function sourceOrderSelection(candidates: readonly DispatchCandidate[]):
   | {
-      candidate: DispatchCandidate;
-      diagnostics: DispatchDiagnostic[];
-      reason: string;
+      readonly candidate: DispatchCandidate;
+      readonly diagnostics: readonly DispatchDiagnostic[];
+      readonly reason: string;
     }
   | undefined {
   const [first] = candidates;
@@ -307,11 +309,11 @@ function sourceOrderSelection(candidates: DispatchCandidate[]):
     : undefined;
 }
 
-function prioritySelection(candidates: DispatchCandidate[]):
+function prioritySelection(candidates: readonly DispatchCandidate[]):
   | {
-      candidate: DispatchCandidate;
-      diagnostics: DispatchDiagnostic[];
-      reason: string;
+      readonly candidate: DispatchCandidate;
+      readonly diagnostics: readonly DispatchDiagnostic[];
+      readonly reason: string;
     }
   | undefined {
   const prioritized = candidates.filter((candidate) => candidate.priority !== undefined);
@@ -369,9 +371,9 @@ function dominates(left: DispatchCandidate, right: DispatchCandidate): boolean {
 }
 
 function compareOrdered<T extends string>(input: {
-  left: T;
-  order: readonly T[];
-  right: T;
+  readonly left: T;
+  readonly order: readonly T[];
+  readonly right: T;
 }): AxisComparison {
   const leftRank = input.order.indexOf(input.left);
   const rightRank = input.order.indexOf(input.right);
@@ -379,7 +381,10 @@ function compareOrdered<T extends string>(input: {
   return leftRank === rightRank ? "equal" : leftRank > rightRank ? "greater" : "less";
 }
 
-function compareGuard(input: { left: GuardSpecificity; right: GuardSpecificity }): AxisComparison {
+function compareGuard(input: {
+  readonly left: GuardSpecificity;
+  readonly right: GuardSpecificity;
+}): AxisComparison {
   return sameGuard(input)
     ? "equal"
     : guardImplies({ left: input.left, right: input.right })
@@ -389,7 +394,10 @@ function compareGuard(input: { left: GuardSpecificity; right: GuardSpecificity }
         : "incomparable";
 }
 
-function guardImplies(input: { left: GuardSpecificity; right: GuardSpecificity }): boolean {
+function guardImplies(input: {
+  readonly left: GuardSpecificity;
+  readonly right: GuardSpecificity;
+}): boolean {
   return input.right.level === "any"
     ? input.left.level !== "any"
     : input.left.level === "exact-predicate" &&
@@ -405,7 +413,10 @@ function guardImplies(input: { left: GuardSpecificity; right: GuardSpecificity }
           input.left.predicate === "value";
 }
 
-function sameGuard(input: { left: GuardSpecificity; right: GuardSpecificity }): boolean {
+function sameGuard(input: {
+  readonly left: GuardSpecificity;
+  readonly right: GuardSpecificity;
+}): boolean {
   if (input.left.level !== input.right.level) {
     return false;
   }
@@ -427,7 +438,10 @@ function sameGuard(input: { left: GuardSpecificity; right: GuardSpecificity }): 
   }
 }
 
-function sameVector(input: { left: DispatchCandidate; right: DispatchCandidate }): boolean {
+function sameVector(input: {
+  readonly left: DispatchCandidate;
+  readonly right: DispatchCandidate;
+}): boolean {
   return (
     input.left.match.operation === input.right.match.operation &&
     input.left.match.role === input.right.match.role &&
@@ -440,19 +454,21 @@ function sameVector(input: { left: DispatchCandidate; right: DispatchCandidate }
   );
 }
 
-function sortBySourceOrder(candidates: DispatchCandidate[]): DispatchCandidate[] {
+function sortBySourceOrder(candidates: readonly DispatchCandidate[]): readonly DispatchCandidate[] {
   return [...candidates].sort((left, right) => left.sourceOrder - right.sourceOrder);
 }
 
 function dominator(input: {
-  candidate: DispatchCandidate;
-  candidates: DispatchCandidate[];
+  readonly candidate: DispatchCandidate;
+  readonly candidates: readonly DispatchCandidate[];
 }): DispatchCandidate | undefined {
   return input.candidates.find(
     (candidate) => candidate.id !== input.candidate.id && dominates(candidate, input.candidate),
   );
 }
 
-function specificityById(candidates: DispatchCandidate[]): Record<string, DispatchSpecificity> {
+function specificityById(
+  candidates: readonly DispatchCandidate[],
+): Record<string, DispatchSpecificity> {
   return Object.fromEntries(candidates.map((candidate) => [candidate.id, candidate.match]));
 }

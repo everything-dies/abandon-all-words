@@ -1,9 +1,9 @@
+import { fragments, grammar, surface } from "@aaw/aaw";
+import type { GrammarArtifact, GrammarNode } from "@aaw/aaw";
+
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-
-import { fragments, grammar, surface } from "@aaw/aaw";
-import type { GrammarArtifact, GrammarNode } from "@aaw/aaw";
 
 void test("extracts grammar candidates without requiring Gherkin wording", async () => {
   const artifact = await analyze(
@@ -80,7 +80,7 @@ void test("keeps business-rule prose as grammar candidates before intent normali
 
   assert.ok(zeroComponent);
   assert.ok(resolved);
-  const kinds: string[] = artifact.nodes.map((node) => node.kind);
+  const kinds: readonly string[] = artifact.nodes.map((node) => node.kind);
 
   assert.equal(kinds.includes("intent"), false);
 });
@@ -99,6 +99,9 @@ function requireNode<T>(node: T | undefined): T {
   return node;
 }
 
-function parentText(input: { artifact: GrammarArtifact; node: GrammarNode }): string {
+function parentText(input: {
+  readonly artifact: GrammarArtifact;
+  readonly node: GrammarNode;
+}): string {
   return input.artifact.nodes.find((node) => node.id === input.node.parent)?.text ?? "";
 }

@@ -1,6 +1,7 @@
 import { array, exactOptional as optional, literal, picklist, strictObject, string } from "valibot";
 
 import { dataRecord, nonEmptyString, severity, source } from "@aaw/core/schema/primitives";
+
 import { edgeKinds, groupKinds, kinds, statuses } from "./types.js";
 
 const dataRecords = array(dataRecord);

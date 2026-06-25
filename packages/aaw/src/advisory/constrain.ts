@@ -1,16 +1,16 @@
-import { ids as operationIds } from "../operations/vocabulary.js";
-import type { TermIndex } from "../terms/types.js";
+import { ids as operationIds } from "@aaw/aaw/operations/vocabulary";
+import type { TermIndex } from "@aaw/aaw/terms/types";
 
 import type { AdvisoryArtifact, AdvisoryDiagnostic, AdvisorySuggestion } from "./types.js";
 
 type ConstraintInput = {
-  artifact: AdvisoryArtifact;
-  terms?: TermIndex;
+  readonly artifact: AdvisoryArtifact;
+  readonly terms?: TermIndex;
 };
 
 type ConstrainedSuggestion = {
-  diagnostic?: AdvisoryDiagnostic;
-  suggestion: AdvisorySuggestion;
+  readonly diagnostic?: AdvisoryDiagnostic;
+  readonly suggestion: AdvisorySuggestion;
 };
 
 export function constrain(input: ConstraintInput): AdvisoryArtifact {
@@ -50,8 +50,8 @@ function constrainOperations(artifact: AdvisoryArtifact): AdvisoryArtifact {
 }
 
 function constrainTermSuggestion(input: {
-  ids: ReadonlySet<string>;
-  suggestion: AdvisorySuggestion;
+  readonly ids: ReadonlySet<string>;
+  readonly suggestion: AdvisorySuggestion;
 }): ConstrainedSuggestion {
   if (
     input.suggestion.kind !== "term" ||
@@ -92,8 +92,8 @@ function withoutTermId(suggestion: AdvisorySuggestion): AdvisorySuggestion {
 }
 
 function constrainOperationSuggestion(input: {
-  ids: ReadonlySet<string>;
-  suggestion: AdvisorySuggestion;
+  readonly ids: ReadonlySet<string>;
+  readonly suggestion: AdvisorySuggestion;
 }): ConstrainedSuggestion {
   if (
     input.suggestion.kind !== "operation" ||

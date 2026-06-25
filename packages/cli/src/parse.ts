@@ -1,29 +1,31 @@
-import { mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
-import { basename, dirname, extname, join, relative, resolve, sep } from "node:path";
+import { sortBy } from "ramda";
 
 import type { SourceDocument } from "@aaw/core/source/types";
 import { v1 } from "@aaw/prose-ast";
 
 import { runDocumentShards } from "./shards.js";
 
+import { mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
+import { basename, dirname, extname, join, relative, resolve, sep } from "node:path";
+
 export type ParseOptions = {
-  concurrency?: number | undefined;
-  inputPath: string;
-  outDir: string;
+  readonly concurrency?: number | undefined;
+  readonly inputPath: string;
+  readonly outDir: string;
 };
 
 export type ParseOutput = {
-  outputPath: string;
-  sourcePath: string;
+  readonly outputPath: string;
+  readonly sourcePath: string;
 };
 
 type MarkdownJob = {
-  filePath: string;
-  inputRoot: string;
-  outDir: string;
+  readonly filePath: string;
+  readonly inputRoot: string;
+  readonly outDir: string;
 };
 
-export async function parseMarkdownSpecs(input: ParseOptions): Promise<ParseOutput[]> {
+export async function parseMarkdownSpecs(input: ParseOptions): Promise<readonly ParseOutput[]> {
   const root = resolve(input.inputPath);
   const files = await discoverMarkdown(root);
   const inputRoot = await rootFor(root);
@@ -62,7 +64,7 @@ async function parseMarkdownJob(job: MarkdownJob): Promise<ParseOutput> {
   };
 }
 
-async function discoverMarkdown(inputPath: string): Promise<string[]> {
+async function discoverMarkdown(inputPath: string): Promise<readonly string[]> {
   const metadata = await stat(inputPath);
 
   if (metadata.isDirectory()) {
@@ -72,7 +74,7 @@ async function discoverMarkdown(inputPath: string): Promise<string[]> {
   return markdownFile(inputPath) ? [inputPath] : [];
 }
 
-async function markdownFiles(dir: string): Promise<string[]> {
+async function markdownFiles(dir: string): Promise<readonly string[]> {
   const entries = await readdir(dir, { withFileTypes: true });
   const nested = await Promise.all(
     entries.map((entry) => {
@@ -86,7 +88,7 @@ async function markdownFiles(dir: string): Promise<string[]> {
     }),
   );
 
-  return nested.flat().sort((left, right) => left.localeCompare(right));
+  return sortBy((filePath) => filePath, nested.flat());
 }
 
 function markdownFile(path: string): boolean {
@@ -99,7 +101,11 @@ async function rootFor(path: string): Promise<string> {
   return metadata.isDirectory() ? path : dirname(path);
 }
 
-function outputFilePath(input: { filePath: string; inputRoot: string; outDir: string }): string {
+function outputFilePath(input: {
+  readonly filePath: string;
+  readonly inputRoot: string;
+  readonly outDir: string;
+}): string {
   const relativePath = relative(input.inputRoot, input.filePath) || basename(input.filePath);
   const normalized = normalizePath(relativePath).replace(/\.md$/iu, ".prose-ast.json");
 

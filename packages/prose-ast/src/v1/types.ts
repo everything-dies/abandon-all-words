@@ -14,47 +14,47 @@ export type ProseAstV1Provenance = (typeof provenances)[number];
 export type ProseAstV1DiagnosticSeverity = (typeof diagnosticSeverities)[number];
 
 export type ProseAstV1Span = {
-  start: number;
-  end: number;
+  readonly start: number;
+  readonly end: number;
 };
 
 export type ProseAstV1Attrs = Record<string, DataValue>;
 
 export type ProseAstV1Diagnostic = {
-  severity: ProseAstV1DiagnosticSeverity;
-  code: string;
-  message: string;
-  span?: ProseAstV1Span | undefined;
+  readonly severity: ProseAstV1DiagnosticSeverity;
+  readonly code: string;
+  readonly message: string;
+  readonly span?: ProseAstV1Span | undefined;
 };
 
 export type ProseAstV1Edge = {
-  rel: ProseAstV1EdgeRel;
-  node: ProseAstV1Node;
+  readonly rel: ProseAstV1EdgeRel;
+  readonly node: ProseAstV1Node;
 };
 
 export type ProseAstV1Node = {
-  kind: ProseAstV1NodeKind;
-  text: string;
-  span: ProseAstV1Span | null;
-  sourceRanges?: ProseAstV1Span[] | undefined;
-  attrs: ProseAstV1Attrs;
-  edges: ProseAstV1Edge[];
-  diagnostics: ProseAstV1Diagnostic[];
-  confidence: number;
-  provenance: ProseAstV1Provenance;
+  readonly kind: ProseAstV1NodeKind;
+  readonly text: string;
+  readonly span: ProseAstV1Span | null;
+  readonly sourceRanges?: readonly ProseAstV1Span[] | undefined;
+  readonly attrs: ProseAstV1Attrs;
+  readonly edges: readonly ProseAstV1Edge[];
+  readonly diagnostics: readonly ProseAstV1Diagnostic[];
+  readonly confidence: number;
+  readonly provenance: ProseAstV1Provenance;
 };
 
 export type ProseAstV1Document = {
-  schemaVersion: ProseAstV1SchemaVersion;
-  source: {
-    path: string;
-    lineCount: number;
+  readonly schemaVersion: ProseAstV1SchemaVersion;
+  readonly source: {
+    readonly path: string;
+    readonly lineCount: number;
   };
-  root: ProseAstV1Node;
+  readonly root: ProseAstV1Node;
 };
 
 export type ProseAstV1StatementMeta = DataRecord & {
-  headingPath: DataValue;
-  index: number;
-  markdownKind: string;
+  readonly headingPath: DataValue;
+  readonly index: number;
+  readonly markdownKind: string;
 };

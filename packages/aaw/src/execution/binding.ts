@@ -1,11 +1,11 @@
-import type { OperationId } from "../operations/types.js";
+import type { OperationId } from "@aaw/aaw/operations/types";
 import {
   dispatch,
   type DispatchCandidate,
   type DispatchDecision,
   type DispatchLayer,
   type DispatchSpecificity,
-} from "../semantics/dispatch-prototype.js";
+} from "@aaw/aaw/semantics/dispatch-prototype";
 
 export const resourceRoles = [
   "create",
@@ -30,45 +30,45 @@ export type BindingBundle = {
    * PROVISIONAL INTERNAL IR: specificity metadata for the RFC-0010 integration slice.
    * This is not the consumer binding API or loader shape.
    */
-  __dispatch?: BindingDispatchMetadata;
-  handlers: HandlerRegistry;
-  resources: ResourceBundle;
+  readonly __dispatch?: BindingDispatchMetadata;
+  readonly handlers: HandlerRegistry;
+  readonly resources: ResourceBundle;
 };
 
 export type ResourceBundle = {
-  affordances: Record<string, AffordanceBinding>;
-  terms: Record<string, Partial<Record<ResourceRole, BindingEntry>>>;
+  readonly affordances: Record<string, AffordanceBinding>;
+  readonly terms: Record<string, Partial<Record<ResourceRole, BindingEntry>>>;
 };
 
 export type AffordanceBinding = {
-  phrases: string[];
-  resources: Partial<Record<ResourceRole, BindingEntry>>;
+  readonly phrases: readonly string[];
+  readonly resources: Partial<Record<ResourceRole, BindingEntry>>;
 };
 
 export type BindingEntry = SelectorDescriptor | BindingTarget | BindingResolver;
 
 export type SelectorDescriptor =
   | {
-      kind: "css";
-      value: string;
+      readonly kind: "css";
+      readonly value: string;
     }
   | {
-      kind: "role";
-      name?: string;
-      role: string;
+      readonly kind: "role";
+      readonly name?: string;
+      readonly role: string;
     }
   | {
-      kind: "testId";
-      value: string;
+      readonly kind: "testId";
+      readonly value: string;
     }
   | {
-      kind: "text";
-      value: string;
+      readonly kind: "text";
+      readonly value: string;
     };
 
 export type BindingTarget = {
-  selector: SelectorDescriptor;
-  value?: string;
+  readonly selector: SelectorDescriptor;
+  readonly value?: string;
 };
 
 export type BindingResolver = (
@@ -76,40 +76,42 @@ export type BindingResolver = (
 ) => BindingTarget | SelectorDescriptor | undefined;
 
 export type BindingResolverInput = {
-  affordanceId?: string;
-  role: ResourceRole;
-  termId?: string;
-  value?: string;
+  readonly affordanceId?: string;
+  readonly role: ResourceRole;
+  readonly termId?: string;
+  readonly value?: string;
 };
 
 export type BindingResult = {
-  selector: string;
-  value?: string;
+  readonly selector: string;
+  readonly value?: string;
 };
 
 export type BindingDispatchMetadata = {
-  affordances?: Record<string, Partial<Record<ResourceRole, BindingDispatchHint>>>;
-  handlers?: Partial<Record<HandlerFamily, Partial<Record<OperationId, BindingDispatchHint>>>>;
-  terms?: Record<string, Partial<Record<ResourceRole, BindingDispatchHint>>>;
+  readonly affordances?: Record<string, Partial<Record<ResourceRole, BindingDispatchHint>>>;
+  readonly handlers?: Partial<
+    Record<HandlerFamily, Partial<Record<OperationId, BindingDispatchHint>>>
+  >;
+  readonly terms?: Record<string, Partial<Record<ResourceRole, BindingDispatchHint>>>;
 };
 
 export type BindingDispatchHint = {
-  declarationId?: string;
-  layer?: DispatchLayer;
-  match?: Partial<DispatchSpecificity>;
-  moduleId?: string;
-  priority?: number;
-  sourceOrder?: number;
+  readonly declarationId?: string;
+  readonly layer?: DispatchLayer;
+  readonly match?: Partial<DispatchSpecificity>;
+  readonly moduleId?: string;
+  readonly priority?: number;
+  readonly sourceOrder?: number;
 };
 
 export type BindingDispatchResult<T> = {
-  decision: DispatchDecision;
-  value?: T;
+  readonly decision: DispatchDecision;
+  readonly value?: T;
 };
 
 export type ResolvedAffordance = {
-  binding: AffordanceBinding;
-  id: string;
+  readonly binding: AffordanceBinding;
+  readonly id: string;
 };
 
 export type HandlerRegistry = Partial<
@@ -119,16 +121,16 @@ export type HandlerRegistry = Partial<
 export type HandlerEntry = HandlerPlan | HandlerResolver;
 
 export type HandlerPlan = {
-  interaction: InteractionKind;
-  roles: ResourceRole[];
-  value?: string;
+  readonly interaction: InteractionKind;
+  readonly roles: readonly ResourceRole[];
+  readonly value?: string;
 };
 
 export type HandlerResolver = (input: HandlerResolverInput) => HandlerPlan | undefined;
 
 export type HandlerResolverInput = {
-  operationId: OperationId;
-  value?: string;
+  readonly operationId: OperationId;
+  readonly value?: string;
 };
 
 export const defaultBrowserHandlers: HandlerRegistry = {
@@ -175,21 +177,21 @@ export const defaultBrowserHandlers: HandlerRegistry = {
 };
 
 export function term(input: {
-  binding: BindingBundle;
-  operationId?: OperationId | undefined;
-  role: ResourceRole;
-  termId: string;
-  value?: string | undefined;
+  readonly binding: BindingBundle;
+  readonly operationId?: OperationId | undefined;
+  readonly role: ResourceRole;
+  readonly termId: string;
+  readonly value?: string | undefined;
 }): BindingResult | undefined {
   return resolveTerm(input).value;
 }
 
 export function affordance(input: {
-  affordanceId: string;
-  binding: BindingBundle;
-  operationId?: OperationId | undefined;
-  role: ResourceRole;
-  value?: string | undefined;
+  readonly affordanceId: string;
+  readonly binding: BindingBundle;
+  readonly operationId?: OperationId | undefined;
+  readonly role: ResourceRole;
+  readonly value?: string | undefined;
 }): BindingResult | undefined {
   return resolveAffordance({
     ...input,
@@ -197,7 +199,10 @@ export function affordance(input: {
   }).value;
 }
 
-export function affordances(input: { binding: BindingBundle; text: string }): ResolvedAffordance[] {
+export function affordances(input: {
+  readonly binding: BindingBundle;
+  readonly text: string;
+}): readonly ResolvedAffordance[] {
   return Object.entries(input.binding.resources.affordances)
     .filter(([, candidate]) =>
       candidate.phrases.some((phrase) =>
@@ -214,19 +219,19 @@ export function affordances(input: { binding: BindingBundle; text: string }): Re
 }
 
 export function handler(input: {
-  binding: BindingBundle;
-  family: HandlerFamily;
-  operationId: OperationId;
-  value?: string | undefined;
+  readonly binding: BindingBundle;
+  readonly family: HandlerFamily;
+  readonly operationId: OperationId;
+  readonly value?: string | undefined;
 }): HandlerPlan | undefined {
   return resolveHandler(input).value;
 }
 
 export function resolveHandler(input: {
-  binding: BindingBundle;
-  family: HandlerFamily;
-  operationId: OperationId;
-  value?: string | undefined;
+  readonly binding: BindingBundle;
+  readonly family: HandlerFamily;
+  readonly operationId: OperationId;
+  readonly value?: string | undefined;
 }): BindingDispatchResult<HandlerPlan> {
   const consumerEntry = input.binding.handlers[input.family]?.[input.operationId];
   const defaultEntry = defaultBrowserHandlers[input.family]?.[input.operationId];
@@ -236,7 +241,7 @@ export function resolveHandler(input: {
   };
   const consumerPlan = handlerPlan({ entry: consumerEntry, input: resolverInput });
   const defaultPlan = handlerPlan({ entry: defaultEntry, input: resolverInput });
-  const candidates: BindingCandidate<HandlerPlan>[] = [
+  const candidates: readonly BindingCandidate<HandlerPlan>[] = [
     ...(consumerPlan === undefined || consumerEntry === defaultEntry
       ? []
       : [
@@ -281,11 +286,11 @@ export function resolveHandler(input: {
 }
 
 export function resolveTerm(input: {
-  binding: BindingBundle;
-  operationId?: OperationId | undefined;
-  role: ResourceRole;
-  termId: string;
-  value?: string | undefined;
+  readonly binding: BindingBundle;
+  readonly operationId?: OperationId | undefined;
+  readonly role: ResourceRole;
+  readonly termId: string;
+  readonly value?: string | undefined;
 }): BindingDispatchResult<BindingResult> {
   const output = entry({
     entry: input.binding.resources.terms[input.termId]?.[input.role],
@@ -325,13 +330,13 @@ export function resolveTerm(input: {
 }
 
 export function resolveAffordance(input: {
-  affordanceId?: string | undefined;
-  binding: BindingBundle;
-  operationId?: OperationId | undefined;
-  role: ResourceRole;
-  text?: string | undefined;
-  value?: string | undefined;
-}): BindingDispatchResult<BindingResult & { affordanceId: string }> {
+  readonly affordanceId?: string | undefined;
+  readonly binding: BindingBundle;
+  readonly operationId?: OperationId | undefined;
+  readonly role: ResourceRole;
+  readonly text?: string | undefined;
+  readonly value?: string | undefined;
+}): BindingDispatchResult<BindingResult & { readonly affordanceId: string }> {
   const candidates = Object.entries(input.binding.resources.affordances)
     .filter(([affordanceId, affordance]) =>
       input.affordanceId === undefined
@@ -381,8 +386,8 @@ export function resolveAffordance(input: {
 }
 
 function entry(input: {
-  entry: BindingEntry | undefined;
-  input: BindingResolverInput;
+  readonly entry: BindingEntry | undefined;
+  readonly input: BindingResolverInput;
 }): BindingResult | undefined {
   const output = typeof input.entry === "function" ? input.entry(input.input) : input.entry;
 
@@ -399,11 +404,11 @@ function entry(input: {
 }
 
 type BindingCandidate<T> = {
-  candidate: DispatchCandidate;
-  value: T;
+  readonly candidate: DispatchCandidate;
+  readonly value: T;
 };
 
-function select<T>(candidates: BindingCandidate<T>[]): BindingDispatchResult<T> {
+function select<T>(candidates: readonly BindingCandidate<T>[]): BindingDispatchResult<T> {
   const decision = dispatch({
     candidates: candidates.map((candidate) => candidate.candidate),
   });
@@ -420,8 +425,8 @@ function select<T>(candidates: BindingCandidate<T>[]): BindingDispatchResult<T> 
 }
 
 function candidate(input: {
-  fallback: DispatchCandidate;
-  hint?: BindingDispatchHint | undefined;
+  readonly fallback: DispatchCandidate;
+  readonly hint?: BindingDispatchHint | undefined;
 }): DispatchCandidate {
   return {
     ...input.fallback,
@@ -442,13 +447,13 @@ function candidate(input: {
 }
 
 function handlerPlan(input: {
-  entry: HandlerEntry | undefined;
-  input: HandlerResolverInput;
+  readonly entry: HandlerEntry | undefined;
+  readonly input: HandlerResolverInput;
 }): HandlerPlan | undefined {
   return typeof input.entry === "function" ? input.entry(input.input) : input.entry;
 }
 
-function handlerMatch(input: { value?: string | undefined }): DispatchSpecificity {
+function handlerMatch(input: { readonly value?: string | undefined }): DispatchSpecificity {
   return {
     guard: guard(input),
     operation: "exact",
@@ -459,10 +464,10 @@ function handlerMatch(input: { value?: string | undefined }): DispatchSpecificit
 }
 
 function resourceMatch(input: {
-  operationId?: OperationId | undefined;
-  role: ResourceRole;
-  subject: DispatchSpecificity["subject"];
-  value?: string | undefined;
+  readonly operationId?: OperationId | undefined;
+  readonly role: ResourceRole;
+  readonly subject: DispatchSpecificity["subject"];
+  readonly value?: string | undefined;
 }): DispatchSpecificity {
   return {
     guard: guard(input),
@@ -473,7 +478,7 @@ function resourceMatch(input: {
   };
 }
 
-function guard(input: { value?: string | undefined }): DispatchSpecificity["guard"] {
+function guard(input: { readonly value?: string | undefined }): DispatchSpecificity["guard"] {
   return input.value === undefined
     ? {
         level: "any",
@@ -483,7 +488,10 @@ function guard(input: { value?: string | undefined }): DispatchSpecificity["guar
       };
 }
 
-function matchesAffordance(input: { affordance: AffordanceBinding; text: string }): boolean {
+function matchesAffordance(input: {
+  readonly affordance: AffordanceBinding;
+  readonly text: string;
+}): boolean {
   return input.affordance.phrases.some((phrase) =>
     includes({
       haystack: input.text,
@@ -507,7 +515,7 @@ function selector(input: SelectorDescriptor): string {
   }
 }
 
-function includes(input: { haystack: string; needle: string }): boolean {
+function includes(input: { readonly haystack: string; readonly needle: string }): boolean {
   return normalize(input.haystack).includes(normalize(input.needle));
 }
 

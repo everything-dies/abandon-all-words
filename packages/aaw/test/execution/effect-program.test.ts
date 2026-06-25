@@ -1,12 +1,12 @@
-import assert from "node:assert/strict";
-import test from "node:test";
-
 import {
   executionProgramFromOutcomes,
   executionProgramFromVisitorFold,
   outcomeFromActionResult,
 } from "@aaw/aaw/execution/effect-program";
 import type { VisitorFoldResult } from "@aaw/aaw/semantics/visitor-fold-prototype";
+
+import assert from "node:assert/strict";
+import test from "node:test";
 
 void test("effect program derives effects and rollup from uniform outcomes", () => {
   const passed = outcomeFromActionResult({

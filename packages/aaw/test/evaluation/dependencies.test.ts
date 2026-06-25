@@ -1,11 +1,11 @@
-import assert from "node:assert/strict";
-import test from "node:test";
-
 import {
   evaluation,
   type DependencyGroundTruthArtifact,
   type DependencyPrediction,
 } from "@aaw/aaw";
+
+import assert from "node:assert/strict";
+import test from "node:test";
 
 void test("scores dependency predictions against exact directed edges", () => {
   const truth = groundTruth({
@@ -69,8 +69,8 @@ void test("derives deterministic workflow and form-value dependency candidates",
 });
 
 function groundTruth(input: {
-  dependencies: DependencyGroundTruthArtifact["dependencies"];
-  units?: DependencyGroundTruthArtifact["units"];
+  readonly dependencies: DependencyGroundTruthArtifact["dependencies"];
+  readonly units?: DependencyGroundTruthArtifact["units"];
 }): DependencyGroundTruthArtifact {
   return {
     schemaVersion: "dependency-ground-truth/v0",
@@ -92,10 +92,10 @@ function groundTruth(input: {
 }
 
 function dependency(input: {
-  from: string;
-  id: string;
-  kind: DependencyGroundTruthArtifact["edgeKinds"][number];
-  to: string;
+  readonly from: string;
+  readonly id: string;
+  readonly kind: DependencyGroundTruthArtifact["edgeKinds"][number];
+  readonly to: string;
 }): DependencyGroundTruthArtifact["dependencies"][number] {
   return {
     id: input.id,
@@ -106,9 +106,9 @@ function dependency(input: {
 }
 
 function prediction(input: {
-  from: string;
-  kind: DependencyGroundTruthArtifact["edgeKinds"][number];
-  to: string;
+  readonly from: string;
+  readonly kind: DependencyGroundTruthArtifact["edgeKinds"][number];
+  readonly to: string;
 }): DependencyPrediction {
   return {
     from: input.from,
@@ -118,10 +118,10 @@ function prediction(input: {
 }
 
 function unit(input: {
-  id: string;
-  line: number;
-  operations: string[];
-  text: string;
+  readonly id: string;
+  readonly line: number;
+  readonly operations: readonly string[];
+  readonly text: string;
 }): DependencyGroundTruthArtifact["units"][number] {
   return {
     id: input.id,

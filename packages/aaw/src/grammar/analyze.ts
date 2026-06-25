@@ -1,38 +1,38 @@
-import { uniqBy } from "lodash-es";
+import { uniqBy } from "ramda";
 
-import type { FragmentArtifact, SourceFragment } from "../fragments/types.js";
+import type { FragmentArtifact, SourceFragment } from "@aaw/aaw/fragments/types";
 import type { DataRecord } from "@aaw/core/schema/types";
 
 import type { GrammarArtifact, GrammarEdge, GrammarNode, GrammarNodeKind } from "./types.js";
 
 type Graph = {
-  nodes: GrammarNode[];
-  edges: GrammarEdge[];
+  readonly nodes: readonly GrammarNode[];
+  readonly edges: readonly GrammarEdge[];
 };
 
 type Candidate = {
-  kind: Extract<GrammarNodeKind, "operation" | "term" | "value">;
-  text: string;
-  resolve: GrammarNode["resolve"];
-  meta: DataRecord;
+  readonly kind: Extract<GrammarNodeKind, "operation" | "term" | "value">;
+  readonly text: string;
+  readonly resolve: GrammarNode["resolve"];
+  readonly meta: DataRecord;
 };
 
 type SentenceInput = {
-  fragment: SourceFragment;
-  text: string;
-  index: number;
+  readonly fragment: SourceFragment;
+  readonly text: string;
+  readonly index: number;
 };
 
 type SentenceGraph = Graph & {
-  sentence: GrammarNode;
+  readonly sentence: GrammarNode;
 };
 
 type OperationDefinition = {
-  lemma: string;
-  forms: string[];
+  readonly lemma: string;
+  readonly forms: readonly string[];
 };
 
-const operations: OperationDefinition[] = [
+const operations: readonly OperationDefinition[] = [
   { lemma: "appear", forms: ["appear", "appears", "appeared", "appearing"] },
   { lemma: "belong", forms: ["belong", "belongs", "belonged", "belonging"] },
   { lemma: "calculate", forms: ["calculate", "calculates", "calculated", "calculating"] },
@@ -129,9 +129,9 @@ function sentence(input: SentenceInput): SentenceGraph {
 }
 
 function candidateNode(input: {
-  candidate: Candidate;
-  sentence: GrammarNode;
-  index: number;
+  readonly candidate: Candidate;
+  readonly sentence: GrammarNode;
+  readonly index: number;
 }): GrammarNode {
   return {
     id: `${input.sentence.id}:${input.candidate.kind}-${String(input.index + 1)}`,
@@ -148,20 +148,21 @@ function candidateNode(input: {
   };
 }
 
-function candidates(text: string): Candidate[] {
-  return uniqBy(
-    [...operationCandidates(text), ...termCandidates(text), ...valueCandidates(text)],
-    key,
-  );
+function candidates(text: string): readonly Candidate[] {
+  return uniqBy(key, [
+    ...operationCandidates(text),
+    ...termCandidates(text),
+    ...valueCandidates(text),
+  ]);
 }
 
-function operationCandidates(text: string): Candidate[] {
+function operationCandidates(text: string): readonly Candidate[] {
   return operations.flatMap((operation) =>
     operation.forms.flatMap((form) => operationCandidate({ operation, form, text })),
   );
 }
 
-function termCandidates(text: string): Candidate[] {
+function termCandidates(text: string): readonly Candidate[] {
   return matches(
     /\b(?:[A-Z][A-Za-z0-9]*|DPS|ASA|DF)(?:\s+(?:[A-Z][A-Za-z0-9]*|DPS|ASA|DF))+\b/gu,
     text,
@@ -178,21 +179,21 @@ function termCandidates(text: string): Candidate[] {
     }));
 }
 
-function valueCandidates(text: string): Candidate[] {
+function valueCandidates(text: string): readonly Candidate[] {
   return [
     ...matches(/"([^"]+)"/gu, text).flatMap(quotedValue),
     ...matches(/\b\d+(?:\.\d+)?(?:\s*[A-Z]{3})?\b/gu, text).map(numericValue),
   ];
 }
 
-function split(text: string): string[] {
+function split(text: string): readonly string[] {
   return text
     .split(/(?<=[.!?])\s+(?=[A-Z])/u)
     .map((sentence) => sentence.trim())
     .filter((sentence) => sentence.length > 0);
 }
 
-function following(nodes: GrammarNode[]): GrammarEdge[] {
+function following(nodes: readonly GrammarNode[]): readonly GrammarEdge[] {
   return nodes.slice(1).flatMap((node, index) => follows({ from: nodes[index], to: node }));
 }
 
@@ -206,7 +207,10 @@ function contains(from: GrammarNode, to: GrammarNode): GrammarEdge {
   };
 }
 
-function argument(input: { operation: GrammarNode; leaf: GrammarNode }): GrammarEdge {
+function argument(input: {
+  readonly operation: GrammarNode;
+  readonly leaf: GrammarNode;
+}): GrammarEdge {
   return {
     id: `${input.operation.id}:argument:${input.leaf.id}`,
     kind: "argument",
@@ -216,7 +220,10 @@ function argument(input: { operation: GrammarNode; leaf: GrammarNode }): Grammar
   };
 }
 
-function follows(input: { from: GrammarNode | undefined; to: GrammarNode }): GrammarEdge[] {
+function follows(input: {
+  readonly from: GrammarNode | undefined;
+  readonly to: GrammarNode;
+}): readonly GrammarEdge[] {
   return input.from === undefined
     ? []
     : [
@@ -231,10 +238,10 @@ function follows(input: { from: GrammarNode | undefined; to: GrammarNode }): Gra
 }
 
 function operationCandidate(input: {
-  operation: OperationDefinition;
-  form: string;
-  text: string;
-}): Candidate[] {
+  readonly operation: OperationDefinition;
+  readonly form: string;
+  readonly text: string;
+}): readonly Candidate[] {
   const matched = matchWord({ form: input.form, text: input.text });
 
   return matched === undefined
@@ -251,7 +258,7 @@ function operationCandidate(input: {
       ];
 }
 
-function quotedValue(match: RegExpMatchArray): Candidate[] {
+function quotedValue(match: RegExpMatchArray): readonly Candidate[] {
   return match[1] === undefined
     ? []
     : [
@@ -281,11 +288,11 @@ function key(candidate: Candidate): string {
   return [candidate.kind, candidate.text.toLocaleLowerCase()].join(":");
 }
 
-function matches(pattern: RegExp, text: string): RegExpMatchArray[] {
+function matches(pattern: RegExp, text: string): readonly RegExpMatchArray[] {
   return Array.from(text.matchAll(pattern));
 }
 
-function matchWord(input: { form: string; text: string }): string | undefined {
+function matchWord(input: { readonly form: string; readonly text: string }): string | undefined {
   return new RegExp(`\\b${input.form}\\b`, "iu").exec(input.text)?.[0];
 }
 

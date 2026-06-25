@@ -1,6 +1,7 @@
-import { schema } from "./json-schema.js";
 import type { Result } from "@aaw/core/schema/result";
+
 import { malformed, modelMissing, request, retry, unavailable } from "./failure.js";
+import { schema } from "./json-schema.js";
 import { stamp } from "./metadata.js";
 import { safeParse } from "./parse.js";
 import { build } from "./prompt.js";
@@ -32,8 +33,8 @@ export function openai(options: OpenAIOptions): AdvisoryProvider {
 }
 
 async function suggest(input: {
-  input: AdvisoryInput;
-  options: OpenAIOptions;
+  readonly input: AdvisoryInput;
+  readonly options: OpenAIOptions;
 }): Promise<AdvisoryResult> {
   return retry({
     attempt: () => once(input),
@@ -42,8 +43,8 @@ async function suggest(input: {
 }
 
 async function once(input: {
-  input: AdvisoryInput;
-  options: OpenAIOptions;
+  readonly input: AdvisoryInput;
+  readonly options: OpenAIOptions;
 }): Promise<AdvisoryResult> {
   if (input.options.apiKey === undefined || input.options.apiKey.length === 0) {
     return {
@@ -115,7 +116,10 @@ async function once(input: {
       };
 }
 
-async function read(input: { model: string; response: Response }): Promise<AdvisoryResult> {
+async function read(input: {
+  readonly model: string;
+  readonly response: Response;
+}): Promise<AdvisoryResult> {
   const payload = await json({ provider: "openai", response: input.response });
 
   if (!payload.ok) {
@@ -156,8 +160,8 @@ async function read(input: { model: string; response: Response }): Promise<Advis
 }
 
 async function json(input: {
-  provider: string;
-  response: Response;
+  readonly provider: string;
+  readonly response: Response;
 }): Promise<Result<unknown, AdvisoryError>> {
   return input.response
     .json()
@@ -171,7 +175,10 @@ async function json(input: {
     }));
 }
 
-function parseJson(input: { provider: string; text: string }): Result<unknown, AdvisoryError> {
+function parseJson(input: {
+  readonly provider: string;
+  readonly text: string;
+}): Result<unknown, AdvisoryError> {
   try {
     return {
       ok: true,
@@ -201,14 +208,14 @@ function outputText(value: unknown): Result<string, AdvisoryError> {
       };
 }
 
-function outputItemText(value: unknown): string[] {
+function outputItemText(value: unknown): readonly string[] {
   const record = asRecord(value);
   const content = asArray(record["content"]);
 
   return content.flatMap(contentText);
 }
 
-function contentText(value: unknown): string[] {
+function contentText(value: unknown): readonly string[] {
   const record = asRecord(value);
 
   return record["type"] === "output_text" && typeof record["text"] === "string"
@@ -222,7 +229,7 @@ function asRecord(value: unknown): Record<string, unknown> {
     : {};
 }
 
-function asArray(value: unknown): unknown[] {
+function asArray(value: unknown): readonly unknown[] {
   return Array.isArray(value) ? value : [];
 }
 

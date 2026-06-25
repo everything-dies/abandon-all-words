@@ -3,22 +3,22 @@ export type ConfigPath = string | readonly string[];
 export type DriverCapability = "dom" | "network" | (string & {});
 
 export type DriverFactory = {
-  capability: DriverCapability;
-  id: string;
+  readonly capability: DriverCapability;
+  readonly id: string;
 };
 
 export type PublicConfigInput = {
-  specs: ConfigPath;
-  glossary: ConfigPath;
-  bindings: ConfigPath;
-  drivers: Readonly<Record<string, DriverFactory | undefined>>;
+  readonly specs: ConfigPath;
+  readonly glossary: ConfigPath;
+  readonly bindings: ConfigPath;
+  readonly drivers: Readonly<Record<string, DriverFactory | undefined>>;
 };
 
 export type PublicConfig = {
-  specs: ConfigPath;
-  glossary: ConfigPath;
-  bindings: ConfigPath;
-  drivers: Readonly<Record<string, DriverFactory>>;
+  readonly specs: ConfigPath;
+  readonly glossary: ConfigPath;
+  readonly bindings: ConfigPath;
+  readonly drivers: Readonly<Record<string, DriverFactory>>;
 };
 
 export function defineConfig(config: PublicConfigInput): PublicConfig {

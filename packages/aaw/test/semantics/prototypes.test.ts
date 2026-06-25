@@ -1,22 +1,22 @@
-import assert from "node:assert/strict";
-import test from "node:test";
-
 import { analyze as controlFlow } from "@aaw/aaw/semantics/control-flow-prototype";
 import { analyze as subjects } from "@aaw/aaw/semantics/subject-prototype";
 import type { SubjectQuery } from "@aaw/aaw/semantics/subject-prototype";
 
+import assert from "node:assert/strict";
+import test from "node:test";
+
 type CanonicalSubjectQuery = {
-  head: SubjectQuery["head"];
-  facet?: SubjectQuery["facet"];
-  modifiers: SubjectQuery["modifiers"];
-  filters: SubjectQuery["filters"];
-  relations: CanonicalSubjectRelation[];
-  cardinality: SubjectQuery["cardinality"];
+  readonly head: SubjectQuery["head"];
+  readonly facet?: SubjectQuery["facet"];
+  readonly modifiers: SubjectQuery["modifiers"];
+  readonly filters: SubjectQuery["filters"];
+  readonly relations: readonly CanonicalSubjectRelation[];
+  readonly cardinality: SubjectQuery["cardinality"];
 };
 
 type CanonicalSubjectRelation = {
-  kind: SubjectQuery["relations"][number]["kind"];
-  target: CanonicalSubjectQuery;
+  readonly kind: SubjectQuery["relations"][number]["kind"];
+  readonly target: CanonicalSubjectQuery;
 };
 
 void test("subject parser converges adjective and reduced-relative empty-slot forms", () => {

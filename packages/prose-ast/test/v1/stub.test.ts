@@ -1,8 +1,8 @@
-import assert from "node:assert/strict";
-import test from "node:test";
-
 import { v1 } from "@aaw/prose-ast";
 import type { ProseAstV1Node } from "@aaw/prose-ast/v1/index";
+
+import assert from "node:assert/strict";
+import test from "node:test";
 
 void test("emits prose-ast/v1 Document -> Sentence stubs through the Markdown seam", () => {
   const content = [
@@ -62,9 +62,9 @@ function sentenceByText(root: ProseAstV1Node, text: string): ProseAstV1Node {
 }
 
 function assertMarkdownMapped(input: {
-  content: string;
-  node: ProseAstV1Node;
-  sourceEnclosure: string;
+  readonly content: string;
+  readonly node: ProseAstV1Node;
+  readonly sourceEnclosure: string;
 }): void {
   const span = requireSpan(input.node);
 
@@ -74,14 +74,17 @@ function assertMarkdownMapped(input: {
   assert.equal(renderedFromRanges(input.content, input.node.sourceRanges), input.node.text);
 }
 
-function assertSourceLiteral(input: { content: string; node: ProseAstV1Node }): void {
+function assertSourceLiteral(input: {
+  readonly content: string;
+  readonly node: ProseAstV1Node;
+}): void {
   const span = requireSpan(input.node);
 
   assert.equal(input.node.sourceRanges, undefined);
   assert.equal(input.content.slice(span.start, span.end), input.node.text);
 }
 
-function requireSpan(node: ProseAstV1Node): { start: number; end: number } {
+function requireSpan(node: ProseAstV1Node): { readonly start: number; readonly end: number } {
   if (node.span === null) {
     assert.fail(`Expected ${node.kind} "${node.text}" to have a source span.`);
   }
@@ -91,7 +94,7 @@ function requireSpan(node: ProseAstV1Node): { start: number; end: number } {
 
 function renderedFromRanges(
   source: string,
-  ranges: { start: number; end: number }[] | undefined,
+  ranges: readonly { readonly start: number; readonly end: number }[] | undefined,
 ): string {
   if (ranges === undefined) {
     assert.fail("Expected sourceRanges.");

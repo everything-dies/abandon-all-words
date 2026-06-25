@@ -73,20 +73,20 @@ export type OperationCategory = (typeof operationCategories)[number];
 export type OperationId = (typeof operationIds)[number];
 
 export type OperationDefinition = {
-  id: OperationId;
-  category: OperationCategory;
-  description: string;
-  forms: readonly string[];
-  partialGroup: string;
+  readonly id: OperationId;
+  readonly category: OperationCategory;
+  readonly description: string;
+  readonly forms: readonly string[];
+  readonly partialGroup: string;
 };
 
 export type OperationMatch = {
-  operationId: OperationId;
-  category: OperationCategory;
-  confidence: 1;
-  end: number;
-  form: string;
-  partialGroup: string;
-  start: number;
-  text: string;
+  readonly operationId: OperationId;
+  readonly category: OperationCategory;
+  readonly confidence: 1;
+  readonly end: number;
+  readonly form: string;
+  readonly partialGroup: string;
+  readonly start: number;
+  readonly text: string;
 };

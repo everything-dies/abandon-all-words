@@ -1,6 +1,3 @@
-import assert from "node:assert/strict";
-import test from "node:test";
-
 import {
   dispatch,
   summarize,
@@ -9,6 +6,9 @@ import {
   type DispatchSpecificity,
   type GuardSpecificity,
 } from "@aaw/aaw/semantics/dispatch-prototype";
+
+import assert from "node:assert/strict";
+import test from "node:test";
 
 void test("specificity dispatch lets exact term and operation dominate generic operation", () => {
   const decision = dispatch({
@@ -471,19 +471,19 @@ void test("specificity dispatch summarizes ambiguity frequency for a realistic c
 });
 
 type CanonicalDecision = {
-  ambiguous: string[];
-  diagnostics: {
-    candidateIds: string[];
-    code: string;
-    specificity?: Record<string, DispatchSpecificity>;
+  readonly ambiguous: readonly string[];
+  readonly diagnostics: readonly {
+    readonly candidateIds: readonly string[];
+    readonly code: string;
+    readonly specificity?: Record<string, DispatchSpecificity>;
   }[];
-  rejected: {
-    id: string;
-    reason: string;
+  readonly rejected: readonly {
+    readonly id: string;
+    readonly reason: string;
   }[];
-  selected: string | undefined;
-  selectedReason: string | undefined;
-  status: DispatchDecision["status"];
+  readonly selected: string | undefined;
+  readonly selectedReason: string | undefined;
+  readonly status: DispatchDecision["status"];
 };
 
 function canonical(decision: DispatchDecision): CanonicalDecision {
@@ -501,19 +501,19 @@ function canonical(decision: DispatchDecision): CanonicalDecision {
   };
 }
 
-function diagnosticCodes(decision: DispatchDecision): string[] {
+function diagnosticCodes(decision: DispatchDecision): readonly string[] {
   return decision.diagnostics.map((diagnostic) => diagnostic.code);
 }
 
 function candidate(
   input: {
-    id: string;
-    alwaysShadowedBy?: DispatchCandidate["alwaysShadowedBy"];
-    layer?: DispatchCandidate["layer"];
-    match?: Partial<DispatchSpecificity>;
-    moduleId?: string;
-    priority?: number;
-    sourceOrder?: number;
+    readonly id: string;
+    readonly alwaysShadowedBy?: DispatchCandidate["alwaysShadowedBy"];
+    readonly layer?: DispatchCandidate["layer"];
+    readonly match?: Partial<DispatchSpecificity>;
+    readonly moduleId?: string;
+    readonly priority?: number;
+    readonly sourceOrder?: number;
   } & Partial<Pick<DispatchCandidate, "declarationId" | "matches">>,
 ): DispatchCandidate {
   return {
@@ -533,15 +533,15 @@ function candidate(
 }
 
 function realisticCandidates(input: {
-  defaultBrowser?: boolean;
-  exactTerm?: boolean;
-  exactTermGlobal?: boolean;
-  genericProject?: boolean;
-  prioritySectionGeneric?: boolean;
-  sectionGeneric?: boolean;
-  valueExact?: boolean;
-  valuePresent?: boolean;
-}): DispatchCandidate[] {
+  readonly defaultBrowser?: boolean;
+  readonly exactTerm?: boolean;
+  readonly exactTermGlobal?: boolean;
+  readonly genericProject?: boolean;
+  readonly prioritySectionGeneric?: boolean;
+  readonly sectionGeneric?: boolean;
+  readonly valueExact?: boolean;
+  readonly valuePresent?: boolean;
+}): readonly DispatchCandidate[] {
   return [
     candidate({
       id: "default.browser.provide",

@@ -1,9 +1,9 @@
-import assert from "node:assert/strict";
-import test from "node:test";
-
+import type { ExecutionProgram } from "@aaw/aaw/execution/effect-program";
 import { from as reportFrom, run as reportRun } from "@aaw/aaw/report/from";
 import { terminal } from "@aaw/aaw/report/render";
-import type { ExecutionProgram } from "@aaw/aaw/execution/effect-program";
+
+import assert from "node:assert/strict";
+import test from "node:test";
 
 void test("report derives rollup, lineage ids, trace deltas, and owner diagnostics from outcomes", () => {
   const report = reportFrom({

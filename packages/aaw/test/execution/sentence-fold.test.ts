@@ -1,15 +1,15 @@
-import assert from "node:assert/strict";
-import test from "node:test";
-
 import { Effect } from "effect";
 
 import { applySentenceMergePolicies, foldSentences } from "@aaw/aaw/execution/sentence-fold";
 import { fail, present, type World } from "@aaw/aaw/execution/world";
 
+import assert from "node:assert/strict";
+import test from "node:test";
+
 type TestWorld = World & {
-  state: {
-    referents: readonly string[];
-    scope: string | undefined;
+  readonly state: {
+    readonly referents: readonly string[];
+    readonly scope: string | undefined;
   };
 };
 
@@ -112,7 +112,7 @@ function testWorld(state: TestWorld["state"]): TestWorld {
 }
 
 function settleTestWorld(world: World): TestWorld {
-  const state = asTestWorld(world).state;
+  const { state } = asTestWorld(world);
 
   return testWorld(
     applySentenceMergePolicies({

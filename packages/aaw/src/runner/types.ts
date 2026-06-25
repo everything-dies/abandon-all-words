@@ -1,20 +1,20 @@
-import type { ProjectConfig } from "../config/types.js";
-import type { ClassificationArtifact } from "../classification/types.js";
+import type { ClassificationArtifact } from "@aaw/aaw/classification/types";
+import type { ProjectConfig } from "@aaw/aaw/config/types";
+import type { TermIndex } from "@aaw/aaw/terms/types";
+import type { VisitorRegistry } from "@aaw/aaw/visitors/types";
 import type { SurfaceArtifact } from "@aaw/markdown/surface/types";
-import type { TermIndex } from "../terms/types.js";
 import type { SemanticTree } from "@aaw/markdown/tree/types";
-import type { VisitorRegistry } from "../visitors/types.js";
 
 export type LoadInput = {
-  config: string;
+  readonly config: string;
 };
 
 export type Project = {
-  config: ProjectConfig;
-  glossary: SurfaceArtifact[];
-  terms: TermIndex;
-  specs: SurfaceArtifact[];
-  trees: SemanticTree[];
-  classifications: ClassificationArtifact[];
-  visitors: VisitorRegistry;
+  readonly config: ProjectConfig;
+  readonly glossary: readonly SurfaceArtifact[];
+  readonly terms: TermIndex;
+  readonly specs: readonly SurfaceArtifact[];
+  readonly trees: readonly SemanticTree[];
+  readonly classifications: readonly ClassificationArtifact[];
+  readonly visitors: VisitorRegistry;
 };

@@ -1,12 +1,12 @@
-import { compact, countBy } from "lodash-es";
+import { countBy } from "ramda";
 
 import type { DependencyEdge, IntentArtifact, IntentGroup, ValidationIssue } from "./types.js";
 
 type Identified = {
-  id: string;
+  readonly id: string;
 };
 
-export function validate(input: IntentArtifact): ValidationIssue[] {
+export function validate(input: IntentArtifact): readonly ValidationIssue[] {
   const groupIds = ids(input.groups);
   const intentIds = ids(input.intents);
 
@@ -20,12 +20,15 @@ export function validate(input: IntentArtifact): ValidationIssue[] {
   ];
 }
 
-function ids(records: Identified[]): Set<string> {
+function ids(records: readonly Identified[]): ReadonlySet<string> {
   return new Set(records.map((record) => record.id));
 }
 
-function duplicates(input: { path: string; records: Identified[] }): ValidationIssue[] {
-  const counts = countBy(input.records, (record) => record.id);
+function duplicates(input: {
+  readonly path: string;
+  readonly records: readonly Identified[];
+}): readonly ValidationIssue[] {
+  const counts = countBy((record) => record.id, input.records);
 
   return Object.entries(counts)
     .filter((entry) => entry[1] > 1)
@@ -35,54 +38,66 @@ function duplicates(input: { path: string; records: Identified[] }): ValidationI
     }));
 }
 
-function groupParentIssues(input: { groups: IntentGroup[]; ids: Set<string> }): ValidationIssue[] {
-  return compact(
-    input.groups.map((group, index) =>
-      group.parent === undefined || input.ids.has(group.parent)
-        ? undefined
-        : {
+function groupParentIssues(input: {
+  readonly groups: readonly IntentGroup[];
+  readonly ids: ReadonlySet<string>;
+}): readonly ValidationIssue[] {
+  return input.groups.flatMap((group, index) =>
+    group.parent === undefined || input.ids.has(group.parent)
+      ? []
+      : [
+          {
             path: location({ collection: "groups", field: "parent", index }),
             message: `Unknown parent group "${group.parent}".`,
           },
-    ),
+        ],
   );
 }
 
 function intentGroupIssues(input: {
-  artifact: IntentArtifact;
-  ids: Set<string>;
-}): ValidationIssue[] {
-  return compact(
-    input.artifact.intents.map((intent, index) =>
-      intent.group === undefined || input.ids.has(intent.group)
-        ? undefined
-        : {
+  readonly artifact: IntentArtifact;
+  readonly ids: ReadonlySet<string>;
+}): readonly ValidationIssue[] {
+  return input.artifact.intents.flatMap((intent, index) =>
+    intent.group === undefined || input.ids.has(intent.group)
+      ? []
+      : [
+          {
             path: location({ collection: "intents", field: "group", index }),
             message: `Unknown group "${intent.group}".`,
           },
-    ),
+        ],
   );
 }
 
-function edgeIntentIssues(input: { edges: DependencyEdge[]; ids: Set<string> }): ValidationIssue[] {
-  return input.edges.flatMap((edge, index) =>
-    compact([
-      input.ids.has(edge.from)
-        ? undefined
-        : {
+function edgeIntentIssues(input: {
+  readonly edges: readonly DependencyEdge[];
+  readonly ids: ReadonlySet<string>;
+}): readonly ValidationIssue[] {
+  return input.edges.flatMap((edge, index) => [
+    ...(input.ids.has(edge.from)
+      ? []
+      : [
+          {
             path: location({ collection: "edges", field: "from", index }),
             message: `Unknown source intent "${edge.from}".`,
           },
-      input.ids.has(edge.to)
-        ? undefined
-        : {
+        ]),
+    ...(input.ids.has(edge.to)
+      ? []
+      : [
+          {
             path: location({ collection: "edges", field: "to", index }),
             message: `Unknown target intent "${edge.to}".`,
           },
-    ]),
-  );
+        ]),
+  ]);
 }
 
-function location(input: { collection: string; index: number; field: string }): string {
+function location(input: {
+  readonly collection: string;
+  readonly index: number;
+  readonly field: string;
+}): string {
   return [input.collection, String(input.index), input.field].join(".");
 }

@@ -1,7 +1,7 @@
+import type { ProjectConfig, RawConfig } from "./types.js";
+
 import { promises as fs } from "node:fs";
 import path from "node:path";
-
-import type { ProjectConfig, RawConfig } from "./types.js";
 
 export async function load(filePath: string): Promise<ProjectConfig> {
   const resolved = path.resolve(filePath);
@@ -29,15 +29,18 @@ function parse(content: string): RawConfig {
   };
 }
 
-function resolveOne(input: { root: string; value: string }): string {
+function resolveOne(input: { readonly root: string; readonly value: string }): string {
   return path.resolve(input.root, input.value);
 }
 
-function resolve(input: { root: string; value: string | string[] }): string[] {
+function resolve(input: {
+  readonly root: string;
+  readonly value: string | readonly string[];
+}): readonly string[] {
   return toArray(input.value).map((value) => path.resolve(input.root, value));
 }
 
-function requirePath(value: unknown, name: string): string | string[] {
+function requirePath(value: unknown, name: string): string | readonly string[] {
   if (typeof value === "string") {
     return value;
   }
@@ -49,6 +52,6 @@ function requirePath(value: unknown, name: string): string | string[] {
   throw new Error(`Config field "${name}" must be a string or string array.`);
 }
 
-function toArray(value: string | string[]): string[] {
-  return Array.isArray(value) ? value : [value];
+function toArray(value: string | readonly string[]): readonly string[] {
+  return typeof value === "string" ? [value] : value;
 }

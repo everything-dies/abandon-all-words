@@ -9,10 +9,10 @@ import type {
   TableCell,
   TableRow,
 } from "mdast";
-import type { Point, Position } from "unist";
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
+import type { Point, Position } from "unist";
 
 import type {
   SourceAnchor,
@@ -28,56 +28,56 @@ import type {
 } from "./types.js";
 
 type HeadingFrame = {
-  depth: number;
-  text: string;
+  readonly depth: number;
+  readonly text: string;
 };
 
 type WalkContext = {
-  sourcePath: string;
-  blocks: SurfaceBlock[];
-  headingStack: HeadingFrame[];
-  counters: Record<string, number>;
+  readonly sourcePath: string;
+  readonly blocks: readonly SurfaceBlock[];
+  readonly headingStack: readonly HeadingFrame[];
+  readonly counters: Record<string, number>;
 };
 
 type BlockResult<T extends SurfaceBlock = SurfaceBlock> = {
-  context: WalkContext;
-  block: T;
+  readonly context: WalkContext;
+  readonly block: T;
 };
 
 type CounterInput = {
-  context: WalkContext;
-  prefix: string;
+  readonly context: WalkContext;
+  readonly prefix: string;
 };
 
 type CounterResult = {
-  context: WalkContext;
-  id: string;
+  readonly context: WalkContext;
+  readonly id: string;
 };
 
 type ListItemInput = {
-  node: ListItem;
-  ordered: boolean;
+  readonly node: ListItem;
+  readonly ordered: boolean;
 };
 
 type TableRowsInput = {
-  context: WalkContext;
-  rows: TableRow[];
+  readonly context: WalkContext;
+  readonly rows: readonly TableRow[];
 };
 
 type TableRowsResult = {
-  context: WalkContext;
-  rows: SurfaceTableRow[];
+  readonly context: WalkContext;
+  readonly rows: readonly SurfaceTableRow[];
 };
 
 type TableRowResult = {
-  context: WalkContext;
-  row: SurfaceTableRow;
+  readonly context: WalkContext;
+  readonly row: SurfaceTableRow;
 };
 
 type TableCellInput = {
-  cell: TableCell;
-  rowId: string;
-  index: number;
+  readonly cell: TableCell;
+  readonly rowId: string;
+  readonly index: number;
 };
 
 export function parse(document: SourceDocument): SurfaceArtifact {
@@ -253,7 +253,10 @@ function nodeText(node: Nodes): string {
   return "";
 }
 
-function anchorFor(node: { position?: Position | undefined }, sourcePath: string): SourceAnchor {
+function anchorFor(
+  node: { readonly position?: Position | undefined },
+  sourcePath: string,
+): SourceAnchor {
   if (!node.position) {
     throw new Error(`Markdown node in ${sourcePath} is missing source position metadata.`);
   }
@@ -280,7 +283,7 @@ function pointFor(point: Point): SourceAnchor["start"] {
   };
 }
 
-function headingPath(context: WalkContext): string[] {
+function headingPath(context: WalkContext): readonly string[] {
   return context.headingStack.map((heading) => heading.text);
 }
 
