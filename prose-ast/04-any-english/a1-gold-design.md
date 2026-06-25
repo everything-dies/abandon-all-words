@@ -5,7 +5,11 @@ dependency) + benepar (constituency), fused into the v1 hybrid AST. This is the 
 issue **#22** `blocked → ready`. "If the AST is unreliable, the library is garbage" — so the gold is
 built to be _correct by authority_, not by tool output.
 
-## 1. Gold philosophy — ground truth, "match-or-flag" _(decision for Fernando)_
+> **These are my calls to make, not Fernando's to adjudicate** — he gates schema _shape_ (done:
+> hybrid + UD) and the A1 `GO`; the gold's sourcing, philosophy, and sample design are mine. Decided
+> below, applied at volume.
+
+## 1. Gold philosophy — ground truth, "match-or-flag" _(decided)_
 
 The gold is **linguistic ground truth** — the _correct_ annotation per the Universal Dependencies
 guidelines and PTB constituency — **not a frozen snapshot of what spaCy/benepar happen to emit.**
@@ -18,42 +22,46 @@ guidelines and PTB constituency — **not a frozen snapshot of what spaCy/benepa
   `diagnostic` (fail-loud). A silent wrong label fails the slice. So the A1 score has two parts:
   (a) accuracy vs gold, and (b) **every miss is flagged** (no confident-but-wrong). This is exactly
   the charter's fail-loud, applied to categorization.
-- Trade-off being decided: this (ground-truth) vs a **snapshot gold** (cheaper, always passable, but a
-  weaker contract). **My recommendation: ground-truth + match-or-flag.**
+- **Decided: ground-truth + match-or-flag.** A snapshot gold is cheaper and always-passable, but it
+  only prevents regression — too weak a contract for "any English."
 
-## 2. Coverage — phenomena, ≥2 varied examples each _(decision for Fernando)_
+## 2. Coverage — volume, genre-stratified, with a phenomenon floor _(decided)_
 
-The first slice proves the hybrid AST across the **core of English**, including ungrammatical input
-(which A1 must still _categorize_; A2 later _judges_ it). Proposed set — trim/extend:
+Validated at **volume**, not on a dozen hand-picked sentences (the standing rule: validate large; the
+gerund-overfit was exactly the small-N failure). The gold is a **genre-stratified sample of real
+gold-annotated text** — which covers the grammar in its natural distribution — plus a **floor** that
+guarantees the rarer constructions recur, plus a small ungrammatical set.
 
-| # | Phenomenon | UD relations exercised | e.g. |
-|---|---|---|---|
-| 1 | Declarative SVO | `nsubj`, `obj`, `root` | _The cat sat on the mat._ |
-| 2 | Determiner + adjectival modifier | `det`, `amod` | _A small child held the red balloon._ |
-| 3 | PP / oblique attachment | `case`, `obl`, `nmod` | _She put the book on the shelf._ |
-| 4 | Coordination | `cc`, `conj` | _Tom and Jerry ran and jumped._ |
-| 5 | Complement / adverbial clause | `mark`, `ccomp`, `advcl` | _He said that she left._ |
-| 6 | Relative clause | `acl:relcl`, `ref` | _The man who called is here._ |
-| 7 | Passive | `nsubj:pass`, `aux:pass` | _The window was broken._ |
-| 8 | Ungrammatical-but-categorizable | (still gets UPOS/deprel/spans) | _The childs runned._ |
+- **Volume sample (hybrid):** a few **hundred sentences stratified across GUM's 16 genres** (academic,
+  bio, conversation, court, essay, fiction, interview, letter, news, podcast, reddit, speech, textbook,
+  vlog, voyage, whow) — balanced per genre so no register dominates.
+- **Dependency-layer volume (second register):** a larger draw from **UD English-EWT** (16,622 gold
+  web sentences — reviews, emails, blogs, Q&A) for the UPOS/lemma/morph/deprel layer, where spaCy
+  precision matters most and constituency is optional.
+- **Phenomenon floor (≥ N each, on top of the sample):** ensure minimum counts of constructions that
+  real text under-samples — passive, relative clause, control/raising, deep coordination, clausal
+  complement, long-distance dependency — by targeted selection. No construction is "validated" on one
+  or two examples (the gerund lesson, generalized).
+- **Ungrammatical set (hand-curated, small):** agreement / morphology / word-order violations — assert
+  categorization _survives_ (UPOS/deprel/spans still assigned); the grammaticality verdict is A2's.
 
-≥2 varied examples per row (the gerund-overfit lesson: never let one example define a construction).
-≈16 sentences total for A1.
+Order of magnitude for A1: **hundreds of hybrid sentences (GUM) + a larger dependency-only tier
+(UD-EWT)**. Sized up, not down.
 
-## 3. Sourcing & citations
+## 3. Sourcing & citations — confirmed available, at volume
 
-Annotations are drawn from / verified against authoritative sources, not hand-guessed:
+Drawn from human-ratified gold corpora — not hand-guessed, not model output (both cloned + inventoried):
 
-- **Dependency + UPOS + lemma + morph:** the **UD English-EWT** treebank (gold UD annotation) and the
-  **UD v2 guidelines**. — Nivre et al. 2020, _Universal Dependencies v2_ (LREC); Silveira et al. 2014,
-  _A Gold Standard Dependency Corpus for English_ (LREC).
-- **Constituency (PTB-style):** the **Penn Treebank** bracketing guidelines; benepar's label set. —
-  Marcus et al. 1993, _Building a Large Annotated Corpus of English: the Penn Treebank_ (CL); Kitaev &
-  Klein 2018, _Constituency Parsing with a Self-Attentive Encoder_ (ACL).
-- **Tokenization reconciled** so the dependency and constituency views align on the _same_ tokens
-  (the schema's "operating on the same tokens").
-- Ungrammatical items aren't in the treebanks — annotated by hand per the UD guidelines, and used to
-  assert _categorization survives_ (their grammaticality verdict is A2's concern).
+- **GUM — the hybrid source** (gold **UD dependency + PTB constituency on the same tokens**, 16
+  genres). Confirmed: **602 PTB constituency trees** + the parallel CoNLL-U dependency, **CC BY**. The
+  same texts also carry coreference + discourse (RST/PDTB) — useful later for the AAW enrichment layer
+  (A1.5). — Zeldes 2017, _The GUM Corpus_ (LREC).
+- **UD English-EWT — dependency-layer volume** (**16,622 gold sentences**: UPOS, PTB XPOS, lemma, UD
+  morph, head, deprel, enhanced deps), **CC BY-SA**. — Silveira et al. 2014; UD v2 guidelines, Nivre et
+  al. 2020.
+- **Constituency bracketing / labels:** PTB guidelines — Marcus et al. 1993; benepar's label set —
+  Kitaev & Klein 2018.
+- Tokenization reconciled across the two views; corpus attribution preserved in the vendored sample.
 
 ## 4. Encoding — the v1 hybrid envelope
 
@@ -145,10 +153,15 @@ Read it two ways: **down the `child` edges** = the constituency tree (S → NP/V
 the `head`/`deprel` attrs** = the dependency graph (`sat` is `root`; `cat` `nsubj`→`sat`; `mat`
 `obl`→`sat` with `on` `case`→`mat`; determiners `det`). Same seven tokens, same spans, both views.
 
-## Open decisions (for the gate)
+## Build plan (mine to execute — Claude owns the gold)
 
-1. **Gold philosophy** — ground-truth + match-or-flag (recommended) vs snapshot gold. (§1)
-2. **Coverage** — the 8-phenomenon set above: trim, extend, or reprioritize. (§2)
+1. **Converter** (deterministic gold-prep — _not_ the A1 engine): CoNLL-U + the aligned PTB tree → the
+   v1 hybrid envelope, computing char spans, node ids, and the constituency↔dependency alignment.
+   Pinned + reproducible.
+2. **Sample**: genre-stratified from GUM (hybrid) + UD-EWT (dependency tier) + the phenomenon floor +
+   the ungrammatical set. **Report N and the per-genre / per-phenomenon spread.**
+3. **Validate + ratify**: spot-check converted ASTs against the source annotations; freeze as the A1
+   gold; record N + provenance.
+4. **A1 `GO`** → issue #22 flips `ready`; the engine is then measured _match-or-flag_ against this gold.
 
-On your nod I author the full ≈16-sentence gold against these, ratify it, and write the A1 `GO` —
-then #22 flips to `ready` for Codex.
+Nothing here is pending a Fernando decision — he gates schema _shape_ (done) and the A1 `GO`.
