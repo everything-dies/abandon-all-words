@@ -20,14 +20,23 @@ AAW-specific taxonomy** serving the library's intents.
 - **Phrase nodes (constituency):** `kind: "Phrase"`, `attrs.cat` (`S`/`NP`/`VP`/`PP`/… from the
   constituency parser) — phrases nest phrases and tokens to any depth: the "HTML/XML element" nesting.
 - **Token leaves:** `kind: "Token"`, `attrs`: `pos` (UPOS, e.g. `VERB`/`NOUN`), `lemma`,
-  `morph` (UD features `{Tense, Number, Person, Mood, …}`), optional `tag` (PTB).
+  `morph` (UD features `{Tense, Number, Person, Mood, …}`), optional `tag` (PTB). **Punctuation is a
+  first-class token** (`pos: "PUNCT"`, `deprel: "punct"`, attached to its phrase/clause head) — carried
+  with a span, never dropped.
 - **Dependency relations, overlaid on the same tokens:** each token carries its `head` + UD **`deprel`**
   (`nsubj`/`obj`/`obl`/`amod`/`det`/`case`/`mark`/`conj`/…), as an attr and a typed edge — so the tree
   holds *both* views: phrase nesting (constituency) **and** typed word-to-word relations (dependency =
   the charter's "metadata on how nodes connect").
 - **AAW enrichment layer:** additional library-specific attrs/edges layered on the UD/constituency
-  base — e.g. illocution / mood→mode, value/field/entity/intent tags, anaphora links — carried with
-  `provenance: "aaw"`, **never replacing** the raw UD. Standard underneath; our value-add on top.
+  base — carried with `provenance: "aaw"`, **never replacing** the raw UD. Standard underneath; our
+  value-add on top. Includes:
+  - illocution / mood→mode — **incl. sentence type from terminal punctuation** (`?` → interrogative,
+    `!` → exclamative/emphatic, `.` → declarative): the base UD `PUNCT` token gets a _functional_ reading
+    on its `Sentence` — directly feeding intent (a question vs a command → a different Playwright move);
+  - value / field / entity / intent tags — **incl. quoted spans** (quotation marks → literal-string
+    candidates, e.g. a `"Submit"` button label or text to type — high-value for the spec→Playwright
+    bridge);
+  - anaphora links, and the rest of the intent/binding-relevant taxonomy (own design thread).
 
 Tools: **spaCy/Stanza** (POS/lemma/morph/dependency) + **benepar** (constituency), operating on the
 same tokens so the two views align. This is the deepest representation — the charter's "as detailed
