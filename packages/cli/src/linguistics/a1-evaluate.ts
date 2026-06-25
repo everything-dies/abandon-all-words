@@ -36,6 +36,7 @@ export type A1EvaluationReport = {
 
 export type A1Counts = {
   readonly confidentWrongTokens: number;
+  readonly dependencyConfusion: A1DependencyConfusionReport;
   readonly engineTokens: number;
   readonly extraEngineTokens: number;
   readonly flaggedPhraseNodes: number;
@@ -44,6 +45,49 @@ export type A1Counts = {
   readonly matchedTokens: number;
   readonly modes: A1ModeReports;
   readonly phraseNodes: number;
+};
+
+export type A1DependencyConfusionReport = {
+  readonly alignedTokens: number;
+  readonly deprel: {
+    readonly mismatchRate: number;
+    readonly mismatches: number;
+    readonly systematicity: A1SystematicitySummary;
+    readonly topPairs: readonly A1DeprelConfusionPair[];
+  };
+  readonly head: {
+    readonly deprelMismatchCooccurrence: {
+      readonly count: number;
+      readonly shareOfDeprelMismatches: number;
+      readonly shareOfHeadMismatches: number;
+    };
+    readonly mismatchRate: number;
+    readonly mismatches: number;
+    readonly topHeadUposPairs: readonly A1HeadUposConfusionPair[];
+  };
+};
+
+export type A1DeprelConfusionPair = {
+  readonly count: number;
+  readonly engine: string;
+  readonly gold: string;
+  readonly share: number;
+};
+
+export type A1HeadUposConfusionPair = {
+  readonly count: number;
+  readonly engineHeadUpos: string;
+  readonly goldHeadUpos: string;
+  readonly share: number;
+};
+
+export type A1SystematicitySummary = {
+  readonly classification: "mixed" | "scattered" | "systematic";
+  readonly summary: string;
+  readonly top1Share: number;
+  readonly top5Share: number;
+  readonly top10Share: number;
+  readonly uniquePairs: number;
 };
 
 export type A1ModeReports = {
@@ -97,6 +141,11 @@ type GoldRecord = {
   readonly tier: string;
 };
 
+type EvaluatedSentence = {
+  readonly outcomes: readonly GoldTokenOutcome[];
+  readonly report: A1SentenceReport;
+};
+
 type EngineToken = {
   readonly node: ProseAstV1Node | undefined;
   readonly ordinal: number;
@@ -110,9 +159,23 @@ type GoldToken = {
 
 type GoldTokenOutcome = {
   readonly confidentWrong: boolean;
+  readonly dependencyObservation: DependencyObservation | undefined;
   readonly flagged: boolean;
   readonly matched: boolean;
   readonly modes: A1TokenModeOutcomes;
+};
+
+type DependencyObservation = {
+  readonly baseDeprelMatched: boolean;
+  readonly engineBaseDeprel: string;
+  readonly engineDeprel: string;
+  readonly engineHead: string | null;
+  readonly engineHeadUpos: string;
+  readonly goldBaseDeprel: string;
+  readonly goldDeprel: string;
+  readonly goldHead: string | null;
+  readonly goldHeadUpos: string;
+  readonly headMatched: boolean;
 };
 
 type A1TokenModeOutcomes = Record<A1ModeKey, A1TokenModeOutcome>;
@@ -125,6 +188,7 @@ type A1TokenModeOutcome = {
 type A1ModeKey = keyof A1ModeReports;
 
 const defaultQueueLimit = 1_024;
+const topConfusionLimit = 20;
 
 const attributeKeys: readonly A1AttributeKey[] = [
   "upos",
@@ -168,7 +232,7 @@ export async function evaluateA1Gold(input: A1EvaluationOptions): Promise<A1Eval
     queueLimit: input.queueLimit ?? defaultQueueLimit,
     tool: input.tool ?? defaultTool(),
   });
-  const sentences = outputs.map((output) =>
+  const evaluated = outputs.map((output) =>
     evaluateOutput({
       document: output.output,
       record: recordAt({
@@ -177,16 +241,17 @@ export async function evaluateA1Gold(input: A1EvaluationOptions): Promise<A1Eval
       }),
     }),
   );
+  const sentences = evaluated.map((sentence) => sentence.report);
   const tiers = sets.map((set) =>
     tierReport({
-      reports: sentences.filter((sentence) => sentence.tier === set.tier),
+      evaluated: evaluated.filter((sentence) => sentence.report.tier === set.tier),
       tier: set.tier,
     }),
   );
   const report = {
     schemaVersion: "aaw/a1-evaluation/v0" as const,
     goldDir: input.goldDir,
-    totals: sumCounts(sentences),
+    totals: sumCounts(evaluated),
     tiers,
     sentences,
     tool: toolInfo(outputs.map((output) => output.output)),
@@ -245,7 +310,7 @@ function jobFor(record: GoldRecord): RawLinguisticsDocumentJob {
 function evaluateOutput(input: {
   readonly document: RawLinguisticsDocument;
   readonly record: GoldRecord;
-}): A1SentenceReport {
+}): EvaluatedSentence {
   const ast = fromRawLinguisticsDocument({
     document: input.document,
     gold: [input.record.sentence],
@@ -281,6 +346,7 @@ function evaluateOutput(input: {
       goldOutcomes.filter((outcome) => outcome.confidentWrong).length,
       extraEngineOutcomes.filter((outcome) => outcome.confidentWrong).length,
     ]),
+    dependencyConfusion: dependencyConfusionReport(goldOutcomes),
     engineTokens: engineTokens.length,
     extraEngineTokens: extraEngineOutcomes.length,
     flaggedPhraseNodes: phrases.filter(flaggedNode).length,
@@ -295,12 +361,15 @@ function evaluateOutput(input: {
   };
 
   return {
-    ...counts,
-    accuracy: accuracy(counts),
-    diagnosticCodes: diagnosticCodes(sentenceNode),
-    id: sentenceId(input.record),
-    text: input.record.sentence.text,
-    tier: input.record.tier,
+    outcomes: goldOutcomes,
+    report: {
+      ...counts,
+      accuracy: accuracy(counts),
+      diagnosticCodes: diagnosticCodes(sentenceNode),
+      id: sentenceId(input.record),
+      text: input.record.sentence.text,
+      tier: input.record.tier,
+    },
   };
 }
 
@@ -326,6 +395,7 @@ function goldTokenOutcome(input: {
 
     return {
       confidentWrong: false,
+      dependencyObservation: undefined,
       flagged: true,
       matched: false,
       modes,
@@ -345,6 +415,12 @@ function goldTokenOutcome(input: {
 
   return {
     confidentWrong: !matched && !flagged,
+    dependencyObservation: dependencyObservation({
+      engine,
+      engineTokens: input.engineTokens,
+      gold: input.gold.node,
+      goldTokens: input.goldTokens,
+    }),
     flagged: !matched && flagged,
     matched,
     modes,
@@ -357,6 +433,7 @@ function extraEngineOutcome(engine: EngineToken): GoldTokenOutcome {
 
   return {
     confidentWrong: !flagged,
+    dependencyObservation: undefined,
     flagged,
     matched: false,
     modes,
@@ -377,6 +454,43 @@ function emptyTokenModeOutcome(): A1TokenModeOutcome {
       boolean
     >,
     matched: false,
+  };
+}
+
+function dependencyObservation(input: {
+  readonly engine: EngineToken;
+  readonly engineTokens: readonly EngineToken[];
+  readonly gold: ProseAstV1Node;
+  readonly goldTokens: readonly GoldToken[];
+}): DependencyObservation {
+  const engineDeprel = normalizedDeprel(input.engine.token.deprel);
+  const goldDeprel = stringAttr(input.gold, "deprel") ?? "missing";
+  const engineBaseDeprel = baseDeprel(engineDeprel) ?? "missing";
+  const goldBaseDeprel = baseDeprel(goldDeprel) ?? "missing";
+  const engineHead = engineHeadId({
+    engine: input.engine,
+    engineTokens: input.engineTokens,
+    goldTokens: input.goldTokens,
+  });
+  const goldHead = headAttr(input.gold);
+
+  return {
+    baseDeprelMatched: engineBaseDeprel === goldBaseDeprel,
+    engineBaseDeprel,
+    engineDeprel,
+    engineHead,
+    engineHeadUpos: engineHeadUpos({
+      engine: input.engine,
+      engineTokens: input.engineTokens,
+    }),
+    goldBaseDeprel,
+    goldDeprel,
+    goldHead,
+    goldHeadUpos: goldHeadUpos({
+      gold: input.gold,
+      goldTokens: input.goldTokens,
+    }),
+    headMatched: engineHead === goldHead,
   };
 }
 
@@ -475,6 +589,35 @@ function engineHeadId(input: {
         ?.node.id ?? `t${String(headOrdinal + 1)}`);
 }
 
+function engineHeadUpos(input: {
+  readonly engine: EngineToken;
+  readonly engineTokens: readonly EngineToken[];
+}): string {
+  if (input.engine.token.head === null) {
+    return "ROOT";
+  }
+
+  return (
+    input.engineTokens.find((engine) => engine.ordinal === input.engine.token.head)?.token.pos ??
+    "missing"
+  );
+}
+
+function goldHeadUpos(input: {
+  readonly gold: ProseAstV1Node;
+  readonly goldTokens: readonly GoldToken[];
+}): string {
+  const head = headAttr(input.gold);
+
+  if (head === null) {
+    return "ROOT";
+  }
+
+  const headToken = input.goldTokens.find((gold) => gold.node.id === head);
+
+  return headToken === undefined ? "missing" : (stringAttr(headToken.node, "pos") ?? "missing");
+}
+
 function overlappingGoldTokens(input: {
   readonly engine: EngineToken;
   readonly goldTokens: readonly GoldToken[];
@@ -512,44 +655,204 @@ function recordAt(input: {
 }
 
 function tierReport(input: {
-  readonly reports: readonly A1SentenceReport[];
+  readonly evaluated: readonly EvaluatedSentence[];
   readonly tier: string;
 }): A1TierReport {
-  const counts = sumCounts(input.reports);
+  const counts = sumCounts(input.evaluated);
 
   return {
     ...counts,
     accuracy: accuracy(counts),
-    sentenceCount: input.reports.length,
+    sentenceCount: input.evaluated.length,
     tier: input.tier,
   };
 }
 
-function sumCounts(reports: readonly A1Counts[]): A1Counts {
-  return reports.reduce(
-    (sum, report) => ({
-      confidentWrongTokens: sum.confidentWrongTokens + report.confidentWrongTokens,
-      engineTokens: sum.engineTokens + report.engineTokens,
-      extraEngineTokens: sum.extraEngineTokens + report.extraEngineTokens,
-      flaggedPhraseNodes: sum.flaggedPhraseNodes + report.flaggedPhraseNodes,
-      flaggedTokenMisses: sum.flaggedTokenMisses + report.flaggedTokenMisses,
-      goldTokens: sum.goldTokens + report.goldTokens,
-      matchedTokens: sum.matchedTokens + report.matchedTokens,
-      modes: sumModes([sum.modes, report.modes]),
-      phraseNodes: sum.phraseNodes + report.phraseNodes,
-    }),
-    {
-      confidentWrongTokens: 0,
-      engineTokens: 0,
-      extraEngineTokens: 0,
-      flaggedPhraseNodes: 0,
-      flaggedTokenMisses: 0,
-      goldTokens: 0,
-      matchedTokens: 0,
-      modes: emptyModeReports(),
-      phraseNodes: 0,
-    },
+function sumCounts(evaluated: readonly EvaluatedSentence[]): A1Counts {
+  const reports = evaluated.map((sentence) => sentence.report);
+
+  return {
+    ...reports.reduce(
+      (sum, report) => ({
+        confidentWrongTokens: sum.confidentWrongTokens + report.confidentWrongTokens,
+        engineTokens: sum.engineTokens + report.engineTokens,
+        extraEngineTokens: sum.extraEngineTokens + report.extraEngineTokens,
+        flaggedPhraseNodes: sum.flaggedPhraseNodes + report.flaggedPhraseNodes,
+        flaggedTokenMisses: sum.flaggedTokenMisses + report.flaggedTokenMisses,
+        goldTokens: sum.goldTokens + report.goldTokens,
+        matchedTokens: sum.matchedTokens + report.matchedTokens,
+        modes: sumModes([sum.modes, report.modes]),
+        phraseNodes: sum.phraseNodes + report.phraseNodes,
+      }),
+      {
+        confidentWrongTokens: 0,
+        engineTokens: 0,
+        extraEngineTokens: 0,
+        flaggedPhraseNodes: 0,
+        flaggedTokenMisses: 0,
+        goldTokens: 0,
+        matchedTokens: 0,
+        modes: emptyModeReports(),
+        phraseNodes: 0,
+      },
+    ),
+    dependencyConfusion: dependencyConfusionReport(
+      evaluated.flatMap((sentence) => sentence.outcomes),
+    ),
+  };
+}
+
+function dependencyConfusionReport(
+  outcomes: readonly GoldTokenOutcome[],
+): A1DependencyConfusionReport {
+  const observations = outcomes.flatMap((outcome) =>
+    outcome.dependencyObservation === undefined ? [] : [outcome.dependencyObservation],
   );
+  const deprelMismatches = observations.filter((observation) => !observation.baseDeprelMatched);
+  const headMismatches = observations.filter((observation) => !observation.headMatched);
+  const headAndDeprelMismatches = headMismatches.filter(
+    (observation) => !observation.baseDeprelMatched,
+  );
+
+  return {
+    alignedTokens: observations.length,
+    deprel: {
+      mismatchRate: ratio({
+        denominator: observations.length,
+        numerator: deprelMismatches.length,
+      }),
+      mismatches: deprelMismatches.length,
+      systematicity: systematicitySummary(deprelPairCounts(deprelMismatches)),
+      topPairs: deprelPairs(deprelMismatches),
+    },
+    head: {
+      deprelMismatchCooccurrence: {
+        count: headAndDeprelMismatches.length,
+        shareOfDeprelMismatches: ratio({
+          denominator: deprelMismatches.length,
+          numerator: headAndDeprelMismatches.length,
+        }),
+        shareOfHeadMismatches: ratio({
+          denominator: headMismatches.length,
+          numerator: headAndDeprelMismatches.length,
+        }),
+      },
+      mismatchRate: ratio({
+        denominator: observations.length,
+        numerator: headMismatches.length,
+      }),
+      mismatches: headMismatches.length,
+      topHeadUposPairs: headUposPairs(headMismatches),
+    },
+  };
+}
+
+function deprelPairs(
+  observations: readonly DependencyObservation[],
+): readonly A1DeprelConfusionPair[] {
+  return deprelPairCounts(observations)
+    .slice(0, topConfusionLimit)
+    .map((item) => ({
+      count: item.count,
+      engine: item.engine,
+      gold: item.gold,
+      share: item.share,
+    }));
+}
+
+function deprelPairCounts(
+  observations: readonly DependencyObservation[],
+): readonly A1DeprelConfusionPair[] {
+  return sortedCounts({
+    items: observations,
+    keyFor: (observation) => `${observation.goldBaseDeprel}\t${observation.engineBaseDeprel}`,
+  }).map((item) => {
+    const [gold, engine] = splitPairKey(item.key);
+
+    return {
+      count: item.count,
+      engine,
+      gold,
+      share: item.share,
+    };
+  });
+}
+
+function headUposPairs(
+  observations: readonly DependencyObservation[],
+): readonly A1HeadUposConfusionPair[] {
+  return sortedCounts({
+    items: observations,
+    keyFor: (observation) => `${observation.goldHeadUpos}\t${observation.engineHeadUpos}`,
+  })
+    .slice(0, topConfusionLimit)
+    .map((item) => {
+      const [goldHeadUpos, engineHeadUpos] = splitPairKey(item.key);
+
+      return {
+        count: item.count,
+        engineHeadUpos,
+        goldHeadUpos,
+        share: item.share,
+      };
+    });
+}
+
+function systematicitySummary(
+  pairs: readonly Pick<A1DeprelConfusionPair, "count" | "share">[],
+): A1SystematicitySummary {
+  const top1Share = shareForTop({ pairs, size: 1 });
+  const top5Share = shareForTop({ pairs, size: 5 });
+  const top10Share = shareForTop({ pairs, size: 10 });
+  const classification = systematicityClassification(top10Share);
+
+  return {
+    classification,
+    summary: `${classification}: top 10 base-deprel pairs cover ${(top10Share * 100).toFixed(2)}% of deprel mismatches.`,
+    top1Share,
+    top5Share,
+    top10Share,
+    uniquePairs: pairs.length,
+  };
+}
+
+function systematicityClassification(value: number): A1SystematicitySummary["classification"] {
+  return value >= 0.75 ? "systematic" : value >= 0.5 ? "mixed" : "scattered";
+}
+
+function shareForTop(input: {
+  readonly pairs: readonly Pick<A1DeprelConfusionPair, "share">[];
+  readonly size: number;
+}): number {
+  return sumNumbers(input.pairs.slice(0, input.size).map((pair) => pair.share));
+}
+
+function sortedCounts<T>(input: {
+  readonly items: readonly T[];
+  readonly keyFor: (item: T) => string;
+}): readonly { readonly count: number; readonly key: string; readonly share: number }[] {
+  const counts = input.items.reduce<Record<string, number>>(
+    (sum, report) => ({
+      ...sum,
+      [input.keyFor(report)]: (sum[input.keyFor(report)] ?? 0) + 1,
+    }),
+    {},
+  );
+  const total = input.items.length;
+
+  return Object.entries(counts)
+    .map(([key, count]) => ({
+      count,
+      key,
+      share: ratio({ denominator: total, numerator: count }),
+    }))
+    .sort((left, right) => right.count - left.count || left.key.localeCompare(right.key));
+}
+
+function splitPairKey(value: string): readonly [string, string] {
+  const [left, right] = value.split("\t");
+
+  return [left ?? "missing", right ?? "missing"];
 }
 
 function modeReports(outcomes: readonly GoldTokenOutcome[]): A1ModeReports {

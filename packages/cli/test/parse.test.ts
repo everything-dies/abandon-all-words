@@ -255,6 +255,27 @@ void test("prose-ast evaluate-a1 writes match-or-flag summary metrics", async ()
       }[];
       readonly totals: {
         readonly confidentWrongTokens: number;
+        readonly dependencyConfusion: {
+          readonly deprel: {
+            readonly mismatches: number;
+            readonly topPairs: readonly {
+              readonly count: number;
+              readonly engine: string;
+              readonly gold: string;
+            }[];
+          };
+          readonly head: {
+            readonly deprelMismatchCooccurrence: {
+              readonly count: number;
+            };
+            readonly mismatches: number;
+            readonly topHeadUposPairs: readonly {
+              readonly count: number;
+              readonly engineHeadUpos: string;
+              readonly goldHeadUpos: string;
+            }[];
+          };
+        };
         readonly goldTokens: number;
         readonly matchedTokens: number;
         readonly modes: {
@@ -294,16 +315,31 @@ void test("prose-ast evaluate-a1 writes match-or-flag summary metrics", async ()
       [
         ["hybrid", 1, 1, 1, 1, 0],
         ["spec-register", 0.5, 0.5, 1, 1, 0],
-        ["ungrammatical", 1, 1, 1, 1, 0],
+        ["ungrammatical", 0.5, 0.5, 0.5, 1, 0],
       ],
     );
     assert.equal(report.totals.confidentWrongTokens, 0);
     assert.equal(report.totals.goldTokens, 6);
-    assert.equal(report.totals.matchedTokens, 5);
-    assert.equal(report.totals.modes.strict.matchedTokens, 5);
-    assert.equal(report.totals.modes.schemeNormalized.matchedTokens, 6);
+    assert.equal(report.totals.matchedTokens, 4);
+    assert.equal(report.totals.modes.strict.matchedTokens, 4);
+    assert.equal(report.totals.modes.schemeNormalized.matchedTokens, 5);
     assert.equal(report.totals.modes.strict.attributes.upos.matchedTokens, 6);
     assert.equal(report.totals.modes.schemeNormalized.attributes.upos.matchedTokens, 6);
+    assert.equal(report.totals.dependencyConfusion.deprel.mismatches, 1);
+    assert.deepEqual(report.totals.dependencyConfusion.deprel.topPairs[0], {
+      count: 1,
+      engine: "root",
+      gold: "obj",
+      share: 1,
+    });
+    assert.equal(report.totals.dependencyConfusion.head.mismatches, 1);
+    assert.equal(report.totals.dependencyConfusion.head.deprelMismatchCooccurrence.count, 1);
+    assert.deepEqual(report.totals.dependencyConfusion.head.topHeadUposPairs[0], {
+      count: 1,
+      engineHeadUpos: "ROOT",
+      goldHeadUpos: "PUNCT",
+      share: 1,
+    });
   } finally {
     await Promise.all([
       rm(goldDir, { force: true, recursive: true }),
@@ -368,8 +404,8 @@ function tinyGoldSentence(tier: string): ProseAstV1Node {
             {
               rel: "child",
               node: tinyGoldToken({
-                deprel: tier === "spec-register" ? "root:spec" : "root",
-                head: null,
+                deprel: deprelForTinyGoldRoot(tier),
+                head: tier === "ungrammatical" ? "t2" : null,
                 id: "t1",
                 lemma: "open",
                 pos: "X",
@@ -402,6 +438,10 @@ function tinyGoldSentence(tier: string): ProseAstV1Node {
     confidence: 1,
     provenance: "grammar",
   };
+}
+
+function deprelForTinyGoldRoot(tier: string): string {
+  return tier === "spec-register" ? "root:spec" : tier === "ungrammatical" ? "obj" : "root";
 }
 
 function tinyGoldToken(input: {
