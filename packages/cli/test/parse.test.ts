@@ -450,8 +450,8 @@ void test("prose-ast evaluate-a1 reports real confident-wrong from gold-blind ou
 
     assert.equal(code, 0);
     assert.equal(stderr.value(), "");
-    assert.equal(stdout.value(), "evaluated 3 A1 sentence(s); confident-wrong tokens: 2\n");
-    assert.equal(report.sentences.length, 3);
+    assert.equal(stdout.value(), "evaluated 4 A1 sentence(s); confident-wrong tokens: 2\n");
+    assert.equal(report.sentences.length, 4);
     assert.deepEqual(
       report.tiers.map((tier) => [
         tier.tier,
@@ -463,19 +463,20 @@ void test("prose-ast evaluate-a1 reports real confident-wrong from gold-blind ou
       ]),
       [
         ["hybrid", 1, 1, 1, 1, 0],
+        ["imperative", 1, 1, 1, 1, 0],
         ["spec-register", 0.5, 0.5, 1, 1, 1],
         ["ungrammatical", 0.5, 0.5, 0.5, 1, 1],
       ],
     );
     assert.equal(report.totals.confidentWrongTokens, 2);
-    assert.equal(report.totals.goldTokens, 6);
-    assert.equal(report.totals.matchedTokens, 4);
-    assert.equal(report.totals.modes.strict.matchedTokens, 4);
-    assert.equal(report.totals.modes.schemeNormalized.matchedTokens, 5);
-    assert.equal(report.totals.modes.strict.attributes.upos.matchedTokens, 6);
-    assert.equal(report.totals.modes.schemeNormalized.attributes.upos.matchedTokens, 6);
-    assert.equal(report.totals.constituencyConfusion.enginePhraseNodes, 3);
-    assert.equal(report.totals.constituencyConfusion.exactMatches, 3);
+    assert.equal(report.totals.goldTokens, 8);
+    assert.equal(report.totals.matchedTokens, 6);
+    assert.equal(report.totals.modes.strict.matchedTokens, 6);
+    assert.equal(report.totals.modes.schemeNormalized.matchedTokens, 7);
+    assert.equal(report.totals.modes.strict.attributes.upos.matchedTokens, 8);
+    assert.equal(report.totals.modes.schemeNormalized.attributes.upos.matchedTokens, 8);
+    assert.equal(report.totals.constituencyConfusion.enginePhraseNodes, 4);
+    assert.equal(report.totals.constituencyConfusion.exactMatches, 4);
     assert.equal(report.totals.constituencyConfusion.matchRate, 1);
     assert.equal(report.totals.constituencyConfusion.misses, 0);
     assert.equal(report.totals.constituencyConfusion.labelOnly.count, 0);
@@ -599,7 +600,7 @@ void test("prose-ast evaluate-a1 consumes frozen spec-register normalizer cache"
 
     assert.equal(code, 0);
     assert.equal(stderr.value(), "");
-    assert.equal(stdout.value(), "evaluated 3 A1 sentence(s); confident-wrong tokens: 2\n");
+    assert.equal(stdout.value(), "evaluated 4 A1 sentence(s); confident-wrong tokens: 2\n");
     assert.equal(report.normalizer.appliedSentences, 1);
     assert.equal(report.normalizer.cacheEntries, 1);
     assert.equal(report.normalizer.fallbackSentences, 0);
@@ -808,6 +809,7 @@ async function writeTinyA1Gold(dir: string): Promise<void> {
   await Promise.all(
     [
       ["a1-hybrid.json", "hybrid"],
+      ["a1-imperative.json", "imperative"],
       ["a1-spec-register.json", "spec-register"],
       ["a1-ungrammatical.json", "ungrammatical"],
     ].map(async ([fileName, tier]) =>

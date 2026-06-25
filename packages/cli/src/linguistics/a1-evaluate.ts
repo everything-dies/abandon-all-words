@@ -256,6 +256,10 @@ const goldFiles: readonly GoldFileSpec[] = [
     tier: "hybrid",
   },
   {
+    fileName: "a1-imperative.json",
+    tier: "imperative",
+  },
+  {
     fileName: "a1-spec-register.json",
     tier: "spec-register",
   },
