@@ -59,7 +59,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 def parse_args(argv: Optional[Sequence[str]]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="AAW raw linguistics JSON-lines worker")
     parser.add_argument(
-        "--backend", choices=["spacy-benepar", "stanza", "fixture"], default="spacy-benepar"
+        "--backend",
+        choices=["stanza-benepar", "spacy-benepar", "stanza", "fixture"],
+        default="stanza-benepar",
     )
     parser.add_argument("--spacy-model", default="en_core_web_sm")
     parser.add_argument("--benepar-model", default="benepar_en3")
@@ -76,6 +78,8 @@ def parse_args(argv: Optional[Sequence[str]]) -> argparse.Namespace:
 def backend_for(config: ToolConfig) -> Backend:
     if config.backend == "fixture":
         return FixtureBackend()
+    if config.backend == "stanza-benepar":
+        return StanzaBeneparBackend(config)
     if config.backend == "stanza":
         return StanzaBackend(config)
 
@@ -216,12 +220,57 @@ class StanzaBackend:
         }
 
     def analyze(self, sentences: Sequence[SentenceInput]) -> JsonObject:
+        analyses = stanza_analyses(sentences=sentences, nlp=self._nlp)
+
         return {
             "diagnostics": [],
             "schemaVersion": "linguistics/raw/v0",
             "sentences": [
-                stanza_sentence(sentence=sentence, doc=self._nlp(sentence.text))
-                for sentence in sentences
+                stanza_sentence(sentence=sentence, analysis=analysis, constituency=None)
+                for sentence, analysis in zip(sentences, analyses)
+            ],
+            "tool": self._tool,
+        }
+
+
+class StanzaBeneparBackend:
+    _benepar_nlp: Any
+    _stanza_nlp: Any
+    _tool: JsonObject
+
+    def __init__(self, config: ToolConfig) -> None:
+        self._stanza_nlp = load_stanza(config)
+        self._benepar_nlp = load_benepar_host(config)
+        self._tool = {
+            "backend": "stanza-benepar",
+            "beneparModel": config.benepar_model,
+            "stanzaModelDir": config.stanza_model_dir,
+            "stanzaPackage": config.stanza_package,
+            "stanzaProcessors": config.stanza_processors,
+            "versions": {
+                "benepar": version_for("benepar"),
+                "spacy": version_for("spacy"),
+                "stanza": version_for("stanza"),
+            },
+        }
+
+    def analyze(self, sentences: Sequence[SentenceInput]) -> JsonObject:
+        analyses = stanza_analyses(sentences=sentences, nlp=self._stanza_nlp)
+        docs = [
+            benepar_doc_from_stanza(
+                analysis=analysis,
+                vocab=self._benepar_nlp.vocab,
+            )
+            for analysis in analyses
+        ]
+        parsed_docs = list(self._benepar_nlp.pipe(docs))
+
+        return {
+            "diagnostics": [],
+            "schemaVersion": "linguistics/raw/v0",
+            "sentences": [
+                stanza_benepar_sentence(sentence=sentence, analysis=analysis, doc=doc)
+                for sentence, analysis, doc in zip(sentences, analyses, parsed_docs)
             ],
             "tool": self._tool,
         }
@@ -240,8 +289,8 @@ def load_spacy_benepar(config: ToolConfig) -> Any:
 
 
 def load_stanza(config: ToolConfig) -> Any:
-    import stanza
-    from stanza.pipeline.core import DownloadMethod
+    import stanza  # type: ignore[import-untyped]
+    from stanza.pipeline.core import DownloadMethod  # type: ignore[import-untyped]
 
     return stanza.Pipeline(
         dir=config.stanza_model_dir,
@@ -253,6 +302,16 @@ def load_stanza(config: ToolConfig) -> Any:
         use_gpu=False,
         verbose=False,
     )
+
+
+def load_benepar_host(config: ToolConfig) -> Any:
+    import spacy
+
+    __import__("benepar")
+    nlp = spacy.blank("en")
+    nlp.add_pipe("benepar", config={"model": config.benepar_model})
+
+    return nlp
 
 
 def spacy_sentence(sentence: SentenceInput, doc: Any) -> JsonObject:
@@ -272,31 +331,58 @@ def spacy_sentence(sentence: SentenceInput, doc: Any) -> JsonObject:
     }
 
 
-def stanza_sentence(sentence: SentenceInput, doc: Any) -> JsonObject:
+def stanza_analyses(sentences: Sequence[SentenceInput], nlp: Any) -> list[StanzaAnalysis]:
+    docs = nlp.bulk_process([sentence.text for sentence in sentences])
+
+    return [stanza_analysis(sentence=sentence, doc=doc) for sentence, doc in zip(sentences, docs)]
+
+
+def stanza_analysis(sentence: SentenceInput, doc: Any) -> StanzaAnalysis:
     spans = list(doc.sentences)
     stanza_span = spans[0] if spans else None
     words = [] if stanza_span is None else list(stanza_span.words)
     word_spans = [] if stanza_span is None else stanza_word_spans(sentence.text, stanza_span)
 
+    return StanzaAnalysis(spans=spans, word_spans=word_spans, words=words)
+
+
+@dataclass(frozen=True)
+class StanzaAnalysis:
+    spans: Sequence[object]
+    word_spans: Sequence[FixturePart]
+    words: Sequence[Any]
+
+
+def stanza_sentence(
+    sentence: SentenceInput,
+    analysis: StanzaAnalysis,
+    constituency: object,
+    diagnostics: Sequence[JsonObject] = (),
+) -> JsonObject:
     return {
-        "constituency": None,
-        "diagnostics": stanza_sentence_diagnostics(sentence=sentence, spans=spans),
+        "constituency": constituency,
+        "diagnostics": [
+            *stanza_sentence_diagnostics(sentence=sentence, spans=analysis.spans),
+            *diagnostics,
+        ],
         "id": sentence.id,
         "text": sentence.text,
         "tokens": [
             stanza_token(
                 StanzaTokenInput(
                     index=index,
-                    span=word_spans[index] if index < len(word_spans) else None,
+                    span=analysis.word_spans[index] if index < len(analysis.word_spans) else None,
                     word=word,
                 )
             )
-            for index, word in enumerate(words)
+            for index, word in enumerate(analysis.words)
         ],
     }
 
 
-def stanza_sentence_diagnostics(sentence: SentenceInput, spans: Sequence[object]) -> list[JsonObject]:
+def stanza_sentence_diagnostics(
+    sentence: SentenceInput, spans: Sequence[object]
+) -> list[JsonObject]:
     return (
         []
         if len(spans) <= 1
@@ -332,12 +418,17 @@ def stanza_word_spans(sentence_text: str, stanza_sentence: Any) -> list[FixtureP
 
 def stanza_token(input: StanzaTokenInput) -> JsonObject:
     word = input.word
-    span = input.span if input.span is not None else FixturePart(text=str(word.text), start=0, end=0)
+    span = (
+        input.span if input.span is not None else FixturePart(text=str(word.text), start=0, end=0)
+    )
     head = getattr(word, "head", None)
+    head_index = None
+    if head is not None and head != 0:
+        head_index = int(head) - 1
 
     return {
         "deprel": str(getattr(word, "deprel", "")),
-        "head": None if head in (None, 0) else int(head) - 1,
+        "head": head_index,
         "index": input.index,
         "lemma": str(getattr(word, "lemma", None) or word.text),
         "morph": stanza_morph(getattr(word, "feats", None)),
@@ -370,6 +461,93 @@ def stanza_morph(value: object) -> JsonObject:
         morph[key] = item_value
 
     return morph
+
+
+def stanza_benepar_sentence(
+    sentence: SentenceInput,
+    analysis: StanzaAnalysis,
+    doc: object,
+) -> JsonObject:
+    constituency = checked_constituency_for_benepar_doc(
+        doc=doc,
+        expected_leaves=len(analysis.words),
+        sentence=sentence,
+    )
+
+    return stanza_sentence(
+        sentence=sentence,
+        analysis=analysis,
+        constituency=constituency.constituency,
+        diagnostics=constituency.diagnostics,
+    )
+
+
+@dataclass(frozen=True)
+class ConstituencyResult:
+    constituency: object
+    diagnostics: Sequence[JsonObject]
+
+
+def benepar_doc_from_stanza(analysis: StanzaAnalysis, vocab: Any) -> object:
+    from spacy.tokens import Doc
+
+    doc = Doc(
+        vocab,
+        words=[str(word.text) for word in analysis.words],
+        spaces=spaces_for(analysis.word_spans),
+    )
+    for index, token in enumerate(doc):
+        token.is_sent_start = index == 0
+
+    return doc
+
+
+def spaces_for(spans: Sequence[FixturePart]) -> list[bool]:
+    return [
+        (spans[index + 1].start if index + 1 < len(spans) else span.end) > span.end
+        for index, span in enumerate(spans)
+    ]
+
+
+def checked_constituency_for_benepar_doc(
+    doc: object,
+    expected_leaves: int,
+    sentence: SentenceInput,
+) -> ConstituencyResult:
+    constituency = constituency_for_benepar_doc(doc)
+    parse = constituency.get("parse") if isinstance(constituency, dict) else None
+    actual_leaves = ptb_leaf_count(parse) if isinstance(parse, str) else None
+
+    return (
+        ConstituencyResult(constituency=constituency, diagnostics=[])
+        if actual_leaves == expected_leaves
+        else ConstituencyResult(
+            constituency=None,
+            diagnostics=[
+                {
+                    "code": "linguistics.worker.constituency_token_mismatch",
+                    "message": (
+                        f"Input {sentence.id} produced {actual_leaves!s} constituency leaves "
+                        f"for {expected_leaves!s} Stanza tokens."
+                    ),
+                    "severity": "warn",
+                }
+            ],
+        )
+    )
+
+
+def constituency_for_benepar_doc(doc: Any) -> object:
+    spans = list(doc.sents)
+    span = spans[0] if spans else doc[:]
+
+    return constituency_for(span)
+
+
+def ptb_leaf_count(parse: str) -> int:
+    from nltk.tree import Tree  # type: ignore[import-untyped]
+
+    return len(Tree.fromstring(parse).leaves())
 
 
 def multiple_sentence_diagnostics(

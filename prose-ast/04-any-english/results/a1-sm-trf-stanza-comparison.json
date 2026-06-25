@@ -2,7 +2,7 @@
   "schemaVersion": "aaw/a1-sm-trf-stanza-comparison/v0",
   "goldDir": "prose-ast/04-any-english/gold",
   "sourceReports": {
-    "sm": "prose-ast/04-any-english/results/a1-evaluation.json",
+    "sm": "prose-ast/04-any-english/results/a1-evaluation-spacy-sm.json",
     "trf": "prose-ast/04-any-english/results/a1-evaluation-trf.json",
     "stanza": "prose-ast/04-any-english/results/a1-evaluation-stanza.json"
   },

@@ -1,2 +1,0 @@
-# Optional A1 experiment backend. The default worker remains spaCy+benepar.
-stanza==1.10.1

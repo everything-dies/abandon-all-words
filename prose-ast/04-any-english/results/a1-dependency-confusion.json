@@ -1,7 +1,7 @@
 {
   "schemaVersion": "aaw/a1-dependency-confusion/v0",
   "sourceReports": {
-    "sm": "prose-ast/04-any-english/results/a1-evaluation.json",
+    "sm": "prose-ast/04-any-english/results/a1-evaluation-spacy-sm.json",
     "trf": "prose-ast/04-any-english/results/a1-evaluation-trf.json"
   },
   "determinism": {

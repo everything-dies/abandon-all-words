@@ -1,6 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 
 import {
   fromRawLinguisticsDocument,
@@ -10,6 +9,7 @@ import {
 
 import { stableJson } from "./json.js";
 import { runRawLinguisticsPool } from "./pool.js";
+import { defaultRawLinguisticsTool } from "./tool.js";
 import type {
   RawLinguisticsDocument,
   RawLinguisticsDocumentJob,
@@ -230,7 +230,7 @@ export async function evaluateA1Gold(input: A1EvaluationOptions): Promise<A1Eval
     concurrency: input.concurrency ?? 1,
     jobs: records.map(jobFor),
     queueLimit: input.queueLimit ?? defaultQueueLimit,
-    tool: input.tool ?? defaultTool(),
+    tool: input.tool ?? defaultRawLinguisticsTool(import.meta.url),
   });
   const evaluated = outputs.map((output) =>
     evaluateOutput({
@@ -1100,13 +1100,6 @@ function ratio(input: { readonly denominator: number; readonly numerator: number
 
 function toolInfo(documents: readonly RawLinguisticsDocument[]): Record<string, unknown> {
   return documents[0]?.raw.tool ?? {};
-}
-
-function defaultTool(): RawLinguisticsToolOptions {
-  return {
-    args: [fileURLToPath(new URL("../../tools/linguistics/worker.py", import.meta.url))],
-    command: "python3",
-  };
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

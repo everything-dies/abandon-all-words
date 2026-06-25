@@ -1,0 +1,838 @@
+{
+  "schemaVersion": "aaw/a1-default-rebaseline/v0",
+  "goldDir": "prose-ast/04-any-english/gold",
+  "sourceReports": {
+    "default": "prose-ast/04-any-english/results/a1-evaluation.json",
+    "sm": "prose-ast/04-any-english/results/a1-evaluation-spacy-sm.json",
+    "trf": "prose-ast/04-any-english/results/a1-evaluation-trf.json",
+    "stanzaDependencyOnly": "prose-ast/04-any-english/results/a1-evaluation-stanza.json"
+  },
+  "determinism": {
+    "defaultByteIdenticalTwice": true
+  },
+  "invariant": {
+    "defaultConfidentWrongTokens": 0,
+    "smConfidentWrongTokens": 0,
+    "trfConfidentWrongTokens": 0,
+    "stanzaDependencyOnlyConfidentWrongTokens": 0
+  },
+  "tools": {
+    "default": {
+      "backend": "stanza-benepar",
+      "beneparModel": "benepar_en3",
+      "stanzaModelDir": "/tmp/aaw-stanza-resources",
+      "stanzaPackage": "ewt",
+      "stanzaProcessors": "tokenize,mwt,pos,lemma,depparse",
+      "versions": {
+        "benepar": "0.2.0",
+        "spacy": "3.8.7",
+        "stanza": "1.10.1"
+      }
+    },
+    "sm": {
+      "backend": "spacy-benepar",
+      "beneparModel": "benepar_en3",
+      "spacyModel": "en_core_web_sm",
+      "versions": {
+        "benepar": "0.2.0",
+        "spacy": "3.8.7"
+      }
+    },
+    "trf": {
+      "backend": "spacy-benepar",
+      "beneparModel": "benepar_en3",
+      "spacyModel": "en_core_web_trf",
+      "versions": {
+        "benepar": "0.2.0",
+        "spacy": "3.8.7"
+      }
+    },
+    "stanzaDependencyOnly": {
+      "backend": "stanza",
+      "stanzaModelDir": "/tmp/aaw-stanza-resources",
+      "stanzaPackage": "ewt",
+      "stanzaProcessors": "tokenize,mwt,pos,lemma,depparse",
+      "versions": {
+        "stanza": "1.10.1"
+      }
+    }
+  },
+  "totals": {
+    "modes": {
+      "strict": {
+        "all": {
+          "default": 0.7501483679525223,
+          "sm": 0.21450708869106494,
+          "trf": 0.23059676887570063,
+          "stanzaDependencyOnly": 0.7501483679525223,
+          "defaultMinusSm": 0.5356412792614573,
+          "defaultMinusTrf": 0.5195515990768216,
+          "defaultMinusStanzaDependencyOnly": 0,
+          "defaultMinusSmPercentagePoints": 53.56412792614573,
+          "defaultMinusTrfPercentagePoints": 51.95515990768216,
+          "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+        },
+        "attributes": {
+          "upos": {
+            "default": 0.9190240685789647,
+            "sm": 0.8822288163534454,
+            "trf": 0.9102538740520937,
+            "stanzaDependencyOnly": 0.9190240685789647,
+            "defaultMinusSm": 0.03679525222551927,
+            "defaultMinusTrf": 0.008770194526871,
+            "defaultMinusStanzaDependencyOnly": 0,
+            "defaultMinusSmPercentagePoints": 3.679525222551927,
+            "defaultMinusTrfPercentagePoints": 0.8770194526871,
+            "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+          },
+          "tag": {
+            "default": 0.9134190570392351,
+            "sm": 0.8960105506099572,
+            "trf": 0.9114408176722717,
+            "stanzaDependencyOnly": 0.9134190570392351,
+            "defaultMinusSm": 0.017408506429277937,
+            "defaultMinusTrf": 0.001978239366963397,
+            "defaultMinusStanzaDependencyOnly": 0,
+            "defaultMinusSmPercentagePoints": 1.7408506429277937,
+            "defaultMinusTrfPercentagePoints": 0.1978239366963397,
+            "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+          },
+          "lemma": {
+            "default": 0.9233761951862842,
+            "sm": 0.8948236069897791,
+            "trf": 0.9146719419716453,
+            "stanzaDependencyOnly": 0.9233761951862842,
+            "defaultMinusSm": 0.02855258819650508,
+            "defaultMinusTrf": 0.008704253214638968,
+            "defaultMinusStanzaDependencyOnly": 0,
+            "defaultMinusSmPercentagePoints": 2.855258819650508,
+            "defaultMinusTrfPercentagePoints": 0.8704253214638968,
+            "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+          },
+          "morph": {
+            "default": 0.888361358391032,
+            "sm": 0.5944609297725024,
+            "trf": 0.6160237388724036,
+            "stanzaDependencyOnly": 0.888361358391032,
+            "defaultMinusSm": 0.2939004286185296,
+            "defaultMinusTrf": 0.27233761951862845,
+            "defaultMinusStanzaDependencyOnly": 0,
+            "defaultMinusSmPercentagePoints": 29.39004286185296,
+            "defaultMinusTrfPercentagePoints": 27.233761951862846,
+            "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+          },
+          "deprel": {
+            "default": 0.8665347840422024,
+            "sm": 0.5123639960435212,
+            "trf": 0.5411144081767227,
+            "stanzaDependencyOnly": 0.8665347840422024,
+            "defaultMinusSm": 0.3541707879986812,
+            "defaultMinusTrf": 0.32542037586547967,
+            "defaultMinusStanzaDependencyOnly": 0,
+            "defaultMinusSmPercentagePoints": 35.417078799868115,
+            "defaultMinusTrfPercentagePoints": 32.54203758654797,
+            "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+          },
+          "head": {
+            "default": 0.8480712166172106,
+            "sm": 0.48816353445433563,
+            "trf": 0.5182327728321794,
+            "stanzaDependencyOnly": 0.8480712166172106,
+            "defaultMinusSm": 0.359907682162875,
+            "defaultMinusTrf": 0.32983844378503124,
+            "defaultMinusStanzaDependencyOnly": 0,
+            "defaultMinusSmPercentagePoints": 35.9907682162875,
+            "defaultMinusTrfPercentagePoints": 32.98384437850312,
+            "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+          }
+        }
+      },
+      "schemeNormalized": {
+        "all": {
+          "default": 0.7850972634355423,
+          "sm": 0.32396966699637325,
+          "trf": 0.3484998351467194,
+          "stanzaDependencyOnly": 0.7850972634355423,
+          "defaultMinusSm": 0.46112759643916906,
+          "defaultMinusTrf": 0.4365974282888229,
+          "defaultMinusStanzaDependencyOnly": 0,
+          "defaultMinusSmPercentagePoints": 46.11275964391691,
+          "defaultMinusTrfPercentagePoints": 43.659742828882294,
+          "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+        },
+        "attributes": {
+          "upos": {
+            "default": 0.9190240685789647,
+            "sm": 0.8822288163534454,
+            "trf": 0.9102538740520937,
+            "stanzaDependencyOnly": 0.9190240685789647,
+            "defaultMinusSm": 0.03679525222551927,
+            "defaultMinusTrf": 0.008770194526871,
+            "defaultMinusStanzaDependencyOnly": 0,
+            "defaultMinusSmPercentagePoints": 3.679525222551927,
+            "defaultMinusTrfPercentagePoints": 0.8770194526871,
+            "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+          },
+          "tag": {
+            "default": 0.9134190570392351,
+            "sm": 0.8960105506099572,
+            "trf": 0.9114408176722717,
+            "stanzaDependencyOnly": 0.9134190570392351,
+            "defaultMinusSm": 0.017408506429277937,
+            "defaultMinusTrf": 0.001978239366963397,
+            "defaultMinusStanzaDependencyOnly": 0,
+            "defaultMinusSmPercentagePoints": 1.7408506429277937,
+            "defaultMinusTrfPercentagePoints": 0.1978239366963397,
+            "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+          },
+          "lemma": {
+            "default": 0.9233761951862842,
+            "sm": 0.8948236069897791,
+            "trf": 0.9146719419716453,
+            "stanzaDependencyOnly": 0.9233761951862842,
+            "defaultMinusSm": 0.02855258819650508,
+            "defaultMinusTrf": 0.008704253214638968,
+            "defaultMinusStanzaDependencyOnly": 0,
+            "defaultMinusSmPercentagePoints": 2.855258819650508,
+            "defaultMinusTrfPercentagePoints": 0.8704253214638968,
+            "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+          },
+          "morph": {
+            "default": 0.9692054071876031,
+            "sm": 0.9115067589845038,
+            "trf": 0.9346521595779756,
+            "stanzaDependencyOnly": 0.9692054071876031,
+            "defaultMinusSm": 0.05769864820309922,
+            "defaultMinusTrf": 0.03455324760962741,
+            "defaultMinusStanzaDependencyOnly": 0,
+            "defaultMinusSmPercentagePoints": 5.769864820309922,
+            "defaultMinusTrfPercentagePoints": 3.4553247609627413,
+            "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+          },
+          "deprel": {
+            "default": 0.8686449060336301,
+            "sm": 0.5132212331025388,
+            "trf": 0.5420375865479723,
+            "stanzaDependencyOnly": 0.8686449060336301,
+            "defaultMinusSm": 0.35542367293109134,
+            "defaultMinusTrf": 0.3266073194856578,
+            "defaultMinusStanzaDependencyOnly": 0,
+            "defaultMinusSmPercentagePoints": 35.54236729310914,
+            "defaultMinusTrfPercentagePoints": 32.66073194856578,
+            "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+          },
+          "head": {
+            "default": 0.8480712166172106,
+            "sm": 0.48816353445433563,
+            "trf": 0.5182327728321794,
+            "stanzaDependencyOnly": 0.8480712166172106,
+            "defaultMinusSm": 0.359907682162875,
+            "defaultMinusTrf": 0.32983844378503124,
+            "defaultMinusStanzaDependencyOnly": 0,
+            "defaultMinusSmPercentagePoints": 35.9907682162875,
+            "defaultMinusTrfPercentagePoints": 32.98384437850312,
+            "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+          }
+        }
+      }
+    },
+    "constituency": {
+      "phraseNodes": {
+        "default": 12078,
+        "sm": 11870,
+        "trf": 12124,
+        "stanzaDependencyOnly": 814
+      },
+      "flaggedPhraseNodes": {
+        "default": 3264,
+        "sm": 3225,
+        "trf": 3318,
+        "stanzaDependencyOnly": 814
+      }
+    }
+  },
+  "tiers": {
+    "hybrid": {
+      "modes": {
+        "strict": {
+          "all": {
+            "default": 0.7505298013245033,
+            "sm": 0.21463576158940398,
+            "trf": 0.23072847682119205,
+            "stanzaDependencyOnly": 0.7505298013245033,
+            "defaultMinusSm": 0.5358940397350993,
+            "defaultMinusTrf": 0.5198013245033113,
+            "defaultMinusStanzaDependencyOnly": 0,
+            "defaultMinusSmPercentagePoints": 53.58940397350993,
+            "defaultMinusTrfPercentagePoints": 51.980132450331126,
+            "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+          },
+          "attributes": {
+            "upos": {
+              "default": 0.9190728476821192,
+              "sm": 0.8821192052980132,
+              "trf": 0.9101986754966888,
+              "stanzaDependencyOnly": 0.9190728476821192,
+              "defaultMinusSm": 0.03695364238410592,
+              "defaultMinusTrf": 0.008874172185430407,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 3.6953642384105923,
+              "defaultMinusTrfPercentagePoints": 0.8874172185430407,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "tag": {
+              "default": 0.9135099337748345,
+              "sm": 0.8960264900662251,
+              "trf": 0.911523178807947,
+              "stanzaDependencyOnly": 0.9135099337748345,
+              "defaultMinusSm": 0.017483443708609325,
+              "defaultMinusTrf": 0.001986754966887494,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 1.7483443708609325,
+              "defaultMinusTrfPercentagePoints": 0.1986754966887494,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "lemma": {
+              "default": 0.9233774834437086,
+              "sm": 0.8947019867549669,
+              "trf": 0.9147682119205298,
+              "stanzaDependencyOnly": 0.9233774834437086,
+              "defaultMinusSm": 0.028675496688741697,
+              "defaultMinusTrf": 0.008609271523178808,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 2.8675496688741697,
+              "defaultMinusTrfPercentagePoints": 0.8609271523178808,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "morph": {
+              "default": 0.8886754966887417,
+              "sm": 0.5947682119205298,
+              "trf": 0.6165562913907284,
+              "stanzaDependencyOnly": 0.8886754966887417,
+              "defaultMinusSm": 0.29390728476821193,
+              "defaultMinusTrf": 0.27211920529801326,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 29.39072847682119,
+              "defaultMinusTrfPercentagePoints": 27.211920529801326,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "deprel": {
+              "default": 0.8663576158940397,
+              "sm": 0.5117218543046358,
+              "trf": 0.5405298013245033,
+              "stanzaDependencyOnly": 0.8663576158940397,
+              "defaultMinusSm": 0.3546357615894039,
+              "defaultMinusTrf": 0.32582781456953636,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 35.46357615894039,
+              "defaultMinusTrfPercentagePoints": 32.58278145695363,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "head": {
+              "default": 0.8478807947019867,
+              "sm": 0.4871523178807947,
+              "trf": 0.5170860927152318,
+              "stanzaDependencyOnly": 0.8478807947019867,
+              "defaultMinusSm": 0.360728476821192,
+              "defaultMinusTrf": 0.330794701986755,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 36.0728476821192,
+              "defaultMinusTrfPercentagePoints": 33.079470198675494,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            }
+          }
+        },
+        "schemeNormalized": {
+          "all": {
+            "default": 0.7850993377483444,
+            "sm": 0.32350993377483445,
+            "trf": 0.3480132450331126,
+            "stanzaDependencyOnly": 0.7850993377483444,
+            "defaultMinusSm": 0.46158940397350995,
+            "defaultMinusTrf": 0.4370860927152318,
+            "defaultMinusStanzaDependencyOnly": 0,
+            "defaultMinusSmPercentagePoints": 46.158940397350996,
+            "defaultMinusTrfPercentagePoints": 43.70860927152318,
+            "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+          },
+          "attributes": {
+            "upos": {
+              "default": 0.9190728476821192,
+              "sm": 0.8821192052980132,
+              "trf": 0.9101986754966888,
+              "stanzaDependencyOnly": 0.9190728476821192,
+              "defaultMinusSm": 0.03695364238410592,
+              "defaultMinusTrf": 0.008874172185430407,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 3.6953642384105923,
+              "defaultMinusTrfPercentagePoints": 0.8874172185430407,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "tag": {
+              "default": 0.9135099337748345,
+              "sm": 0.8960264900662251,
+              "trf": 0.911523178807947,
+              "stanzaDependencyOnly": 0.9135099337748345,
+              "defaultMinusSm": 0.017483443708609325,
+              "defaultMinusTrf": 0.001986754966887494,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 1.7483443708609325,
+              "defaultMinusTrfPercentagePoints": 0.1986754966887494,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "lemma": {
+              "default": 0.9233774834437086,
+              "sm": 0.8947019867549669,
+              "trf": 0.9147682119205298,
+              "stanzaDependencyOnly": 0.9233774834437086,
+              "defaultMinusSm": 0.028675496688741697,
+              "defaultMinusTrf": 0.008609271523178808,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 2.8675496688741697,
+              "defaultMinusTrfPercentagePoints": 0.8609271523178808,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "morph": {
+              "default": 0.9691390728476821,
+              "sm": 0.91158940397351,
+              "trf": 0.9349006622516556,
+              "stanzaDependencyOnly": 0.9691390728476821,
+              "defaultMinusSm": 0.05754966887417212,
+              "defaultMinusTrf": 0.0342384105960265,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 5.754966887417212,
+              "defaultMinusTrfPercentagePoints": 3.4238410596026503,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "deprel": {
+              "default": 0.8684105960264901,
+              "sm": 0.5125827814569537,
+              "trf": 0.5414569536423841,
+              "stanzaDependencyOnly": 0.8684105960264901,
+              "defaultMinusSm": 0.3558278145695364,
+              "defaultMinusTrf": 0.32695364238410596,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 35.58278145695364,
+              "defaultMinusTrfPercentagePoints": 32.6953642384106,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "head": {
+              "default": 0.8478807947019867,
+              "sm": 0.4871523178807947,
+              "trf": 0.5170860927152318,
+              "stanzaDependencyOnly": 0.8478807947019867,
+              "defaultMinusSm": 0.360728476821192,
+              "defaultMinusTrf": 0.330794701986755,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 36.0728476821192,
+              "defaultMinusTrfPercentagePoints": 33.079470198675494,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            }
+          }
+        }
+      },
+      "constituency": {
+        "phraseNodes": {
+          "default": 12024,
+          "sm": 11816,
+          "trf": 12070,
+          "stanzaDependencyOnly": 800
+        },
+        "flaggedPhraseNodes": {
+          "default": 3236,
+          "sm": 3197,
+          "trf": 3290,
+          "stanzaDependencyOnly": 800
+        }
+      }
+    },
+    "spec-register": {
+      "modes": {
+        "strict": {
+          "all": {
+            "default": 0.6111111111111112,
+            "sm": 0.1111111111111111,
+            "trf": 0.1111111111111111,
+            "stanzaDependencyOnly": 0.6111111111111112,
+            "defaultMinusSm": 0.5,
+            "defaultMinusTrf": 0.5,
+            "defaultMinusStanzaDependencyOnly": 0,
+            "defaultMinusSmPercentagePoints": 50,
+            "defaultMinusTrfPercentagePoints": 50,
+            "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+          },
+          "attributes": {
+            "upos": {
+              "default": 0.8333333333333334,
+              "sm": 0.8611111111111112,
+              "trf": 0.8611111111111112,
+              "stanzaDependencyOnly": 0.8333333333333334,
+              "defaultMinusSm": -0.02777777777777779,
+              "defaultMinusTrf": -0.02777777777777779,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": -2.777777777777779,
+              "defaultMinusTrfPercentagePoints": -2.777777777777779,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "tag": {
+              "default": 0.8055555555555556,
+              "sm": 0.8333333333333334,
+              "trf": 0.8333333333333334,
+              "stanzaDependencyOnly": 0.8055555555555556,
+              "defaultMinusSm": -0.02777777777777779,
+              "defaultMinusTrf": -0.02777777777777779,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": -2.777777777777779,
+              "defaultMinusTrfPercentagePoints": -2.777777777777779,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "lemma": {
+              "default": 0.8611111111111112,
+              "sm": 0.8888888888888888,
+              "trf": 0.8611111111111112,
+              "stanzaDependencyOnly": 0.8611111111111112,
+              "defaultMinusSm": -0.02777777777777768,
+              "defaultMinusTrf": 0,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": -2.777777777777768,
+              "defaultMinusTrfPercentagePoints": 0,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "morph": {
+              "default": 0.8611111111111112,
+              "sm": 0.5,
+              "trf": 0.4444444444444444,
+              "stanzaDependencyOnly": 0.8611111111111112,
+              "defaultMinusSm": 0.36111111111111116,
+              "defaultMinusTrf": 0.41666666666666674,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 36.111111111111114,
+              "defaultMinusTrfPercentagePoints": 41.66666666666667,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "deprel": {
+              "default": 0.8611111111111112,
+              "sm": 0.5833333333333334,
+              "trf": 0.6111111111111112,
+              "stanzaDependencyOnly": 0.8611111111111112,
+              "defaultMinusSm": 0.2777777777777778,
+              "defaultMinusTrf": 0.25,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 27.77777777777778,
+              "defaultMinusTrfPercentagePoints": 25,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "head": {
+              "default": 0.8055555555555556,
+              "sm": 0.6666666666666666,
+              "trf": 0.7777777777777778,
+              "stanzaDependencyOnly": 0.8055555555555556,
+              "defaultMinusSm": 0.13888888888888895,
+              "defaultMinusTrf": 0.02777777777777779,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 13.888888888888895,
+              "defaultMinusTrfPercentagePoints": 2.777777777777779,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            }
+          }
+        },
+        "schemeNormalized": {
+          "all": {
+            "default": 0.6111111111111112,
+            "sm": 0.2777777777777778,
+            "trf": 0.3055555555555556,
+            "stanzaDependencyOnly": 0.6111111111111112,
+            "defaultMinusSm": 0.33333333333333337,
+            "defaultMinusTrf": 0.3055555555555556,
+            "defaultMinusStanzaDependencyOnly": 0,
+            "defaultMinusSmPercentagePoints": 33.333333333333336,
+            "defaultMinusTrfPercentagePoints": 30.555555555555557,
+            "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+          },
+          "attributes": {
+            "upos": {
+              "default": 0.8333333333333334,
+              "sm": 0.8611111111111112,
+              "trf": 0.8611111111111112,
+              "stanzaDependencyOnly": 0.8333333333333334,
+              "defaultMinusSm": -0.02777777777777779,
+              "defaultMinusTrf": -0.02777777777777779,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": -2.777777777777779,
+              "defaultMinusTrfPercentagePoints": -2.777777777777779,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "tag": {
+              "default": 0.8055555555555556,
+              "sm": 0.8333333333333334,
+              "trf": 0.8333333333333334,
+              "stanzaDependencyOnly": 0.8055555555555556,
+              "defaultMinusSm": -0.02777777777777779,
+              "defaultMinusTrf": -0.02777777777777779,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": -2.777777777777779,
+              "defaultMinusTrfPercentagePoints": -2.777777777777779,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "lemma": {
+              "default": 0.8611111111111112,
+              "sm": 0.8888888888888888,
+              "trf": 0.8611111111111112,
+              "stanzaDependencyOnly": 0.8611111111111112,
+              "defaultMinusSm": -0.02777777777777768,
+              "defaultMinusTrf": 0,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": -2.777777777777768,
+              "defaultMinusTrfPercentagePoints": 0,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "morph": {
+              "default": 0.9722222222222222,
+              "sm": 0.8055555555555556,
+              "trf": 0.7777777777777778,
+              "stanzaDependencyOnly": 0.9722222222222222,
+              "defaultMinusSm": 0.16666666666666663,
+              "defaultMinusTrf": 0.19444444444444442,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 16.666666666666664,
+              "defaultMinusTrfPercentagePoints": 19.444444444444443,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "deprel": {
+              "default": 0.8611111111111112,
+              "sm": 0.5833333333333334,
+              "trf": 0.6111111111111112,
+              "stanzaDependencyOnly": 0.8611111111111112,
+              "defaultMinusSm": 0.2777777777777778,
+              "defaultMinusTrf": 0.25,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 27.77777777777778,
+              "defaultMinusTrfPercentagePoints": 25,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "head": {
+              "default": 0.8055555555555556,
+              "sm": 0.6666666666666666,
+              "trf": 0.7777777777777778,
+              "stanzaDependencyOnly": 0.8055555555555556,
+              "defaultMinusSm": 0.13888888888888895,
+              "defaultMinusTrf": 0.02777777777777779,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 13.888888888888895,
+              "defaultMinusTrfPercentagePoints": 2.777777777777779,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            }
+          }
+        }
+      },
+      "constituency": {
+        "phraseNodes": {
+          "default": 28,
+          "sm": 28,
+          "trf": 28,
+          "stanzaDependencyOnly": 8
+        },
+        "flaggedPhraseNodes": {
+          "default": 2,
+          "sm": 2,
+          "trf": 2,
+          "stanzaDependencyOnly": 8
+        }
+      }
+    },
+    "ungrammatical": {
+      "modes": {
+        "strict": {
+          "all": {
+            "default": 0.7241379310344828,
+            "sm": 0.27586206896551724,
+            "trf": 0.3103448275862069,
+            "stanzaDependencyOnly": 0.7241379310344828,
+            "defaultMinusSm": 0.4482758620689655,
+            "defaultMinusTrf": 0.41379310344827586,
+            "defaultMinusStanzaDependencyOnly": 0,
+            "defaultMinusSmPercentagePoints": 44.827586206896555,
+            "defaultMinusTrfPercentagePoints": 41.37931034482759,
+            "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+          },
+          "attributes": {
+            "upos": {
+              "default": 1,
+              "sm": 0.9655172413793104,
+              "trf": 1,
+              "stanzaDependencyOnly": 1,
+              "defaultMinusSm": 0.03448275862068961,
+              "defaultMinusTrf": 0,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 3.4482758620689613,
+              "defaultMinusTrfPercentagePoints": 0,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "tag": {
+              "default": 1,
+              "sm": 0.9655172413793104,
+              "trf": 0.9655172413793104,
+              "stanzaDependencyOnly": 1,
+              "defaultMinusSm": 0.03448275862068961,
+              "defaultMinusTrf": 0.03448275862068961,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 3.4482758620689613,
+              "defaultMinusTrfPercentagePoints": 3.4482758620689613,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "lemma": {
+              "default": 1,
+              "sm": 0.9655172413793104,
+              "trf": 0.9310344827586207,
+              "stanzaDependencyOnly": 1,
+              "defaultMinusSm": 0.03448275862068961,
+              "defaultMinusTrf": 0.06896551724137934,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 3.4482758620689613,
+              "defaultMinusTrfPercentagePoints": 6.896551724137934,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "morph": {
+              "default": 0.7586206896551724,
+              "sm": 0.5517241379310345,
+              "trf": 0.5517241379310345,
+              "stanzaDependencyOnly": 0.7586206896551724,
+              "defaultMinusSm": 0.2068965517241379,
+              "defaultMinusTrf": 0.2068965517241379,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 20.68965517241379,
+              "defaultMinusTrfPercentagePoints": 20.68965517241379,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "deprel": {
+              "default": 0.9655172413793104,
+              "sm": 0.7586206896551724,
+              "trf": 0.7586206896551724,
+              "stanzaDependencyOnly": 0.9655172413793104,
+              "defaultMinusSm": 0.206896551724138,
+              "defaultMinusTrf": 0.206896551724138,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 20.6896551724138,
+              "defaultMinusTrfPercentagePoints": 20.6896551724138,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "head": {
+              "default": 1,
+              "sm": 0.7931034482758621,
+              "trf": 0.7931034482758621,
+              "stanzaDependencyOnly": 1,
+              "defaultMinusSm": 0.2068965517241379,
+              "defaultMinusTrf": 0.2068965517241379,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 20.68965517241379,
+              "defaultMinusTrfPercentagePoints": 20.68965517241379,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            }
+          }
+        },
+        "schemeNormalized": {
+          "all": {
+            "default": 1,
+            "sm": 0.6206896551724138,
+            "trf": 0.6551724137931034,
+            "stanzaDependencyOnly": 1,
+            "defaultMinusSm": 0.3793103448275862,
+            "defaultMinusTrf": 0.3448275862068966,
+            "defaultMinusStanzaDependencyOnly": 0,
+            "defaultMinusSmPercentagePoints": 37.93103448275862,
+            "defaultMinusTrfPercentagePoints": 34.48275862068966,
+            "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+          },
+          "attributes": {
+            "upos": {
+              "default": 1,
+              "sm": 0.9655172413793104,
+              "trf": 1,
+              "stanzaDependencyOnly": 1,
+              "defaultMinusSm": 0.03448275862068961,
+              "defaultMinusTrf": 0,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 3.4482758620689613,
+              "defaultMinusTrfPercentagePoints": 0,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "tag": {
+              "default": 1,
+              "sm": 0.9655172413793104,
+              "trf": 0.9655172413793104,
+              "stanzaDependencyOnly": 1,
+              "defaultMinusSm": 0.03448275862068961,
+              "defaultMinusTrf": 0.03448275862068961,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 3.4482758620689613,
+              "defaultMinusTrfPercentagePoints": 3.4482758620689613,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "lemma": {
+              "default": 1,
+              "sm": 0.9655172413793104,
+              "trf": 0.9310344827586207,
+              "stanzaDependencyOnly": 1,
+              "defaultMinusSm": 0.03448275862068961,
+              "defaultMinusTrf": 0.06896551724137934,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 3.4482758620689613,
+              "defaultMinusTrfPercentagePoints": 6.896551724137934,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "morph": {
+              "default": 1,
+              "sm": 1,
+              "trf": 1,
+              "stanzaDependencyOnly": 1,
+              "defaultMinusSm": 0,
+              "defaultMinusTrf": 0,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 0,
+              "defaultMinusTrfPercentagePoints": 0,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "deprel": {
+              "default": 1,
+              "sm": 0.7586206896551724,
+              "trf": 0.7586206896551724,
+              "stanzaDependencyOnly": 1,
+              "defaultMinusSm": 0.24137931034482762,
+              "defaultMinusTrf": 0.24137931034482762,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 24.13793103448276,
+              "defaultMinusTrfPercentagePoints": 24.13793103448276,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            },
+            "head": {
+              "default": 1,
+              "sm": 0.7931034482758621,
+              "trf": 0.7931034482758621,
+              "stanzaDependencyOnly": 1,
+              "defaultMinusSm": 0.2068965517241379,
+              "defaultMinusTrf": 0.2068965517241379,
+              "defaultMinusStanzaDependencyOnly": 0,
+              "defaultMinusSmPercentagePoints": 20.68965517241379,
+              "defaultMinusTrfPercentagePoints": 20.68965517241379,
+              "defaultMinusStanzaDependencyOnlyPercentagePoints": 0
+            }
+          }
+        }
+      },
+      "constituency": {
+        "phraseNodes": {
+          "default": 26,
+          "sm": 26,
+          "trf": 26,
+          "stanzaDependencyOnly": 6
+        },
+        "flaggedPhraseNodes": {
+          "default": 26,
+          "sm": 26,
+          "trf": 26,
+          "stanzaDependencyOnly": 6
+        }
+      }
+    }
+  }
+}

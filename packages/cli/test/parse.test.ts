@@ -273,6 +273,59 @@ void test("real Stanza sample conforms to the dependency-only raw linguistics sh
   );
 });
 
+void test("real Stanza+benepar sample conforms to the default hybrid raw linguistics shape", async () => {
+  const fixture = fileURLToPath(new URL("../../fixtures/a1-real-output", import.meta.url));
+  const samples = await Promise.all(
+    ["flows.stanza-benepar.linguistics.raw.json", "tables.stanza-benepar.linguistics.raw.json"].map(
+      async (file) => stanzaBeneparRealSample(await readFile(join(fixture, file), "utf8")),
+    ),
+  );
+  const rawBatches = samples.map((sample) => sample.raw);
+  const sentences = rawBatches.flatMap((batch) => batch.sentences);
+  const tokens = sentences.flatMap((sentence) => sentence.tokens);
+
+  assert.deepEqual(
+    rawBatches.map((batch) => batch.tool.backend),
+    ["stanza-benepar", "stanza-benepar"],
+  );
+  assert.deepEqual(
+    rawBatches.map((batch) => batch.tool.versions.stanza),
+    ["1.10.1", "1.10.1"],
+  );
+  assert.deepEqual(
+    rawBatches.map((batch) => batch.tool.versions.benepar),
+    ["0.2.0", "0.2.0"],
+  );
+  assert.equal(
+    sentences.every((sentence) => sentence.constituency.parse.startsWith("(")),
+    true,
+  );
+  assert.equal(
+    sentences.every((sentence) => !sentence.constituency.parse.includes("(TOK ")),
+    true,
+  );
+  assert.equal(
+    tokens.some((token) => token.deprel === "amod"),
+    true,
+  );
+  assert.equal(
+    tokens.some((token) => token.deprel === "obj"),
+    true,
+  );
+  assert.equal(
+    tokens.every((token) => token.pos.length > 0 && token.lemma.length > 0),
+    true,
+  );
+  assert.equal(
+    sentences.every((sentence) =>
+      sentence.tokens.every(
+        (token) => sentence.text.slice(token.span.start, token.span.end) === token.text,
+      ),
+    ),
+    true,
+  );
+});
+
 void test("prose-ast evaluate-a1 writes match-or-flag summary metrics", async () => {
   const worker = fileURLToPath(new URL("../../tools/linguistics/worker.py", import.meta.url));
   const goldDir = await mkdtemp(join(tmpdir(), "aaw-a1-gold-"));
@@ -439,6 +492,10 @@ function realSample(content: string): RealRawDocument {
 
 function stanzaRealSample(content: string): RealStanzaRawDocument {
   return JSON.parse(content) as RealStanzaRawDocument;
+}
+
+function stanzaBeneparRealSample(content: string): RealStanzaBeneparRawDocument {
+  return JSON.parse(content) as RealStanzaBeneparRawDocument;
 }
 
 async function writeTinyA1Gold(dir: string): Promise<void> {
@@ -615,6 +672,35 @@ type RealStanzaRawDocument = {
     };
   };
   readonly schemaVersion: string;
+};
+
+type RealStanzaBeneparRawDocument = {
+  readonly raw: {
+    readonly schemaVersion: string;
+    readonly sentences: readonly {
+      readonly constituency: {
+        readonly parse: string;
+      };
+      readonly text: string;
+      readonly tokens: readonly {
+        readonly deprel: string;
+        readonly lemma: string;
+        readonly pos: string;
+        readonly span: {
+          readonly end: number;
+          readonly start: number;
+        };
+        readonly text: string;
+      }[];
+    }[];
+    readonly tool: {
+      readonly backend: string;
+      readonly versions: {
+        readonly benepar: string;
+        readonly stanza: string;
+      };
+    };
+  };
 };
 
 function writable(): Pick<NodeJS.WriteStream, "write"> & { readonly value: () => string } {

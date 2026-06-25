@@ -41,6 +41,10 @@ steps:
       - >
         grep -q '"schemaVersion": "linguistics/raw-document/v0"'
         tmp/prose-ast-a1-first/flows.linguistics.raw.json
+      - >
+        grep -q '"backend": "stanza-benepar"' tmp/prose-ast-a1-first/flows.linguistics.raw.json
+      - >
+        grep -q '"stanza": "1.10.1"' tmp/prose-ast-a1-first/flows.linguistics.raw.json
 
 volumes:
   - name: docker-sock

@@ -3,6 +3,7 @@ nltk==3.9.2
 protobuf==5.29.5
 sentencepiece==0.2.0
 spacy==3.8.7
+stanza==1.10.1
 tokenizers==0.19.1
 torch-struct==0.5
 transformers==4.44.2
