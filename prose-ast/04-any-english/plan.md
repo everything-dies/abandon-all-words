@@ -1,0 +1,57 @@
+# Execution plan — any-English pipeline (DRAFT for Fernando's gate; then Codex executes)
+
+The deliverable is **one ephemeral OCI image with a CLI** — `prose-ast parse <specs/> -> <out/>` —
+that bundles the TS fusion engine + the Python linguistic tools (+ optionally a local LLM), runs a
+batch in parallel, writes `prose-ast/v1` ASTs, and exits. `docker run` locally; a step in DroneCI-style
+pipelines on each check. No standing service.
+
+## Workers / parallelism — carry the weight (designed in from slice 1)
+
+A batch is hundreds–thousands of docs × heavy tools, so the pipeline is parallel end-to-end, not a
+serial loop:
+
+- **Linguistic layer (Python):** **spaCy `nlp.pipe(texts, n_process=N, batch_size=B)`** — built-in
+  multiprocessing across CPU cores; each worker handles a shard of sentences. The deep grammar
+  (ACE/ERG) runs as a **process pool** over shards.
+- **Fusion layer (TS):** a **`worker_threads` pool** — each worker fuses a shard of documents into the
+  AST in parallel; a queue distributes docs, a collector gathers results.
+- **Sharding + backpressure:** documents are sharded across the pool sized to `nproc`; bounded queues
+  prevent memory blow-ups on large batches.
+- **Caching + incrementality:** content-hash cache so unchanged docs skip the whole pipeline on CI
+  re-runs (the common case per check). Per-layer stand-off results are independently cacheable.
+- **Determinism:** workers must be order-independent and reproducible (pinned model versions; LLM at
+  temperature 0 / fixed seed) so the same batch yields byte-identical ASTs across runs — required for
+  CI gating.
+
+## Slices (tracer bullets; each = working increment + gold + tests)
+
+- **A0 — container + skeleton.** OCI image (TS engine + spaCy `en_core_web_sm` + CLI). Reuse the
+  Markdown coordinate seam (Slice 0). **Gate:** `docker run` locally *and* a `.drone.yml` step both
+  produce `prose-ast/v1` output from a fixture; image builds reproducibly; ephemeral (exits clean).
+- **A1 — robust categorization.** spaCy `nlp.pipe` → POS/lemma/morph/**dependency** → owned TS fusion
+  into the v1 **UD dependency AST**, spans mapped through the Markdown seam. **Workers on from here.**
+  **Gate:** a ratified gold over **real, varied English (incl. ungrammatical)** — exact UPOS + deprel +
+  lemma + morph + spans; leaf round-trip; envelope; fail-loud. (≥2 varied examples per phenomenon.)
+- **A2 — grammaticality verdict.** Add the deep grammar (ERG via ACE, or a CCG parser) → `compliant /
+  noncompliant / unknown` + diagnostics (where/why). Robust parse still categorizes everything (A1);
+  A2 adds the ruling. **Gate:** gold pairing grammatical vs ungrammatical sentences with the expected
+  verdict + diagnostic.
+- **A3 — LLM residual.** Local open-weight model (llama.cpp/ollama) + **grammar-constrained decoding**
+  for cases the tools miss or disagree on; `provenance:"llm"`, confidence-marked, engine-validated,
+  fail-loud. **Gate:** residual cases improve without regressing A1/A2; deterministic (pinned).
+- **A4 — scale.** Harden the worker pools + caching + sharding. **Gate:** throughput target on a large
+  batch (docs/sec on `nproc`), and **byte-identical output across two runs** (determinism).
+- **A5 — roles (optional/later).** VerbNet/PropBank/FrameNet thematic-role enrichment.
+
+## Roles & cadence (unchanged)
+
+Claude owns the **schema + ratified gold + this plan + review**; Codex implements each slice in the
+image/`src/` under the gold contract; Fernando gates the schema shape and issues the GO. Loop: ratify
+a slice's gold → GO → Codex builds + tests + reports → review/ratify → next. Each slice can only raise
+coverage (regression floor); gold is over **real English**, never the register.
+
+## Before Codex starts
+
+1. Fernando gates **`schema-v1.md`** (esp. dependency-primary vs hybrid; raw-UD exposure).
+2. I ratify the **A0 + A1 gold** over real English.
+3. Then the **A0/A1 GO** with the explicit approval line.
