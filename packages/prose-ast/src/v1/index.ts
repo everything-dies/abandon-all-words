@@ -1,5 +1,6 @@
 export { fromMarkdownDocument } from "./from-markdown.js";
 export { fromRawLinguisticsDocument } from "./fusion.js";
+export { fromRawLinguisticsStore, hydrateStore, measureStore } from "./store.js";
 export { diagnosticSeverities, edgeRels, nodeKinds, provenances, schemaVersion } from "./types.js";
 export type {
   RawDiagnosticInput,
@@ -8,6 +9,16 @@ export type {
   RawLinguisticsSentenceSourceInput,
   RawTokenInput,
 } from "./fusion.js";
+export type {
+  AstStore,
+  AstStoreIndexes,
+  AstStoreMeasurement,
+  AstStoreNode,
+  AstStoreNodeId,
+  AstStoreNodeKind,
+  HydratedAstStore,
+  HydratedAstStoreNode,
+} from "./store.js";
 export type {
   ProseAstV1Attrs,
   ProseAstV1Diagnostic,

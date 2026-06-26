@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "aaw/ast-store-size/v0",
+  "sourceFixture": "packages/cli/fixtures/a1-real-output/tables.stanza-benepar.linguistics.raw.json",
+  "sourcePath": "tables.md",
+  "tool": {
+    "backend": "stanza-benepar",
+    "beneparModel": "benepar_en3",
+    "stanzaModelDir": "/tmp/aaw-stanza-resources",
+    "stanzaPackage": "ewt",
+    "stanzaProcessors": "tokenize,mwt,pos,lemma,depparse",
+    "versions": {
+      "benepar": "0.2.0",
+      "spacy": "3.8.7",
+      "stanza": "1.10.1"
+    }
+  },
+  "nodeCount": 13,
+  "byteSize": 7469,
+  "indexes": {
+    "byKind": {
+      "Token": 6,
+      "Phrase": 4,
+      "Sentence": 2,
+      "Document": 1
+    },
+    "byAttrKeys": [
+      "cat",
+      "deprel",
+      "feats",
+      "head",
+      "headingPath",
+      "id",
+      "index",
+      "lemma",
+      "lineCount",
+      "markdownKind",
+      "path",
+      "span",
+      "text",
+      "upos",
+      "xpos"
+    ]
+  },
+  "root": "document"
+}

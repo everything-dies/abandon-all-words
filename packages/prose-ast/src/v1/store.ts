@@ -1,0 +1,705 @@
+import type { DataRecord, DataValue } from "@aaw/core/schema/types";
+
+import type {
+  RawLinguisticsDocumentInput,
+  RawLinguisticsSentenceInput,
+  RawLinguisticsSentenceSourceInput,
+  RawTokenInput,
+} from "./fusion.js";
+import { isPreterminal, parsePtb, type PtbTree } from "./ptb.js";
+import type { ProseAstV1Span } from "./types.js";
+
+export type AstStoreNodeId = string;
+export type AstStoreNodeKind = "Document" | "Phrase" | "Sentence" | "Token";
+
+export type AstStoreNode = {
+  readonly id: AstStoreNodeId;
+  readonly kind: AstStoreNodeKind;
+  readonly parent: AstStoreNodeId | null;
+  readonly children: readonly AstStoreNodeId[];
+  readonly attrs: DataRecord;
+  readonly raw: unknown;
+};
+
+export type AstStoreIndexes = {
+  readonly byAttr: Readonly<Record<string, Readonly<Record<string, readonly AstStoreNodeId[]>>>>;
+  readonly byKind: Readonly<Record<string, readonly AstStoreNodeId[]>>;
+};
+
+export type AstStore = {
+  readonly indexes: AstStoreIndexes;
+  readonly nodes: Readonly<Record<AstStoreNodeId, AstStoreNode>>;
+  readonly root: AstStoreNodeId;
+};
+
+export type HydratedAstStoreNode = Omit<AstStoreNode, "children" | "parent"> & {
+  readonly children: readonly HydratedAstStoreNode[];
+  readonly parentNode: HydratedAstStoreNode | null;
+  readonly refersTo: HydratedAstStoreNode | null;
+  readonly ancestors: () => readonly HydratedAstStoreNode[];
+  readonly closest: (
+    predicate: (node: HydratedAstStoreNode) => boolean,
+  ) => HydratedAstStoreNode | null;
+};
+
+export type HydratedAstStore = {
+  readonly byAttr: (name: string, value: DataValue) => readonly HydratedAstStoreNode[];
+  readonly node: (id: AstStoreNodeId) => HydratedAstStoreNode | null;
+  readonly root: HydratedAstStoreNode;
+  readonly select: (kind: AstStoreNodeKind) => readonly HydratedAstStoreNode[];
+  readonly store: AstStore;
+};
+
+export type AstStoreMeasurement = {
+  readonly byteSize: number;
+  readonly nodeCount: number;
+};
+
+type BuildState = {
+  readonly nextPhraseIndex: number;
+  readonly nodes: Readonly<Record<AstStoreNodeId, AstStoreNode>>;
+  readonly tokenIndex: number;
+};
+
+type BuildResult = {
+  readonly nodeId: AstStoreNodeId;
+  readonly span: ProseAstV1Span | null;
+  readonly state: BuildState;
+};
+
+const documentId = "document";
+
+export function fromRawLinguisticsStore(input: {
+  readonly document: RawLinguisticsDocumentInput;
+}): AstStore {
+  const sentenceBuilds = input.document.raw.sentences.map((sentence, index) =>
+    sentenceStoreNode({
+      document: input.document,
+      index,
+      sentence,
+    }),
+  );
+  const sentenceIds = sentenceBuilds.map((build) => build.nodeId);
+  const nodes = withNode(mergeNodes(sentenceBuilds.map((build) => build.state.nodes)), {
+    id: documentId,
+    kind: "Document",
+    parent: null,
+    children: sentenceIds,
+    attrs: {
+      lineCount: input.document.source.lineCount,
+      path: input.document.source.path,
+    },
+    raw: input.document.source,
+  });
+
+  return {
+    root: documentId,
+    nodes,
+    indexes: buildIndexes(nodes),
+  };
+}
+
+export function hydrateStore(store: AstStore): HydratedAstStore {
+  const node = (id: AstStoreNodeId): HydratedAstStoreNode | null => {
+    const stored = store.nodes[id];
+
+    return stored === undefined
+      ? null
+      : {
+          id: stored.id,
+          kind: stored.kind,
+          attrs: stored.attrs,
+          raw: stored.raw,
+          get children() {
+            return stored.children.flatMap((childId) => nodeListItem(node(childId)));
+          },
+          get parentNode() {
+            return stored.parent === null ? null : node(stored.parent);
+          },
+          get refersTo() {
+            const target = stringAttr(stored.attrs, "refersTo");
+
+            return target === null ? null : node(target);
+          },
+          ancestors: () => ancestors(node(stored.id)),
+          closest: (predicate) => closest(node(stored.id), predicate),
+        };
+  };
+
+  return {
+    store,
+    root: requireNode(node(store.root), store.root),
+    node,
+    select: (kind) => (store.indexes.byKind[kind] ?? []).flatMap((id) => nodeListItem(node(id))),
+    byAttr: (name, value) =>
+      (store.indexes.byAttr[name]?.[attrValueKey(value)] ?? []).flatMap((id) =>
+        nodeListItem(node(id)),
+      ),
+  };
+}
+
+export function measureStore(store: AstStore): AstStoreMeasurement {
+  return {
+    nodeCount: Object.keys(store.nodes).length,
+    byteSize: new TextEncoder().encode(JSON.stringify(store)).length,
+  };
+}
+
+function sentenceStoreNode(input: {
+  readonly document: RawLinguisticsDocumentInput;
+  readonly index: number;
+  readonly sentence: RawLinguisticsSentenceInput;
+}): BuildResult {
+  const id = sentenceId(input.index);
+  const source = sentenceSource({
+    document: input.document,
+    index: input.index,
+    sentence: input.sentence,
+  });
+  const child = sentenceChild({
+    sentenceId: id,
+    sentence: input.sentence,
+    source,
+  });
+  const node: AstStoreNode = {
+    id,
+    kind: "Sentence",
+    parent: documentId,
+    children: [child.nodeId],
+    attrs: sentenceAttrs({
+      sentence: input.sentence,
+      source,
+    }),
+    raw: input.sentence,
+  };
+
+  return {
+    nodeId: id,
+    span: source.span,
+    state: {
+      ...child.state,
+      nodes: withNode(child.state.nodes, node),
+    },
+  };
+}
+
+function sentenceChild(input: {
+  readonly sentenceId: AstStoreNodeId;
+  readonly sentence: RawLinguisticsSentenceInput;
+  readonly source: RawLinguisticsSentenceSourceInput;
+}): BuildResult {
+  const state = emptyBuildState();
+
+  return input.sentence.constituency?.format === "ptb"
+    ? buildPtbNode({
+        parent: input.sentenceId,
+        sentence: input.sentence,
+        sentenceId: input.sentenceId,
+        source: input.source,
+        state,
+        tree: parsePtb(input.sentence.constituency.parse),
+      })
+    : directTokenPhrase({
+        parent: input.sentenceId,
+        sentence: input.sentence,
+        sentenceId: input.sentenceId,
+        source: input.source,
+        state,
+      });
+}
+
+function buildPtbNode(input: {
+  readonly parent: AstStoreNodeId;
+  readonly sentence: RawLinguisticsSentenceInput;
+  readonly sentenceId: AstStoreNodeId;
+  readonly source: RawLinguisticsSentenceSourceInput;
+  readonly state: BuildState;
+  readonly tree: PtbTree;
+}): BuildResult {
+  if (isPreterminal(input.tree)) {
+    return tokenStoreNode({
+      parent: input.parent,
+      sentenceId: input.sentenceId,
+      source: input.source,
+      state: input.state,
+      token: input.sentence.tokens[input.state.tokenIndex],
+    });
+  }
+
+  const id = phraseId({
+    index: input.state.nextPhraseIndex,
+    sentenceId: input.sentenceId,
+  });
+  const childBuild = input.tree.children.reduce<{
+    readonly children: readonly AstStoreNodeId[];
+    readonly spans: readonly ProseAstV1Span[];
+    readonly state: BuildState;
+  }>(
+    (current, child) => {
+      if (typeof child === "string") {
+        return current;
+      }
+
+      const built = buildPtbNode({
+        parent: id,
+        sentence: input.sentence,
+        sentenceId: input.sentenceId,
+        source: input.source,
+        state: current.state,
+        tree: child,
+      });
+
+      return {
+        children: [...current.children, built.nodeId],
+        spans: [...current.spans, ...spanListItem(built.span)],
+        state: built.state,
+      };
+    },
+    {
+      children: [],
+      spans: [],
+      state: {
+        ...input.state,
+        nextPhraseIndex: input.state.nextPhraseIndex + 1,
+      },
+    },
+  );
+  const span = nodeSpan(childBuild.spans);
+  const node: AstStoreNode = {
+    id,
+    kind: "Phrase",
+    parent: input.parent,
+    children: childBuild.children,
+    attrs: phraseAttrs({
+      cat: input.tree.cat,
+      source: input.source,
+      span,
+    }),
+    raw: input.tree,
+  };
+
+  return {
+    nodeId: id,
+    span,
+    state: {
+      ...childBuild.state,
+      nodes: withNode(childBuild.state.nodes, node),
+    },
+  };
+}
+
+function directTokenPhrase(input: {
+  readonly parent: AstStoreNodeId;
+  readonly sentence: RawLinguisticsSentenceInput;
+  readonly sentenceId: AstStoreNodeId;
+  readonly source: RawLinguisticsSentenceSourceInput;
+  readonly state: BuildState;
+}): BuildResult {
+  const id = phraseId({
+    index: input.state.nextPhraseIndex,
+    sentenceId: input.sentenceId,
+  });
+  const childBuild = input.sentence.tokens.reduce<{
+    readonly children: readonly AstStoreNodeId[];
+    readonly spans: readonly ProseAstV1Span[];
+    readonly state: BuildState;
+  }>(
+    (current, token) => {
+      const built = tokenStoreNode({
+        parent: id,
+        sentenceId: input.sentenceId,
+        source: input.source,
+        state: current.state,
+        token,
+      });
+
+      return {
+        children: [...current.children, built.nodeId],
+        spans: [...current.spans, ...spanListItem(built.span)],
+        state: built.state,
+      };
+    },
+    {
+      children: [],
+      spans: [],
+      state: {
+        ...input.state,
+        nextPhraseIndex: input.state.nextPhraseIndex + 1,
+      },
+    },
+  );
+  const span = nodeSpan(childBuild.spans);
+  const node: AstStoreNode = {
+    id,
+    kind: "Phrase",
+    parent: input.parent,
+    children: childBuild.children,
+    attrs: phraseAttrs({
+      cat: "FRAG",
+      source: input.source,
+      span,
+    }),
+    raw: null,
+  };
+
+  return {
+    nodeId: id,
+    span,
+    state: {
+      ...childBuild.state,
+      nodes: withNode(childBuild.state.nodes, node),
+    },
+  };
+}
+
+function tokenStoreNode(input: {
+  readonly parent: AstStoreNodeId;
+  readonly sentenceId: AstStoreNodeId;
+  readonly source: RawLinguisticsSentenceSourceInput;
+  readonly state: BuildState;
+  readonly token: RawTokenInput | undefined;
+}): BuildResult {
+  const id = tokenId({
+    index: input.state.tokenIndex,
+    sentenceId: input.sentenceId,
+  });
+  const span =
+    input.token === undefined
+      ? null
+      : sourceSpan({
+          source: input.source,
+          span: input.token.span,
+        });
+  const node: AstStoreNode = {
+    id,
+    kind: "Token",
+    parent: input.parent,
+    children: [],
+    attrs:
+      input.token === undefined
+        ? {}
+        : tokenAttrs({
+            sentenceId: input.sentenceId,
+            source: input.source,
+            token: input.token,
+          }),
+    raw: input.token ?? null,
+  };
+
+  return {
+    nodeId: id,
+    span,
+    state: {
+      ...input.state,
+      nodes: withNode(input.state.nodes, node),
+      tokenIndex: input.state.tokenIndex + 1,
+    },
+  };
+}
+
+function sentenceAttrs(input: {
+  readonly sentence: RawLinguisticsSentenceInput;
+  readonly source: RawLinguisticsSentenceSourceInput;
+}): DataRecord {
+  return {
+    headingPath: input.source.headingPath,
+    id: input.sentence.id,
+    index: input.source.index,
+    markdownKind: input.source.markdownKind,
+    ...(input.source.span === null ? {} : { span: spanValue(input.source.span) }),
+    ...(input.source.sourceRanges === undefined
+      ? {}
+      : { sourceRanges: input.source.sourceRanges.map(spanValue) }),
+    text: input.sentence.text,
+  };
+}
+
+function phraseAttrs(input: {
+  readonly cat: string;
+  readonly source: RawLinguisticsSentenceSourceInput;
+  readonly span: ProseAstV1Span | null;
+}): DataRecord {
+  return {
+    cat: input.cat,
+    ...(input.span === null
+      ? {}
+      : {
+          span: spanValue(input.span),
+          text: textForSpan({
+            source: input.source,
+            span: input.span,
+          }),
+        }),
+  };
+}
+
+function tokenAttrs(input: {
+  readonly sentenceId: AstStoreNodeId;
+  readonly source: RawLinguisticsSentenceSourceInput;
+  readonly token: RawTokenInput;
+}): DataRecord {
+  const span = sourceSpan({
+    source: input.source,
+    span: input.token.span,
+  });
+
+  return {
+    deprel: normalizedDeprel(input.token.deprel),
+    feats: dataRecord(input.token.morph),
+    head: headId({
+      sentenceId: input.sentenceId,
+      token: input.token,
+    }),
+    index: input.token.index,
+    lemma: input.token.lemma,
+    ...(input.token.ner === undefined ? {} : { ner: input.token.ner }),
+    span: spanValue(span),
+    text: input.token.text,
+    upos: input.token.pos,
+    xpos: input.token.tag,
+  };
+}
+
+function buildIndexes(nodes: Readonly<Record<AstStoreNodeId, AstStoreNode>>): AstStoreIndexes {
+  const nodeList = Object.values(nodes);
+
+  return {
+    byKind: nodeList.reduce<AstStoreIndexes["byKind"]>(
+      (index, node) => appendIndexValue(index, node.kind, node.id),
+      {},
+    ),
+    byAttr: nodeList.reduce<AstStoreIndexes["byAttr"]>(indexNodeAttrs, {}),
+  };
+}
+
+function indexNodeAttrs(
+  index: AstStoreIndexes["byAttr"],
+  node: AstStoreNode,
+): AstStoreIndexes["byAttr"] {
+  return Object.entries(node.attrs).reduce<AstStoreIndexes["byAttr"]>(
+    (current, [name, value]) => ({
+      ...current,
+      [name]: appendIndexValue(current[name] ?? {}, attrValueKey(value), node.id),
+    }),
+    index,
+  );
+}
+
+function appendIndexValue(
+  index: Readonly<Record<string, readonly AstStoreNodeId[]>>,
+  key: string,
+  id: AstStoreNodeId,
+): Readonly<Record<string, readonly AstStoreNodeId[]>> {
+  return {
+    ...index,
+    [key]: [...(index[key] ?? []), id],
+  };
+}
+
+function attrValueKey(value: DataValue): string {
+  return typeof value === "string" ? value : JSON.stringify(stableDataValue(value));
+}
+
+function stableDataValue(value: DataValue): DataValue {
+  if (isDataArray(value)) {
+    return value.map(stableDataValue);
+  }
+
+  if (isDataRecord(value)) {
+    return Object.fromEntries(
+      Object.entries(value)
+        .sort(([left], [right]) => left.localeCompare(right))
+        .map(([key, item]) => [key, stableDataValue(item)]),
+    );
+  }
+
+  return value;
+}
+
+function isDataRecord(value: DataValue): value is DataRecord {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isDataArray(value: DataValue): value is readonly DataValue[] {
+  return Array.isArray(value);
+}
+
+function dataRecord(input: Readonly<Record<string, string>>): DataRecord {
+  return Object.fromEntries(Object.entries(input).map(([key, value]) => [key, value]));
+}
+
+function withNode(
+  nodes: Readonly<Record<AstStoreNodeId, AstStoreNode>>,
+  node: AstStoreNode,
+): Readonly<Record<AstStoreNodeId, AstStoreNode>> {
+  return {
+    ...nodes,
+    [node.id]: node,
+  };
+}
+
+function mergeNodes(
+  nodeSets: readonly Readonly<Record<AstStoreNodeId, AstStoreNode>>[],
+): Readonly<Record<AstStoreNodeId, AstStoreNode>> {
+  return nodeSets.reduce<Readonly<Record<AstStoreNodeId, AstStoreNode>>>(
+    (merged, nodes) => ({
+      ...merged,
+      ...nodes,
+    }),
+    {},
+  );
+}
+
+function emptyBuildState(): BuildState {
+  return {
+    nextPhraseIndex: 1,
+    nodes: {},
+    tokenIndex: 0,
+  };
+}
+
+function ancestors(node: HydratedAstStoreNode | null): readonly HydratedAstStoreNode[] {
+  return node?.parentNode === undefined || node.parentNode === null
+    ? []
+    : [node.parentNode, ...ancestors(node.parentNode)];
+}
+
+function closest(
+  node: HydratedAstStoreNode | null,
+  predicate: (node: HydratedAstStoreNode) => boolean,
+): HydratedAstStoreNode | null {
+  return node === null ? null : predicate(node) ? node : closest(node.parentNode, predicate);
+}
+
+function nodeListItem(node: HydratedAstStoreNode | null): readonly HydratedAstStoreNode[] {
+  return node === null ? [] : [node];
+}
+
+function requireNode(node: HydratedAstStoreNode | null, id: AstStoreNodeId): HydratedAstStoreNode {
+  if (node === null) {
+    throw new Error(`AST store is missing required node ${id}.`);
+  }
+
+  return node;
+}
+
+function stringAttr(attrs: DataRecord, key: string): string | null {
+  const value = attrs[key];
+
+  return typeof value === "string" ? value : null;
+}
+
+function spanValue(span: ProseAstV1Span): DataRecord {
+  return {
+    end: span.end,
+    start: span.start,
+  };
+}
+
+function spanListItem(span: ProseAstV1Span | null): readonly ProseAstV1Span[] {
+  return span === null ? [] : [span];
+}
+
+function nodeSpan(spans: readonly ProseAstV1Span[]): ProseAstV1Span | null {
+  return spans.length === 0
+    ? null
+    : {
+        start: Math.min(...spans.map((span) => span.start)),
+        end: Math.max(...spans.map((span) => span.end)),
+      };
+}
+
+function sentenceSource(input: {
+  readonly document: RawLinguisticsDocumentInput;
+  readonly index: number;
+  readonly sentence: RawLinguisticsSentenceInput;
+}): RawLinguisticsSentenceSourceInput {
+  return (
+    input.document.sentenceSourceMap.find((source) => source.id === input.sentence.id) ??
+    input.document.sentenceSourceMap[input.index] ?? {
+      headingPath: [],
+      id: input.sentence.id,
+      index: input.index,
+      markdownKind: "statement",
+      span: {
+        start: 0,
+        end: input.sentence.text.length,
+      },
+      text: input.sentence.text,
+    }
+  );
+}
+
+function sourceSpan(input: {
+  readonly source: RawLinguisticsSentenceSourceInput;
+  readonly span: ProseAstV1Span;
+}): ProseAstV1Span {
+  const { sourceRanges } = input.source;
+
+  if (sourceRanges === undefined) {
+    return input.source.span === null
+      ? input.span
+      : {
+          start: input.source.span.start + input.span.start,
+          end: input.source.span.start + input.span.end,
+        };
+  }
+
+  const start = sourceRanges[input.span.start];
+  const end = sourceRanges[input.span.end - 1];
+
+  return start === undefined || end === undefined
+    ? (input.source.span ?? input.span)
+    : {
+        start: start.start,
+        end: end.end,
+      };
+}
+
+function textForSpan(input: {
+  readonly source: RawLinguisticsSentenceSourceInput;
+  readonly span: ProseAstV1Span;
+}): string {
+  if (input.source.span === null) {
+    return "";
+  }
+
+  const relativeStart = Math.max(0, input.span.start - input.source.span.start);
+  const relativeEnd = Math.max(relativeStart, input.span.end - input.source.span.start);
+
+  return input.source.text.slice(relativeStart, relativeEnd);
+}
+
+function headId(input: {
+  readonly sentenceId: AstStoreNodeId;
+  readonly token: RawTokenInput;
+}): AstStoreNodeId | null {
+  return input.token.head === null
+    ? null
+    : tokenId({
+        index: input.token.head,
+        sentenceId: input.sentenceId,
+      });
+}
+
+function normalizedDeprel(value: string): string {
+  return value === "ROOT" ? "root" : value;
+}
+
+function sentenceId(index: number): AstStoreNodeId {
+  return `s${String(index + 1)}`;
+}
+
+function phraseId(input: {
+  readonly index: number;
+  readonly sentenceId: AstStoreNodeId;
+}): AstStoreNodeId {
+  return `${input.sentenceId}:p${String(input.index)}`;
+}
+
+function tokenId(input: {
+  readonly index: number;
+  readonly sentenceId: AstStoreNodeId;
+}): AstStoreNodeId {
+  return `${input.sentenceId}:t${String(input.index + 1)}`;
+}
