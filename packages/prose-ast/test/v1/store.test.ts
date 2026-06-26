@@ -92,6 +92,74 @@ void test("round-trips normalized tree walks and indexes id references only", as
   );
 });
 
+void test("attaches coref refs as ids and hydrates them into live nodes", async () => {
+  const document = await readRawFixture("tables.stanza-benepar.linguistics.raw.json");
+  const store = v1.fromRawLinguisticsStore({ document });
+  const experiments = requireStoreNode(store, "s1:t2");
+  const it = requireStoreNode(store, "s2:t1");
+  const linked = v1.withCoreference({
+    clusters: [
+      [
+        { span: requireSpan(experiments) },
+        {
+          confidence: 0.92,
+          provenance: "fixture-coref",
+          span: requireSpan(it),
+        },
+      ],
+    ],
+    store,
+  });
+  const view = v1.hydrateStore(linked);
+  const linkedIt = requireValue(view.node("s2:p2"), "hydrated it");
+
+  assert.equal(linked.nodes["s2:p2"]?.attrs["refersTo"], "s1:t2");
+  assert.deepEqual(linked.nodes["s2:p2"]?.attrs["coref"], {
+    confidence: 0.92,
+    provenance: "fixture-coref",
+  });
+  assert.equal(linkedIt.refersTo?.id, "s1:t2");
+  assert.equal(
+    Object.values(linked.indexes.byAttr["refersTo"] ?? {})
+      .flat()
+      .every((id) => typeof id === "string"),
+    true,
+  );
+});
+
+void test("passes Stanza NER through as entity type attrs", async () => {
+  const document = await readRawFixture("tables.stanza-benepar.linguistics.raw.json");
+  const sentence = requireValue(document.raw.sentences[0], "first sentence");
+  const token = requireValue(sentence.tokens[1], "experiments token");
+  const withNer: RawLinguisticsDocumentInput = {
+    ...document,
+    raw: {
+      ...document.raw,
+      sentences: [
+        {
+          ...sentence,
+          tokens: [
+            ...sentence.tokens.slice(0, 1),
+            {
+              ...token,
+              ner: "ORG",
+            },
+            ...sentence.tokens.slice(2),
+          ],
+        },
+        ...document.raw.sentences.slice(1),
+      ],
+    },
+  };
+  const store = v1.fromRawLinguisticsStore({ document: withNer });
+  const experiments = requireStoreNode(store, "s1:t2");
+
+  assert.equal(experiments.attrs["ner"], "ORG");
+  assert.deepEqual(experiments.attrs["entity"], {
+    type: "ORG",
+  });
+});
+
 void test("measures normalized store size deterministically", async () => {
   const document = await readRawFixture("tables.stanza-benepar.linguistics.raw.json");
   const first = v1.fromRawLinguisticsStore({ document });
@@ -115,12 +183,41 @@ function requireStoreNode(store: AstStore, id: AstStoreNodeId): AstStoreNode {
   return requireValue(store.nodes[id], `store node ${id}`);
 }
 
-function requireValue<T>(value: T | undefined, label: string): T {
-  if (value === undefined) {
+function requireValue<T>(value: T | null | undefined, label: string): T {
+  if (value === undefined || value === null) {
     throw new Error(`missing ${label}`);
   }
 
   return value;
+}
+
+function requireSpan(node: AstStoreNode): {
+  readonly end: number;
+  readonly start: number;
+} {
+  const { ["span"]: span } = node.attrs;
+
+  if (!isSpanRecord(span)) {
+    throw new Error(`missing span for ${node.id}`);
+  }
+
+  return {
+    end: span.end,
+    start: span.start,
+  };
+}
+
+function isSpanRecord(value: unknown): value is {
+  readonly end: number;
+  readonly start: number;
+} {
+  return (
+    isUnknownRecord(value) && typeof value["start"] === "number" && typeof value["end"] === "number"
+  );
+}
+
+function isUnknownRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function unique(values: readonly string[]): readonly string[] {

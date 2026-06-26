@@ -43,7 +43,7 @@ RUN python3 -m venv /opt/aaw-python \
     && python -m pip install --no-cache-dir --upgrade pip==25.1.1 setuptools==80.9.0 wheel==0.45.1 \
     && python -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.7.1 \
     && python -m pip install --no-cache-dir -r /tmp/aaw-linguistics-requirements.txt \
-    && python -c "import benepar, spacy, stanza; benepar.download('benepar_en3'); stanza.download('en', model_dir='/opt/aaw-stanza-resources', package='ewt', processors='tokenize,mwt,pos,lemma,depparse', verbose=True); stanza.download('en', model_dir='/opt/aaw-stanza-resources', package=None, processors={'ner':'ontonotes-ww-multi_nocharlm'}, verbose=True); spacy.blank('en').add_pipe('benepar', config={'model': 'benepar_en3'}); spacy.load('en_core_web_sm'); print(stanza.__name__)"
+    && python -c "import benepar, fastcoref, maverick, spacy, stanza; benepar.download('benepar_en3'); stanza.download('en', model_dir='/opt/aaw-stanza-resources', package='ewt', processors='tokenize,mwt,pos,lemma,depparse', verbose=True); stanza.download('en', model_dir='/opt/aaw-stanza-resources', package=None, processors={'ner':'ontonotes-ww-multi_nocharlm'}, verbose=True); spacy.blank('en').add_pipe('benepar', config={'model': 'benepar_en3'}); spacy.load('en_core_web_sm'); print(stanza.__name__, fastcoref.__name__, maverick.__name__)"
 
 COPY --from=build /workspace/package.json /workspace/pnpm-lock.yaml /workspace/pnpm-workspace.yaml ./
 COPY --from=build /workspace/node_modules ./node_modules

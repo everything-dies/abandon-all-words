@@ -4,6 +4,10 @@ import { realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 import { evaluateA1Gold, type A1EvaluationOptions } from "./linguistics/a1-evaluate.js";
+import {
+  evaluateA15CorefGold,
+  type A15CorefEvaluationOptions,
+} from "./linguistics/a15-coref-evaluate.js";
 import { evaluateA2Gold, type A2EvaluationOptions } from "./linguistics/a2-evaluate.js";
 import { analyzeMarkdownSpecs, type RawLinguisticsOptions } from "./linguistics/raw.js";
 import { parseMarkdownSpecs, type ParseOptions } from "./parse.js";
@@ -40,6 +44,13 @@ type A2EvaluateCommandOptions = {
   readonly erg?: string | undefined;
   readonly out: string;
   readonly timeoutMs?: number | undefined;
+};
+
+type A15CorefEvaluateCommandOptions = {
+  readonly backend: readonly string[];
+  readonly out: string;
+  readonly toolArg: readonly string[];
+  readonly toolCommand?: string | undefined;
 };
 
 export async function main(
@@ -133,6 +144,22 @@ function createProgram(io: CliIo): Command {
 
       io.stdout.write(
         `evaluated ${String(report.sentences.length)} A1 sentence(s); confident-wrong tokens: ${String(report.totals.confidentWrongTokens)}\n`,
+      );
+    });
+
+  program
+    .command("evaluate-a1-coref")
+    .description("run coreference enrichment against the ratified A1.5 coref gold")
+    .argument("<gold-file>")
+    .requiredOption("--out <file>", "evaluation summary JSON file")
+    .option("--backend <name>", "coref backend to evaluate", collectOption, [])
+    .option("--tool-command <command>", "raw coref worker command")
+    .option("--tool-arg <arg>", "argument for the raw coref worker command", collectOption, [])
+    .action(async (goldFile: string, options: A15CorefEvaluateCommandOptions) => {
+      const report = await evaluateA15CorefGold(a15CorefEvaluationOptions({ goldFile, options }));
+
+      io.stdout.write(
+        `evaluated ${String(report.goldSummary.documents)} A1.5 coref document(s); engines: ${report.engines.map((engine) => `${engine.backend}=${engine.metrics.conll.f1.toFixed(4)}`).join(", ")}\n`,
       );
     });
 
@@ -244,6 +271,25 @@ function a2EvaluationOptions(input: {
       grammar: input.options.erg ?? process.env["AAW_ERG_GRAMMAR"] ?? "",
       ...(input.options.timeoutMs === undefined ? {} : { timeoutMs: input.options.timeoutMs }),
     },
+  };
+}
+
+function a15CorefEvaluationOptions(input: {
+  readonly goldFile: string;
+  readonly options: A15CorefEvaluateCommandOptions;
+}): A15CorefEvaluationOptions {
+  return {
+    ...(input.options.backend.length === 0 ? {} : { backends: input.options.backend }),
+    goldFile: input.goldFile,
+    outFile: input.options.out,
+    ...(input.options.toolCommand === undefined
+      ? {}
+      : {
+          tool: {
+            args: input.options.toolArg,
+            command: input.options.toolCommand,
+          },
+        }),
   };
 }
 

@@ -622,6 +622,75 @@ void test("prose-ast evaluate-a1 consumes frozen spec-register normalizer cache"
   }
 });
 
+void test("prose-ast evaluate-a1-coref reports confident-wrong from gold-blind coref output", async () => {
+  const worker = fileURLToPath(new URL("../../tools/linguistics/coref_worker.py", import.meta.url));
+  const goldFile = join(await mkdtemp(join(tmpdir(), "aaw-a15-coref-gold-")), "coref.json");
+  const outFile = join(await mkdtemp(join(tmpdir(), "aaw-a15-coref-eval-")), "summary.json");
+  const stdout = writable();
+  const stderr = writable();
+
+  try {
+    await writeTinyCorefGold(goldFile);
+
+    const code = await main(
+      [
+        "evaluate-a1-coref",
+        goldFile,
+        "--out",
+        outFile,
+        "--backend",
+        "fixture",
+        "--tool-command",
+        "python3",
+        "--tool-arg",
+        worker,
+        "--tool-arg",
+        "--fixture-mode",
+        "--tool-arg",
+        "wrong",
+      ],
+      {
+        stderr,
+        stdout,
+      },
+    );
+    const report = JSON.parse(await readFile(outFile, "utf8")) as {
+      readonly engines: readonly {
+        readonly backend: string;
+        readonly deterministic: boolean;
+        readonly metrics: {
+          readonly confidentWrongLinks: number;
+          readonly mentions: {
+            readonly exactMatches: number;
+          };
+        };
+      }[];
+      readonly goldSummary: {
+        readonly documents: number;
+      };
+      readonly recommendation: {
+        readonly backend: string;
+      };
+    };
+    const [engine] = report.engines;
+
+    assert.equal(code, 0);
+    assert.equal(stderr.value(), "");
+    assert.equal(stdout.value(), "evaluated 1 A1.5 coref document(s); engines: fixture=0.2500\n");
+    assert.equal(report.goldSummary.documents, 1);
+    assert.equal(engine?.backend, "fixture");
+    assert.equal(engine?.deterministic, true);
+    assert.equal(engine?.metrics.mentions.exactMatches, 1);
+    assert.equal(engine?.metrics.confidentWrongLinks, 1);
+    assert.equal(report.recommendation.backend, "fixture");
+  } finally {
+    await Promise.all([
+      rm(dirname(goldFile), { force: true, recursive: true }),
+      rm(dirname(outFile), { force: true, recursive: true }),
+    ]);
+  }
+});
+
 void test("prose-ast evaluate-a2 reports real confident-wrong from gold-blind verdicts", async () => {
   const fixture = fileURLToPath(
     new URL("../../fixtures/deep-grammar-fixture.mjs", import.meta.url),
@@ -763,6 +832,45 @@ async function writeTinyA2Gold(path: string): Promise<void> {
             text: "The dog barked.",
           }),
         ],
+      },
+      null,
+      2,
+    ),
+  );
+}
+
+async function writeTinyCorefGold(path: string): Promise<void> {
+  const text = "Alice met Bob. She smiled.";
+
+  await mkdir(dirname(path), { recursive: true });
+  await writeFile(
+    path,
+    JSON.stringify(
+      {
+        documents: [
+          {
+            clusters: [
+              [
+                {
+                  end: 5,
+                  start: 0,
+                  text: "Alice",
+                },
+                {
+                  end: 18,
+                  start: 15,
+                  text: "She",
+                },
+              ],
+            ],
+            docId: "tiny-coref",
+            text,
+          },
+        ],
+        n: 1,
+        schemaVersion: "prose-ast/v1",
+        slice: "A1.5",
+        tier: "coref",
       },
       null,
       2,

@@ -332,7 +332,14 @@ function tokenNode(input: {
         head,
         lemma: input.token.lemma,
         morph: input.token.morph,
-        ...(input.token.ner === undefined ? {} : { ner: input.token.ner }),
+        ...(input.token.ner === undefined
+          ? {}
+          : {
+              entity: {
+                type: input.token.ner,
+              },
+              ner: input.token.ner,
+            }),
         pos: input.token.pos,
         tag: input.token.tag,
       },

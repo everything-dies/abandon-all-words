@@ -55,6 +55,14 @@ export type AstStoreMeasurement = {
   readonly nodeCount: number;
 };
 
+export type CorefMentionStoreInput = {
+  readonly confidence?: number | undefined;
+  readonly provenance?: string | undefined;
+  readonly span: ProseAstV1Span;
+};
+
+export type CorefClusterStoreInput = readonly CorefMentionStoreInput[];
+
 type BuildState = {
   readonly nextPhraseIndex: number;
   readonly nodes: Readonly<Record<AstStoreNodeId, AstStoreNode>>;
@@ -142,6 +150,24 @@ export function measureStore(store: AstStore): AstStoreMeasurement {
   return {
     nodeCount: Object.keys(store.nodes).length,
     byteSize: new TextEncoder().encode(JSON.stringify(store)).length,
+  };
+}
+
+export function withCoreference(input: {
+  readonly clusters: readonly CorefClusterStoreInput[];
+  readonly provenance?: string | undefined;
+  readonly store: AstStore;
+}): AstStore {
+  const nodes = input.clusters.reduce<Readonly<Record<AstStoreNodeId, AstStoreNode>>>(
+    (current, cluster) =>
+      withCoreferenceCluster({ cluster, nodes: current, provenance: input.provenance }),
+    input.store.nodes,
+  );
+
+  return {
+    ...input.store,
+    nodes,
+    indexes: buildIndexes(nodes),
   };
 }
 
@@ -452,7 +478,14 @@ function tokenAttrs(input: {
     }),
     index: input.token.index,
     lemma: input.token.lemma,
-    ...(input.token.ner === undefined ? {} : { ner: input.token.ner }),
+    ...(input.token.ner === undefined
+      ? {}
+      : {
+          entity: {
+            type: input.token.ner,
+          },
+          ner: input.token.ner,
+        }),
     span: spanValue(span),
     text: input.token.text,
     upos: input.token.pos,
@@ -516,7 +549,7 @@ function stableDataValue(value: DataValue): DataValue {
   return value;
 }
 
-function isDataRecord(value: DataValue): value is DataRecord {
+function isDataRecord(value: unknown): value is DataRecord {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
@@ -526,6 +559,80 @@ function isDataArray(value: DataValue): value is readonly DataValue[] {
 
 function dataRecord(input: Readonly<Record<string, string>>): DataRecord {
   return Object.fromEntries(Object.entries(input).map(([key, value]) => [key, value]));
+}
+
+function withCoreferenceCluster(input: {
+  readonly cluster: CorefClusterStoreInput;
+  readonly nodes: Readonly<Record<AstStoreNodeId, AstStoreNode>>;
+  readonly provenance?: string | undefined;
+}): Readonly<Record<AstStoreNodeId, AstStoreNode>> {
+  const mentions = input.cluster.flatMap((mention) =>
+    alignedMention({
+      mention,
+      nodes: input.nodes,
+    }),
+  );
+  const [target] = mentions;
+
+  return target === undefined
+    ? input.nodes
+    : mentions.slice(1).reduce<Readonly<Record<AstStoreNodeId, AstStoreNode>>>(
+        (nodes, mention) =>
+          mention.node.id === target.node.id
+            ? nodes
+            : withNode(nodes, {
+                ...mention.node,
+                attrs: {
+                  ...mention.node.attrs,
+                  coref: {
+                    confidence: mention.mention.confidence ?? 1,
+                    provenance: mention.mention.provenance ?? input.provenance ?? "coref",
+                  },
+                  refersTo: target.node.id,
+                },
+              }),
+        input.nodes,
+      );
+}
+
+function alignedMention(input: {
+  readonly mention: CorefMentionStoreInput;
+  readonly nodes: Readonly<Record<AstStoreNodeId, AstStoreNode>>;
+}): readonly {
+  readonly mention: CorefMentionStoreInput;
+  readonly node: AstStoreNode;
+}[] {
+  const [node] = Object.values(input.nodes)
+    .filter((candidate) => sameSpan(recordSpan(candidate.attrs["span"]), input.mention.span))
+    .sort((left, right) => corefNodeRank(left) - corefNodeRank(right));
+
+  return node === undefined
+    ? []
+    : [
+        {
+          mention: input.mention,
+          node,
+        },
+      ];
+}
+
+function corefNodeRank(node: AstStoreNode): number {
+  return node.kind === "Phrase" ? 0 : node.kind === "Token" ? 1 : node.kind === "Sentence" ? 2 : 3;
+}
+
+function recordSpan(value: DataValue | undefined): ProseAstV1Span | null {
+  return isDataRecord(value) &&
+    typeof value["start"] === "number" &&
+    typeof value["end"] === "number"
+    ? {
+        end: value["end"],
+        start: value["start"],
+      }
+    : null;
+}
+
+function sameSpan(left: ProseAstV1Span | null, right: ProseAstV1Span): boolean {
+  return left !== null && left.start === right.start && left.end === right.end;
 }
 
 function withNode(
