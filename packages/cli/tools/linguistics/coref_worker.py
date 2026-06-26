@@ -233,20 +233,24 @@ class FastCorefBackend:
         }
 
     def analyze(self, documents: Sequence[DocumentInput]) -> JsonObject:
-        predictions = self._model.predict(texts=[document.text for document in documents])
-
         return {
             "diagnostics": [],
-            "documents": [
-                coref_document(
-                    clusters=fastcoref_clusters(document=document, prediction=prediction),
-                    document=document,
-                )
-                for document, prediction in zip(documents, predictions)
-            ],
+            "documents": [self._analyze_document(document) for document in documents],
             "schemaVersion": "linguistics/coref/v0",
             "tool": self._tool,
         }
+
+    def _analyze_document(self, document: DocumentInput) -> JsonObject:
+        try:
+            predictions = self._model.predict(texts=[document.text])
+            prediction = predictions[0] if len(predictions) > 0 else None
+
+            return coref_document(
+                clusters=[] if prediction is None else fastcoref_clusters(document=document, prediction=prediction),
+                document=document,
+            )
+        except Exception as error:
+            return coref_error_document(document=document, error=error)
 
 
 class MaverickBackend:
@@ -509,6 +513,21 @@ def coref_document(document: DocumentInput, clusters: Sequence[Sequence[Mention]
     }
 
 
+def coref_error_document(document: DocumentInput, error: Exception) -> JsonObject:
+    return {
+        "clusters": [],
+        "diagnostics": [
+            {
+                "code": "coref.worker.document_error",
+                "message": str(error),
+                "severity": "error",
+            }
+        ],
+        "id": document.id,
+        "text": document.text,
+    }
+
+
 def mention_json(mention: Mention) -> JsonObject:
     return {
         **({} if mention.confidence is None else {"confidence": mention.confidence}),
@@ -534,4 +553,7 @@ def version_for(distribution: str) -> str:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    exit_code = main()
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(exit_code)
