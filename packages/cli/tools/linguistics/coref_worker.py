@@ -14,6 +14,8 @@ from typing import Any, Optional, Protocol, TextIO
 
 JsonObject = dict[str, object]
 
+FASTCOREF_PREDICT_BATCH_SIZE = 8
+
 
 @dataclass(frozen=True)
 class DocumentInput:
@@ -233,12 +235,34 @@ class FastCorefBackend:
         }
 
     def analyze(self, documents: Sequence[DocumentInput]) -> JsonObject:
+        analyzed_documents: list[JsonObject] = []
+        for start in range(0, len(documents), FASTCOREF_PREDICT_BATCH_SIZE):
+            analyzed_documents.extend(
+                self._analyze_chunk(documents[start : start + FASTCOREF_PREDICT_BATCH_SIZE])
+            )
+
         return {
             "diagnostics": [],
-            "documents": [self._analyze_document(document) for document in documents],
+            "documents": analyzed_documents,
             "schemaVersion": "linguistics/coref/v0",
             "tool": self._tool,
         }
+
+    def _analyze_chunk(self, documents: Sequence[DocumentInput]) -> Sequence[JsonObject]:
+        try:
+            predictions = self._model.predict(texts=[document.text for document in documents])
+
+            return [
+                coref_document(
+                    clusters=[]
+                    if index >= len(predictions)
+                    else fastcoref_clusters(document=document, prediction=predictions[index]),
+                    document=document,
+                )
+                for index, document in enumerate(documents)
+            ]
+        except Exception:
+            return [self._analyze_document(document) for document in documents]
 
     def _analyze_document(self, document: DocumentInput) -> JsonObject:
         try:
