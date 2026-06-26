@@ -15,6 +15,7 @@ import { defaultRawCorefTool } from "./tool.js";
 
 export type A15CorefEvaluationOptions = {
   readonly backends?: readonly string[] | undefined;
+  readonly confidenceThreshold?: number | undefined;
   readonly goldFile: string;
   readonly outFile: string;
   readonly tool?: RawCorefToolOptions | undefined;
@@ -22,6 +23,7 @@ export type A15CorefEvaluationOptions = {
 
 export type A15CorefEvaluationReport = {
   readonly schemaVersion: "aaw/a1.5-coref-evaluation/v0";
+  readonly confidenceThreshold: number;
   readonly engines: readonly A15CorefEngineReport[];
   readonly goldFile: string;
   readonly goldSummary: A15GoldSummary;
@@ -106,19 +108,21 @@ type CorefDocumentPair = {
 type Cluster = readonly Mention[];
 
 type Mention = {
-  readonly confidence: number;
+  readonly confidence?: number | undefined;
   readonly end: number;
   readonly key: string;
   readonly start: number;
   readonly text: string;
 };
 
-const defaultBackends = ["fastcoref", "maverick"] as const;
+const defaultBackends = ["f-coref", "lingmess"] as const;
+const defaultConfidenceThreshold = 0.9;
 
 export async function evaluateA15CorefGold(
   input: A15CorefEvaluationOptions,
 ): Promise<A15CorefEvaluationReport> {
   const resolvedGoldFile = resolve(input.goldFile);
+  const confidenceThreshold = input.confidenceThreshold ?? defaultConfidenceThreshold;
   const gold = goldFile(JSON.parse(await readFile(resolvedGoldFile, "utf8")));
   const documents = gold.documents.map((document) => ({
     id: document.docId,
@@ -130,9 +134,11 @@ export async function evaluateA15CorefGold(
     goldDocuments: gold.documents,
     metaUrl: import.meta.url,
     tool: input.tool,
+    confidenceThreshold,
   });
   const report = {
     schemaVersion: "aaw/a1.5-coref-evaluation/v0" as const,
+    confidenceThreshold,
     engines,
     goldFile: input.goldFile,
     goldSummary: goldSummary(gold.documents),
@@ -152,6 +158,7 @@ function evaluateBackends(input: {
   readonly goldDocuments: readonly A15GoldDocument[];
   readonly metaUrl: string;
   readonly tool?: RawCorefToolOptions | undefined;
+  readonly confidenceThreshold: number;
 }): Promise<readonly A15CorefEngineReport[]> {
   return input.backends.reduce<Promise<readonly A15CorefEngineReport[]>>(
     async (promise, backend) => [
@@ -162,6 +169,7 @@ function evaluateBackends(input: {
         goldDocuments: input.goldDocuments,
         metaUrl: input.metaUrl,
         tool: input.tool,
+        confidenceThreshold: input.confidenceThreshold,
       }),
     ],
     Promise.resolve([]),
@@ -174,6 +182,7 @@ async function evaluateBackend(input: {
   readonly goldDocuments: readonly A15GoldDocument[];
   readonly metaUrl: string;
   readonly tool?: RawCorefToolOptions | undefined;
+  readonly confidenceThreshold: number;
 }): Promise<A15CorefEngineReport> {
   const tool = toolForBackend({
     backend: input.backend,
@@ -196,7 +205,12 @@ async function evaluateBackend(input: {
     }),
     gold,
   }));
-  const documents = pairs.map((pair) => documentReport(pair));
+  const documents = pairs.map((pair) =>
+    documentReport({
+      ...pair,
+      confidenceThreshold: input.confidenceThreshold,
+    }),
+  );
 
   return {
     backend: input.backend,
@@ -246,8 +260,11 @@ function requireEngineDocument(input: {
   return document;
 }
 
-function documentReport(input: CorefDocumentPair): A15CorefDocumentReport {
+function documentReport(
+  input: CorefDocumentPair & { readonly confidenceThreshold: number },
+): A15CorefDocumentReport {
   const metrics = metricsFor({
+    confidenceThreshold: input.confidenceThreshold,
     engine: clustersFromRaw(input.engine.clusters),
     gold: clustersFromGold(input.gold.clusters),
   });
@@ -260,6 +277,7 @@ function documentReport(input: CorefDocumentPair): A15CorefDocumentReport {
 }
 
 function metricsFor(input: {
+  readonly confidenceThreshold: number;
   readonly engine: readonly Cluster[];
   readonly gold: readonly Cluster[];
 }): A15CorefMetrics {
@@ -294,6 +312,7 @@ function metricsFor(input: {
       },
     },
     confidentWrongLinks: confidentWrongLinks({
+      confidenceThreshold: input.confidenceThreshold,
       engine: input.engine,
       gold: input.gold,
     }),
@@ -327,13 +346,17 @@ function clustersFromGold(clusters: readonly (readonly GoldMention[])[]): readon
 
 function clustersFromRaw(clusters: readonly (readonly RawCorefMention[])[]): readonly Cluster[] {
   return clusters.map((cluster) =>
-    cluster.map((mention) => ({
-      confidence: mention.confidence ?? 1,
-      end: mention.end,
-      key: mentionKey(mention),
-      start: mention.start,
-      text: mention.text,
-    })),
+    cluster.map((mention) => {
+      const confidence = confidenceAttr(mention);
+
+      return {
+        ...(confidence === undefined ? {} : { confidence }),
+        end: mention.end,
+        key: mentionKey(mention),
+        start: mention.start,
+        text: mention.text,
+      };
+    }),
   );
 }
 
@@ -347,6 +370,7 @@ function exactMentionMatches(input: {
 }
 
 function confidentWrongLinks(input: {
+  readonly confidenceThreshold: number;
   readonly engine: readonly Cluster[];
   readonly gold: readonly Cluster[];
 }): number {
@@ -357,6 +381,7 @@ function confidentWrongLinks(input: {
       sum +
       cluster.slice(1).filter((mention) =>
         confidentWrongLink({
+          confidenceThreshold: input.confidenceThreshold,
           goldMap,
           mention,
           representative: cluster[0],
@@ -367,11 +392,16 @@ function confidentWrongLinks(input: {
 }
 
 function confidentWrongLink(input: {
+  readonly confidenceThreshold: number;
   readonly goldMap: Readonly<Record<string, number>>;
   readonly mention: Mention;
   readonly representative: Mention | undefined;
 }): boolean {
-  if (input.representative === undefined || input.mention.confidence < 1) {
+  if (
+    input.representative === undefined ||
+    input.mention.confidence === undefined ||
+    input.mention.confidence < input.confidenceThreshold
+  ) {
     return false;
   }
 
@@ -659,6 +689,15 @@ function mentionCount(clusters: readonly Cluster[]): number {
 
 function mentionKey(mention: Pick<Mention, "end" | "start">): string {
   return `${String(mention.start)}:${String(mention.end)}`;
+}
+
+function confidenceAttr(mention: RawCorefMention): number | undefined {
+  return mention.confidence === undefined ||
+    !Number.isFinite(mention.confidence) ||
+    mention.confidence < 0 ||
+    mention.confidence > 1
+    ? undefined
+    : mention.confidence;
 }
 
 function f1(input: { readonly precision: number; readonly recall: number }): number {

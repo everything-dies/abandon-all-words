@@ -7,6 +7,7 @@ import os
 import re
 import sys
 from collections.abc import Sequence
+from contextlib import redirect_stdout
 from dataclasses import dataclass
 from importlib import metadata
 from typing import Any, Optional, Protocol, TextIO
@@ -28,7 +29,7 @@ class Request:
 
 @dataclass(frozen=True)
 class Mention:
-    confidence: float
+    confidence: Optional[float]
     end: int
     start: int
     text: str
@@ -38,8 +39,9 @@ class Mention:
 class ToolConfig:
     backend: str
     device: str
-    fastcoref_model: str
+    f_coref_model: str
     fixture_mode: str
+    lingmess_model: str
     maverick_model: str
 
 
@@ -49,15 +51,17 @@ class Backend(Protocol):
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     options = parse_args(argv)
-    backend = backend_for(
-        ToolConfig(
-            backend=options.backend,
-            device=options.device,
-            fastcoref_model=options.fastcoref_model,
-            fixture_mode=options.fixture_mode,
-            maverick_model=options.maverick_model,
+    with redirect_stdout(sys.stderr):
+        backend = backend_for(
+            ToolConfig(
+                backend=options.backend,
+                device=options.device,
+                f_coref_model=options.f_coref_model,
+                fixture_mode=options.fixture_mode,
+                lingmess_model=options.lingmess_model,
+                maverick_model=options.maverick_model,
+            )
         )
-    )
     stream_requests(StreamInput(stdin=sys.stdin, stdout=sys.stdout, backend=backend))
 
     return 0
@@ -65,10 +69,24 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
 def parse_args(argv: Optional[Sequence[str]]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="AAW raw coreference JSON-lines worker")
-    parser.add_argument("--backend", choices=["fastcoref", "maverick", "fixture"], default="fastcoref")
+    parser.add_argument(
+        "--backend",
+        choices=["f-coref", "fastcoref", "lingmess", "maverick", "fixture"],
+        default="f-coref",
+    )
     parser.add_argument("--device", default=os.environ.get("AAW_COREF_DEVICE", "cpu"))
-    parser.add_argument("--fastcoref-model", default="biu-nlp/f-coref")
-    parser.add_argument("--fixture-mode", choices=["correct", "low-confidence", "wrong"], default="correct")
+    parser.add_argument(
+        "--f-coref-model",
+        "--fastcoref-model",
+        default="biu-nlp/f-coref",
+        dest="f_coref_model",
+    )
+    parser.add_argument(
+        "--fixture-mode",
+        choices=["correct", "wrong-high", "wrong-low", "noisy-wrong-high", "low-confidence", "wrong"],
+        default="correct",
+    )
+    parser.add_argument("--lingmess-model", default="biu-nlp/lingmess-coref")
     parser.add_argument("--maverick-model", default="sapienzanlp/maverick-mes-ontonotes")
 
     return parser.parse_args(argv)
@@ -78,9 +96,16 @@ def backend_for(config: ToolConfig) -> Backend:
     if config.backend == "fixture":
         return FixtureBackend(config)
     if config.backend == "maverick":
+        if config.device != "cuda":
+            raise ValueError(
+                "Maverick is parked for local CPU/MPS runs; use f-coref or lingmess locally, "
+                "or run Maverick only in a cloud/CUDA environment."
+            )
         return MaverickBackend(config)
+    if config.backend == "lingmess":
+        return FastCorefBackend(config=config, model_kind="lingmess")
 
-    return FastCorefBackend(config)
+    return FastCorefBackend(config=config, model_kind="f-coref")
 
 
 @dataclass(frozen=True)
@@ -102,10 +127,10 @@ def stream_requests(input: StreamInput) -> None:
 def handle_request(line: str, backend: Backend) -> JsonObject:
     try:
         payload = parse_payload(line)
-        return {
-            **backend.analyze(payload.documents),
-            "requestId": payload.request_id,
-        }
+        with redirect_stdout(sys.stderr):
+            analysis = backend.analyze(payload.documents)
+
+        return {**analysis, "requestId": payload.request_id}
     except Exception as error:
         return {
             "diagnostics": [
@@ -160,8 +185,13 @@ class FixtureBackend:
 
     def __init__(self, config: ToolConfig) -> None:
         self._mode = config.fixture_mode
+        if self._mode.startswith("noisy"):
+            print("fixture backend loading")
 
     def analyze(self, documents: Sequence[DocumentInput]) -> JsonObject:
+        if self._mode.startswith("noisy"):
+            print("fixture backend analyzing")
+
         return {
             "diagnostics": [],
             "documents": [fixture_document(document=document, mode=self._mode) for document in documents],
@@ -178,19 +208,22 @@ class FastCorefBackend:
     _model: Any
     _tool: JsonObject
 
-    def __init__(self, config: ToolConfig) -> None:
+    def __init__(self, config: ToolConfig, model_kind: str) -> None:
         patch_fastcoref_attention()
-        from fastcoref import FCoref  # type: ignore[import-untyped]
+        from fastcoref import FCoref, LingMessCoref  # type: ignore[import-untyped]
 
-        self._model = FCoref(
+        model_class = LingMessCoref if model_kind == "lingmess" else FCoref
+        model_name = config.lingmess_model if model_kind == "lingmess" else config.f_coref_model
+
+        self._model = model_class(
             device=config.device,
             enable_progress_bar=False,
-            model_name_or_path=config.fastcoref_model,
+            model_name_or_path=model_name,
         )
         self._tool = {
-            "backend": "fastcoref",
+            "backend": model_kind,
             "device": config.device,
-            "fastcorefModel": config.fastcoref_model,
+            "fastcorefModel": model_name,
             "versions": {
                 "fastcoref": version_for("fastcoref"),
                 "spacy": version_for("spacy"),
@@ -304,14 +337,22 @@ def fixture_cluster(
     if pronoun is None:
         return None
 
-    if mode == "wrong" and bob is not None:
-        return [bob, pronoun]
-
-    if mode == "low-confidence" and bob is not None:
+    if mode in ["wrong", "wrong-high", "noisy-wrong-high"] and bob is not None:
         return [
             bob,
             Mention(
-                confidence=0.25,
+                confidence=0.95,
+                end=pronoun.end,
+                start=pronoun.start,
+                text=pronoun.text,
+            ),
+        ]
+
+    if mode in ["low-confidence", "wrong-low"] and bob is not None:
+        return [
+            bob,
+            Mention(
+                confidence=0.3,
                 end=pronoun.end,
                 start=pronoun.start,
                 text=pronoun.text,
@@ -357,14 +398,14 @@ def fastcoref_clusters(document: DocumentInput, prediction: Any) -> list[list[Me
     ]
 
 
-def fastcoref_confidence(prediction: Any, reference: object, span: object) -> float:
+def fastcoref_confidence(prediction: Any, reference: object, span: object) -> Optional[float]:
     if reference == span:
         return 1.0
 
     try:
         return sigmoid(float(prediction.get_logit(span_i=reference, span_j=span)))
     except Exception:
-        return 1.0
+        return None
 
 
 def maverick_clusters(document: DocumentInput, prediction: Any) -> list[list[Mention]]:
@@ -422,7 +463,7 @@ def maverick_mention(
     return (
         None
         if not valid_span(text, start, end)
-        else Mention(confidence=1.0, end=end, start=start, text=text[start:end])
+        else Mention(confidence=None, end=end, start=start, text=text[start:end])
     )
 
 
@@ -470,7 +511,7 @@ def coref_document(document: DocumentInput, clusters: Sequence[Sequence[Mention]
 
 def mention_json(mention: Mention) -> JsonObject:
     return {
-        "confidence": mention.confidence,
+        **({} if mention.confidence is None else {"confidence": mention.confidence}),
         "end": mention.end,
         "start": mention.start,
         "text": mention.text,

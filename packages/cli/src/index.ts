@@ -48,6 +48,7 @@ type A2EvaluateCommandOptions = {
 
 type A15CorefEvaluateCommandOptions = {
   readonly backend: readonly string[];
+  readonly confidenceThreshold?: number | undefined;
   readonly out: string;
   readonly toolArg: readonly string[];
   readonly toolCommand?: string | undefined;
@@ -153,6 +154,11 @@ function createProgram(io: CliIo): Command {
     .argument("<gold-file>")
     .requiredOption("--out <file>", "evaluation summary JSON file")
     .option("--backend <name>", "coref backend to evaluate", collectOption, [])
+    .option(
+      "--confidence-threshold <n>",
+      "minimum link confidence counted as confident",
+      parseUnitInterval,
+    )
     .option("--tool-command <command>", "raw coref worker command")
     .option("--tool-arg <arg>", "argument for the raw coref worker command", collectOption, [])
     .action(async (goldFile: string, options: A15CorefEvaluateCommandOptions) => {
@@ -209,6 +215,16 @@ function parsePositiveInteger(value: string): number {
 
   if (!Number.isInteger(parsed) || parsed < 1) {
     throw new InvalidArgumentError(`Invalid positive integer value "${value}".`);
+  }
+
+  return parsed;
+}
+
+function parseUnitInterval(value: string): number {
+  const parsed = Number.parseFloat(value);
+
+  if (!Number.isFinite(parsed) || parsed < 0 || parsed > 1) {
+    throw new InvalidArgumentError(`Invalid unit interval value "${value}".`);
   }
 
   return parsed;
@@ -280,6 +296,9 @@ function a15CorefEvaluationOptions(input: {
 }): A15CorefEvaluationOptions {
   return {
     ...(input.options.backend.length === 0 ? {} : { backends: input.options.backend }),
+    ...(input.options.confidenceThreshold === undefined
+      ? {}
+      : { confidenceThreshold: input.options.confidenceThreshold }),
     goldFile: input.goldFile,
     outFile: input.options.out,
     ...(input.options.toolCommand === undefined

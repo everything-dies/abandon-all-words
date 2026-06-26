@@ -622,22 +622,28 @@ void test("prose-ast evaluate-a1 consumes frozen spec-register normalizer cache"
   }
 });
 
-void test("prose-ast evaluate-a1-coref reports confident-wrong from gold-blind coref output", async () => {
+void test("prose-ast evaluate-a1-coref thresholds confident-wrong coref links", async () => {
   const worker = fileURLToPath(new URL("../../tools/linguistics/coref_worker.py", import.meta.url));
   const goldFile = join(await mkdtemp(join(tmpdir(), "aaw-a15-coref-gold-")), "coref.json");
-  const outFile = join(await mkdtemp(join(tmpdir(), "aaw-a15-coref-eval-")), "summary.json");
-  const stdout = writable();
-  const stderr = writable();
+  const highOutFile = join(
+    await mkdtemp(join(tmpdir(), "aaw-a15-coref-eval-high-")),
+    "summary.json",
+  );
+  const lowOutFile = join(await mkdtemp(join(tmpdir(), "aaw-a15-coref-eval-low-")), "summary.json");
+  const highStdout = writable();
+  const highStderr = writable();
+  const lowStdout = writable();
+  const lowStderr = writable();
 
   try {
     await writeTinyCorefGold(goldFile);
 
-    const code = await main(
+    const highCode = await main(
       [
         "evaluate-a1-coref",
         goldFile,
         "--out",
-        outFile,
+        highOutFile,
         "--backend",
         "fixture",
         "--tool-command",
@@ -647,49 +653,89 @@ void test("prose-ast evaluate-a1-coref reports confident-wrong from gold-blind c
         "--tool-arg",
         "--fixture-mode",
         "--tool-arg",
-        "wrong",
+        "noisy-wrong-high",
       ],
       {
-        stderr,
-        stdout,
+        stderr: highStderr,
+        stdout: highStdout,
       },
     );
-    const report = JSON.parse(await readFile(outFile, "utf8")) as {
-      readonly engines: readonly {
-        readonly backend: string;
-        readonly deterministic: boolean;
-        readonly metrics: {
-          readonly confidentWrongLinks: number;
-          readonly mentions: {
-            readonly exactMatches: number;
-          };
-        };
-      }[];
-      readonly goldSummary: {
-        readonly documents: number;
-      };
-      readonly recommendation: {
-        readonly backend: string;
-      };
-    };
-    const [engine] = report.engines;
+    const lowCode = await main(
+      [
+        "evaluate-a1-coref",
+        goldFile,
+        "--out",
+        lowOutFile,
+        "--backend",
+        "fixture",
+        "--tool-command",
+        "python3",
+        "--tool-arg",
+        worker,
+        "--tool-arg",
+        "--fixture-mode",
+        "--tool-arg",
+        "wrong-low",
+      ],
+      {
+        stderr: lowStderr,
+        stdout: lowStdout,
+      },
+    );
+    const highReport = JSON.parse(await readFile(highOutFile, "utf8")) as TinyCorefReport;
+    const lowReport = JSON.parse(await readFile(lowOutFile, "utf8")) as TinyCorefReport;
+    const [highEngine] = highReport.engines;
+    const [lowEngine] = lowReport.engines;
 
-    assert.equal(code, 0);
-    assert.equal(stderr.value(), "");
-    assert.equal(stdout.value(), "evaluated 1 A1.5 coref document(s); engines: fixture=0.2500\n");
-    assert.equal(report.goldSummary.documents, 1);
-    assert.equal(engine?.backend, "fixture");
-    assert.equal(engine?.deterministic, true);
-    assert.equal(engine?.metrics.mentions.exactMatches, 1);
-    assert.equal(engine?.metrics.confidentWrongLinks, 1);
-    assert.equal(report.recommendation.backend, "fixture");
+    assert.equal(highCode, 0);
+    assert.equal(lowCode, 0);
+    assert.equal(highStderr.value(), "");
+    assert.equal(lowStderr.value(), "");
+    assert.equal(
+      highStdout.value(),
+      "evaluated 1 A1.5 coref document(s); engines: fixture=0.2500\n",
+    );
+    assert.equal(
+      lowStdout.value(),
+      "evaluated 1 A1.5 coref document(s); engines: fixture=0.2500\n",
+    );
+    assert.equal(highReport.confidenceThreshold, 0.9);
+    assert.equal(highReport.goldSummary.documents, 1);
+    assert.equal(highEngine?.backend, "fixture");
+    assert.equal(highEngine?.deterministic, true);
+    assert.equal(highEngine?.metrics.mentions.exactMatches, 1);
+    assert.equal(highEngine?.metrics.confidentWrongLinks, 1);
+    assert.equal(lowEngine?.metrics.mentions.exactMatches, 1);
+    assert.equal(lowEngine?.metrics.confidentWrongLinks, 0);
+    assert.equal(highReport.recommendation.backend, "fixture");
   } finally {
     await Promise.all([
       rm(dirname(goldFile), { force: true, recursive: true }),
-      rm(dirname(outFile), { force: true, recursive: true }),
+      rm(dirname(highOutFile), { force: true, recursive: true }),
+      rm(dirname(lowOutFile), { force: true, recursive: true }),
     ]);
   }
 });
+
+type TinyCorefReport = {
+  readonly confidenceThreshold: number;
+  readonly engines: readonly {
+    readonly backend: string;
+    readonly deterministic: boolean;
+    readonly metrics: {
+      readonly confidentWrongLinks: number;
+      readonly mentions: {
+        readonly exactMatches: number;
+      };
+    };
+  }[];
+  readonly goldSummary: {
+    readonly documents: number;
+  };
+  readonly recommendation: {
+    readonly backend: string;
+  };
+};
 
 void test("prose-ast evaluate-a2 reports real confident-wrong from gold-blind verdicts", async () => {
   const fixture = fileURLToPath(
