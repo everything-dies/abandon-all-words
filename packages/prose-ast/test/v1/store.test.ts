@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { performance } from "node:perf_hooks";
 import test from "node:test";
 
 import { v1 } from "@aaw/prose-ast";
@@ -9,6 +10,7 @@ import type {
   AstStoreNodeId,
   HydratedAstStoreNode,
   RawLinguisticsDocumentInput,
+  RawTokenInput,
 } from "@aaw/prose-ast/v1/index";
 
 void test("normalizes real Stanza+benepar output into a node store", async () => {
@@ -173,10 +175,84 @@ void test("measures normalized store size deterministically", async () => {
   assert.equal(v1.measureStore(first).byteSize > 0, true);
 });
 
+void test("builds a 25k-node store without quadratic accumulation", () => {
+  const document = largeRawDocument(25_000);
+  const startedAt = performance.now();
+  const first = v1.fromRawLinguisticsStore({ document });
+  const elapsedMs = performance.now() - startedAt;
+  const second = v1.fromRawLinguisticsStore({ document });
+
+  assert.equal(Object.keys(first.nodes).length, 25_003);
+  assert.equal(
+    elapsedMs < 1_000,
+    true,
+    `expected 25k-node store build under 1000ms; got ${elapsedMs.toFixed(2)}ms`,
+  );
+  assert.equal(JSON.stringify(first), JSON.stringify(second));
+  assert.deepEqual(first.indexes.byKind["Token"]?.slice(0, 3), ["s1:t1", "s1:t2", "s1:t3"]);
+});
+
 async function readRawFixture(name: string): Promise<RawLinguisticsDocumentInput> {
   return JSON.parse(
     await readFile(`packages/cli/fixtures/a1-real-output/${name}`, "utf8"),
   ) as RawLinguisticsDocumentInput;
+}
+
+function largeRawDocument(tokenCount: number): RawLinguisticsDocumentInput {
+  const text = largeText(tokenCount);
+  const id = "large.md#sentence-1";
+
+  return {
+    raw: {
+      sentences: [
+        {
+          constituency: null,
+          diagnostics: [],
+          id,
+          text,
+          tokens: Array.from({ length: tokenCount }, (_, index) => largeToken(index)),
+        },
+      ],
+    },
+    sentenceSourceMap: [
+      {
+        headingPath: [],
+        id,
+        index: 0,
+        markdownKind: "statement",
+        span: {
+          end: text.length,
+          start: 0,
+        },
+        text,
+      },
+    ],
+    source: {
+      lineCount: 1,
+      path: "large.md",
+    },
+  };
+}
+
+function largeText(tokenCount: number): string {
+  return Array.from({ length: tokenCount }, () => "x").join(" ");
+}
+
+function largeToken(index: number): RawTokenInput {
+  return {
+    deprel: index === 0 ? "root" : "dep",
+    head: index === 0 ? null : 0,
+    index,
+    lemma: "x",
+    morph: {},
+    pos: "X",
+    span: {
+      end: index * 2 + 1,
+      start: index * 2,
+    },
+    tag: "X",
+    text: "x",
+  };
 }
 
 function requireStoreNode(store: AstStore, id: AstStoreNodeId): AstStoreNode {

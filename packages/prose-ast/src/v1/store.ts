@@ -65,11 +65,13 @@ export type CorefClusterStoreInput = readonly CorefMentionStoreInput[];
 
 type BuildState = {
   readonly nextPhraseIndex: number;
-  readonly nodes: Readonly<Record<AstStoreNodeId, AstStoreNode>>;
   readonly tokenIndex: number;
 };
 
+type NodeEntry = readonly [AstStoreNodeId, AstStoreNode];
+
 type BuildResult = {
+  readonly entries: readonly NodeEntry[];
   readonly nodeId: AstStoreNodeId;
   readonly span: ProseAstV1Span | null;
   readonly state: BuildState;
@@ -88,7 +90,7 @@ export function fromRawLinguisticsStore(input: {
     }),
   );
   const sentenceIds = sentenceBuilds.map((build) => build.nodeId);
-  const nodes = withNode(mergeNodes(sentenceBuilds.map((build) => build.state.nodes)), {
+  const documentNode: AstStoreNode = {
     id: documentId,
     kind: "Document",
     parent: null,
@@ -98,7 +100,11 @@ export function fromRawLinguisticsStore(input: {
       path: input.document.source.path,
     },
     raw: input.document.source,
-  });
+  };
+  const nodes = nodesFromEntries([
+    ...sentenceBuilds.flatMap((build) => build.entries),
+    nodeEntry(documentNode),
+  ]);
 
   return {
     root: documentId,
@@ -158,11 +164,16 @@ export function withCoreference(input: {
   readonly provenance?: string | undefined;
   readonly store: AstStore;
 }): AstStore {
-  const nodes = input.clusters.reduce<Readonly<Record<AstStoreNodeId, AstStoreNode>>>(
-    (current, cluster) =>
-      withCoreferenceCluster({ cluster, nodes: current, provenance: input.provenance }),
-    input.store.nodes,
-  );
+  const nodes = nodesFromEntries([
+    ...Object.values(input.store.nodes).map(nodeEntry),
+    ...input.clusters.flatMap((cluster) =>
+      withCoreferenceCluster({
+        cluster,
+        nodes: input.store.nodes,
+        provenance: input.provenance,
+      }),
+    ),
+  ]);
 
   return {
     ...input.store,
@@ -202,10 +213,8 @@ function sentenceStoreNode(input: {
   return {
     nodeId: id,
     span: source.span,
-    state: {
-      ...child.state,
-      nodes: withNode(child.state.nodes, node),
-    },
+    entries: [...child.entries, nodeEntry(node)],
+    state: child.state,
   };
 }
 
@@ -258,6 +267,7 @@ function buildPtbNode(input: {
   });
   const childBuild = input.tree.children.reduce<{
     readonly children: readonly AstStoreNodeId[];
+    readonly entries: readonly NodeEntry[];
     readonly spans: readonly ProseAstV1Span[];
     readonly state: BuildState;
   }>(
@@ -277,12 +287,14 @@ function buildPtbNode(input: {
 
       return {
         children: [...current.children, built.nodeId],
+        entries: [...current.entries, ...built.entries],
         spans: [...current.spans, ...spanListItem(built.span)],
         state: built.state,
       };
     },
     {
       children: [],
+      entries: [],
       spans: [],
       state: {
         ...input.state,
@@ -307,10 +319,8 @@ function buildPtbNode(input: {
   return {
     nodeId: id,
     span,
-    state: {
-      ...childBuild.state,
-      nodes: withNode(childBuild.state.nodes, node),
-    },
+    entries: [...childBuild.entries, nodeEntry(node)],
+    state: childBuild.state,
   };
 }
 
@@ -325,41 +335,27 @@ function directTokenPhrase(input: {
     index: input.state.nextPhraseIndex,
     sentenceId: input.sentenceId,
   });
-  const childBuild = input.sentence.tokens.reduce<{
-    readonly children: readonly AstStoreNodeId[];
-    readonly spans: readonly ProseAstV1Span[];
-    readonly state: BuildState;
-  }>(
-    (current, token) => {
-      const built = tokenStoreNode({
-        parent: id,
-        sentenceId: input.sentenceId,
-        source: input.source,
-        state: current.state,
-        token,
-      });
-
-      return {
-        children: [...current.children, built.nodeId],
-        spans: [...current.spans, ...spanListItem(built.span)],
-        state: built.state,
-      };
-    },
-    {
-      children: [],
-      spans: [],
+  const tokenBuilds = input.sentence.tokens.map((token, offset) =>
+    tokenStoreNode({
+      parent: id,
+      sentenceId: input.sentenceId,
+      source: input.source,
       state: {
         ...input.state,
         nextPhraseIndex: input.state.nextPhraseIndex + 1,
+        tokenIndex: input.state.tokenIndex + offset,
       },
-    },
+      token,
+    }),
   );
-  const span = nodeSpan(childBuild.spans);
+  const children = tokenBuilds.map((build) => build.nodeId);
+  const spans = tokenBuilds.flatMap((build) => spanListItem(build.span));
+  const span = nodeSpan(spans);
   const node: AstStoreNode = {
     id,
     kind: "Phrase",
     parent: input.parent,
-    children: childBuild.children,
+    children,
     attrs: phraseAttrs({
       cat: "FRAG",
       source: input.source,
@@ -371,9 +367,11 @@ function directTokenPhrase(input: {
   return {
     nodeId: id,
     span,
+    entries: [...tokenBuilds.flatMap((build) => build.entries), nodeEntry(node)],
     state: {
-      ...childBuild.state,
-      nodes: withNode(childBuild.state.nodes, node),
+      ...input.state,
+      nextPhraseIndex: input.state.nextPhraseIndex + 1,
+      tokenIndex: input.state.tokenIndex + input.sentence.tokens.length,
     },
   };
 }
@@ -415,9 +413,9 @@ function tokenStoreNode(input: {
   return {
     nodeId: id,
     span,
+    entries: [nodeEntry(node)],
     state: {
       ...input.state,
-      nodes: withNode(input.state.nodes, node),
       tokenIndex: input.state.tokenIndex + 1,
     },
   };
@@ -510,10 +508,7 @@ function indexNodeAttrs(
   node: AstStoreNode,
 ): AstStoreIndexes["byAttr"] {
   return Object.entries(node.attrs).reduce<AstStoreIndexes["byAttr"]>(
-    (current, [name, value]) => ({
-      ...current,
-      [name]: appendIndexValue(current[name] ?? {}, attrValueKey(value), node.id),
-    }),
+    (current, [name, value]) => appendNestedIndexValue(current, name, attrValueKey(value), node.id),
     index,
   );
 }
@@ -523,10 +518,27 @@ function appendIndexValue(
   key: string,
   id: AstStoreNodeId,
 ): Readonly<Record<string, readonly AstStoreNodeId[]>> {
-  return {
-    ...index,
-    [key]: [...(index[key] ?? []), id],
-  };
+  // Local append only; the store exposes readonly index records.
+  const ids = index[key] ?? [];
+
+  Reflect.apply(Array.prototype.push, ids, [id]);
+  Reflect.set(index, key, ids);
+
+  return index;
+}
+
+function appendNestedIndexValue(
+  index: AstStoreIndexes["byAttr"],
+  name: string,
+  key: string,
+  id: AstStoreNodeId,
+): AstStoreIndexes["byAttr"] {
+  const attrIndex = index[name] ?? {};
+
+  appendIndexValue(attrIndex, key, id);
+  Reflect.set(index, name, attrIndex);
+
+  return index;
 }
 
 function attrValueKey(value: DataValue): string {
@@ -565,7 +577,7 @@ function withCoreferenceCluster(input: {
   readonly cluster: CorefClusterStoreInput;
   readonly nodes: Readonly<Record<AstStoreNodeId, AstStoreNode>>;
   readonly provenance?: string | undefined;
-}): Readonly<Record<AstStoreNodeId, AstStoreNode>> {
+}): readonly NodeEntry[] {
   const mentions = input.cluster.flatMap((mention) =>
     alignedMention({
       mention,
@@ -575,12 +587,12 @@ function withCoreferenceCluster(input: {
   const [target] = mentions;
 
   return target === undefined
-    ? input.nodes
-    : mentions.slice(1).reduce<Readonly<Record<AstStoreNodeId, AstStoreNode>>>(
-        (nodes, mention) =>
-          mention.node.id === target.node.id
-            ? nodes
-            : withNode(nodes, {
+    ? []
+    : mentions.slice(1).flatMap((mention) =>
+        mention.node.id === target.node.id
+          ? []
+          : [
+              nodeEntry({
                 ...mention.node,
                 attrs: {
                   ...mention.node.attrs,
@@ -591,7 +603,7 @@ function withCoreferenceCluster(input: {
                   refersTo: target.node.id,
                 },
               }),
-        input.nodes,
+            ],
       );
 }
 
@@ -635,32 +647,19 @@ function sameSpan(left: ProseAstV1Span | null, right: ProseAstV1Span): boolean {
   return left !== null && left.start === right.start && left.end === right.end;
 }
 
-function withNode(
-  nodes: Readonly<Record<AstStoreNodeId, AstStoreNode>>,
-  node: AstStoreNode,
-): Readonly<Record<AstStoreNodeId, AstStoreNode>> {
-  return {
-    ...nodes,
-    [node.id]: node,
-  };
+function nodeEntry(node: AstStoreNode): NodeEntry {
+  return [node.id, node];
 }
 
-function mergeNodes(
-  nodeSets: readonly Readonly<Record<AstStoreNodeId, AstStoreNode>>[],
+function nodesFromEntries(
+  entries: readonly NodeEntry[],
 ): Readonly<Record<AstStoreNodeId, AstStoreNode>> {
-  return nodeSets.reduce<Readonly<Record<AstStoreNodeId, AstStoreNode>>>(
-    (merged, nodes) => ({
-      ...merged,
-      ...nodes,
-    }),
-    {},
-  );
+  return Object.fromEntries(entries);
 }
 
 function emptyBuildState(): BuildState {
   return {
     nextPhraseIndex: 1,
-    nodes: {},
     tokenIndex: 0,
   };
 }
