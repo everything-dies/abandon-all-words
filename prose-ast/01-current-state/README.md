@@ -1,5 +1,11 @@
 # Step 01 — Current state
 
+> **Historical baseline (as of 2026-06-24).** This step is the *"before"* — it captures the former
+> shallow keyword tagger that motivated the initiative. It is **no longer** today's engine: the current
+> parser is the deep **Stanza + benepar** hybrid (A1, measured gold-blind) with coref (LingMess) + NER
+> enrichment and a normalized, scale-proven store. See [`../04-any-english/`](../04-any-english/) for the
+> current state. Kept here as the problem-statement record.
+
 **Goal:** establish a measured, reproducible baseline of what AAW's parser produces *today*, so
 that "make the parser deeper" is anchored to evidence rather than vibes.
 

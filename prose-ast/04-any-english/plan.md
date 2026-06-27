@@ -1,5 +1,11 @@
 # Execution plan — any-English pipeline (DRAFT for Fernando's gate; then Codex executes)
 
+> **Parser update (2026-06-26):** the default linguistic backend is now **Stanza** (UD-native) +
+> **benepar**, not spaCy — adopted so the engine emits *true* Universal Dependencies (spaCy's
+> ClearNLP-style `prep/pobj/dobj` deprels were the formalism mismatch). The spaCy references below are
+> the original plan; the implemented default backend is `stanza-benepar`. A1 is built and measured;
+> A1.5 coref (LingMess) + NER are shipped; the normalized store is built and proven stable at scale.
+
 The deliverable is **one ephemeral OCI image with a CLI** — `prose-ast parse <specs/> -> <out/>` —
 that bundles the TS fusion engine + the Python linguistic tools (+ optionally a local LLM), runs a
 batch in parallel, writes `prose-ast/v1` ASTs, and exits. `docker run` locally; a step in DroneCI-style

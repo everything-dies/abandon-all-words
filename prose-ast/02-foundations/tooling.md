@@ -55,8 +55,8 @@ maintenance.
 
 | Tool | Gives you | Notes |
 |---|---|---|
-| **[spaCy](https://spacy.io/)** | tokens, POS, morphology, lemma, **UD dependencies**, NER, custom pipeline components | the practical default; extensible; `spacy-transformers`; constituency via benepar (below) |
-| **[Stanza](https://stanfordnlp.github.io/stanza/)** (Stanford) | neural UD: POS, morph, lemma, deps; multilingual | biaffine dependency parser; good accuracy |
+| **[spaCy](https://spacy.io/)** | tokens, POS, morphology, lemma, deps, NER, custom pipeline components | extensible; `spacy-transformers`; constituency via benepar (below). _Note: spaCy emits ClearNLP-style deprels (`prep/pobj/dobj`), **not** true UD — which is why we adopted Stanza as the default._ |
+| **[Stanza](https://stanfordnlp.github.io/stanza/)** (Stanford) | neural **UD**: POS, morph, lemma, deps; multilingual; NER | **adopted as the default linguistic backend** (UD-native deprels) — `stanza-benepar`; biaffine parser, good accuracy |
 | **[Stanford CoreNLP](https://stanfordnlp.github.io/CoreNLP/)** (Java) | constituency + dependencies + coref + NER + more | mature; JVM |
 | **[NLTK](https://www.nltk.org/)** | teaching kit **+** a **CCG module**, feature-based CFG (FCFG) + chart parsers, and corpus readers for WordNet/VerbNet/FrameNet/PropBank | best for *prototyping our own grammar* and loading the lexical resources as data |
 | **[benepar](https://github.com/nikitakit/self-attentive-parser)** (Berkeley Neural Parser) | **constituency** trees, Penn-Treebank-style | Kitaev & Klein 2018; plugs into spaCy |
