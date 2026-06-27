@@ -1,4 +1,9 @@
-# prose-ast schema v1 — any English (DRAFT, awaiting Fernando's sign-off)
+# prose-ast schema v1 — any English
+
+> **Status (2026-06-26): settled + implemented.** The envelope + hybrid vocabulary below were gated by
+> Fernando (2026-06-24) and are built — A1 categorization, A2 grammaticality, and the A1.5 coref + NER
+> enrichment all emit this shape. For the **normalized, queryable store** form of the same data (the
+> byId node store backing the query/traverse API), see [`ast-data-model.md`](ast-data-model.md).
 
 > The re-derived schema for the **any-English** target. The **envelope carries over** from v0; what
 > changes is the **vocabulary** (universal, not register-specific) and the **grammaticality verdict**.
@@ -36,9 +41,12 @@ AAW-specific taxonomy** serving the library's intents.
   - value / field / entity / intent tags — **incl. quoted spans** (quotation marks → literal-string
     candidates, e.g. a `"Submit"` button label or text to type — high-value for the spec→Playwright
     bridge);
-  - anaphora links, and the rest of the intent/binding-relevant taxonomy (own design thread).
+  - **coreference** (`refersTo` → antecedent node id) — **implemented** (LingMess, gold-blind vs
+    OntoGUM, CoNLL-F1 ≈ 0.60);
+  - **named entities** (`attrs.entity.type` from NER) — **implemented** (passthrough of Stanza NER);
+  - the rest of the intent/binding-relevant taxonomy is its own design thread (semantic roles, discourse).
 
-Tools: **spaCy/Stanza** (POS/lemma/morph/dependency) + **benepar** (constituency), operating on the
+Tools: **Stanza** (UD-native POS/lemma/morph/dependency — the default) + **benepar** (constituency), operating on the
 same tokens so the two views align. This is the deepest representation — the charter's "as detailed
 and as deep as possible," now for *any* English.
 
@@ -52,7 +60,7 @@ dependency categorization** (fail-soft) — "understandable, but not compliant,"
 
 ## Multi-producer composition
 
-Each node's `provenance` names its source: `grammar` (spaCy/Stanza dependency+POS), `lemmatizer`,
+Each node's `provenance` names its source: `grammar` (Stanza dependency+POS + benepar constituency), `lemmatizer`,
 `deep-grammar` (ERG/CCG verdict), `llm` (constrained residual). **Disagreement ⇒ fail-loud**: the
 owned engine lowers `confidence` and emits a diagnostic rather than silently picking. Layers compose
 over the *same* token spans (stand-off), so the AST is one tree with attributed, sourced nodes.
