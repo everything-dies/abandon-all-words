@@ -12,6 +12,12 @@ export const structuralKinds = [
   "tableRow",
   "tableCell",
   "link",
+  "blockquote",
+  "codeBlock",
+  "thematicBreak",
+  "htmlBlock",
+  "footnoteDefinition",
+  "linkDefinition",
 ] as const;
 
 export type StructuralNodeKind = (typeof structuralKinds)[number];

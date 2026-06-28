@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { performance } from "node:perf_hooks";
 import test from "node:test";
 
+import type { DataValue } from "@aaw/core/schema/types";
 import { v1 } from "@aaw/prose-ast";
 import type {
   AstStore,
@@ -237,6 +238,74 @@ void test("preserves north-star markdown links, table rows, and list scope in th
   assert.equal(controlSelectScope["parentText"], 'On the "Control" row:');
   assert.equal(variationSelectScope["depth"], 2);
   assert.equal(variationSelectScope["parentText"], 'On the "Variation 1" row:');
+  assert.equal(
+    Object.values(first.nodes)
+      .filter((node) => node.kind === "Token" && stringAttr(node, "text").startsWith("FEATURE_"))
+      .every((node) => node.attrs["code"] === true),
+    true,
+  );
+});
+
+void test("preserves full GFM markdown parity and inline marks in the store", () => {
+  const content = [
+    "# GFM",
+    "",
+    "> Quote with **strong** and [Guide][guide].",
+    "",
+    "- [x] Done with *emphasis* and `FEATURE_ALPHA`",
+    "- [ ] Pending ~~strike~~",
+    "",
+    "```ts",
+    "const value = 1",
+    "```",
+    "",
+    "---",
+    "",
+    "<div>html</div>",
+    "",
+    "See ![Diagram](./diagram.png) and ![Logo][logo] with footnote[^note].\\",
+    "Next line.",
+    "",
+    '[guide]: ./guide.md "Guide"',
+    "[logo]: ./logo.png",
+    "[^note]: Footnote *body*.",
+  ].join("\n");
+  const first = v1.fromRawLinguisticsStore({
+    document: rawDocumentFromMarkdown({ content, path: "gfm.md" }),
+  });
+  const second = v1.fromRawLinguisticsStore({
+    document: rawDocumentFromMarkdown({ content, path: "gfm.md" }),
+  });
+  const view = v1.hydrateStore(first);
+  const feature = requireValue(
+    Object.values(first.nodes).find(
+      (node) => node.kind === "Token" && node.attrs["text"] === "FEATURE_ALPHA",
+    ),
+    "FEATURE_ALPHA token",
+  );
+  const checkedItems = view.select("ListItem").map((node) => node.attrs["checked"]);
+
+  assert.equal(JSON.stringify(first), JSON.stringify(second));
+  assert.equal(view.select("Blockquote").length, 1);
+  assert.equal(view.select("CodeBlock")[0]?.attrs["lang"], "ts");
+  assert.equal(view.select("ThematicBreak").length, 1);
+  assert.equal(view.select("HtmlBlock").length, 1);
+  assert.equal(view.select("FootnoteDefinition").length, 1);
+  assert.equal(view.select("LinkDefinition").length, 2);
+  assert.deepEqual(checkedItems, [true, false]);
+  assert.equal(feature.attrs["code"], true);
+  assert.equal(
+    Object.values(first.nodes).some(
+      (node) => node.kind === "Token" && node.attrs["strong"] === true,
+    ),
+    true,
+  );
+  assert.equal(
+    Object.values(first.nodes).some(
+      (node) => node.kind === "Token" && node.attrs["strikethrough"] === true,
+    ),
+    true,
+  );
 });
 
 async function readRawFixture(name: string): Promise<RawLinguisticsDocumentInput> {
@@ -295,6 +364,15 @@ function rawDocumentFromMarkdown(input: {
   );
 
   return {
+    ...(dataAttr(stub.root.attrs["markdownNodes"]) === undefined
+      ? {}
+      : {
+          markdown: {
+            nodes: arrayValue(stub.root.attrs["markdownNodes"], "markdownNodes").map((item) =>
+              markdownNodeValue(item),
+            ),
+          },
+        }),
     raw: {
       sentences: sentenceSourceMap.map(rawSentence),
     },
@@ -312,6 +390,9 @@ function sourceFromMarkdownSentence(input: {
     headingPath: stringArrayValue(input.node.attrs["headingPath"], "headingPath"),
     id: `${input.path}#sentence-${String(input.index + 1)}`,
     index: input.index,
+    ...(dataAttr(input.node.attrs["inlineMarks"]) === undefined
+      ? {}
+      : { inlineMarks: dataAttr(input.node.attrs["inlineMarks"]) }),
     ...(dataAttr(input.node.attrs["links"]) === undefined
       ? {}
       : { links: dataAttr(input.node.attrs["links"]) }),
@@ -320,6 +401,9 @@ function sourceFromMarkdownSentence(input: {
       : { listItem: dataAttr(input.node.attrs["listItem"]) }),
     markdownKind: stringValue(input.node.attrs["markdownKind"], "markdownKind"),
     ...(Array.isArray(input.node.sourceRanges) ? { sourceRanges: input.node.sourceRanges } : {}),
+    ...(typeof input.node.attrs["markdownSemanticId"] === "string"
+      ? { markdownSemanticId: input.node.attrs["markdownSemanticId"] }
+      : {}),
     span: input.node.span,
     ...(dataAttr(input.node.attrs["table"]) === undefined
       ? {}
@@ -335,30 +419,27 @@ function rawSentence(source: RawLinguisticsSentenceSourceInput): {
   readonly text: string;
   readonly tokens: readonly RawTokenInput[];
 } {
+  const tokens = Array.from(source.text.matchAll(/\S+/gu), (match, index) => ({
+    deprel: index === 0 ? "root" : "dep",
+    head: index === 0 ? null : 0,
+    index,
+    lemma: match[0],
+    morph: {},
+    pos: "X",
+    span: {
+      end: (match.index ?? 0) + match[0].length,
+      start: match.index ?? 0,
+    },
+    tag: "X",
+    text: match[0],
+  }));
+
   return {
     constituency: null,
     diagnostics: [],
     id: source.id,
     text: source.text,
-    tokens:
-      source.text.length === 0
-        ? []
-        : [
-            {
-              deprel: "root",
-              head: null,
-              index: 0,
-              lemma: source.text,
-              morph: {},
-              pos: "X",
-              span: {
-                end: source.text.length,
-                start: 0,
-              },
-              tag: "X",
-              text: source.text,
-            },
-          ],
+    tokens,
   };
 }
 
@@ -406,6 +487,10 @@ function recordAttr(node: AstStoreNode, key: string): Record<string, unknown> {
   return recordValue(node.attrs[key], key);
 }
 
+function stringAttr(node: AstStoreNode, key: string): string {
+  return stringValue(node.attrs[key], key);
+}
+
 function recordValue(value: unknown, label: string): Record<string, unknown> {
   if (!isUnknownRecord(value)) {
     throw new Error(`missing ${label}`);
@@ -424,6 +509,66 @@ function arrayValue(value: unknown, label: string): readonly unknown[] {
 
 function dataAttr(value: unknown): RawLinguisticsSentenceSourceInput["links"] {
   return isDataValue(value) ? value : undefined;
+}
+
+function markdownNodeValue(
+  value: unknown,
+): NonNullable<RawLinguisticsDocumentInput["markdown"]>["nodes"][number] {
+  const record = recordValue(value, "markdown node");
+  const attrs = dataRecordValue(record["attrs"], "markdown node attrs");
+  const raw = dataRecordValue(record["raw"], "markdown node raw");
+  const children = stringArrayValue(record["children"], "markdown node children");
+  const span =
+    record["span"] === null ? null : spanRecordValue(record["span"], "markdown node span");
+
+  return {
+    attrs,
+    children,
+    id: stringValue(record["id"], "markdown node id"),
+    kind: stringValue(record["kind"], "markdown node kind"),
+    parent:
+      record["parent"] === null ? null : stringValue(record["parent"], "markdown node parent"),
+    raw,
+    sentenceIndex:
+      record["sentenceIndex"] === null
+        ? null
+        : numberValue(record["sentenceIndex"], "markdown node sentenceIndex"),
+    span,
+    text: stringValue(record["text"], "markdown node text"),
+  };
+}
+
+function dataRecordValue(value: unknown, label: string): Record<string, DataValue> {
+  const record = recordValue(value, label);
+
+  if (!Object.values(record).every(isDataValue)) {
+    throw new Error(`missing ${label}`);
+  }
+
+  return record as Record<string, DataValue>;
+}
+
+function numberValue(value: unknown, label: string): number {
+  if (typeof value !== "number") {
+    throw new Error(`missing ${label}`);
+  }
+
+  return value;
+}
+
+function spanRecordValue(
+  value: unknown,
+  label: string,
+): {
+  readonly end: number;
+  readonly start: number;
+} {
+  const record = recordValue(value, label);
+
+  return {
+    end: numberValue(record["end"], `${label}.end`),
+    start: numberValue(record["start"], `${label}.start`),
+  };
 }
 
 function stringArrayValue(value: unknown, label: string): readonly string[] {

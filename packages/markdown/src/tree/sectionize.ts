@@ -1,5 +1,10 @@
 import type {
+  Blockquote,
+  Code,
+  Definition,
+  FootnoteDefinition,
   Heading,
+  Html,
   Link,
   List,
   ListItem,
@@ -9,6 +14,7 @@ import type {
   Table,
   TableCell,
   TableRow,
+  ThematicBreak,
 } from "mdast";
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
@@ -55,6 +61,17 @@ type Sentence = {
 type PositionedLink = {
   readonly link: SemanticNode;
   readonly ownership: SourceAnchor;
+};
+
+type PositionedInlineMark = {
+  readonly mark: DataRecord;
+  readonly ownership: SourceAnchor;
+};
+
+type BlockContextInput = {
+  readonly context: NodeContext;
+  readonly language: string;
+  readonly node: Root["children"][number];
 };
 
 type TableInput = {
@@ -141,6 +158,7 @@ function root(input: { readonly document: SectionizeInput["document"] }): Semant
     text: sourceText(input.document.content),
     children: [],
     meta: {
+      mdastType: "root",
       path: input.document.path,
     },
   };
@@ -156,6 +174,20 @@ function visit(state: WalkState, node: Root["children"][number]): WalkState {
       return append({ state, child: paragraphList({ node, state }) });
     case "table":
       return append({ state, child: table({ node, context: context(state) }) });
+    case "blockquote":
+    case "code":
+    case "thematicBreak":
+    case "html":
+    case "footnoteDefinition":
+    case "definition":
+      return append({
+        state,
+        child: blockNode({
+          context: context(state),
+          language: state.language,
+          node,
+        }),
+      });
     default:
       return state;
   }
@@ -176,6 +208,7 @@ function section(input: { readonly node: Heading; readonly state: WalkState }): 
     kind: "section",
     meta: {
       depth: input.node.depth,
+      mdastType: "heading",
     },
     role,
     text,
@@ -201,12 +234,155 @@ function section(input: { readonly node: Heading; readonly state: WalkState }): 
   };
 }
 
+function blockNode(input: BlockContextInput): SemanticNode {
+  switch (input.node.type) {
+    case "paragraph":
+      return paragraphListFromContext({
+        context: input.context,
+        language: input.language,
+        node: input.node,
+      });
+    case "list":
+      return statementListFromContext({ context: input.context, node: input.node });
+    case "table":
+      return table({ context: input.context, node: input.node });
+    case "blockquote":
+      return blockquote({ ...input, node: input.node });
+    case "code":
+      return leafBlock({
+        context: input.context,
+        kind: "codeBlock",
+        meta: {
+          mdastType: "code",
+          ...(input.node.lang === null || input.node.lang === undefined
+            ? {}
+            : { lang: input.node.lang }),
+          ...(input.node.meta === null || input.node.meta === undefined
+            ? {}
+            : { fenceMeta: input.node.meta }),
+        },
+        node: input.node,
+      });
+    case "thematicBreak":
+      return leafBlock({
+        context: input.context,
+        kind: "thematicBreak",
+        meta: { mdastType: "thematicBreak" },
+        node: input.node,
+      });
+    case "html":
+      return leafBlock({
+        context: input.context,
+        kind: "htmlBlock",
+        meta: { mdastType: "html" },
+        node: input.node,
+      });
+    case "footnoteDefinition":
+      return footnoteDefinition({ context: input.context, node: input.node });
+    case "definition":
+      return linkDefinition({ context: input.context, node: input.node });
+    default:
+      throw new Error(`Unsupported block node "${input.node.type}".`);
+  }
+}
+
+function blockquote(input: {
+  readonly context: NodeContext;
+  readonly language: string;
+  readonly node: Blockquote;
+}): SemanticNode {
+  const anchor = anchorFor({ node: input.node, sourcePath: input.context.sourcePath });
+  const children = input.node.children.map((child) =>
+    blockNode({
+      context: input.context,
+      language: input.language,
+      node: child,
+    }),
+  );
+
+  return node({
+    anchor,
+    children,
+    headingPath: input.context.headingPath,
+    kind: "blockquote",
+    meta: { mdastType: "blockquote" },
+    role: input.context.role,
+    text: children
+      .map((child) => child.text)
+      .filter(Boolean)
+      .join(" "),
+  });
+}
+
+function footnoteDefinition(input: {
+  readonly context: NodeContext;
+  readonly node: FootnoteDefinition;
+}): SemanticNode {
+  return leafBlock({
+    context: input.context,
+    kind: "footnoteDefinition",
+    meta: {
+      identifier: input.node.identifier,
+      label: input.node.label ?? input.node.identifier,
+      mdastType: "footnoteDefinition",
+    },
+    node: input.node,
+  });
+}
+
+function linkDefinition(input: {
+  readonly context: NodeContext;
+  readonly node: Definition;
+}): SemanticNode {
+  return leafBlock({
+    context: input.context,
+    kind: "linkDefinition",
+    meta: {
+      identifier: input.node.identifier,
+      label: input.node.label ?? input.node.identifier,
+      mdastType: "definition",
+      ...(input.node.title === null || input.node.title === undefined
+        ? {}
+        : { title: input.node.title }),
+      url: input.node.url,
+    },
+    node: input.node,
+  });
+}
+
+function leafBlock(input: {
+  readonly context: NodeContext;
+  readonly kind: SemanticNode["kind"];
+  readonly meta: DataRecord;
+  readonly node: Code | Definition | FootnoteDefinition | Html | ThematicBreak;
+}): SemanticNode {
+  const anchor = anchorFor({ node: input.node, sourcePath: input.context.sourcePath });
+  const rendered = render(input.node);
+
+  return node({
+    anchor,
+    children: [],
+    headingPath: input.context.headingPath,
+    kind: input.kind,
+    meta: input.meta,
+    role: input.context.role,
+    text: rendered.text,
+    textMap: rendered.points,
+  });
+}
+
 function statementList(input: { readonly node: List; readonly state: WalkState }): SemanticNode {
-  const inherited = context(input.state);
-  const anchor = anchorFor({ node: input.node, sourcePath: input.state.sourcePath });
+  return statementListFromContext({ context: context(input.state), node: input.node });
+}
+
+function statementListFromContext(input: {
+  readonly context: NodeContext;
+  readonly node: List;
+}): SemanticNode {
+  const anchor = anchorFor({ node: input.node, sourcePath: input.context.sourcePath });
   const children = input.node.children.flatMap((item, index) =>
     listStatements({
-      context: inherited,
+      context: input.context,
       depth: 1,
       index,
       item,
@@ -216,10 +392,10 @@ function statementList(input: { readonly node: List; readonly state: WalkState }
   return node({
     anchor,
     children,
-    headingPath: inherited.headingPath,
+    headingPath: input.context.headingPath,
     kind: "statementList",
     meta: listMeta(input.node),
-    role: inherited.role,
+    role: input.context.role,
     text: children.map((child) => child.text).join(" "),
   });
 }
@@ -277,7 +453,10 @@ function listStatement(input: {
     headingPath: input.context.headingPath,
     kind: "statement",
     meta: {
+      checked: input.item.checked ?? null,
       depth: input.depth,
+      inlineMarks: inlineMarkFacts({ node: input.item }),
+      mdastType: "listItem",
       ordinal: input.index + 1,
       ...(input.parent === undefined
         ? {}
@@ -305,23 +484,41 @@ function paragraphList(input: {
   readonly node: Paragraph;
   readonly state: WalkState;
 }): SemanticNode {
-  const inherited = context(input.state);
-  const anchor = anchorFor({ node: input.node, sourcePath: input.state.sourcePath });
-  const allLinks = positionedLinks({ node: input.node, context: inherited });
+  return paragraphListFromContext({
+    context: context(input.state),
+    language: input.state.language,
+    node: input.node,
+  });
+}
+
+function paragraphListFromContext(input: {
+  readonly context: NodeContext;
+  readonly language: string;
+  readonly node: Paragraph;
+}): SemanticNode {
+  const anchor = anchorFor({ node: input.node, sourcePath: input.context.sourcePath });
+  const allLinks = positionedLinks({ node: input.node, context: input.context });
+  const allMarks = positionedInlineMarks({ node: input.node });
   const rendered = render(input.node);
-  const children = sentenceSpans({ anchor, language: input.state.language, rendered }).map(
-    (sentence) => paragraphStatement({ inherited, links: allLinks, sentence }),
+  const children = sentenceSpans({ anchor, language: input.language, rendered }).map((sentence) =>
+    paragraphStatement({
+      inherited: input.context,
+      links: allLinks,
+      marks: allMarks,
+      sentence,
+    }),
   );
 
   return node({
     anchor,
     children,
-    headingPath: inherited.headingPath,
+    headingPath: input.context.headingPath,
     kind: "statementList",
     meta: {
+      mdastType: "paragraph",
       source: "paragraph",
     },
-    role: inherited.role,
+    role: input.context.role,
     text: children.map((child) => child.text).join(" "),
   });
 }
@@ -329,6 +526,7 @@ function paragraphList(input: {
 function paragraphStatement(input: {
   readonly inherited: NodeContext;
   readonly links: readonly PositionedLink[];
+  readonly marks: readonly PositionedInlineMark[];
   readonly sentence: Sentence;
 }): SemanticNode {
   return node({
@@ -339,6 +537,10 @@ function paragraphStatement(input: {
     headingPath: input.inherited.headingPath,
     kind: "statement",
     meta: {
+      inlineMarks: input.marks
+        .filter((mark) => markBelongsToSentence({ mark, sentence: input.sentence }))
+        .map((mark) => mark.mark),
+      mdastType: "paragraph",
       ordinal: input.sentence.index + 1,
       source: "paragraph",
     },
@@ -384,6 +586,7 @@ function table(input: TableInput): SemanticNode {
     meta: {
       // Denormalized from the structural header row for quick column lookup.
       columns,
+      mdastType: "table",
     },
     role: input.context.role,
     text: children
@@ -411,8 +614,10 @@ function tableRow(input: TableRowInput): SemanticNode {
     meta: input.header
       ? {
           header: true,
+          mdastType: "tableRow",
         }
       : {
+          mdastType: "tableRow",
           row: input.index + 1,
         },
     role: input.context.role,
@@ -439,6 +644,8 @@ function tableCell(input: TableCellInput): SemanticNode {
     kind: "tableCell",
     meta: {
       column,
+      inlineMarks: inlineMarkFacts({ node: input.cell }),
+      mdastType: "tableCell",
       table: {
         columns: input.columns,
         ...(input.header
@@ -511,6 +718,150 @@ function positionedLink(input: {
       anchor: child.anchor,
       rendered: render(input.node),
     }),
+  };
+}
+
+function markBelongsToSentence(input: {
+  readonly mark: PositionedInlineMark;
+  readonly sentence: Sentence;
+}): boolean {
+  return (
+    startsInside({ inner: input.mark.ownership, outer: input.sentence.anchor }) ||
+    samePoint(input.mark.ownership.start, input.sentence.anchor.end)
+  );
+}
+
+function samePoint(left: SourcePoint, right: SourcePoint): boolean {
+  return left.line === right.line && left.column === right.column && left.offset === right.offset;
+}
+
+function inlineMarkFacts(input: { readonly node: Nodes }): readonly DataRecord[] {
+  return positionedInlineMarks(input).map((mark) => mark.mark);
+}
+
+function positionedInlineMarks(input: { readonly node: Nodes }): readonly PositionedInlineMark[] {
+  return [
+    ...(inlineMarkNode(input.node) ? [positionedInlineMark(input.node)] : []),
+    ...children(input.node).flatMap((child) => positionedInlineMarks({ node: child })),
+  ];
+}
+
+function positionedInlineMark(markNode: Nodes): PositionedInlineMark {
+  const rendered = render(markNode);
+  const anchor = anchorFor({ node: markNode, sourcePath: "" });
+  const ownership =
+    rendered.text.length === 0
+      ? anchor
+      : renderedAnchor({
+          anchor,
+          rendered,
+        });
+
+  return {
+    mark: inlineMark({ node: markNode, ownership, rendered }),
+    ownership,
+  };
+}
+
+function inlineMark(input: {
+  readonly node: Nodes;
+  readonly ownership: SourceAnchor;
+  readonly rendered: ReturnType<typeof render>;
+}): DataRecord {
+  const base = {
+    kind: inlineMarkKind(input.node),
+    mdastType: input.node.type,
+    span: spanRecord(input.ownership),
+    text: input.rendered.text,
+  };
+
+  switch (input.node.type) {
+    case "emphasis":
+      return { ...base, emphasis: true };
+    case "strong":
+      return { ...base, strong: true };
+    case "delete":
+      return { ...base, strikethrough: true };
+    case "inlineCode":
+      return { ...base, code: true };
+    case "image":
+      return {
+        ...base,
+        alt: input.node.alt ?? "",
+        image: true,
+        ...(input.node.title === null || input.node.title === undefined
+          ? {}
+          : { title: input.node.title }),
+        url: input.node.url,
+      };
+    case "linkReference":
+    case "imageReference":
+      return {
+        ...base,
+        identifier: input.node.identifier,
+        label: input.node.label ?? input.node.identifier,
+        referenceType: input.node.referenceType,
+        ...(input.node.type === "imageReference"
+          ? { alt: input.node.alt ?? "", imageReference: true }
+          : { linkReference: true }),
+      };
+    case "footnoteReference":
+      return {
+        ...base,
+        footnoteReference: true,
+        identifier: input.node.identifier,
+        label: input.node.label ?? input.node.identifier,
+      };
+    case "break":
+      return { ...base, lineBreak: true };
+    default:
+      throw new Error(`Unsupported inline mark "${input.node.type}".`);
+  }
+}
+
+function inlineMarkNode(node: Nodes): boolean {
+  return [
+    "break",
+    "delete",
+    "emphasis",
+    "footnoteReference",
+    "image",
+    "imageReference",
+    "inlineCode",
+    "linkReference",
+    "strong",
+  ].includes(node.type);
+}
+
+function inlineMarkKind(node: Nodes): string {
+  switch (node.type) {
+    case "break":
+      return "LineBreak";
+    case "delete":
+      return "Strikethrough";
+    case "emphasis":
+      return "Emphasis";
+    case "footnoteReference":
+      return "FootnoteReference";
+    case "image":
+      return "Image";
+    case "imageReference":
+      return "ImageReference";
+    case "inlineCode":
+      return "InlineCode";
+    case "linkReference":
+      return "LinkReference";
+    case "strong":
+      return "Strong";
+    default:
+      return node.type;
+  }
+}
+
+function spanRecord(anchor: SourceAnchor): DataRecord {
+  return {
+    ...(anchor.start.offset === undefined ? {} : { start: anchor.start.offset }),
+    ...(anchor.end.offset === undefined ? {} : { end: anchor.end.offset }),
   };
 }
 
@@ -627,13 +978,16 @@ function normalize(text: string): string {
 
 function listMeta(node: List): DataRecord {
   return {
+    mdastType: "list",
     ordered: Boolean(node.ordered),
+    source: "list",
     ...(node.start === null || node.start === undefined ? {} : { start: node.start }),
   };
 }
 
 function linkMeta(node: Link): DataRecord {
   return {
+    mdastType: "link",
     url: node.url,
     ...(node.title === null || node.title === undefined ? {} : { title: node.title }),
   };

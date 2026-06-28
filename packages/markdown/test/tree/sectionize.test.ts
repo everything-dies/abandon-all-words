@@ -268,6 +268,87 @@ void test("maps inline code rendered text to the fenced source token content", (
   );
 });
 
+void test("captures full GFM block kinds and inline mark spans", () => {
+  const artifact = tree.sectionize({
+    document: {
+      path: "gfm.spec.md",
+      content: [
+        "# GFM",
+        "",
+        "> Quote with **strong** and [Guide][guide].",
+        "",
+        "- [x] Done with *emphasis* and `FEATURE_ALPHA`",
+        "- [ ] Pending ~~strike~~",
+        "",
+        "```ts",
+        "const value = 1",
+        "```",
+        "",
+        "---",
+        "",
+        "<div>html</div>",
+        "",
+        "See ![Diagram](./diagram.png) and ![Logo][logo] with footnote[^note].\\",
+        "Next line.",
+        "",
+        '[guide]: ./guide.md "Guide"',
+        "[logo]: ./logo.png",
+        "[^note]: Footnote *body*.",
+      ].join("\n"),
+    },
+  });
+  const nodes = descendants(artifact.root);
+  const kinds = nodes.map((node) => node.kind);
+  const listItems = nodes.filter((node) => node.meta?.["source"] === "listItem");
+  const markedStatements = nodes.filter((node) => Array.isArray(node.meta?.["inlineMarks"]));
+  const marks = markedStatements.flatMap((node) =>
+    arrayValue(node.meta?.["inlineMarks"], "inlineMarks"),
+  );
+
+  assert.equal(kinds.includes("blockquote"), true);
+  assert.equal(kinds.includes("codeBlock"), true);
+  assert.equal(kinds.includes("thematicBreak"), true);
+  assert.equal(kinds.includes("htmlBlock"), true);
+  assert.equal(kinds.includes("footnoteDefinition"), true);
+  assert.equal(kinds.includes("linkDefinition"), true);
+  assert.deepEqual(
+    listItems.map((node) => node.meta?.["checked"]),
+    [true, false],
+  );
+  assert.equal(
+    marks.some((mark) => recordValue(mark, "mark")["kind"] === "Strong"),
+    true,
+  );
+  assert.equal(
+    marks.some((mark) => recordValue(mark, "mark")["kind"] === "Emphasis"),
+    true,
+  );
+  assert.equal(
+    marks.some((mark) => recordValue(mark, "mark")["kind"] === "InlineCode"),
+    true,
+  );
+  assert.equal(
+    marks.some((mark) => recordValue(mark, "mark")["kind"] === "Strikethrough"),
+    true,
+  );
+  assert.equal(
+    marks.some((mark) => recordValue(mark, "mark")["kind"] === "Image"),
+    true,
+  );
+  assert.equal(
+    marks.some((mark) => recordValue(mark, "mark")["kind"] === "ImageReference"),
+    true,
+  );
+  assert.equal(
+    marks.some((mark) => recordValue(mark, "mark")["kind"] === "FootnoteReference"),
+    true,
+  );
+  assert.equal(
+    marks.some((mark) => recordValue(mark, "mark")["kind"] === "LineBreak"),
+    true,
+  );
+});
+
 async function sectionized(path: string): Promise<SemanticTree> {
   const content = await readFile(path, "utf8");
 
@@ -292,6 +373,22 @@ function childSections(node: SemanticNode): readonly SemanticNode[] {
 
 function linkUrls(node: SemanticNode): readonly unknown[] {
   return node.children.filter((child) => child.kind === "link").map((child) => child.meta?.["url"]);
+}
+
+function arrayValue(value: unknown, label: string): readonly unknown[] {
+  if (!Array.isArray(value)) {
+    assert.fail(`Expected ${label}.`);
+  }
+
+  return value;
+}
+
+function recordValue(value: unknown, label: string): Record<string, unknown> {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    assert.fail(`Expected ${label}.`);
+  }
+
+  return value as Record<string, unknown>;
 }
 
 function sourceForRenderedSpan(input: {

@@ -7,6 +7,8 @@ export type {
   RawLinguisticsDocumentInput,
   RawLinguisticsSentenceInput,
   RawLinguisticsSentenceSourceInput,
+  RawMarkdownNodeInput,
+  RawMarkdownStructureInput,
   RawTokenInput,
 } from "./fusion.js";
 export type {

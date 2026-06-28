@@ -234,6 +234,29 @@ function punctuation(char: string): boolean {
 }
 
 function raw(node: Nodes): readonly Entry[] {
+  if (node.type === "break") {
+    return rawValue({
+      position: node.position,
+      value: "\n",
+    });
+  }
+
+  if (node.type === "image" || node.type === "imageReference") {
+    return rawValue({
+      position: node.position,
+      startShift: 2,
+      value: node.alt ?? "",
+    });
+  }
+
+  if (node.type === "footnoteReference") {
+    return rawValue({
+      position: node.position,
+      startShift: 2,
+      value: node.identifier,
+    });
+  }
+
   if ("value" in node && typeof node.value === "string") {
     return rawValue({
       position: node.position,

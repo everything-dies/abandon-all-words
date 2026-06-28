@@ -17,6 +17,7 @@ const fullConfidence = 1;
 export function fromMarkdownDocument(document: SourceDocument): ProseAstV1Document {
   const semanticTree = sectionize({ document });
   const statements = statementNodes(semanticTree.root);
+  const statementIndex = new Map(statements.map((statement, index) => [statement.id, index]));
   const sentenceEdges = statements.map((statement, index) =>
     edge("sentence", sentenceNode({ document, index, root: semanticTree.root, statement })),
   );
@@ -34,7 +35,12 @@ export function fromMarkdownDocument(document: SourceDocument): ProseAstV1Docume
         start: 0,
         end: document.content.length,
       },
-      attrs: {},
+      attrs: {
+        markdownNodes: markdownNodes({
+          root: semanticTree.root,
+          statementIndex,
+        }),
+      },
       edges: sentenceEdges,
       diagnostics: [],
       confidence: fullConfidence,
@@ -83,6 +89,7 @@ function statementAttrs(input: {
   return {
     headingPath: input.statement.headingPath,
     index: input.index,
+    markdownSemanticId: input.statement.id,
     markdownKind: input.statement.kind,
     ...(links.length === 0 ? {} : { links }),
     ...(input.statement.role === undefined ? {} : { role: input.statement.role }),
@@ -93,10 +100,12 @@ function statementAttrs(input: {
 
 function structureAttrs(meta: DataRecord | undefined): DataRecord {
   return {
+    ...(meta?.["inlineMarks"] === undefined ? {} : { inlineMarks: meta["inlineMarks"] }),
     ...(meta?.["table"] === undefined ? {} : { table: meta["table"] }),
     ...(meta?.["source"] === "listItem"
       ? {
           listItem: {
+            checked: meta["checked"] ?? null,
             depth: meta["depth"] ?? 1,
             ordinal: meta["ordinal"] ?? null,
             ...(typeof meta["parentId"] === "string" ? { parentId: meta["parentId"] } : {}),
@@ -104,6 +113,108 @@ function structureAttrs(meta: DataRecord | undefined): DataRecord {
           },
         }
       : {}),
+  };
+}
+
+function markdownNodes(input: {
+  readonly root: SemanticNode;
+  readonly statementIndex: ReadonlyMap<string, number>;
+}): readonly DataRecord[] {
+  return input.root.children.flatMap((child) =>
+    markdownNodeFacts({
+      node: child,
+      parent: null,
+      statementIndex: input.statementIndex,
+    }),
+  );
+}
+
+function markdownNodeFacts(input: {
+  readonly node: SemanticNode;
+  readonly parent: string | null;
+  readonly statementIndex: ReadonlyMap<string, number>;
+}): readonly DataRecord[] {
+  const current = markdownNodeFact(input);
+  const childParent = current === undefined ? input.parent : input.node.id;
+  const children = input.node.children.flatMap((child) =>
+    markdownNodeFacts({
+      node: child,
+      parent: childParent,
+      statementIndex: input.statementIndex,
+    }),
+  );
+
+  return current === undefined ? children : [current, ...children];
+}
+
+function markdownNodeFact(input: {
+  readonly node: SemanticNode;
+  readonly parent: string | null;
+  readonly statementIndex: ReadonlyMap<string, number>;
+}): DataRecord | undefined {
+  const kind = markdownKind(input.node);
+
+  if (kind === null) {
+    return undefined;
+  }
+
+  return {
+    attrs: markdownNodeAttrs(input.node),
+    children: input.node.children.map((child) => child.id),
+    id: input.node.id,
+    kind,
+    parent: input.parent,
+    raw: {
+      mdastType: stringValue(input.node.meta?.["mdastType"]),
+      semanticKind: input.node.kind,
+    },
+    sentenceIndex: input.statementIndex.get(input.node.id) ?? null,
+    span: spanRecord(spanFromAnchor(input.node.anchor)),
+    text: input.node.text,
+  };
+}
+
+function markdownKind(node: SemanticNode): string | null {
+  switch (node.kind) {
+    case "section":
+      return "Section";
+    case "statementList":
+      return node.meta?.["source"] === "list" ? "List" : "Paragraph";
+    case "statement":
+      return node.meta?.["source"] === "listItem" ? "ListItem" : null;
+    case "table":
+      return "Table";
+    case "tableRow":
+      return "TableRow";
+    case "tableCell":
+      return "TableCell";
+    case "link":
+      return "Link";
+    case "blockquote":
+      return "Blockquote";
+    case "codeBlock":
+      return "CodeBlock";
+    case "thematicBreak":
+      return "ThematicBreak";
+    case "htmlBlock":
+      return "HtmlBlock";
+    case "footnoteDefinition":
+      return "FootnoteDefinition";
+    case "linkDefinition":
+      return "LinkDefinition";
+    case "document":
+      return "Document";
+    default:
+      return null;
+  }
+}
+
+function markdownNodeAttrs(node: SemanticNode): DataRecord {
+  return {
+    headingPath: node.headingPath,
+    markdownKind: node.kind,
+    ...(node.role === undefined ? {} : { role: node.role }),
+    ...(node.meta ?? {}),
   };
 }
 
@@ -194,6 +305,15 @@ function spanFromAnchor(anchor: SourceAnchor): ProseAstV1Span | null {
   const end = anchor.end.offset;
 
   return start === undefined || end === undefined ? null : { start, end };
+}
+
+function spanRecord(span: ProseAstV1Span | null): DataRecord | null {
+  return span === null
+    ? null
+    : {
+        end: span.end,
+        start: span.start,
+      };
 }
 
 function statementNodes(node: SemanticNode): readonly SemanticNode[] {

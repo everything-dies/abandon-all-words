@@ -12,6 +12,7 @@ import {
 } from "./types.js";
 
 export type RawLinguisticsDocumentInput = {
+  readonly markdown?: RawMarkdownStructureInput | undefined;
   readonly raw: {
     readonly sentences: readonly RawLinguisticsSentenceInput[];
   };
@@ -20,6 +21,22 @@ export type RawLinguisticsDocumentInput = {
     readonly lineCount: number;
     readonly path: string;
   };
+};
+
+export type RawMarkdownStructureInput = {
+  readonly nodes: readonly RawMarkdownNodeInput[];
+};
+
+export type RawMarkdownNodeInput = {
+  readonly attrs: Record<string, DataValue>;
+  readonly children: readonly string[];
+  readonly id: string;
+  readonly kind: string;
+  readonly parent: string | null;
+  readonly raw: Record<string, DataValue>;
+  readonly sentenceIndex: number | null;
+  readonly span: ProseAstV1Span | null;
+  readonly text: string;
 };
 
 export type RawLinguisticsSentenceInput = {
@@ -58,9 +75,11 @@ export type RawLinguisticsSentenceSourceInput = {
   readonly headingPath: readonly string[];
   readonly id: string;
   readonly index: number;
+  readonly inlineMarks?: DataValue | undefined;
   readonly links?: DataValue | undefined;
   readonly listItem?: DataValue | undefined;
   readonly markdownKind: string;
+  readonly markdownSemanticId?: string | undefined;
   readonly sourceRanges?: readonly ProseAstV1Span[] | undefined;
   readonly span: ProseAstV1Span | null;
   readonly table?: DataValue | undefined;
@@ -174,8 +193,12 @@ function sentenceNode(input: {
 
 function markdownSourceAttrs(source: RawLinguisticsSentenceSourceInput): ProseAstV1Attrs {
   return {
+    ...(source.inlineMarks === undefined ? {} : { inlineMarks: source.inlineMarks }),
     ...(source.links === undefined ? {} : { links: source.links }),
     ...(source.listItem === undefined ? {} : { listItem: source.listItem }),
+    ...(source.markdownSemanticId === undefined
+      ? {}
+      : { markdownSemanticId: source.markdownSemanticId }),
     ...(source.table === undefined ? {} : { table: source.table }),
   };
 }
@@ -356,6 +379,10 @@ function tokenNode(input: {
               ner: input.token.ner,
             }),
         pos: input.token.pos,
+        ...inlineMarkAttrs({
+          source: input.source,
+          span,
+        }),
         tag: input.token.tag,
       },
       edges: [],
@@ -544,6 +571,68 @@ function sourceSpan(input: {
         start: start.start,
         end: end.end,
       };
+}
+
+function inlineMarkAttrs(input: {
+  readonly source: RawLinguisticsSentenceSourceInput;
+  readonly span: ProseAstV1Span;
+}): ProseAstV1Attrs {
+  const marks = dataArray(input.source.inlineMarks).filter((mark) =>
+    overlaps(recordSpan(recordValue(mark)["span"]), input.span),
+  );
+
+  return marks.reduce<ProseAstV1Attrs>(
+    (attrs, mark) => ({
+      ...attrs,
+      ...inlineMarkBooleans(recordValue(mark)),
+    }),
+    {},
+  );
+}
+
+function inlineMarkBooleans(mark: Record<string, DataValue>): ProseAstV1Attrs {
+  return {
+    ...(mark["code"] === true ? { code: true } : {}),
+    ...(mark["emphasis"] === true ? { emphasis: true } : {}),
+    ...(mark["footnoteReference"] === true ? { footnoteReference: true } : {}),
+    ...(mark["image"] === true ? { image: true } : {}),
+    ...(mark["imageReference"] === true ? { imageReference: true } : {}),
+    ...(mark["lineBreak"] === true ? { lineBreak: true } : {}),
+    ...(mark["linkReference"] === true ? { linkReference: true } : {}),
+    ...(mark["strong"] === true ? { strong: true } : {}),
+    ...(mark["strikethrough"] === true ? { strikethrough: true } : {}),
+  };
+}
+
+function dataArray(value: DataValue | undefined): readonly DataValue[] {
+  return isDataArray(value) ? value : [];
+}
+
+function recordValue(value: DataValue): Record<string, DataValue> {
+  return isDataRecord(value) ? value : {};
+}
+
+function recordSpan(value: DataValue | undefined): ProseAstV1Span | null {
+  return isDataRecord(value) &&
+    typeof value["start"] === "number" &&
+    typeof value["end"] === "number"
+    ? {
+        end: value["end"],
+        start: value["start"],
+      }
+    : null;
+}
+
+function isDataArray(value: DataValue | undefined): value is readonly DataValue[] {
+  return Array.isArray(value);
+}
+
+function isDataRecord(value: DataValue | undefined): value is Record<string, DataValue> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function overlaps(left: ProseAstV1Span | null, right: ProseAstV1Span): boolean {
+  return left !== null && left.start < right.end && right.start < left.end;
 }
 
 function nodeSpan(nodes: readonly ProseAstV1Node[]): ProseAstV1Span | null {

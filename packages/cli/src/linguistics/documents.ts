@@ -11,6 +11,7 @@ import type {
   RawLinguisticsDocumentJob,
   RawLinguisticsSentenceInput,
   RawLinguisticsSentenceSource,
+  RawMarkdownStructure,
 } from "./types.js";
 
 export type RawLinguisticsCache = {
@@ -44,8 +45,10 @@ export function rawDocument(input: {
     path: input.job.sourcePath,
   };
   const stub = v1.fromMarkdownDocument(document);
+  const markdown = markdownStructureFromStub(stub.root.attrs["markdownNodes"]);
 
   return {
+    ...(markdown === undefined ? {} : { markdown }),
     schemaVersion: rawLinguisticsSchemaVersion,
     source: {
       contentHash: contentHash(input.job.content),
@@ -74,6 +77,9 @@ function sentenceSources(job: RawLinguisticsDocumentJob): readonly RawLinguistic
     index,
     ...markdownStructure(edge.node.attrs),
     markdownKind: markdownKind(edge.node.attrs["markdownKind"]),
+    ...(typeof edge.node.attrs["markdownSemanticId"] === "string"
+      ? { markdownSemanticId: edge.node.attrs["markdownSemanticId"] }
+      : {}),
     ...(edge.node.sourceRanges === undefined ? {} : { sourceRanges: edge.node.sourceRanges }),
     span: edge.node.span,
     text: edge.node.text,
@@ -90,10 +96,39 @@ function markdownKind(value: unknown): string {
 
 function markdownStructure(
   attrs: Readonly<Record<string, DataValue>>,
-): Pick<RawLinguisticsSentenceSource, "links" | "listItem" | "table"> {
+): Pick<RawLinguisticsSentenceSource, "inlineMarks" | "links" | "listItem" | "table"> {
   return {
+    ...(attrs["inlineMarks"] === undefined ? {} : { inlineMarks: attrs["inlineMarks"] }),
     ...(attrs["links"] === undefined ? {} : { links: attrs["links"] }),
     ...(attrs["listItem"] === undefined ? {} : { listItem: attrs["listItem"] }),
     ...(attrs["table"] === undefined ? {} : { table: attrs["table"] }),
   };
+}
+
+function markdownStructureFromStub(value: unknown): RawMarkdownStructure | undefined {
+  return Array.isArray(value) && value.every(markdownNode)
+    ? {
+        nodes: value,
+      }
+    : undefined;
+}
+
+function markdownNode(value: unknown): value is RawMarkdownStructure["nodes"][number] {
+  return (
+    dataRecord(value) &&
+    dataRecord(value["attrs"]) &&
+    Array.isArray(value["children"]) &&
+    value["children"].every((child) => typeof child === "string") &&
+    typeof value["id"] === "string" &&
+    typeof value["kind"] === "string" &&
+    (value["parent"] === null || typeof value["parent"] === "string") &&
+    dataRecord(value["raw"]) &&
+    (value["sentenceIndex"] === null || typeof value["sentenceIndex"] === "number") &&
+    (value["span"] === null || dataRecord(value["span"])) &&
+    typeof value["text"] === "string"
+  );
+}
+
+function dataRecord(value: unknown): value is Record<string, DataValue> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }

@@ -4,13 +4,33 @@ import type {
   RawLinguisticsDocumentInput,
   RawLinguisticsSentenceInput,
   RawLinguisticsSentenceSourceInput,
+  RawMarkdownNodeInput,
   RawTokenInput,
 } from "./fusion.js";
 import { isPreterminal, parsePtb, type PtbTree } from "./ptb.js";
 import type { ProseAstV1Span } from "./types.js";
 
 export type AstStoreNodeId = string;
-export type AstStoreNodeKind = "Document" | "Phrase" | "Sentence" | "Token";
+export type AstStoreNodeKind =
+  | "Blockquote"
+  | "CodeBlock"
+  | "Document"
+  | "FootnoteDefinition"
+  | "Heading"
+  | "HtmlBlock"
+  | "Link"
+  | "LinkDefinition"
+  | "List"
+  | "ListItem"
+  | "Paragraph"
+  | "Phrase"
+  | "Section"
+  | "Sentence"
+  | "Table"
+  | "TableCell"
+  | "TableRow"
+  | "ThematicBreak"
+  | "Token";
 
 export type AstStoreNode = {
   readonly id: AstStoreNodeId;
@@ -77,16 +97,51 @@ type BuildResult = {
   readonly state: BuildState;
 };
 
+type MarkdownBuildPlan = {
+  readonly childIds: readonly AstStoreNodeId[];
+  readonly entries: readonly NodeEntry[];
+  readonly sentenceParents: ReadonlyMap<number, AstStoreNodeId>;
+};
+
 const documentId = "document";
+const markdownKinds = new Set<AstStoreNodeKind>([
+  "Blockquote",
+  "CodeBlock",
+  "FootnoteDefinition",
+  "Heading",
+  "HtmlBlock",
+  "Link",
+  "LinkDefinition",
+  "List",
+  "ListItem",
+  "Paragraph",
+  "Section",
+  "Table",
+  "TableCell",
+  "TableRow",
+  "ThematicBreak",
+]);
 
 export function fromRawLinguisticsStore(input: {
   readonly document: RawLinguisticsDocumentInput;
 }): AstStore {
-  const sentenceBuilds = input.document.raw.sentences.map((sentence, index) =>
-    sentenceStoreNode({
+  const sources = input.document.raw.sentences.map((sentence, index) =>
+    sentenceSource({
       document: input.document,
       index,
       sentence,
+    }),
+  );
+  const markdown = markdownBuildPlan({
+    nodes: input.document.markdown?.nodes ?? [],
+    sources,
+  });
+  const sentenceBuilds = input.document.raw.sentences.map((sentence, index) =>
+    sentenceStoreNode({
+      index,
+      parent: markdown.sentenceParents.get(index) ?? documentId,
+      sentence,
+      source: sources[index],
     }),
   );
   const sentenceIds = sentenceBuilds.map((build) => build.nodeId);
@@ -94,7 +149,7 @@ export function fromRawLinguisticsStore(input: {
     id: documentId,
     kind: "Document",
     parent: null,
-    children: sentenceIds,
+    children: markdown.childIds.length === 0 ? sentenceIds : markdown.childIds,
     attrs: {
       lineCount: input.document.source.lineCount,
       path: input.document.source.path,
@@ -102,6 +157,7 @@ export function fromRawLinguisticsStore(input: {
     raw: input.document.source,
   };
   const nodes = nodesFromEntries([
+    ...markdown.entries,
     ...sentenceBuilds.flatMap((build) => build.entries),
     nodeEntry(documentNode),
   ]);
@@ -182,17 +238,99 @@ export function withCoreference(input: {
   };
 }
 
+function markdownBuildPlan(input: {
+  readonly nodes: readonly RawMarkdownNodeInput[];
+  readonly sources: readonly RawLinguisticsSentenceSourceInput[];
+}): MarkdownBuildPlan {
+  if (input.nodes.length === 0) {
+    return {
+      childIds: [],
+      entries: [],
+      sentenceParents: new Map(),
+    };
+  }
+
+  const markdownIds = new Map(input.nodes.map((node, index) => [node.id, markdownId(index)]));
+  const sentenceIds = new Map(
+    input.sources.map((source, index) => [source.markdownSemanticId, sentenceId(index)]),
+  );
+  const sentenceParents = markdownSentenceParents({
+    markdownIds,
+    nodes: input.nodes,
+    sources: input.sources,
+  });
+  const childIds = [
+    ...input.nodes.flatMap((node, index) => (node.parent === null ? [markdownId(index)] : [])),
+    ...input.sources.flatMap((_, index) => (sentenceParents.has(index) ? [] : [sentenceId(index)])),
+  ];
+  const entries = input.nodes.map((node, index) =>
+    nodeEntry({
+      id: markdownId(index),
+      kind: markdownStoreKind(node.kind),
+      parent: node.parent === null ? documentId : (markdownIds.get(node.parent) ?? documentId),
+      children: [
+        ...(node.sentenceIndex === null ? [] : [sentenceId(node.sentenceIndex)]),
+        ...node.children.flatMap((child) => markdownIds.get(child) ?? sentenceIds.get(child) ?? []),
+      ],
+      attrs: {
+        ...node.attrs,
+        ...(node.span === null ? {} : { span: spanValue(node.span) }),
+        text: node.text,
+      },
+      raw: node.raw,
+    }),
+  );
+
+  return {
+    childIds,
+    entries,
+    sentenceParents,
+  };
+}
+
+function markdownSentenceParents(input: {
+  readonly markdownIds: ReadonlyMap<string, AstStoreNodeId>;
+  readonly nodes: readonly RawMarkdownNodeInput[];
+  readonly sources: readonly RawLinguisticsSentenceSourceInput[];
+}): ReadonlyMap<number, AstStoreNodeId> {
+  return new Map(
+    input.sources.flatMap((source, index) => {
+      const owner = input.nodes.find((node) => node.sentenceIndex === index);
+      const container = input.nodes.find((node) =>
+        source.markdownSemanticId === undefined
+          ? false
+          : node.children.includes(source.markdownSemanticId),
+      );
+      const parentId =
+        (owner === undefined ? undefined : input.markdownIds.get(owner.id)) ??
+        (container === undefined ? undefined : input.markdownIds.get(container.id));
+
+      return parentId === undefined ? [] : [[index, parentId] as const];
+    }),
+  );
+}
+
+function markdownStoreKind(kind: string): AstStoreNodeKind {
+  if (markdownKinds.has(kind as AstStoreNodeKind)) {
+    return kind as AstStoreNodeKind;
+  }
+
+  throw new Error(`Unsupported Markdown AST store kind "${kind}".`);
+}
+
+function markdownId(index: number): AstStoreNodeId {
+  return `m${String(index + 1)}`;
+}
+
 function sentenceStoreNode(input: {
-  readonly document: RawLinguisticsDocumentInput;
   readonly index: number;
+  readonly parent: AstStoreNodeId;
   readonly sentence: RawLinguisticsSentenceInput;
+  readonly source: RawLinguisticsSentenceSourceInput | undefined;
 }): BuildResult {
   const id = sentenceId(input.index);
-  const source = sentenceSource({
-    document: input.document,
-    index: input.index,
-    sentence: input.sentence,
-  });
+  const source =
+    input.source ?? fallbackSentenceSource({ index: input.index, sentence: input.sentence });
   const child = sentenceChild({
     sentenceId: id,
     sentence: input.sentence,
@@ -201,7 +339,7 @@ function sentenceStoreNode(input: {
   const node: AstStoreNode = {
     id,
     kind: "Sentence",
-    parent: documentId,
+    parent: input.parent,
     children: [child.nodeId],
     attrs: sentenceAttrs({
       sentence: input.sentence,
@@ -441,8 +579,12 @@ function sentenceAttrs(input: {
 
 function markdownSourceAttrs(source: RawLinguisticsSentenceSourceInput): DataRecord {
   return {
+    ...(source.inlineMarks === undefined ? {} : { inlineMarks: source.inlineMarks }),
     ...(source.links === undefined ? {} : { links: source.links }),
     ...(source.listItem === undefined ? {} : { listItem: source.listItem }),
+    ...(source.markdownSemanticId === undefined
+      ? {}
+      : { markdownSemanticId: source.markdownSemanticId }),
     ...(source.table === undefined ? {} : { table: source.table }),
   };
 }
@@ -495,8 +637,43 @@ function tokenAttrs(input: {
         }),
     span: spanValue(span),
     text: input.token.text,
+    ...inlineMarkAttrs({
+      source: input.source,
+      span,
+    }),
     upos: input.token.pos,
     xpos: input.token.tag,
+  };
+}
+
+function inlineMarkAttrs(input: {
+  readonly source: RawLinguisticsSentenceSourceInput;
+  readonly span: ProseAstV1Span;
+}): DataRecord {
+  const marks = dataArray(input.source.inlineMarks).filter((mark) =>
+    overlaps(recordSpan(recordValue(mark)["span"]), input.span),
+  );
+
+  return marks.reduce<DataRecord>(
+    (attrs, mark) => ({
+      ...attrs,
+      ...inlineMarkBooleans(recordValue(mark)),
+    }),
+    {},
+  );
+}
+
+function inlineMarkBooleans(mark: DataRecord): DataRecord {
+  return {
+    ...(mark["code"] === true ? { code: true } : {}),
+    ...(mark["emphasis"] === true ? { emphasis: true } : {}),
+    ...(mark["footnoteReference"] === true ? { footnoteReference: true } : {}),
+    ...(mark["image"] === true ? { image: true } : {}),
+    ...(mark["imageReference"] === true ? { imageReference: true } : {}),
+    ...(mark["lineBreak"] === true ? { lineBreak: true } : {}),
+    ...(mark["linkReference"] === true ? { linkReference: true } : {}),
+    ...(mark["strong"] === true ? { strong: true } : {}),
+    ...(mark["strikethrough"] === true ? { strikethrough: true } : {}),
   };
 }
 
@@ -578,8 +755,20 @@ function isDataArray(value: DataValue): value is readonly DataValue[] {
   return Array.isArray(value);
 }
 
+function dataArray(value: DataValue | undefined): readonly DataValue[] {
+  return isDataArrayOrUndefined(value) ? value : [];
+}
+
+function recordValue(value: DataValue): DataRecord {
+  return isDataRecord(value) ? value : {};
+}
+
 function dataRecord(input: Readonly<Record<string, string>>): DataRecord {
   return Object.fromEntries(Object.entries(input).map(([key, value]) => [key, value]));
+}
+
+function isDataArrayOrUndefined(value: DataValue | undefined): value is readonly DataValue[] {
+  return Array.isArray(value);
 }
 
 function withCoreferenceCluster(input: {
@@ -654,6 +843,10 @@ function recordSpan(value: DataValue | undefined): ProseAstV1Span | null {
 
 function sameSpan(left: ProseAstV1Span | null, right: ProseAstV1Span): boolean {
   return left !== null && left.start === right.start && left.end === right.end;
+}
+
+function overlaps(left: ProseAstV1Span | null, right: ProseAstV1Span): boolean {
+  return left !== null && left.start < right.end && right.start < left.end;
 }
 
 function nodeEntry(node: AstStoreNode): NodeEntry {
@@ -731,18 +924,26 @@ function sentenceSource(input: {
 }): RawLinguisticsSentenceSourceInput {
   return (
     input.document.sentenceSourceMap.find((source) => source.id === input.sentence.id) ??
-    input.document.sentenceSourceMap[input.index] ?? {
-      headingPath: [],
-      id: input.sentence.id,
-      index: input.index,
-      markdownKind: "statement",
-      span: {
-        start: 0,
-        end: input.sentence.text.length,
-      },
-      text: input.sentence.text,
-    }
+    input.document.sentenceSourceMap[input.index] ??
+    fallbackSentenceSource({ index: input.index, sentence: input.sentence })
   );
+}
+
+function fallbackSentenceSource(input: {
+  readonly index: number;
+  readonly sentence: RawLinguisticsSentenceInput;
+}): RawLinguisticsSentenceSourceInput {
+  return {
+    headingPath: [],
+    id: input.sentence.id,
+    index: input.index,
+    markdownKind: "statement",
+    span: {
+      start: 0,
+      end: input.sentence.text.length,
+    },
+    text: input.sentence.text,
+  };
 }
 
 function sourceSpan(input: {

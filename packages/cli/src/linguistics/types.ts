@@ -61,13 +61,31 @@ export type RawLinguisticsBatch = {
   readonly tool: Record<string, unknown>;
 };
 
+export type RawMarkdownStructure = {
+  readonly nodes: readonly RawMarkdownNode[];
+};
+
+export type RawMarkdownNode = {
+  readonly attrs: Record<string, DataValue>;
+  readonly children: readonly string[];
+  readonly id: string;
+  readonly kind: string;
+  readonly parent: string | null;
+  readonly raw: Record<string, DataValue>;
+  readonly sentenceIndex: number | null;
+  readonly span: ProseAstV1Span | null;
+  readonly text: string;
+};
+
 export type RawLinguisticsSentenceSource = {
   readonly headingPath: readonly string[];
   readonly id: string;
   readonly index: number;
+  readonly inlineMarks?: DataValue | undefined;
   readonly links?: DataValue | undefined;
   readonly listItem?: DataValue | undefined;
   readonly markdownKind: string;
+  readonly markdownSemanticId?: string | undefined;
   readonly sourceRanges?: readonly ProseAstV1Span[] | undefined;
   readonly span: ProseAstV1Span | null;
   readonly table?: DataValue | undefined;
@@ -75,6 +93,7 @@ export type RawLinguisticsSentenceSource = {
 };
 
 export type RawLinguisticsDocument = {
+  readonly markdown?: RawMarkdownStructure | undefined;
   readonly schemaVersion: typeof rawLinguisticsSchemaVersion;
   readonly source: {
     readonly contentHash: string;
