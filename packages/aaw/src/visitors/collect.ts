@@ -1,6 +1,5 @@
 import { pathToFileURL } from "node:url";
 
-import { change } from "@aaw/aaw/change";
 import { find } from "@aaw/aaw/files";
 
 import {
@@ -118,16 +117,16 @@ function append(input: AppendInput): VisitorRegistry {
     return input.registry;
   }
 
-  return change(input.registry, {
-    [input.family]: {
-      $push: [
-        {
-          path: input.module.path,
-          group: input.module.module[input.family] as VisitorGroup,
-        },
-      ],
-    },
-  });
+  return {
+    ...input.registry,
+    [input.family]: [
+      ...input.registry[input.family],
+      {
+        path: input.module.path,
+        group: input.module.module[input.family] as VisitorGroup,
+      },
+    ],
+  };
 }
 
 function isFamily(value: string): value is VisitorFamily {

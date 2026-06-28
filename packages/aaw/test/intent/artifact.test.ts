@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { intent } from "@aaw/aaw";
-import { change } from "@aaw/aaw/change";
 
 type Fixture = {
   readonly schemaVersion: string;
@@ -62,51 +61,21 @@ void test("exposes the locked v0 vocabulary", () => {
 });
 
 void test("rejects unknown top-level intent kinds", () => {
-  const result = intent.safeParse(
-    change(validArtifact(), {
-      intents: {
-        0: {
-          kind: {
-            $set: "network",
-          },
-        },
-      },
-    }),
-  );
+  const result = intent.safeParse(withIntent(0, { kind: "network" }));
 
   assert.equal(result.success, false);
   assert.match(messages(result), /kind/);
 });
 
 void test("rejects unknown resolution statuses", () => {
-  const result = intent.safeParse(
-    change(validArtifact(), {
-      intents: {
-        0: {
-          status: {
-            $set: "resolved",
-          },
-        },
-      },
-    }),
-  );
+  const result = intent.safeParse(withIntent(0, { status: "resolved" }));
 
   assert.equal(result.success, false);
   assert.match(messages(result), /status/);
 });
 
 void test("rejects unknown dependency edge kinds", () => {
-  const result = intent.safeParse(
-    change(validArtifact(), {
-      edges: {
-        0: {
-          kind: {
-            $set: "blocks",
-          },
-        },
-      },
-    }),
-  );
+  const result = intent.safeParse(withEdge(0, { kind: "blocks" }));
 
   assert.equal(result.success, false);
   assert.match(messages(result), /kind/);
@@ -114,15 +83,7 @@ void test("rejects unknown dependency edge kinds", () => {
 
 void test("requires source anchors for groups, intents, and dependency edges", () => {
   const result = intent.safeParse(
-    change(validArtifact(), {
-      intents: {
-        0: {
-          source: {
-            $unset: ["anchor"],
-          },
-        },
-      },
-    }),
+    withIntent(0, { source: { text: validArtifact().intents[0]?.source.text ?? "" } }),
   );
 
   assert.equal(result.success, false);
@@ -130,51 +91,21 @@ void test("requires source anchors for groups, intents, and dependency edges", (
 });
 
 void test("rejects references to missing groups", () => {
-  const result = intent.safeParse(
-    change(validArtifact(), {
-      intents: {
-        0: {
-          group: {
-            $set: "missing-group",
-          },
-        },
-      },
-    }),
-  );
+  const result = intent.safeParse(withIntent(0, { group: "missing-group" }));
 
   assert.equal(result.success, false);
   assert.match(messages(result), /missing-group/);
 });
 
 void test("rejects dependency edges pointing to missing intents", () => {
-  const result = intent.safeParse(
-    change(validArtifact(), {
-      edges: {
-        0: {
-          to: {
-            $set: "missing-intent",
-          },
-        },
-      },
-    }),
-  );
+  const result = intent.safeParse(withEdge(0, { to: "missing-intent" }));
 
   assert.equal(result.success, false);
   assert.match(messages(result), /missing-intent/);
 });
 
 void test("rejects duplicate ids inside artifact records", () => {
-  const result = intent.safeParse(
-    change(validArtifact(), {
-      intents: {
-        1: {
-          id: {
-            $set: "intent/open-price-schemes",
-          },
-        },
-      },
-    }),
-  );
+  const result = intent.safeParse(withIntent(1, { id: "intent/open-price-schemes" }));
 
   assert.equal(result.success, false);
   assert.match(messages(result), /Duplicate id "intent\/open-price-schemes"/);
@@ -182,15 +113,9 @@ void test("rejects duplicate ids inside artifact records", () => {
 
 void test("rejects runtime resources in semantic metadata", () => {
   const result = intent.safeParse(
-    change(validArtifact(), {
-      intents: {
-        0: {
-          payload: {
-            savedAt: {
-              $set: new Date("2026-06-21T00:00:00.000Z"),
-            },
-          },
-        },
+    withIntent(0, {
+      payload: {
+        savedAt: new Date("2026-06-21T00:00:00.000Z"),
       },
     }),
   );
@@ -200,21 +125,7 @@ void test("rejects runtime resources in semantic metadata", () => {
 });
 
 void test("throws formatted validation issues when parsing invalid artifacts", () => {
-  assert.throws(
-    () =>
-      intent.parse(
-        change(validArtifact(), {
-          intents: {
-            0: {
-              kind: {
-                $set: "network",
-              },
-            },
-          },
-        }),
-      ),
-    /intents\.0\.kind/,
-  );
+  assert.throws(() => intent.parse(withIntent(0, { kind: "network" })), /intents\.0\.kind/);
 });
 
 function messages(result: ReturnType<typeof intent.safeParse>): string {
@@ -223,6 +134,38 @@ function messages(result: ReturnType<typeof intent.safeParse>): string {
     : result.issues
         .map((issue) => (issue.path.length > 0 ? `${issue.path}: ${issue.message}` : issue.message))
         .join("\n");
+}
+
+function withIntent(index: number, patch: Readonly<Record<string, unknown>>): unknown {
+  const artifact = validArtifact();
+
+  return {
+    ...artifact,
+    intents: artifact.intents.map((item, offset) =>
+      offset === index
+        ? {
+            ...item,
+            ...patch,
+          }
+        : item,
+    ),
+  };
+}
+
+function withEdge(index: number, patch: Readonly<Record<string, unknown>>): unknown {
+  const artifact = validArtifact();
+
+  return {
+    ...artifact,
+    edges: artifact.edges.map((item, offset) =>
+      offset === index
+        ? {
+            ...item,
+            ...patch,
+          }
+        : item,
+    ),
+  };
 }
 
 function validArtifact(): Fixture {

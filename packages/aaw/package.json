@@ -36,7 +36,6 @@
     "@aaw/prose-ast": "workspace:*",
     "@playwright/test": "^1.61.0",
     "effect": "^3.21.4",
-    "immutability-helper": "^3.1.1",
     "msw": "^2.14.6",
     "ramda": "^0.32.0",
     "valibot": "^1.4.1"

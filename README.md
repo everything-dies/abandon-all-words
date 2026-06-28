@@ -47,8 +47,6 @@ Runtime dependencies:
   syntax trees.
 - `valibot`: validates schema-owned artifacts behind internal parse helpers.
 - `Ramda`: supports shared functional collection work in workspace packages.
-- `immutability-helper`: backs legacy immutable update helpers still used by the experimental
-  pipeline.
 
 Development dependencies:
 
