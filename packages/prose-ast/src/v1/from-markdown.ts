@@ -1,3 +1,4 @@
+import type { DataRecord, DataValue } from "@aaw/core/schema/types";
 import type { SourceAnchor, SourceDocument } from "@aaw/core/source/types";
 import { sectionize } from "@aaw/markdown/tree/sectionize";
 import type { SemanticNode, SourcePoint } from "@aaw/markdown/tree/types";
@@ -17,7 +18,7 @@ export function fromMarkdownDocument(document: SourceDocument): ProseAstV1Docume
   const semanticTree = sectionize({ document });
   const statements = statementNodes(semanticTree.root);
   const sentenceEdges = statements.map((statement, index) =>
-    edge("sentence", sentenceNode({ document, index, statement })),
+    edge("sentence", sentenceNode({ document, index, root: semanticTree.root, statement })),
   );
 
   return {
@@ -45,6 +46,7 @@ export function fromMarkdownDocument(document: SourceDocument): ProseAstV1Docume
 function sentenceNode(input: {
   readonly document: SourceDocument;
   readonly index: number;
+  readonly root: SemanticNode;
   readonly statement: SemanticNode;
 }): ProseAstV1Node {
   const span = spanFromAnchor(input.statement.anchor);
@@ -61,6 +63,7 @@ function sentenceNode(input: {
     ...(sourceRanges === undefined ? {} : { sourceRanges }),
     attrs: statementAttrs({
       index: input.index,
+      root: input.root,
       statement: input.statement,
     }),
     edges: [],
@@ -72,15 +75,87 @@ function sentenceNode(input: {
 
 function statementAttrs(input: {
   readonly index: number;
+  readonly root: SemanticNode;
   readonly statement: SemanticNode;
 }): ProseAstV1StatementMeta {
+  const links = linkFacts({ root: input.root, statement: input.statement });
+
   return {
     headingPath: input.statement.headingPath,
     index: input.index,
     markdownKind: input.statement.kind,
+    ...(links.length === 0 ? {} : { links }),
     ...(input.statement.role === undefined ? {} : { role: input.statement.role }),
+    ...structureAttrs(input.statement.meta),
     ...(input.statement.meta ?? {}),
   };
+}
+
+function structureAttrs(meta: DataRecord | undefined): DataRecord {
+  return {
+    ...(meta?.["table"] === undefined ? {} : { table: meta["table"] }),
+    ...(meta?.["source"] === "listItem"
+      ? {
+          listItem: {
+            depth: meta["depth"] ?? 1,
+            ordinal: meta["ordinal"] ?? null,
+            ...(typeof meta["parentId"] === "string" ? { parentId: meta["parentId"] } : {}),
+            ...(typeof meta["parentText"] === "string" ? { parentText: meta["parentText"] } : {}),
+          },
+        }
+      : {}),
+  };
+}
+
+function linkFacts(input: {
+  readonly root: SemanticNode;
+  readonly statement: SemanticNode;
+}): readonly DataRecord[] {
+  return input.statement.children
+    .filter((child) => child.kind === "link")
+    .map((link) => linkFact({ link, root: input.root }));
+}
+
+function linkFact(input: { readonly link: SemanticNode; readonly root: SemanticNode }): DataRecord {
+  const url = stringValue(input.link.meta?.["url"]);
+  const resolved = url.startsWith("#") ? sectionByAnchor(input.root, url) : undefined;
+
+  return {
+    text: input.link.text,
+    target: resolved?.id ?? url,
+    url,
+    ...(resolved === undefined
+      ? {}
+      : {
+          targetHeadingPath: resolved.headingPath,
+          targetKind: "section",
+          targetText: resolved.text,
+        }),
+  };
+}
+
+function sectionByAnchor(root: SemanticNode, target: string): SemanticNode | undefined {
+  const slug = target.replace(/^#/u, "");
+
+  return descendants(root).find(
+    (node) => node.kind === "section" && sectionSlug(node.text) === slug,
+  );
+}
+
+function sectionSlug(text: string): string {
+  return text
+    .trim()
+    .toLowerCase()
+    .replace(/[^\p{Letter}\p{Number}\s-]/gu, "")
+    .replace(/\s+/gu, "-");
+}
+
+function descendants(node: SemanticNode): readonly SemanticNode[] {
+  return [node, ...node.children.flatMap(descendants)];
+}
+
+function stringValue(value: DataValue | undefined): string {
+  return typeof value === "string" ? value : "";
 }
 
 function sourceRangesFor(input: {

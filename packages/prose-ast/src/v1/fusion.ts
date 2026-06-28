@@ -1,6 +1,9 @@
+import type { DataValue } from "@aaw/core/schema/types";
+
 import { parsePtb, isPreterminal, type PtbTree } from "./ptb.js";
 import {
   schemaVersion,
+  type ProseAstV1Attrs,
   type ProseAstV1Diagnostic,
   type ProseAstV1Document,
   type ProseAstV1Edge,
@@ -55,9 +58,12 @@ export type RawLinguisticsSentenceSourceInput = {
   readonly headingPath: readonly string[];
   readonly id: string;
   readonly index: number;
+  readonly links?: DataValue | undefined;
+  readonly listItem?: DataValue | undefined;
   readonly markdownKind: string;
   readonly sourceRanges?: readonly ProseAstV1Span[] | undefined;
   readonly span: ProseAstV1Span | null;
+  readonly table?: DataValue | undefined;
   readonly text: string;
 };
 
@@ -156,12 +162,21 @@ function sentenceNode(input: {
       cat: child.attrs["cat"] ?? null,
       headingPath: input.source.headingPath,
       index: input.source.index,
+      ...markdownSourceAttrs(input.source),
       markdownKind: input.source.markdownKind,
     },
     edges: [edge("child", child)],
     diagnostics,
     confidence: confidenceFor(diagnostics),
     provenance: "grammar",
+  };
+}
+
+function markdownSourceAttrs(source: RawLinguisticsSentenceSourceInput): ProseAstV1Attrs {
+  return {
+    ...(source.links === undefined ? {} : { links: source.links }),
+    ...(source.listItem === undefined ? {} : { listItem: source.listItem }),
+    ...(source.table === undefined ? {} : { table: source.table }),
   };
 }
 

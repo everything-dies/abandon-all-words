@@ -1,3 +1,4 @@
+import type { DataValue } from "@aaw/core/schema/types";
 import type { ProseAstV1Span } from "@aaw/prose-ast/v1/index";
 
 export const rawLinguisticsSchemaVersion = "linguistics/raw-document/v0" as const;
@@ -64,9 +65,12 @@ export type RawLinguisticsSentenceSource = {
   readonly headingPath: readonly string[];
   readonly id: string;
   readonly index: number;
+  readonly links?: DataValue | undefined;
+  readonly listItem?: DataValue | undefined;
   readonly markdownKind: string;
   readonly sourceRanges?: readonly ProseAstV1Span[] | undefined;
   readonly span: ProseAstV1Span | null;
+  readonly table?: DataValue | undefined;
   readonly text: string;
 };
 

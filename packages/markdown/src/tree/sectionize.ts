@@ -40,6 +40,11 @@ type NodeContext = {
   readonly role?: string;
 };
 
+type ListParent = {
+  readonly id: string;
+  readonly text: string;
+};
+
 type Sentence = {
   readonly text: string;
   readonly index: number;
@@ -202,6 +207,7 @@ function statementList(input: { readonly node: List; readonly state: WalkState }
   const children = input.node.children.flatMap((item, index) =>
     listStatements({
       context: inherited,
+      depth: 1,
       index,
       item,
     }),
@@ -220,8 +226,10 @@ function statementList(input: { readonly node: List; readonly state: WalkState }
 
 function listStatements(input: {
   readonly context: NodeContext;
+  readonly depth: number;
   readonly index: number;
   readonly item: ListItem;
+  readonly parent?: ListParent | undefined;
 }): readonly SemanticNode[] {
   const ownItem = withoutNestedLists(input.item);
   const ownRendered = render(ownItem);
@@ -234,12 +242,15 @@ function listStatements(input: {
             item: ownItem,
           }),
         ];
+  const parent = own[0] === undefined ? input.parent : { id: own[0].id, text: own[0].text };
   const nested = input.item.children.filter(listNode).flatMap((list) =>
     list.children.flatMap((item, index) =>
       listStatements({
         context: input.context,
+        depth: input.depth + 1,
         index,
         item,
+        ...(parent === undefined ? {} : { parent }),
       }),
     ),
   );
@@ -249,8 +260,10 @@ function listStatements(input: {
 
 function listStatement(input: {
   readonly context: NodeContext;
+  readonly depth: number;
   readonly index: number;
   readonly item: ListItem;
+  readonly parent?: ListParent | undefined;
 }): SemanticNode {
   const rendered = render(input.item);
   const anchor = renderedAnchor({
@@ -264,7 +277,14 @@ function listStatement(input: {
     headingPath: input.context.headingPath,
     kind: "statement",
     meta: {
+      depth: input.depth,
       ordinal: input.index + 1,
+      ...(input.parent === undefined
+        ? {}
+        : {
+            parentId: input.parent.id,
+            parentText: input.parent.text,
+          }),
       source: "listItem",
     },
     role: input.context.role,
@@ -406,6 +426,7 @@ function tableRow(input: TableRowInput): SemanticNode {
 function tableCell(input: TableCellInput): SemanticNode {
   const column = input.columns[input.cellIndex] ?? `Column ${String(input.cellIndex + 1)}`;
   const rendered = render(input.cell);
+  const cells = rowCells(input);
   const anchor = renderedAnchor({
     anchor: anchorFor({ node: input.cell, sourcePath: input.context.sourcePath }),
     rendered,
@@ -418,6 +439,16 @@ function tableCell(input: TableCellInput): SemanticNode {
     kind: "tableCell",
     meta: {
       column,
+      table: {
+        columns: input.columns,
+        ...(input.header
+          ? { header: true }
+          : {
+              row: input.index + 1,
+              rowCells: cells,
+              rowValues: rowValues(cells),
+            }),
+      },
       ...(input.header ? { header: true } : { row: input.index + 1 }),
     },
     role: input.context.role,
@@ -425,6 +456,23 @@ function tableCell(input: TableCellInput): SemanticNode {
     text: rendered.text,
     textMap: rendered.points,
   });
+}
+
+function rowCells(input: TableCellInput): readonly DataRecord[] {
+  return input.row.children.map((cell, index) => ({
+    column: input.columns[index] ?? `Column ${String(index + 1)}`,
+    text: render(cell).text,
+  }));
+}
+
+function rowValues(cells: readonly DataRecord[]): DataRecord {
+  return Object.fromEntries(
+    cells.flatMap((cell) =>
+      typeof cell["column"] === "string" && typeof cell["text"] === "string"
+        ? [[cell["column"], cell["text"]]]
+        : [],
+    ),
+  );
 }
 
 function links(input: {

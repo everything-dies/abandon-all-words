@@ -429,12 +429,21 @@ function sentenceAttrs(input: {
     headingPath: input.source.headingPath,
     id: input.sentence.id,
     index: input.source.index,
+    ...markdownSourceAttrs(input.source),
     markdownKind: input.source.markdownKind,
     ...(input.source.span === null ? {} : { span: spanValue(input.source.span) }),
     ...(input.source.sourceRanges === undefined
       ? {}
       : { sourceRanges: input.source.sourceRanges.map(spanValue) }),
     text: input.sentence.text,
+  };
+}
+
+function markdownSourceAttrs(source: RawLinguisticsSentenceSourceInput): DataRecord {
+  return {
+    ...(source.links === undefined ? {} : { links: source.links }),
+    ...(source.listItem === undefined ? {} : { listItem: source.listItem }),
+    ...(source.table === undefined ? {} : { table: source.table }),
   };
 }
 

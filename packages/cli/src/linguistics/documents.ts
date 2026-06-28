@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 
+import type { DataValue } from "@aaw/core/schema/types";
 import type { SourceDocument } from "@aaw/core/source/types";
 import { v1 } from "@aaw/prose-ast";
 
@@ -71,6 +72,7 @@ function sentenceSources(job: RawLinguisticsDocumentJob): readonly RawLinguistic
     headingPath: headingPath(edge.node.attrs["headingPath"]),
     id: `${job.sourcePath}#sentence-${String(index + 1)}`,
     index,
+    ...markdownStructure(edge.node.attrs),
     markdownKind: markdownKind(edge.node.attrs["markdownKind"]),
     ...(edge.node.sourceRanges === undefined ? {} : { sourceRanges: edge.node.sourceRanges }),
     span: edge.node.span,
@@ -84,4 +86,14 @@ function headingPath(value: unknown): readonly string[] {
 
 function markdownKind(value: unknown): string {
   return typeof value === "string" ? value : "statement";
+}
+
+function markdownStructure(
+  attrs: Readonly<Record<string, DataValue>>,
+): Pick<RawLinguisticsSentenceSource, "links" | "listItem" | "table"> {
+  return {
+    ...(attrs["links"] === undefined ? {} : { links: attrs["links"] }),
+    ...(attrs["listItem"] === undefined ? {} : { listItem: attrs["listItem"] }),
+    ...(attrs["table"] === undefined ? {} : { table: attrs["table"] }),
+  };
 }

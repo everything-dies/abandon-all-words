@@ -9,7 +9,9 @@ import type {
   AstStoreNode,
   AstStoreNodeId,
   HydratedAstStoreNode,
+  ProseAstV1Node,
   RawLinguisticsDocumentInput,
+  RawLinguisticsSentenceSourceInput,
   RawTokenInput,
 } from "@aaw/prose-ast/v1/index";
 
@@ -192,6 +194,51 @@ void test("builds a 25k-node store without quadratic accumulation", () => {
   assert.deepEqual(first.indexes.byKind["Token"]?.slice(0, 3), ["s1:t1", "s1:t2", "s1:t3"]);
 });
 
+void test("preserves north-star markdown links, table rows, and list scope in the store", async () => {
+  const content = await readFile("prose-ast/04-any-english/north-star/spec.md", "utf8");
+  const first = v1.fromRawLinguisticsStore({
+    document: rawDocumentFromMarkdown({ content, path: "spec.md" }),
+  });
+  const second = v1.fromRawLinguisticsStore({
+    document: rawDocumentFromMarkdown({ content, path: "spec.md" }),
+  });
+  const linkTargetTexts = [
+    "Fill the initial fields",
+    "Import target groups",
+    "Edit the imported target group",
+  ].map((text) => firstLink(sentenceByText(first, text))["targetText"]);
+  const experimentName = recordAttr(sentenceByText(first, "This_is_my_test_experiment"), "table");
+  const experimentNameValues = recordValue(experimentName["rowValues"], "table.rowValues");
+  const menuOptionScope = recordAttr(
+    sentenceByText(first, 'Click on "Minimum Order Value" option'),
+    "listItem",
+  );
+  const controlSelectScope = recordAttr(
+    sentenceByText(first, 'Select "12545 — ET -1% - 12486 - df123pb" on "Delivery fee" field'),
+    "listItem",
+  );
+  const variationSelectScope = recordAttr(
+    sentenceByText(first, 'Select "12543 — ET +5% - 11851 - test e2e" on "Delivery fee" field'),
+    "listItem",
+  );
+
+  assert.equal(JSON.stringify(first), JSON.stringify(second));
+  assert.deepEqual(linkTargetTexts, [
+    "Initial fields",
+    "Import target groups",
+    "Imported target group",
+  ]);
+  assert.deepEqual(experimentName["columns"], ["Name", "Value"]);
+  assert.equal(experimentNameValues["Name"], "Experiment Name");
+  assert.equal(experimentNameValues["Value"], "This_is_my_test_experiment");
+  assert.equal(menuOptionScope["depth"], 2);
+  assert.equal(menuOptionScope["parentText"], 'Click on "Add Component Type" menu');
+  assert.equal(controlSelectScope["depth"], 2);
+  assert.equal(controlSelectScope["parentText"], 'On the "Control" row:');
+  assert.equal(variationSelectScope["depth"], 2);
+  assert.equal(variationSelectScope["parentText"], 'On the "Variation 1" row:');
+});
+
 async function readRawFixture(name: string): Promise<RawLinguisticsDocumentInput> {
   return JSON.parse(
     await readFile(`packages/cli/fixtures/a1-real-output/${name}`, "utf8"),
@@ -234,6 +281,87 @@ function largeRawDocument(tokenCount: number): RawLinguisticsDocumentInput {
   };
 }
 
+function rawDocumentFromMarkdown(input: {
+  readonly content: string;
+  readonly path: string;
+}): RawLinguisticsDocumentInput {
+  const stub = v1.fromMarkdownDocument({ content: input.content, path: input.path });
+  const sentenceSourceMap = stub.root.edges.map((edge, index) =>
+    sourceFromMarkdownSentence({
+      index,
+      node: edge.node,
+      path: input.path,
+    }),
+  );
+
+  return {
+    raw: {
+      sentences: sentenceSourceMap.map(rawSentence),
+    },
+    sentenceSourceMap,
+    source: stub.source,
+  };
+}
+
+function sourceFromMarkdownSentence(input: {
+  readonly index: number;
+  readonly node: ProseAstV1Node;
+  readonly path: string;
+}): RawLinguisticsSentenceSourceInput {
+  return {
+    headingPath: stringArrayValue(input.node.attrs["headingPath"], "headingPath"),
+    id: `${input.path}#sentence-${String(input.index + 1)}`,
+    index: input.index,
+    ...(dataAttr(input.node.attrs["links"]) === undefined
+      ? {}
+      : { links: dataAttr(input.node.attrs["links"]) }),
+    ...(dataAttr(input.node.attrs["listItem"]) === undefined
+      ? {}
+      : { listItem: dataAttr(input.node.attrs["listItem"]) }),
+    markdownKind: stringValue(input.node.attrs["markdownKind"], "markdownKind"),
+    ...(Array.isArray(input.node.sourceRanges) ? { sourceRanges: input.node.sourceRanges } : {}),
+    span: input.node.span,
+    ...(dataAttr(input.node.attrs["table"]) === undefined
+      ? {}
+      : { table: dataAttr(input.node.attrs["table"]) }),
+    text: input.node.text,
+  };
+}
+
+function rawSentence(source: RawLinguisticsSentenceSourceInput): {
+  readonly constituency: null;
+  readonly diagnostics: readonly [];
+  readonly id: string;
+  readonly text: string;
+  readonly tokens: readonly RawTokenInput[];
+} {
+  return {
+    constituency: null,
+    diagnostics: [],
+    id: source.id,
+    text: source.text,
+    tokens:
+      source.text.length === 0
+        ? []
+        : [
+            {
+              deprel: "root",
+              head: null,
+              index: 0,
+              lemma: source.text,
+              morph: {},
+              pos: "X",
+              span: {
+                end: source.text.length,
+                start: 0,
+              },
+              tag: "X",
+              text: source.text,
+            },
+          ],
+  };
+}
+
 function largeText(tokenCount: number): string {
   return Array.from({ length: tokenCount }, () => "x").join(" ");
 }
@@ -257,6 +385,72 @@ function largeToken(index: number): RawTokenInput {
 
 function requireStoreNode(store: AstStore, id: AstStoreNodeId): AstStoreNode {
   return requireValue(store.nodes[id], `store node ${id}`);
+}
+
+function sentenceByText(store: AstStore, text: string): AstStoreNode {
+  return requireValue(
+    Object.values(store.nodes).find(
+      (node) => node.kind === "Sentence" && node.attrs["text"] === text,
+    ),
+    `sentence "${text}"`,
+  );
+}
+
+function firstLink(node: AstStoreNode): Record<string, unknown> {
+  const [link] = arrayValue(node.attrs["links"], "links");
+
+  return recordValue(link, "links[0]");
+}
+
+function recordAttr(node: AstStoreNode, key: string): Record<string, unknown> {
+  return recordValue(node.attrs[key], key);
+}
+
+function recordValue(value: unknown, label: string): Record<string, unknown> {
+  if (!isUnknownRecord(value)) {
+    throw new Error(`missing ${label}`);
+  }
+
+  return value;
+}
+
+function arrayValue(value: unknown, label: string): readonly unknown[] {
+  if (!Array.isArray(value)) {
+    throw new Error(`missing ${label}`);
+  }
+
+  return value;
+}
+
+function dataAttr(value: unknown): RawLinguisticsSentenceSourceInput["links"] {
+  return isDataValue(value) ? value : undefined;
+}
+
+function stringArrayValue(value: unknown, label: string): readonly string[] {
+  if (!Array.isArray(value) || !value.every((item) => typeof item === "string")) {
+    throw new Error(`missing ${label}`);
+  }
+
+  return value;
+}
+
+function stringValue(value: unknown, label: string): string {
+  if (typeof value !== "string") {
+    throw new Error(`missing ${label}`);
+  }
+
+  return value;
+}
+
+function isDataValue(value: unknown): value is RawLinguisticsSentenceSourceInput["links"] {
+  return (
+    value === null ||
+    typeof value === "boolean" ||
+    typeof value === "number" ||
+    typeof value === "string" ||
+    (Array.isArray(value) && value.every(isDataValue)) ||
+    (isUnknownRecord(value) && Object.values(value).every(isDataValue))
+  );
 }
 
 function requireValue<T>(value: T | null | undefined, label: string): T {
