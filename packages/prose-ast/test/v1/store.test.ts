@@ -19,18 +19,27 @@ import type {
 void test("normalizes real Stanza+benepar output into a node store", async () => {
   const document = await readRawFixture("tables.stanza-benepar.linguistics.raw.json");
   const store = v1.fromRawLinguisticsStore({ document });
-  const tokenIds = store.indexes.byKind["Token"] ?? [];
-  const phraseIds = store.indexes.byKind["Phrase"] ?? [];
+  const tokenIds = idsAtLevel(store, "token");
+  const phraseIds = [...idsAtLevel(store, "phrase"), ...idsAtLevel(store, "clause")];
   const it = requireStoreNode(store, "s2:t1");
   const appears = requireStoreNode(store, "s2:t2");
   const rawAppears = requireValue(document.raw.sentences[1]?.tokens[1], "raw appears token");
 
   assert.equal(store.root, "document");
+  assert.equal(store.nodes["document"]?.attrs["level"], "document");
   assert.equal(Object.keys(store.nodes).length, 13);
   assert.equal(unique(Object.keys(store.nodes)).length, Object.keys(store.nodes).length);
   assert.equal(tokenIds.length, 6);
   assert.equal(phraseIds.length, 4);
+  assert.deepEqual(store.indexes.byKind["Verb"], ["s2:t2"]);
+  assert.deepEqual(store.indexes.byKind["NounPhrase"], ["s1:p1", "s2:p2"]);
+  assert.equal(it.kind, "Pronoun");
+  assert.equal(it.attrs["level"], "token");
+  assert.equal(it.attrs["role"], "Subject");
   assert.equal(it.attrs["head"], "s2:t2");
+  assert.equal(appears.kind, "Verb");
+  assert.equal(appears.attrs["level"], "token");
+  assert.equal(appears.attrs["role"], "Root");
   assert.equal(appears.attrs["head"], null);
   assert.equal(appears.attrs["upos"], "VERB");
   assert.equal(appears.attrs["xpos"], "VBZ");
@@ -61,7 +70,9 @@ void test("hydrates store ids into DOM-style live node traversal", async () => {
     ["s1", "s2"],
   );
   assert.equal(appears?.id, "s2:t2");
-  assert.equal(phrase?.kind, "Phrase");
+  assert.equal(phrase?.kind, "VerbPhrase");
+  assert.equal(phrase?.attrs["level"], "phrase");
+  assert.equal(phrase?.attrs["role"], "Root");
   assert.equal(sentence?.id, "s2");
   assert.deepEqual(
     appears?.ancestors().map((node) => node.id),
@@ -192,7 +203,8 @@ void test("builds a 25k-node store without quadratic accumulation", () => {
     `expected 25k-node store build under 1000ms; got ${elapsedMs.toFixed(2)}ms`,
   );
   assert.equal(JSON.stringify(first), JSON.stringify(second));
-  assert.deepEqual(first.indexes.byKind["Token"]?.slice(0, 3), ["s1:t1", "s1:t2", "s1:t3"]);
+  assert.deepEqual(first.indexes.byKind["Other"]?.slice(0, 3), ["s1:t1", "s1:t2", "s1:t3"]);
+  assert.deepEqual(idsAtLevel(first, "token").slice(0, 3), ["s1:t1", "s1:t2", "s1:t3"]);
 });
 
 void test("preserves north-star markdown links, table rows, and list scope in the store", async () => {
@@ -240,7 +252,7 @@ void test("preserves north-star markdown links, table rows, and list scope in th
   assert.equal(variationSelectScope["parentText"], 'On the "Variation 1" row:');
   assert.equal(
     Object.values(first.nodes)
-      .filter((node) => node.kind === "Token" && stringAttr(node, "text").startsWith("FEATURE_"))
+      .filter((node) => isLevel(node, "token") && stringAttr(node, "text").startsWith("FEATURE_"))
       .every((node) => node.attrs["code"] === true),
     true,
   );
@@ -279,7 +291,7 @@ void test("preserves full GFM markdown parity and inline marks in the store", ()
   const view = v1.hydrateStore(first);
   const feature = requireValue(
     Object.values(first.nodes).find(
-      (node) => node.kind === "Token" && node.attrs["text"] === "FEATURE_ALPHA",
+      (node) => isLevel(node, "token") && node.attrs["text"] === "FEATURE_ALPHA",
     ),
     "FEATURE_ALPHA token",
   );
@@ -296,13 +308,13 @@ void test("preserves full GFM markdown parity and inline marks in the store", ()
   assert.equal(feature.attrs["code"], true);
   assert.equal(
     Object.values(first.nodes).some(
-      (node) => node.kind === "Token" && node.attrs["strong"] === true,
+      (node) => isLevel(node, "token") && node.attrs["strong"] === true,
     ),
     true,
   );
   assert.equal(
     Object.values(first.nodes).some(
-      (node) => node.kind === "Token" && node.attrs["strikethrough"] === true,
+      (node) => isLevel(node, "token") && node.attrs["strikethrough"] === true,
     ),
     true,
   );
@@ -668,4 +680,12 @@ function indexIds(store: AstStore): readonly AstStoreNodeId[] {
     ...Object.values(store.indexes.byKind).flat(),
     ...Object.values(store.indexes.byAttr).flatMap((values) => Object.values(values).flat()),
   ];
+}
+
+function idsAtLevel(store: AstStore, level: string): readonly AstStoreNodeId[] {
+  return store.indexes.byAttr["level"]?.[level] ?? [];
+}
+
+function isLevel(node: AstStoreNode, level: string): boolean {
+  return node.attrs["level"] === level;
 }

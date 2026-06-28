@@ -989,6 +989,7 @@ function tinyGoldSentence(tier: string): ProseAstV1Node {
     span: { start: 0, end: 5 },
     attrs: {
       cat: "S",
+      level: "statement",
       sent_id: tier,
     },
     edges: [
@@ -998,7 +999,7 @@ function tinyGoldSentence(tier: string): ProseAstV1Node {
           kind: "Phrase",
           text: "Open.",
           span: { start: 0, end: 5 },
-          attrs: { cat: "S" },
+          attrs: { cat: "S", level: "clause" },
           edges: [
             {
               rel: "child",
@@ -1059,15 +1060,17 @@ function tinyGoldToken(input: {
 }): ProseAstV1Node {
   return {
     id: input.id,
-    kind: "Token",
+    kind: "Other",
     text: input.text,
     span: input.span,
     attrs: {
       deprel: input.deprel,
       head: input.head,
       lemma: input.lemma,
+      level: "token",
       morph: {},
       pos: input.pos,
+      role: deprelRole(input.deprel),
       tag: input.tag,
     },
     edges: [],
@@ -1075,6 +1078,14 @@ function tinyGoldToken(input: {
     confidence: 1,
     provenance: "grammar",
   };
+}
+
+function deprelRole(deprel: string): string {
+  return deprel === "obj"
+    ? "Object"
+    : deprel === "root:spec" || deprel === "root"
+      ? "Root"
+      : "Dependent";
 }
 
 type RealRawDocument = {

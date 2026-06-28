@@ -36,6 +36,7 @@ export function fromMarkdownDocument(document: SourceDocument): ProseAstV1Docume
         end: document.content.length,
       },
       attrs: {
+        level: "document",
         markdownNodes: markdownNodes({
           root: semanticTree.root,
           statementIndex,
@@ -89,6 +90,7 @@ function statementAttrs(input: {
   return {
     headingPath: input.statement.headingPath,
     index: input.index,
+    level: "statement",
     markdownSemanticId: input.statement.id,
     markdownKind: input.statement.kind,
     ...(links.length === 0 ? {} : { links }),

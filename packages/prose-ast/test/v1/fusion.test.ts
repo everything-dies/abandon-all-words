@@ -73,23 +73,33 @@ void test("fuses PTB constituency and UD token attributes into prose-ast/v1", ()
     }),
   });
   const sentence = firstSentence(document.root);
-  const phrases = nodes(sentence, "Phrase");
-  const tokens = nodes(sentence, "Token");
+  const phrases = nodesAtAnyLevel(sentence, ["clause", "phrase"]);
+  const tokens = nodesAtLevel(sentence, "token");
 
   assert.deepEqual(
     phrases.map((node) => node.attrs["cat"]),
     ["S", "NP"],
   );
   assert.deepEqual(
+    phrases.map((node) => node.kind),
+    ["Clause", "NounPhrase"],
+  );
+  assert.deepEqual(
     tokens.map((node) => node.text),
     ["Aesthetic", "Appreciation", "and", "Spanish", "Art", ":"],
+  );
+  assert.deepEqual(
+    tokens.map((node) => node.kind),
+    ["Adjective", "Noun", "Coordinator", "ProperNoun", "ProperNoun", "Punctuation"],
   );
   assert.deepEqual(tokens[0]?.attrs, {
     deprel: "amod",
     head: "t2",
     lemma: "aesthetic",
+    level: "token",
     morph: {},
     pos: "ADJ",
+    role: "Modifier",
     tag: "JJ",
   });
   assert.equal(sentence.confidence, 1);
@@ -138,11 +148,13 @@ void test("does not inspect gold when fusing raw linguistic output", () => {
     }),
   });
   const sentence = firstSentence(document.root);
-  const [open] = nodes(sentence, "Token");
-  const [phrase] = nodes(sentence, "Phrase");
+  const [open] = nodesAtLevel(sentence, "token");
+  const [phrase] = nodesAtLevel(sentence, "phrase");
 
+  assert.equal(open?.kind, "ProperNoun");
   assert.equal(open?.confidence, 1);
   assert.deepEqual(open?.diagnostics, []);
+  assert.equal(phrase?.kind, "NounPhrase");
   assert.equal(phrase?.confidence, 1);
   assert.deepEqual(phrase?.diagnostics, []);
 });
@@ -175,8 +187,9 @@ void test("flags cross-layer PTB preterminal and token tag disagreement", () => 
       ],
     }),
   });
-  const [open, period] = nodes(firstSentence(document.root), "Token");
+  const [open, period] = nodesAtLevel(firstSentence(document.root), "token");
 
+  assert.equal(open?.kind, "ProperNoun");
   assert.equal(open?.confidence, 0.5);
   assert.deepEqual(
     open?.diagnostics.map((item) => item.code),
@@ -246,14 +259,18 @@ void test("derives constituency function tags from dependency attachments", () =
     }),
   });
   const sentence = firstSentence(document.root);
-  const phrases = nodes(sentence, "Phrase");
+  const phrases = nodesAtAnyLevel(sentence, ["clause", "phrase"]);
   const subject = phrases.find((phrase) => phrase.text === "Cats");
   const locative = phrases.find((phrase) => phrase.text === "in Berlin");
 
+  assert.equal(subject?.kind, "NounPhrase");
   assert.equal(subject?.attrs["cat"], "NP");
   assert.equal(subject?.attrs["func"], "SBJ");
+  assert.equal(subject?.attrs["role"], "Subject");
+  assert.equal(locative?.kind, "PrepositionalPhrase");
   assert.equal(locative?.attrs["cat"], "PP");
   assert.equal(locative?.attrs["func"], "LOC");
+  assert.equal(locative?.attrs["role"], "Oblique");
 });
 
 function rawDocument(input: {
@@ -323,10 +340,22 @@ function firstSentence(root: ProseAstV1Node): ProseAstV1Node {
   return sentence;
 }
 
-function nodes(root: ProseAstV1Node, kind: ProseAstV1Node["kind"]): readonly ProseAstV1Node[] {
+function nodesAtLevel(root: ProseAstV1Node, level: string): readonly ProseAstV1Node[] {
   return [
-    ...(root.kind === kind ? [root] : []),
-    ...root.edges.flatMap((edge) => nodes(edge.node, kind)),
+    ...(root.attrs["level"] === level ? [root] : []),
+    ...root.edges.flatMap((edge) => nodesAtLevel(edge.node, level)),
+  ];
+}
+
+function nodesAtAnyLevel(
+  root: ProseAstV1Node,
+  levels: readonly string[],
+): readonly ProseAstV1Node[] {
+  return [
+    ...(typeof root.attrs["level"] === "string" && levels.includes(root.attrs["level"])
+      ? [root]
+      : []),
+    ...root.edges.flatMap((edge) => nodesAtAnyLevel(edge.node, levels)),
   ];
 }
 

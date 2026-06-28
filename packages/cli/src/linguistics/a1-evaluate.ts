@@ -1234,14 +1234,14 @@ function accuracy(counts: A1Counts): number {
 
 function tokenNodes(node: ProseAstV1Node): readonly ProseAstV1Node[] {
   return [
-    ...(node.kind === "Token" ? [node] : []),
+    ...(node.attrs["level"] === "token" ? [node] : []),
     ...edgesFor(node).flatMap((edge) => tokenNodes(edge.node)),
   ];
 }
 
 function phraseNodes(node: ProseAstV1Node): readonly ProseAstV1Node[] {
   return [
-    ...(node.kind === "Phrase" ? [node] : []),
+    ...(node.attrs["level"] === "phrase" || node.attrs["level"] === "clause" ? [node] : []),
     ...edgesFor(node).flatMap((edge) => phraseNodes(edge.node)),
   ];
 }

@@ -1,5 +1,6 @@
 import type { DataValue } from "@aaw/core/schema/types";
 
+import { phraseKind, phraseLevel, roleFromDeprel, tokenKind } from "./kinds.js";
 import { parsePtb, isPreterminal, type PtbTree } from "./ptb.js";
 import {
   schemaVersion,
@@ -133,7 +134,9 @@ export function fromRawLinguisticsDocument(input: {
       kind: "Document",
       text: sentences.map((sentence) => sentence.text).join("\n"),
       span: documentSpan(sentences),
-      attrs: {},
+      attrs: {
+        level: "document",
+      },
       edges: sentences.map((node) => edge("sentence", node)),
       diagnostics: [],
       confidence: fullConfidence,
@@ -181,6 +184,7 @@ function sentenceNode(input: {
       cat: child.attrs["cat"] ?? null,
       headingPath: input.source.headingPath,
       index: input.source.index,
+      level: "statement",
       ...markdownSourceAttrs(input.source),
       markdownKind: input.source.markdownKind,
     },
@@ -241,16 +245,19 @@ function phraseFromPtb(input: {
     },
   );
   const span = nodeSpan(childResult.nodes);
-  const func = phraseFunction({
+  const functionInput = {
     cat: input.tree.cat,
     endTokenIndex: childResult.state.tokenIndex,
     sentence: input.state.sentence,
     startTokenIndex: input.state.tokenIndex,
-  });
+  };
+  const kind = phraseKind(input.tree.cat);
+  const func = phraseFunction(functionInput);
+  const role = phraseRole(functionInput);
 
   return {
     node: {
-      kind: "Phrase",
+      kind,
       text: textForSpan({
         source: input.source,
         span,
@@ -258,7 +265,9 @@ function phraseFromPtb(input: {
       span,
       attrs: {
         cat: input.tree.cat,
+        level: phraseLevel(kind),
         ...(func === null ? {} : { func }),
+        ...(role === null ? {} : { role }),
       },
       edges: childResult.nodes.map((node) => edge("child", node)),
       diagnostics: [],
@@ -282,6 +291,13 @@ function directTokenPhrase(input: {
       }).node,
   );
   const span = nodeSpan(nodes);
+  const kind = phraseKind("FRAG");
+  const role = phraseRole({
+    cat: "FRAG",
+    endTokenIndex: input.sentence.tokens.length,
+    sentence: input.sentence,
+    startTokenIndex: 0,
+  });
   const diagnostics = [
     diagnostic({
       code: "constituency-missing",
@@ -291,11 +307,13 @@ function directTokenPhrase(input: {
   ];
 
   return {
-    kind: "Phrase",
+    kind,
     text: textForSpan({ source: input.source, span }),
     span,
     attrs: {
       cat: "FRAG",
+      level: phraseLevel(kind),
+      ...(role === null ? {} : { role }),
     },
     edges: nodes.map((node) => edge("child", node)),
     diagnostics,
@@ -362,13 +380,14 @@ function tokenNode(input: {
     index: input.tokenIndex,
     node: {
       id: tokenId(input.tokenIndex),
-      kind: "Token",
+      kind: tokenKind(input.token.pos),
       text: input.token.text,
       span,
       attrs: {
         deprel: normalizedDeprel(input.token.deprel),
         head,
         lemma: input.token.lemma,
+        level: "token",
         morph: input.token.morph,
         ...(input.token.ner === undefined
           ? {}
@@ -383,6 +402,7 @@ function tokenNode(input: {
           source: input.source,
           span,
         }),
+        role: roleFromDeprel(input.token.deprel),
         tag: input.token.tag,
       },
       edges: [],
@@ -438,10 +458,12 @@ function missingTokenNode(input: {
 
   return {
     id: tokenId(input.tokenIndex),
-    kind: "Token",
+    kind: "Other",
     text: "",
     span: input.source.span,
-    attrs: {},
+    attrs: {
+      level: "token",
+    },
     edges: [],
     diagnostics,
     confidence: confidenceFor(diagnostics),
@@ -481,6 +503,12 @@ function phraseFunction(input: PhraseFunctionInput): string | null {
   }
 
   return null;
+}
+
+function phraseRole(input: PhraseFunctionInput): string | null {
+  const head = phraseHeadToken(input);
+
+  return head === undefined ? null : roleFromDeprel(head.deprel);
 }
 
 function temporalPhrase(input: PhraseFunctionInput & { readonly head: RawTokenInput }): boolean {

@@ -7,14 +7,21 @@ import type {
   RawMarkdownNodeInput,
   RawTokenInput,
 } from "./fusion.js";
+import {
+  phraseKind,
+  phraseLevel,
+  roleFromDeprel,
+  tokenKind,
+  type LinguisticNodeKind,
+  type PhraseNodeKind,
+} from "./kinds.js";
 import { isPreterminal, parsePtb, type PtbTree } from "./ptb.js";
 import type { ProseAstV1Span } from "./types.js";
 
 export type AstStoreNodeId = string;
-export type AstStoreNodeKind =
+type MarkdownStoreNodeKind =
   | "Blockquote"
   | "CodeBlock"
-  | "Document"
   | "FootnoteDefinition"
   | "Heading"
   | "HtmlBlock"
@@ -25,12 +32,12 @@ export type AstStoreNodeKind =
   | "Paragraph"
   | "Phrase"
   | "Section"
-  | "Sentence"
   | "Table"
   | "TableCell"
   | "TableRow"
-  | "ThematicBreak"
-  | "Token";
+  | "ThematicBreak";
+
+export type AstStoreNodeKind = "Document" | "Sentence" | LinguisticNodeKind | MarkdownStoreNodeKind;
 
 export type AstStoreNode = {
   readonly id: AstStoreNodeId;
@@ -151,6 +158,7 @@ export function fromRawLinguisticsStore(input: {
     parent: null,
     children: markdown.childIds.length === 0 ? sentenceIds : markdown.childIds,
     attrs: {
+      level: "document",
       lineCount: input.document.source.lineCount,
       path: input.document.source.path,
     },
@@ -274,6 +282,7 @@ function markdownBuildPlan(input: {
       ],
       attrs: {
         ...node.attrs,
+        level: "block",
         ...(node.span === null ? {} : { span: spanValue(node.span) }),
         text: node.text,
       },
@@ -441,13 +450,21 @@ function buildPtbNode(input: {
     },
   );
   const span = nodeSpan(childBuild.spans);
+  const kind = phraseKind(input.tree.cat);
+  const role = phraseRole({
+    endTokenIndex: childBuild.state.tokenIndex,
+    sentence: input.sentence,
+    startTokenIndex: input.state.tokenIndex,
+  });
   const node: AstStoreNode = {
     id,
-    kind: "Phrase",
+    kind,
     parent: input.parent,
     children: childBuild.children,
     attrs: phraseAttrs({
       cat: input.tree.cat,
+      kind,
+      role,
       source: input.source,
       span,
     }),
@@ -489,13 +506,21 @@ function directTokenPhrase(input: {
   const children = tokenBuilds.map((build) => build.nodeId);
   const spans = tokenBuilds.flatMap((build) => spanListItem(build.span));
   const span = nodeSpan(spans);
+  const kind = phraseKind("FRAG");
+  const role = phraseRole({
+    endTokenIndex: input.state.tokenIndex + input.sentence.tokens.length,
+    sentence: input.sentence,
+    startTokenIndex: input.state.tokenIndex,
+  });
   const node: AstStoreNode = {
     id,
-    kind: "Phrase",
+    kind,
     parent: input.parent,
     children,
     attrs: phraseAttrs({
       cat: "FRAG",
+      kind,
+      role,
       source: input.source,
       span,
     }),
@@ -534,12 +559,12 @@ function tokenStoreNode(input: {
         });
   const node: AstStoreNode = {
     id,
-    kind: "Token",
+    kind: input.token === undefined ? "Other" : tokenKind(input.token.pos),
     parent: input.parent,
     children: [],
     attrs:
       input.token === undefined
-        ? {}
+        ? { level: "token" }
         : tokenAttrs({
             sentenceId: input.sentenceId,
             source: input.source,
@@ -567,6 +592,7 @@ function sentenceAttrs(input: {
     headingPath: input.source.headingPath,
     id: input.sentence.id,
     index: input.source.index,
+    level: "statement",
     ...markdownSourceAttrs(input.source),
     markdownKind: input.source.markdownKind,
     ...(input.source.span === null ? {} : { span: spanValue(input.source.span) }),
@@ -591,11 +617,15 @@ function markdownSourceAttrs(source: RawLinguisticsSentenceSourceInput): DataRec
 
 function phraseAttrs(input: {
   readonly cat: string;
+  readonly kind: PhraseNodeKind;
+  readonly role: string | null;
   readonly source: RawLinguisticsSentenceSourceInput;
   readonly span: ProseAstV1Span | null;
 }): DataRecord {
   return {
     cat: input.cat,
+    level: phraseLevel(input.kind),
+    ...(input.role === null ? {} : { role: input.role }),
     ...(input.span === null
       ? {}
       : {
@@ -606,6 +636,33 @@ function phraseAttrs(input: {
           }),
         }),
   };
+}
+
+function phraseRole(input: {
+  readonly endTokenIndex: number;
+  readonly sentence: RawLinguisticsSentenceInput;
+  readonly startTokenIndex: number;
+}): string | null {
+  const head = phraseHeadToken(input);
+
+  return head === undefined ? null : roleFromDeprel(head.deprel);
+}
+
+function phraseHeadToken(input: {
+  readonly endTokenIndex: number;
+  readonly sentence: RawLinguisticsSentenceInput;
+  readonly startTokenIndex: number;
+}): RawTokenInput | undefined {
+  const tokens = input.sentence.tokens.slice(input.startTokenIndex, input.endTokenIndex);
+  const candidates = tokens.filter(
+    (token) =>
+      token.pos !== "PUNCT" &&
+      (token.head === null ||
+        token.head < input.startTokenIndex ||
+        token.head >= input.endTokenIndex),
+  );
+
+  return candidates[0];
 }
 
 function tokenAttrs(input: {
@@ -627,6 +684,7 @@ function tokenAttrs(input: {
     }),
     index: input.token.index,
     lemma: input.token.lemma,
+    level: "token",
     ...(input.token.ner === undefined
       ? {}
       : {
@@ -637,6 +695,7 @@ function tokenAttrs(input: {
         }),
     span: spanValue(span),
     text: input.token.text,
+    role: roleFromDeprel(input.token.deprel),
     ...inlineMarkAttrs({
       source: input.source,
       span,
@@ -827,7 +886,13 @@ function alignedMention(input: {
 }
 
 function corefNodeRank(node: AstStoreNode): number {
-  return node.kind === "Phrase" ? 0 : node.kind === "Token" ? 1 : node.kind === "Sentence" ? 2 : 3;
+  return node.attrs["level"] === "phrase" || node.attrs["level"] === "clause"
+    ? 0
+    : node.attrs["level"] === "token"
+      ? 1
+      : node.kind === "Sentence"
+        ? 2
+        : 3;
 }
 
 function recordSpan(value: DataValue | undefined): ProseAstV1Span | null {
