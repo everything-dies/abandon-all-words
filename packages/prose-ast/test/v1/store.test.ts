@@ -251,6 +251,16 @@ void test("preserves north-star markdown links, table rows, and list scope in th
   assert.equal(variationSelectScope["depth"], 2);
   assert.equal(variationSelectScope["parentText"], 'On the "Variation 1" row:');
   assert.equal(
+    Object.values(first.nodes).every(
+      (node) => !isLevel(node, "block") || node.attrs["role"] === undefined,
+    ),
+    true,
+  );
+  assert.equal(
+    roleValues(first).every((role) => grammaticalRoles.has(role)),
+    true,
+  );
+  assert.equal(
     Object.values(first.nodes)
       .filter((node) => isLevel(node, "token") && stringAttr(node, "text").startsWith("FEATURE_"))
       .every((node) => node.attrs["code"] === true),
@@ -689,3 +699,32 @@ function idsAtLevel(store: AstStore, level: string): readonly AstStoreNodeId[] {
 function isLevel(node: AstStoreNode, level: string): boolean {
   return node.attrs["level"] === level;
 }
+
+function roleValues(store: AstStore): readonly string[] {
+  return Object.values(store.nodes).flatMap((node) =>
+    typeof node.attrs["role"] === "string" ? [node.attrs["role"]] : [],
+  );
+}
+
+const grammaticalRoles = new Set([
+  "Appositive",
+  "Auxiliary",
+  "Case",
+  "ClausalComplement",
+  "Conjunct",
+  "Coordinator",
+  "Copula",
+  "Dependent",
+  "Determiner",
+  "Expletive",
+  "IndirectObject",
+  "Marker",
+  "Modifier",
+  "Negation",
+  "Object",
+  "Oblique",
+  "Punctuation",
+  "Root",
+  "Subject",
+  "Vocative",
+]);

@@ -281,7 +281,7 @@ function markdownBuildPlan(input: {
         ...node.children.flatMap((child) => markdownIds.get(child) ?? sentenceIds.get(child) ?? []),
       ],
       attrs: {
-        ...node.attrs,
+        ...withoutRole(node.attrs),
         level: "block",
         ...(node.span === null ? {} : { span: spanValue(node.span) }),
         text: node.text,
@@ -325,6 +325,10 @@ function markdownStoreKind(kind: string): AstStoreNodeKind {
   }
 
   throw new Error(`Unsupported Markdown AST store kind "${kind}".`);
+}
+
+function withoutRole(attrs: DataRecord): DataRecord {
+  return Object.fromEntries(Object.entries(attrs).filter(([key]) => key !== "role"));
 }
 
 function markdownId(index: number): AstStoreNodeId {

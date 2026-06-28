@@ -94,9 +94,8 @@ function statementAttrs(input: {
     markdownSemanticId: input.statement.id,
     markdownKind: input.statement.kind,
     ...(links.length === 0 ? {} : { links }),
-    ...(input.statement.role === undefined ? {} : { role: input.statement.role }),
     ...structureAttrs(input.statement.meta),
-    ...(input.statement.meta ?? {}),
+    ...withoutRole(input.statement.meta),
   };
 }
 
@@ -215,9 +214,12 @@ function markdownNodeAttrs(node: SemanticNode): DataRecord {
   return {
     headingPath: node.headingPath,
     markdownKind: node.kind,
-    ...(node.role === undefined ? {} : { role: node.role }),
-    ...(node.meta ?? {}),
+    ...withoutRole(node.meta),
   };
+}
+
+function withoutRole(meta: DataRecord | undefined): DataRecord {
+  return Object.fromEntries(Object.entries(meta ?? {}).filter(([key]) => key !== "role"));
 }
 
 function linkFacts(input: {

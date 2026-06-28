@@ -29,6 +29,14 @@ void test("emits prose-ast/v1 Document -> Sentence stubs through the Markdown se
     document.root.edges.map((item) => item.node.text),
     ["Open Reports.", "Open Experiments.", "Save it.", "1", "Select Zone."],
   );
+  assert.equal(
+    document.root.edges.every((item) => item.node.attrs["role"] === undefined),
+    true,
+  );
+  assert.equal(
+    markdownNodes(document.root).every((node) => node.attrs["role"] === undefined),
+    true,
+  );
 
   assertMarkdownMapped({
     content,
@@ -59,6 +67,26 @@ function sentenceByText(root: ProseAstV1Node, text: string): ProseAstV1Node {
   }
 
   return node;
+}
+
+function markdownNodes(
+  root: ProseAstV1Node,
+): readonly { readonly attrs: Record<string, unknown> }[] {
+  const nodes = root.attrs["markdownNodes"];
+
+  return Array.isArray(nodes)
+    ? nodes.flatMap((node) => {
+        if (!isRecord(node) || !isRecord(node["attrs"])) {
+          return [];
+        }
+
+        return [{ attrs: node["attrs"] }];
+      })
+    : [];
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function assertMarkdownMapped(input: {
