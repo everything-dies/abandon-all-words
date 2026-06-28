@@ -44,7 +44,7 @@
     - Click on "Minimum Order Value" option
 - On the "Control" row:
     - Select "12545 — ET -1% - 12486 - df123pb" on "Delivery fee" field
-    - Select "First pricing reason" on "Delivery fee" field
+    - Select "First pricing reason" on "Price reason" field
 - On the "Variation 1" row:
     - Select "12543 — ET +5% - 11851 - test e2e" on "Delivery fee" field
-    - Select "Second pricing reason" on "Delivery fee" field
+    - Select "Second pricing reason" on "Price reason" field
