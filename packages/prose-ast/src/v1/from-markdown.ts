@@ -211,15 +211,52 @@ function markdownKind(node: SemanticNode): string | null {
 }
 
 function markdownNodeAttrs(node: SemanticNode): DataRecord {
+  const discourse = discourseFor(node);
+
   return {
     headingPath: node.headingPath,
     markdownKind: node.kind,
     ...withoutRole(node.meta),
+    ...(discourse === null ? {} : { discourse }),
   };
 }
 
 function withoutRole(meta: DataRecord | undefined): DataRecord {
   return Object.fromEntries(Object.entries(meta ?? {}).filter(([key]) => key !== "role"));
+}
+
+function discourseFor(node: SemanticNode): string | null {
+  switch (markdownKind(node)) {
+    case "Blockquote":
+      return "Aside";
+    case "CodeBlock":
+      return "Literal";
+    case "FootnoteDefinition":
+      return "Note";
+    case "Link":
+      return "Reference";
+    case "List":
+      return listDiscourse(node);
+    case "Section":
+      return "Topic";
+    case "ThematicBreak":
+      return "TopicShift";
+    default:
+      return null;
+  }
+}
+
+function listDiscourse(node: SemanticNode): "Checklist" | "Sequence" | "Set" {
+  if (
+    node.children.some(
+      (child) => child.meta?.["checked"] !== null && child.meta?.["checked"] !== undefined,
+    )
+  ) {
+    return "Checklist";
+  }
+
+  // This reflects the author's Markdown markup, not inferred intent or execution order.
+  return node.meta?.["ordered"] === true ? "Sequence" : "Set";
 }
 
 function linkFacts(input: {

@@ -215,6 +215,7 @@ void test("preserves north-star markdown links, table rows, and list scope in th
   const second = v1.fromRawLinguisticsStore({
     document: rawDocumentFromMarkdown({ content, path: "spec.md" }),
   });
+  const view = v1.hydrateStore(first);
   const linkTargetTexts = [
     "Fill the initial fields",
     "Import target groups",
@@ -251,6 +252,10 @@ void test("preserves north-star markdown links, table rows, and list scope in th
   assert.equal(variationSelectScope["depth"], 2);
   assert.equal(variationSelectScope["parentText"], 'On the "Variation 1" row:');
   assert.equal(
+    view.select("List").some((node) => node.attrs["discourse"] === "Set"),
+    true,
+  );
+  assert.equal(
     Object.values(first.nodes).every(
       (node) => !isLevel(node, "block") || node.attrs["role"] === undefined,
     ),
@@ -276,6 +281,9 @@ void test("preserves full GFM markdown parity and inline marks in the store", ()
     "",
     "- [x] Done with *emphasis* and `FEATURE_ALPHA`",
     "- [ ] Pending ~~strike~~",
+    "",
+    "1. Numbered first",
+    "2. Numbered second",
     "",
     "```ts",
     "const value = 1",
@@ -305,15 +313,35 @@ void test("preserves full GFM markdown parity and inline marks in the store", ()
     ),
     "FEATURE_ALPHA token",
   );
-  const checkedItems = view.select("ListItem").map((node) => node.attrs["checked"]);
+  const checkedItems = view
+    .select("ListItem")
+    .map((node) => node.attrs["checked"])
+    .filter((checked) => checked !== null);
 
   assert.equal(JSON.stringify(first), JSON.stringify(second));
+  assert.equal(view.select("Section")[0]?.attrs["discourse"], "Topic");
   assert.equal(view.select("Blockquote").length, 1);
+  assert.equal(view.select("Blockquote")[0]?.attrs["discourse"], "Aside");
   assert.equal(view.select("CodeBlock")[0]?.attrs["lang"], "ts");
+  assert.equal(view.select("CodeBlock")[0]?.attrs["discourse"], "Literal");
   assert.equal(view.select("ThematicBreak").length, 1);
+  assert.equal(view.select("ThematicBreak")[0]?.attrs["discourse"], "TopicShift");
   assert.equal(view.select("HtmlBlock").length, 1);
   assert.equal(view.select("FootnoteDefinition").length, 1);
+  assert.equal(view.select("FootnoteDefinition")[0]?.attrs["discourse"], "Note");
   assert.equal(view.select("LinkDefinition").length, 2);
+  assert.equal(
+    view.select("Link").every((node) => node.attrs["discourse"] === "Reference"),
+    true,
+  );
+  assert.equal(
+    view.select("List").some((node) => node.attrs["discourse"] === "Checklist"),
+    true,
+  );
+  assert.equal(
+    view.select("List").some((node) => node.attrs["discourse"] === "Sequence"),
+    true,
+  );
   assert.deepEqual(checkedItems, [true, false]);
   assert.equal(feature.attrs["code"], true);
   assert.equal(
