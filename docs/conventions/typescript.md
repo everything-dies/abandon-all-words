@@ -54,7 +54,7 @@ stack-coherence.** ([ADR-0004](../adr/0004-effect-scoped-to-effectful-surfaces.m
 
 - For general data work Effect doesn't cover, use **one** library to stay DRY and aesthetic:
   **Ramda** (auto-curried, data-last, immutable, ESM-clean, composes with `pipe`). _Decided by
-  Fernando — standardize on Ramda; the current `lodash-es` is swapped out._
+  Fernando — standardize on Ramda; the previous `lodash-es` usage has been swapped out._
 - Don't hand-roll what a util already gives you (`groupBy`, `uniq`, `zip`, `partition`, …).
 
 ## Dependencies — lean on leading libraries, own the domain

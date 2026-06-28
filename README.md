@@ -46,8 +46,9 @@ Runtime dependencies:
 - `unified`, `remark-parse`, and `remark-gfm`: parse Markdown and GFM tables into source-positioned
   syntax trees.
 - `valibot`: validates schema-owned artifacts behind internal parse helpers.
-- `lodash-es` and `immutability-helper`: support functional collection work and immutable updates in
-  the experimental pipeline.
+- `Ramda`: supports shared functional collection work in workspace packages.
+- `immutability-helper`: backs legacy immutable update helpers still used by the experimental
+  pipeline.
 
 Development dependencies:
 
