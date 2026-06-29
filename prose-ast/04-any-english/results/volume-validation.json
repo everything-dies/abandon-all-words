@@ -1,0 +1,1047 @@
+{
+  "a4": {
+    "byteIdenticalTwice": true,
+    "throughput": {
+      "concurrency": 10,
+      "docsPerSecond": 1.4777296059880705,
+      "elapsedMs": 352568,
+      "sentencesPerSecond": 56.80040900099251
+    }
+  },
+  "concurrency": 10,
+  "dps": {
+    "corpus": {
+      "documents": 521,
+      "roots": [
+        ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs",
+        ".refs/dps-ui-specs-from-user-manual-v0.1/src"
+      ],
+      "sentences": 20026,
+      "skippedDocuments": []
+    },
+    "determinism": {
+      "byteIdentical": true,
+      "firstHash": "fe70abcbc14394d8aa7babddd42dc80b70d081ff2bf9c316f7ddf7286c3197dd",
+      "secondHash": "fe70abcbc14394d8aa7babddd42dc80b70d081ff2bf9c316f7ddf7286c3197dd"
+    },
+    "imperativeProbe": {
+      "leadingAlphabeticTokens": 19672,
+      "nonVerbLeadingTokens": 10815,
+      "nonVerbRate": 0.5497661651077674,
+      "topNonVerbLeadingTokens": [
+        {
+          "count": 2455,
+          "key": "The\tDET",
+          "share": 0.22699953767914932
+        },
+        {
+          "count": 1248,
+          "key": "Source\tNOUN",
+          "share": 0.11539528432732316
+        },
+        {
+          "count": 1114,
+          "key": "Runtime\tNOUN",
+          "share": 0.10300508552935737
+        },
+        {
+          "count": 693,
+          "key": "Open\tADJ",
+          "share": 0.06407766990291262
+        },
+        {
+          "count": 601,
+          "key": "This\tPRON",
+          "share": 0.0555709662505779
+        },
+        {
+          "count": 472,
+          "key": "Candidate\tNOUN",
+          "share": 0.04364308830328248
+        },
+        {
+          "count": 425,
+          "key": "A\tDET",
+          "share": 0.039297272306981046
+        },
+        {
+          "count": 369,
+          "key": "When\tADV",
+          "share": 0.034119278779472954
+        },
+        {
+          "count": 354,
+          "key": "Spec\tNOUN",
+          "share": 0.03273231622746186
+        },
+        {
+          "count": 242,
+          "key": "Automation\tNOUN",
+          "share": 0.022376329172445676
+        },
+        {
+          "count": 236,
+          "key": "case\tNOUN",
+          "share": 0.02182154415164124
+        },
+        {
+          "count": 228,
+          "key": "yes\tINTJ",
+          "share": 0.021081830790568655
+        },
+        {
+          "count": 220,
+          "key": "If\tSCONJ",
+          "share": 0.02034211742949607
+        },
+        {
+          "count": 149,
+          "key": "It\tPRON",
+          "share": 0.013777161349976884
+        },
+        {
+          "count": 131,
+          "key": "Optionally\tADV",
+          "share": 0.012112806287563569
+        },
+        {
+          "count": 130,
+          "key": "optional\tADJ",
+          "share": 0.012020342117429497
+        },
+        {
+          "count": 128,
+          "key": "Press\tNOUN",
+          "share": 0.01183541377716135
+        },
+        {
+          "count": 122,
+          "key": "Baseline\tNOUN",
+          "share": 0.011280628756356912
+        },
+        {
+          "count": 121,
+          "key": "Intent\tNOUN",
+          "share": 0.011188164586222838
+        },
+        {
+          "count": 118,
+          "key": "Manual\tNOUN",
+          "share": 0.01091077207582062
+        }
+      ]
+    },
+    "kindCoverage": {
+      "counts": {
+        "Adjective": 10592,
+        "AdjectivePhrase": 4892,
+        "Adverb": 3886,
+        "AdverbPhrase": 2816,
+        "Article": 17315,
+        "Auxiliary": 4754,
+        "Clause": 18029,
+        "CodeBlock": 260,
+        "Coordinator": 7228,
+        "Document": 521,
+        "Interjection": 1314,
+        "List": 2536,
+        "ListItem": 9659,
+        "NominalGroup": 8046,
+        "Noun": 66604,
+        "NounPhrase": 56420,
+        "Numeral": 1807,
+        "Other": 193,
+        "Paragraph": 4562,
+        "Particle": 1560,
+        "Phrase": 919,
+        "Preposition": 9232,
+        "PrepositionalPhrase": 9146,
+        "Pronoun": 1200,
+        "ProperNoun": 7386,
+        "Punctuation": 37012,
+        "QuantifierPhrase": 44,
+        "Section": 4067,
+        "Sentence": 20026,
+        "SubordinateClause": 3029,
+        "Subordinator": 2094,
+        "Symbol": 697,
+        "Table": 3,
+        "TableCell": 1446,
+        "TableRow": 357,
+        "ThematicBreak": 274,
+        "Verb": 24984,
+        "VerbPhrase": 25313,
+        "WhPhrase": 1177
+      },
+      "fallbackKinds": {
+        "Other": {
+          "count": 193,
+          "share": 0.0005196553581044695
+        },
+        "Phrase": {
+          "count": 919,
+          "share": 0.0024744211093161014
+        },
+        "Symbol": {
+          "count": 697,
+          "share": 0.0018766828217555197
+        }
+      },
+      "neverProduced": [
+        "Blockquote",
+        "FootnoteDefinition",
+        "Heading",
+        "HtmlBlock",
+        "Link",
+        "LinkDefinition"
+      ],
+      "totalNodes": 371400
+    },
+    "selfReported": {
+      "flaggedNodes": 22908,
+      "flaggedRate": 0.06578297476424035,
+      "topDiagnosticCodes": [
+        {
+          "count": 22908,
+          "key": "cross-layer.tag-disagreement",
+          "share": 1
+        }
+      ],
+      "totalAstNodes": 348236
+    },
+    "throughput": {
+      "concurrency": 10,
+      "docsPerSecond": 1.4777296059880705,
+      "elapsedMs": 352568,
+      "sentencesPerSecond": 56.80040900099251
+    },
+    "tool": {
+      "backend": "stanza-benepar",
+      "beneparModel": "benepar_en3",
+      "stanzaModelDir": "/tmp/aaw-stanza-resources",
+      "stanzaNerPackage": "ontonotes-ww-multi_nocharlm",
+      "stanzaPackage": "ewt",
+      "stanzaProcessors": "tokenize,mwt,pos,lemma,depparse,ner",
+      "versions": {
+        "benepar": "0.2.0",
+        "spacy": "3.8.7",
+        "stanza": "1.10.1"
+      }
+    }
+  },
+  "goldBlind": {
+    "engineReceivesGold": false,
+    "evaluatorOnlyGoldConsumer": true,
+    "negativeControlCanary": {
+      "expectation": "corrupted engine output yields confidentWrong > 0",
+      "source": "packages/cli/test/parse.test.ts",
+      "verifiedBy": "pnpm run check"
+    }
+  },
+  "gum": {
+    "constituency": {
+      "exact": 26657,
+      "matchRate": 0.8468992248062015,
+      "total": 31476
+    },
+    "decomposition": {
+      "constituency": {
+        "buckets": {
+          "alignment": {
+            "count": 33,
+            "share": 0.003660565723793677,
+            "topPairs": [
+              {
+                "count": 12,
+                "engine": "VP",
+                "gold": "missing",
+                "share": 0.36363636363636365
+              },
+              {
+                "count": 8,
+                "engine": "NP",
+                "gold": "missing",
+                "share": 0.24242424242424243
+              },
+              {
+                "count": 2,
+                "engine": "NP-LOC",
+                "gold": "missing",
+                "share": 0.06060606060606061
+              },
+              {
+                "count": 2,
+                "engine": "NP-PRD",
+                "gold": "missing",
+                "share": 0.06060606060606061
+              },
+              {
+                "count": 2,
+                "engine": "S",
+                "gold": "missing",
+                "share": 0.06060606060606061
+              },
+              {
+                "count": 1,
+                "engine": "ADJP",
+                "gold": "missing",
+                "share": 0.030303030303030304
+              },
+              {
+                "count": 1,
+                "engine": "ADVP",
+                "gold": "missing",
+                "share": 0.030303030303030304
+              },
+              {
+                "count": 1,
+                "engine": "INTJ",
+                "gold": "missing",
+                "share": 0.030303030303030304
+              },
+              {
+                "count": 1,
+                "engine": "NP-SBJ",
+                "gold": "missing",
+                "share": 0.030303030303030304
+              },
+              {
+                "count": 1,
+                "engine": "PP",
+                "gold": "missing",
+                "share": 0.030303030303030304
+              },
+              {
+                "count": 1,
+                "engine": "PP-LOC",
+                "gold": "missing",
+                "share": 0.030303030303030304
+              },
+              {
+                "count": 1,
+                "engine": "SBAR",
+                "gold": "missing",
+                "share": 0.030303030303030304
+              }
+            ],
+            "topReasons": [
+              {
+                "count": 33,
+                "key": "engine-phrase-span-has-no-gold-span",
+                "share": 1
+              }
+            ]
+          },
+          "convention": {
+            "count": 1635,
+            "share": 0.18136439267886856,
+            "topPairs": [
+              {
+                "count": 309,
+                "engine": "ADVP",
+                "gold": "ADVP-TMP",
+                "share": 0.1889908256880734
+              },
+              {
+                "count": 185,
+                "engine": "NP",
+                "gold": "NP-SBJ",
+                "share": 0.11314984709480122
+              },
+              {
+                "count": 136,
+                "engine": "ADVP",
+                "gold": "ADVP-MNR",
+                "share": 0.08318042813455657
+              },
+              {
+                "count": 134,
+                "engine": "PP",
+                "gold": "PP-LOC",
+                "share": 0.0819571865443425
+              },
+              {
+                "count": 97,
+                "engine": "PP",
+                "gold": "PP-DIR",
+                "share": 0.05932721712538226
+              },
+              {
+                "count": 77,
+                "engine": "S-ADV",
+                "gold": "S-NOM",
+                "share": 0.04709480122324159
+              },
+              {
+                "count": 74,
+                "engine": "NP",
+                "gold": "NP-LGS",
+                "share": 0.04525993883792049
+              },
+              {
+                "count": 69,
+                "engine": "PP",
+                "gold": "PP-TMP",
+                "share": 0.04220183486238532
+              },
+              {
+                "count": 66,
+                "engine": "S-ADV",
+                "gold": "S-PRP",
+                "share": 0.04036697247706422
+              },
+              {
+                "count": 48,
+                "engine": "PP-LOC",
+                "gold": "PP-DIR",
+                "share": 0.029357798165137616
+              },
+              {
+                "count": 42,
+                "engine": "S",
+                "gold": "S-PRD",
+                "share": 0.025688073394495414
+              },
+              {
+                "count": 32,
+                "engine": "S",
+                "gold": "S-NOM",
+                "share": 0.019571865443425075
+              },
+              {
+                "count": 29,
+                "engine": "NP",
+                "gold": "NP-ADV",
+                "share": 0.017737003058103974
+              },
+              {
+                "count": 28,
+                "engine": "NP",
+                "gold": "NP-TMP",
+                "share": 0.01712538226299694
+              },
+              {
+                "count": 24,
+                "engine": "SBAR",
+                "gold": "SBAR-ADV",
+                "share": 0.014678899082568808
+              },
+              {
+                "count": 21,
+                "engine": "ADVP",
+                "gold": "ADVP-PRD",
+                "share": 0.012844036697247707
+              },
+              {
+                "count": 19,
+                "engine": "NP-LOC",
+                "gold": "NP-ADV",
+                "share": 0.011620795107033639
+              },
+              {
+                "count": 19,
+                "engine": "NP-TMP",
+                "gold": "NP-PRD",
+                "share": 0.011620795107033639
+              },
+              {
+                "count": 17,
+                "engine": "PP",
+                "gold": "PP-DTV",
+                "share": 0.010397553516819572
+              },
+              {
+                "count": 16,
+                "engine": "S-SBJ",
+                "gold": "S-NOM-SBJ",
+                "share": 0.009785932721712538
+              }
+            ],
+            "topReasons": [
+              {
+                "count": 1635,
+                "key": "same-ptb-base-category-function-tag-difference",
+                "share": 1
+              }
+            ]
+          },
+          "substance": {
+            "count": 7347,
+            "share": 0.8149750415973378,
+            "topPairs": [
+              {
+                "count": 983,
+                "engine": "missing",
+                "gold": "VP",
+                "share": 0.13379610725466176
+              },
+              {
+                "count": 929,
+                "engine": "missing",
+                "gold": "NP",
+                "share": 0.12644616850415136
+              },
+              {
+                "count": 525,
+                "engine": "missing",
+                "gold": "S",
+                "share": 0.07145773785218457
+              },
+              {
+                "count": 481,
+                "engine": "VP",
+                "gold": "missing",
+                "share": 0.06546889887028719
+              },
+              {
+                "count": 475,
+                "engine": "NP",
+                "gold": "missing",
+                "share": 0.06465223900911937
+              },
+              {
+                "count": 366,
+                "engine": "missing",
+                "gold": "PP",
+                "share": 0.04981625153123724
+              },
+              {
+                "count": 280,
+                "engine": "missing",
+                "gold": "NP-SBJ",
+                "share": 0.0381107935211651
+              },
+              {
+                "count": 227,
+                "engine": "WHNP-SBJ",
+                "gold": "NP-SBJ",
+                "share": 0.030896964747515993
+              },
+              {
+                "count": 222,
+                "engine": "NML",
+                "gold": "missing",
+                "share": 0.030216414863209473
+              },
+              {
+                "count": 221,
+                "engine": "missing",
+                "gold": "PRN",
+                "share": 0.03008030488634817
+              },
+              {
+                "count": 203,
+                "engine": "S",
+                "gold": "missing",
+                "share": 0.027630325302844698
+              },
+              {
+                "count": 189,
+                "engine": "missing",
+                "gold": "SBAR",
+                "share": 0.025724785626786442
+              },
+              {
+                "count": 187,
+                "engine": "PP",
+                "gold": "missing",
+                "share": 0.025452565673063837
+              },
+              {
+                "count": 110,
+                "engine": "missing",
+                "gold": "ADVP",
+                "share": 0.014972097454743432
+              },
+              {
+                "count": 106,
+                "engine": "NP",
+                "gold": "S",
+                "share": 0.014427657547298217
+              },
+              {
+                "count": 105,
+                "engine": "ADVP",
+                "gold": "missing",
+                "share": 0.014291547570436913
+              },
+              {
+                "count": 80,
+                "engine": "SBAR",
+                "gold": "missing",
+                "share": 0.010888798148904314
+              },
+              {
+                "count": 74,
+                "engine": "NP-TMP",
+                "gold": "missing",
+                "share": 0.01007213828773649
+              },
+              {
+                "count": 73,
+                "engine": "missing",
+                "gold": "ADJP",
+                "share": 0.009936028310875188
+              },
+              {
+                "count": 65,
+                "engine": "NP-SBJ",
+                "gold": "missing",
+                "share": 0.008847148495984756
+              }
+            ],
+            "topReasons": [
+              {
+                "count": 4196,
+                "key": "gold-phrase-span-has-no-engine-span",
+                "share": 0.5711174629100313
+              },
+              {
+                "count": 2309,
+                "key": "engine-phrase-span-has-no-gold-span",
+                "share": 0.31427793657275077
+              },
+              {
+                "count": 842,
+                "key": "same-span-different-ptb-base-category",
+                "share": 0.11460460051721791
+              }
+            ]
+          }
+        },
+        "total": 9015
+      },
+      "deprel": {
+        "buckets": {
+          "alignment": {
+            "count": 928,
+            "share": 0.15986218776916453,
+            "topPairs": [
+              {
+                "count": 259,
+                "engine": "punct",
+                "gold": "punct",
+                "share": 0.2790948275862069
+              },
+              {
+                "count": 59,
+                "engine": "root",
+                "gold": "punct",
+                "share": 0.06357758620689655
+              },
+              {
+                "count": 55,
+                "engine": "punct",
+                "gold": "advmod",
+                "share": 0.059267241379310345
+              },
+              {
+                "count": 40,
+                "engine": "punct",
+                "gold": "obl",
+                "share": 0.04310344827586207
+              },
+              {
+                "count": 33,
+                "engine": "punct",
+                "gold": "aux",
+                "share": 0.03556034482758621
+              },
+              {
+                "count": 30,
+                "engine": "punct",
+                "gold": "conj",
+                "share": 0.032327586206896554
+              },
+              {
+                "count": 26,
+                "engine": "punct",
+                "gold": "nsubj",
+                "share": 0.028017241379310345
+              },
+              {
+                "count": 24,
+                "engine": "punct",
+                "gold": "obj",
+                "share": 0.02586206896551724
+              },
+              {
+                "count": 20,
+                "engine": "punct",
+                "gold": "nmod",
+                "share": 0.021551724137931036
+              },
+              {
+                "count": 18,
+                "engine": "punct",
+                "gold": "cop",
+                "share": 0.01939655172413793
+              },
+              {
+                "count": 17,
+                "engine": "root",
+                "gold": "root",
+                "share": 0.018318965517241378
+              },
+              {
+                "count": 13,
+                "engine": "punct",
+                "gold": "compound",
+                "share": 0.014008620689655173
+              },
+              {
+                "count": 12,
+                "engine": "root",
+                "gold": "flat",
+                "share": 0.01293103448275862
+              },
+              {
+                "count": 11,
+                "engine": "punct",
+                "gold": "advcl",
+                "share": 0.011853448275862068
+              },
+              {
+                "count": 9,
+                "engine": "punct",
+                "gold": "root",
+                "share": 0.009698275862068966
+              },
+              {
+                "count": 8,
+                "engine": "compound",
+                "gold": "compound",
+                "share": 0.008620689655172414
+              },
+              {
+                "count": 8,
+                "engine": "punct",
+                "gold": "discourse",
+                "share": 0.008620689655172414
+              },
+              {
+                "count": 8,
+                "engine": "punct",
+                "gold": "xcomp",
+                "share": 0.008620689655172414
+              },
+              {
+                "count": 7,
+                "engine": "punct",
+                "gold": "amod",
+                "share": 0.007543103448275862
+              },
+              {
+                "count": 7,
+                "engine": "root",
+                "gold": "obl",
+                "share": 0.007543103448275862
+              }
+            ],
+            "topReasons": [
+              {
+                "count": 928,
+                "key": "token-offset-overlap-not-one-to-one",
+                "share": 1
+              }
+            ]
+          },
+          "convention": {
+            "count": 339,
+            "share": 0.05839793281653747,
+            "topPairs": [
+              {
+                "count": 178,
+                "engine": "obl",
+                "gold": "nmod",
+                "share": 0.5250737463126843
+              },
+              {
+                "count": 134,
+                "engine": "nmod",
+                "gold": "obl",
+                "share": 0.3952802359882006
+              },
+              {
+                "count": 17,
+                "engine": "nmod",
+                "gold": "nmod",
+                "share": 0.05014749262536873
+              },
+              {
+                "count": 10,
+                "engine": "obl",
+                "gold": "obl",
+                "share": 0.029498525073746312
+              }
+            ],
+            "topReasons": [
+              {
+                "count": 339,
+                "key": "audited-ud-relation-equivalence-family",
+                "share": 1
+              }
+            ]
+          },
+          "substance": {
+            "count": 4538,
+            "share": 0.781739879414298,
+            "topPairs": [
+              {
+                "count": 195,
+                "engine": "punct",
+                "gold": "nsubj",
+                "share": 0.042970471573380346
+              },
+              {
+                "count": 173,
+                "engine": "punct",
+                "gold": "case",
+                "share": 0.038122520934332306
+              },
+              {
+                "count": 168,
+                "engine": "punct",
+                "gold": "det",
+                "share": 0.0370207139709123
+              },
+              {
+                "count": 138,
+                "engine": "punct",
+                "gold": "advmod",
+                "share": 0.030409872190392245
+              },
+              {
+                "count": 105,
+                "engine": "punct",
+                "gold": "mark",
+                "share": 0.023137946231820184
+              },
+              {
+                "count": 87,
+                "engine": "punct",
+                "gold": "root",
+                "share": 0.019171441163508152
+              },
+              {
+                "count": 79,
+                "engine": "punct",
+                "gold": "cc",
+                "share": 0.01740855002203614
+              },
+              {
+                "count": 79,
+                "engine": "punct",
+                "gold": "obj",
+                "share": 0.01740855002203614
+              },
+              {
+                "count": 78,
+                "engine": "advcl",
+                "gold": "acl",
+                "share": 0.017188188629352136
+              },
+              {
+                "count": 77,
+                "engine": "punct",
+                "gold": "nmod",
+                "share": 0.016967827236668134
+              },
+              {
+                "count": 66,
+                "engine": "punct",
+                "gold": "amod",
+                "share": 0.014543851917144116
+              },
+              {
+                "count": 65,
+                "engine": "punct",
+                "gold": "obl",
+                "share": 0.014323490524460115
+              },
+              {
+                "count": 64,
+                "engine": "punct",
+                "gold": "aux",
+                "share": 0.014103129131776113
+              },
+              {
+                "count": 61,
+                "engine": "punct",
+                "gold": "conj",
+                "share": 0.013442044953724107
+              },
+              {
+                "count": 60,
+                "engine": "nummod",
+                "gold": "nmod",
+                "share": 0.013221683561040106
+              },
+              {
+                "count": 58,
+                "engine": "compound",
+                "gold": "amod",
+                "share": 0.012780960775672102
+              },
+              {
+                "count": 57,
+                "engine": "amod",
+                "gold": "compound",
+                "share": 0.0125605993829881
+              },
+              {
+                "count": 57,
+                "engine": "appos",
+                "gold": "parataxis",
+                "share": 0.0125605993829881
+              },
+              {
+                "count": 52,
+                "engine": "nsubj",
+                "gold": "nsubj",
+                "share": 0.011458792419568091
+              },
+              {
+                "count": 50,
+                "engine": "punct",
+                "gold": "advcl",
+                "share": 0.011018069634200088
+              }
+            ],
+            "topReasons": [
+              {
+                "count": 4538,
+                "key": "same-token-offsets-different-relation",
+                "share": 1
+              }
+            ]
+          }
+        },
+        "total": 5805
+      },
+      "principles": {
+        "alignment": "Any token/span mismatch caused by non-1:1 character-offset overlap is alignment.",
+        "constituencyConvention": "Same span and same PTB base category with differing function tag is convention.",
+        "deprelConventionFamilies": [
+          {
+            "members": [
+              "dobj",
+              "obj"
+            ],
+            "name": "legacy-object-label",
+            "rationale": "UD object relation naming: older Stanford-style dobj is equivalent to UD obj."
+          },
+          {
+            "members": [
+              "nmod",
+              "obl"
+            ],
+            "name": "nominal-oblique-analysis",
+            "rationale": "UD nominal dependents headed through adposition/case alternate between nmod and obl."
+          }
+        ]
+      }
+    },
+    "determinism": {
+      "byteIdentical": true,
+      "firstHash": "48c06d6743f387938e4d89c7355bab46b1700126004c329275c533b604a1749c",
+      "secondHash": "48c06d6743f387938e4d89c7355bab46b1700126004c329275c533b604a1749c"
+    },
+    "excludedGoldSentenceIds": 950,
+    "metrics": {
+      "allAttributeExact": {
+        "accuracy": 0.7376480499529213,
+        "matched": 29770,
+        "total": 40358
+      },
+      "attributes": {
+        "deprel": {
+          "accuracy": 0.8561623469944001,
+          "matched": 34553,
+          "total": 40358
+        },
+        "head": {
+          "accuracy": 0.8399573814361465,
+          "matched": 33899,
+          "total": 40358
+        },
+        "lemma": {
+          "accuracy": 0.9132513999702662,
+          "matched": 36857,
+          "total": 40358
+        },
+        "morph": {
+          "accuracy": 0.8771742901035731,
+          "matched": 35401,
+          "total": 40358
+        },
+        "tag": {
+          "accuracy": 0.90034193964022,
+          "matched": 36336,
+          "total": 40358
+        },
+        "upos": {
+          "accuracy": 0.9078497447841816,
+          "matched": 36639,
+          "total": 40358
+        }
+      },
+      "constituency": {
+        "exact": 26657,
+        "total": 31476
+      },
+      "tokens": 40358
+    },
+    "sample": {
+      "genres": {
+        "academic": 128,
+        "bio": 128,
+        "conversation": 128,
+        "court": 128,
+        "essay": 128,
+        "fiction": 128,
+        "interview": 128,
+        "letter": 128,
+        "news": 128,
+        "podcast": 128,
+        "reddit": 128,
+        "speech": 128,
+        "textbook": 128,
+        "vlog": 128,
+        "voyage": 128,
+        "whow": 128
+      },
+      "targetPerGenre": 128,
+      "totalSentences": 2048
+    },
+    "sourceRecords": 15248,
+    "throughput": {
+      "concurrency": 10,
+      "docsPerSecond": 10.564352110904617,
+      "elapsedMs": 193859,
+      "sentencesPerSecond": 10.564352110904617
+    },
+    "tool": {
+      "backend": "stanza-benepar",
+      "beneparModel": "benepar_en3",
+      "stanzaModelDir": "/tmp/aaw-stanza-resources",
+      "stanzaNerPackage": "ontonotes-ww-multi_nocharlm",
+      "stanzaPackage": "ewt",
+      "stanzaProcessors": "tokenize,mwt,pos,lemma,depparse,ner",
+      "versions": {
+        "benepar": "0.2.0",
+        "spacy": "3.8.7",
+        "stanza": "1.10.1"
+      }
+    }
+  },
+  "schemaVersion": "aaw/volume-validation/v0",
+  "source": {
+    "dpsRoots": [
+      ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs",
+      ".refs/dps-ui-specs-from-user-manual-v0.1/src"
+    ],
+    "goldDir": "prose-ast/04-any-english/gold",
+    "gumRoot": "/private/tmp/gum"
+  }
+}

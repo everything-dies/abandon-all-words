@@ -1234,16 +1234,24 @@ function accuracy(counts: A1Counts): number {
 
 function tokenNodes(node: ProseAstV1Node): readonly ProseAstV1Node[] {
   return [
-    ...(node.attrs["level"] === "token" ? [node] : []),
+    ...(node.attrs["level"] === "token" || legacyKind(node, "Token") ? [node] : []),
     ...edgesFor(node).flatMap((edge) => tokenNodes(edge.node)),
   ];
 }
 
 function phraseNodes(node: ProseAstV1Node): readonly ProseAstV1Node[] {
   return [
-    ...(node.attrs["level"] === "phrase" || node.attrs["level"] === "clause" ? [node] : []),
+    ...(node.attrs["level"] === "phrase" ||
+    node.attrs["level"] === "clause" ||
+    legacyKind(node, "Phrase")
+      ? [node]
+      : []),
     ...edgesFor(node).flatMap((edge) => phraseNodes(edge.node)),
   ];
+}
+
+function legacyKind(node: ProseAstV1Node, kind: string): boolean {
+  return node.kind === kind;
 }
 
 function phrasesBySpan(nodes: readonly ProseAstV1Node[]): Record<string, readonly string[]> {
