@@ -1,0 +1,2859 @@
+{
+ "schemaVersion": "aaw/a1-spec-register-volume/v1",
+ "tier": "spec-register-volume",
+ "measurement": "two-sided: imperative leading-verb POS (VERB/AUX) + Mood=Imp recall; declarative leading-token precision (engine must NOT verb-ify / imperative-ize)",
+ "ratifiedBy": "DRAFT-claude-pending-fernando",
+ "source": "DPS human-written specs (03_stakeholder + user-manual src) + north-star/variants; leading-token POS + clauseType + mood hand-annotated per UD imperative analysis (root Mood=Imp; bare-verb-initial, no overt subject).",
+ "n": 237,
+ "counts": {
+  "imperative": 185,
+  "declarative": 52,
+  "flaggedForReview": 0
+ },
+ "sentences": [
+  {
+   "id": "sr000",
+   "text": "Fill the reason field.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fill",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr001",
+   "text": "Fill the comment field with a concise reason for the change.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fill",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr002",
+   "text": "Fill the CSV fields and save the file.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fill",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr003",
+   "text": "Fill \"Base Component Name\" with a unique, meaningful value.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fill",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr004",
+   "text": "Fill Drive Distance or Drive Time thresholds with the Delivery Fee corresponding to the threshold.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fill",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr005",
+   "text": "Fill \"Delivery Fee\" with a value.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fill",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr006",
+   "text": "Fill a Minimum Order Value.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fill",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr007",
+   "text": "Fill Drive Time/Distance thresholds with the Minimum Order Value corresponding to said threshold.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fill",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr008",
+   "text": "Fill a Flat Minimum Order Value.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fill",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr009",
+   "text": "Fill Fleet Delay thresholds with the Minimum Order Value corresponding to said threshold.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fill",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr010",
+   "text": "Fill \"Service Fee\" with the desired value.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fill",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr011",
+   "text": "Fill \"Service Fee\" with the desired basket-value percentage.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fill",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr012",
+   "text": "Fill Fee for the desired Drive Distance or Drive Time tier.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fill",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr013",
+   "text": "Fill \"Logistics Fee\" with the desired value.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fill",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr014",
+   "text": "Set a Hard MOV (lowest allowed basket value) and a Soft Small Basket Fee Cap (maximum value that can be added to reach the MOV).",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Set",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr015",
+   "text": "Set Drive Distance range and Add More Intervals if needed.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Set",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr016",
+   "text": "Set Fleet Delay Thresholds and Add More Intervals if needed.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Set",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr017",
+   "text": "Set Delivery Fee Surcharge/Discount Percentage value for each Minute or Kilometer range(s).",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Set",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr018",
+   "text": "Set the desired Priority Fee as a percentage of DBDF + Fleet Delay.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Set",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr019",
+   "text": "Set the desired Saver Fee calculated as a percentage of Distance Based Delivery Fee.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Set",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr020",
+   "text": "Set Surcharge values according to the weather condition and severity.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Set",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr021",
+   "text": "Set fee in absolute value for payment method 'Cash on Delivery'.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Set",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr022",
+   "text": "Set the daily Start Time and End Time.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Set",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr023",
+   "text": "Set whether Number of Orders is less than should be checked.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Set",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr024",
+   "text": "Set whether Days since first order is less than should be checked.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Set",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr025",
+   "text": "Set up the percentage for each Variant as a ratio of Control.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Set",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr026",
+   "text": "Set Minimum and Maximum: result values located out of the set scope, will round to the closest Minimum or Maximum.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Set",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr027",
+   "text": "Set Post-Rounding Reduction: a value applied as a subtraction to the result value.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Set",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr028",
+   "text": "Select either read or write permission.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Select",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr029",
+   "text": "Select the country of interest from the Country dropdown menu.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Select",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr030",
+   "text": "Select the Global Entity ID from the top-right dropdown menu.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Select",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr031",
+   "text": "Select Drive Distance (Kilometers) or Drive Time (Minutes) depending on the desired type of metric for configuration - Time or Distance.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Select",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr032",
+   "text": "Select Percentage for the type.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Select",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr033",
+   "text": "Select Drive Distances (Kilometers) or Drive Time (Minutes) depending on the metric of interest.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Select",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr034",
+   "text": "Select Absolute for the type.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Select",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr035",
+   "text": "Select components to be associated with the filtered vendor(s).",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Select",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr036",
+   "text": "Select the days of the week in Repeat on.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Select",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr037",
+   "text": "Select the component type to override.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Select",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr038",
+   "text": "Select a component override.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Select",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr039",
+   "text": "Select Delivery Fee, Minimum Order Value, or Basket Value Fee components to act as override components for the campaign duration.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Select",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr040",
+   "text": "Select one or more attributes.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Select",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr041",
+   "text": "Select Range or Exact.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Select",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr042",
+   "text": "Open the Service Desk application access request form.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr043",
+   "text": "Open the Ops Portal for the brand of interest.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr044",
+   "text": "Open the Dynamic Pricing Service Dashboard.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr045",
+   "text": "Open the DH Ops Portal.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr046",
+   "text": "Open the relevant DPS component or assignment record.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr047",
+   "text": "Open a component or assignment that already has a comment.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr048",
+   "text": "Open the component or assignment configuration page.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr049",
+   "text": "Open Validate.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr050",
+   "text": "Open the Co-Funding area.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr051",
+   "text": "Open the Validate tab.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr052",
+   "text": "Open the Co-Funding menu.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr053",
+   "text": "Open Price Schemes.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr054",
+   "text": "Open Components.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr055",
+   "text": "Open the Minimum Order Value component create form.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr056",
+   "text": "Create a new component.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Create",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr057",
+   "text": "Create or edit an Automatic Assignment.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Create",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr058",
+   "text": "Create New Assignment.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Create",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr059",
+   "text": "Create or edit a the component Override.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Create",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr060",
+   "text": "Create a new override.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Create",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr061",
+   "text": "Create or edit a Service Fee Override.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Create",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr062",
+   "text": "Create or edit a Priority Fee Override.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Create",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr063",
+   "text": "Create or edit a Saver Fee Override.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Create",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr064",
+   "text": "Create or edit a Fleet Delay Fee Override.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Create",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr065",
+   "text": "Create or edit a Minimum Order Value Override.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Create",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr066",
+   "text": "Create or edit a Bad Weather Surcharge Override.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Create",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr067",
+   "text": "Create or edit a Payment Method Fee Override.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Create",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr068",
+   "text": "Create or edit a Logistics Fee Override.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Create",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr069",
+   "text": "Create or edit a Subscription Rule.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Create",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr070",
+   "text": "Click \"Dynamic Pricing Service Dashboard\".",
+   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/logged/dps/access/staging/p013-open-dps-dashboard-from-staging-ops-portal.case.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Click",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr071",
+   "text": "Click Edit Priority.",
+   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/logged/dps/assignments/automatic-assignment/priority/p097-open-asa-priority-editor.case.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Click",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr072",
+   "text": "Click Import As.",
+   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/logged/dps/assignments/experiments/import-asa/p152-import-asa-as-experiment-target-groups.case.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Click",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr073",
+   "text": "Click Continue To Rounding Logic",
+   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/logged/dps/assignments/experiments/import-asa/price-elasticity/p154-experiment-import-automatic-assignment-for-price-elasticity-test-2-3.case.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Click",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr074",
+   "text": "Click Import Variations once setup is complete",
+   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/logged/dps/assignments/experiments/import-asa/price-elasticity/p155-configure-price-elasticity-rounding-logic.case.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Click",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr075",
+   "text": "Click Import after selecting an ASA.",
+   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/logged/dps/assignments/experiments/incentive/configuration/p174-incentive-experiments-3-10.case.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Click",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr076",
+   "text": "Click Add More Intervals if additional Drive Distance/ Drive Time thresholds are needed",
+   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/logged/dps/price-schemes/components/delivery-fee/p043-create-distance-based-delivery-fee-component.case.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Click",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr077",
+   "text": "Click Remove to take off unwanted thresholds",
+   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/logged/dps/price-schemes/components/delivery-fee/p043-create-distance-based-delivery-fee-component.case.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Click",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr078",
+   "text": "Click Add Drive Distance/Time Interval if additional Drive Time/Drive Distance thresholds are needed",
+   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/logged/dps/price-schemes/components/minimum-order-value/p050-create-drive-distance-or-drive-time-mov-component.case.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Click",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr079",
+   "text": "Click Add Fleet Delay Intervals if additional Fleet Delay thresholds are needed",
+   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/logged/dps/price-schemes/components/minimum-order-value/p051-create-fleet-delay-mov-component.case.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Click",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr080",
+   "text": "Click Validator.",
+   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/logged/dps/validate/validator/p222-open-dps-validator.case.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Click",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr081",
+   "text": "Click each displayed ID to open its setup.",
+   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/logged/dps/validate/validator/p224-inspect-dps-validator-output.case.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Click",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr082",
+   "text": "Click Add Filter to filter vendor based on a selected condition. Multiple filters can be added.",
+   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/logged/dps/validate/vendors/p219-filter-vendors-in-validate-tab.case.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Click",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr083",
+   "text": "Click the three-vertical-points menu to display assignment, scheme, and component details.",
+   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/logged/dps/validate/vendors/p220-edit-vendor-filter-and-open-details.case.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Click",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr084",
+   "text": "Choose the saved CSV file.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Choose",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr085",
+   "text": "Choose the component type of interest.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Choose",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr086",
+   "text": "Choose Delivery Fee.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Choose",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr087",
+   "text": "Choose Minimum Order Value.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Choose",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr088",
+   "text": "Choose one MOV type: Drive Distance Dependent, Drive Time Dependent, Fleet Delay Dependent, or Flat MOV.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Choose",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr089",
+   "text": "Choose Fleet Delay Fee.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Choose",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr090",
+   "text": "Choose Basket Value.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Choose",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr091",
+   "text": "Choose Service Fee.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Choose",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr092",
+   "text": "Choose Priority Fee.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Choose",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr093",
+   "text": "Choose Saver Fee.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Choose",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr094",
+   "text": "Choose Bad Weather Surcharge.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Choose",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr095",
+   "text": "Choose Long Distance Fee.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Choose",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr096",
+   "text": "Choose Payment Method Fee.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Choose",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr097",
+   "text": "Choose Logistics Fee.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Choose",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr098",
+   "text": "Save a component or assignment configuration.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Save",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr099",
+   "text": "Save the comment prompt.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Save",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr100",
+   "text": "Save the component.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Save",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr101",
+   "text": "Save the automatic assignment.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Save",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr102",
+   "text": "Save the priority changes.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Save",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr103",
+   "text": "Save the Service Fee Override.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Save",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr104",
+   "text": "Save the Priority Fee Override.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Save",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr105",
+   "text": "Save the Saver Fee Override.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Save",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr106",
+   "text": "Save the Fleet Delay Override.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Save",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr107",
+   "text": "Save the Minimum Order Value Override.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Save",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr108",
+   "text": "Save the Bad Weather Surcharge Override.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Save",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr109",
+   "text": "Save the Payment Method Fee Override.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Save",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr110",
+   "text": "Save the Logistics Fee Override.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Save",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr111",
+   "text": "Save the subscription rule.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Save",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr112",
+   "text": "Add each entity namespace of interest with \"+ Namespace\".",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Add",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr113",
+   "text": "Add the namespace GLOBAL for staging access.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Add",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr114",
+   "text": "Add More Values if more range(s) is (are) needed.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Add",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr115",
+   "text": "Add a filter to select the vendor(s) to be associated with the ASA.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Add",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr116",
+   "text": "Add a filter to select the vendor(s) to be associated with the Override.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Add",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr117",
+   "text": "Add a filter to select the vendor(s) to be associated with the Subscription.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Add",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr118",
+   "text": "Add a filter to select vendors associated with the campaign.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Add",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr119",
+   "text": "Add a filter for vendors.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Add",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr120",
+   "text": "Add a Component Type for the experiment.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Add",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr121",
+   "text": "Add another Target Group if needed.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Add",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr122",
+   "text": "Add another filter if needed.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Add",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr123",
+   "text": "Add Customer, Subscription, and Order Details.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Add",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr124",
+   "text": "Add Filter to select the vendor(s) to be associated with the ASA",
+   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/logged/dps/assignments/automatic-assignment/p092-configure-automatic-assignment-basics.case.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Add",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr125",
+   "text": "Add Filter to select the vendor(s) to be associated with the Override",
+   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/logged/dps/assignments/component-overrides/bad-weather-surcharge/p115-create-bad-weather-surcharge-override-rule.case.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Add",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr126",
+   "text": "Press \"Dynamic Pricing Service Dashboard\".",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Press",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr127",
+   "text": "Press \"Add More Intervals\" if additional Drive Distance/ Drive Time thresholds are needed.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Press",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr128",
+   "text": "Press Remove to take off unwanted thresholds.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Press",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr129",
+   "text": "Press \"Add Drive Distance/Time Interval\" if additional Drive Time/Drive Distance thresholds are needed.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Press",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr130",
+   "text": "Press \"Add Fleet Delay Intervals\" if additional Fleet Delay thresholds are needed.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Press",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr131",
+   "text": "Press \"Edit Priority\".",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Press",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr132",
+   "text": "Press \"Import As\".",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Press",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr133",
+   "text": "Press Continue To Rounding Logic.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Press",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr134",
+   "text": "Press Import Variations once setup is complete.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Press",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr135",
+   "text": "Press \"Import\" after selecting an ASA.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Press",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr136",
+   "text": "Press \"Add Filter\" to filter vendor based on a selected condition. Multiple filters can be added.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Press",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr137",
+   "text": "Press the three-vertical-points menu to display assignment, scheme, and component details.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Press",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr138",
+   "text": "Press an Assignment Name to display the vendor assignment.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Press",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr139",
+   "text": "Press a Scheme or Component to display the vendor scheme or component.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Press",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr140",
+   "text": "Confirm that the form displays the fields for the selected MOV type.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Confirm",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr141",
+   "text": "Confirm that higher priorities appear above lower priorities.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Confirm",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr142",
+   "text": "Confirm that participant share controls reflect the selected split mode.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Confirm",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr143",
+   "text": "Confirm that Parent Vertical is not selectable for the Switchback test.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Confirm",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr144",
+   "text": "Confirm that the test requires 100% of the population for each variant.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Confirm",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr145",
+   "text": "Confirm that variant share behavior is driven by the selected objective.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Confirm",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr146",
+   "text": "Confirm that undefined components will be filled from a lower assignment layer.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Confirm",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr147",
+   "text": "Use a zero-value component if the intention is to explicitly exclude a component.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Use",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr148",
+   "text": "Use this as stakeholder-facing documentation unless the Service Desk flow is intentionally automated.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-v0.1/samples/src/external/access-request/production/p006-request-dps-dashboard-production-access-start-request.human-spec.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Use",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr149",
+   "text": "Use visible labels, roles, and user-facing text only.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-v0.1/samples/src/external/access-request/production/p006-request-dps-dashboard-production-access-start-request.human-spec.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Use",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr150",
+   "text": "Use the staging environment unless the spec explicitly overrides it.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-v0.1/samples/src/logged/dps/access/entity-selection/p014-select-country-and-global-entity.human-spec.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Use",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr151",
+   "text": "Use unique names for newly created records so the table assertion is stable.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-v0.1/samples/src/logged/dps/assignments/automatic-assignment/p091-open-create-automatic-assignment-flow.human-spec.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Use",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr152",
+   "text": "Use known test vendors and customers so validator results are deterministic.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-v0.1/samples/src/logged/dps/validate/co-funding/hungerstation/p032-upload-hungerstation-basket-value-co-funding-csv.human-spec.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Use",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr153",
+   "text": "Wait for the save comment prompt to appear.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Wait",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr154",
+   "text": "Wait for \"Successfully created Experiment\" notification",
+   "source": "prose-ast/04-any-english/north-star/spec.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Wait",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr155",
+   "text": "Wait for \"Successfully imported Automatic Assignment(s)\" notification",
+   "source": "prose-ast/04-any-english/north-star/spec.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Wait",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr156",
+   "text": "Wait \"Successfully imported Automatic Assignment(s)\"",
+   "source": "prose-ast/04-any-english/north-star/variants/spec.terse.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Wait",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr157",
+   "text": "Wait \"Successfully created Experiment\"",
+   "source": "prose-ast/04-any-english/north-star/variants/spec.terse.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Wait",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr158",
+   "text": "Drag priorities into the desired order.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Drag",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr159",
+   "text": "Drag an Automatic Assignment to the desired priority rank.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Drag",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr160",
+   "text": "Drag a component override to the desired priority rank.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Drag",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr161",
+   "text": "Drag a subscription rule to the desired priority rank.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Drag",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr162",
+   "text": "Drag a campaign to the desired priority rank.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Drag",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr163",
+   "text": "Do not use Price Scheme IDs because it is deprecated.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Do",
+    "pos": "AUX"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr164",
+   "text": "Do not select ALL as a namespace.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Do",
+    "pos": "AUX"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr165",
+   "text": "Do not use another namespace for staging access.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Do",
+    "pos": "AUX"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr166",
+   "text": "Do not refer to CSS selectors, component internals, network calls, database rows, or arbitrary waits.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-v0.1/samples/src/external/access-request/production/p006-request-dps-dashboard-production-access-start-request.human-spec.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Do",
+    "pos": "AUX"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr167",
+   "text": "Toggle All Day on for full-day configuration, or off for time-of-day adjustments.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Toggle",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr168",
+   "text": "Toggle All Day on for a full-day configuration, or off for time-of-day adjustments.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Toggle",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr169",
+   "text": "Toggle unequal traffic split on or off according to the experiment risk profile.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Toggle",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr170",
+   "text": "Toggle Unequal Variant Split according to need.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Toggle",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr171",
+   "text": "Start the attributes step so namespaces can be selected.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Start",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr172",
+   "text": "Start as a logged-in DPS user with the required access level.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-v0.1/samples/src/logged/dps/access/entity-selection/p014-select-country-and-global-entity.human-spec.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Start",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr173",
+   "text": "Edit a filter if its values need to change.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Edit",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr174",
+   "text": "Edit the [imported target group](#imported-target-group)",
+   "source": "prose-ast/04-any-english/north-star/spec.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Edit",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr175",
+   "text": "Edit imported target group",
+   "source": "prose-ast/04-any-english/north-star/variants/spec.terse.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Edit",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr176",
+   "text": "Search for \"Dynamic Pricing Service (logistics-dynamic-pricing)\".",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Search",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr177",
+   "text": "Search for the comment text from DPS search.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Search",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr178",
+   "text": "Remove to drop a range and its associated Surchage/Discount.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Remove",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr179",
+   "text": "Remove a filter if needed.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Remove",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr180",
+   "text": "Scroll to \"Variation Components\" widget",
+   "source": "prose-ast/04-any-english/north-star/spec.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Scroll",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr181",
+   "text": "Scroll \"Variation Components\"",
+   "source": "prose-ast/04-any-english/north-star/variants/spec.terse.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Scroll",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr182",
+   "text": "Upload the CSV file when the file is complete and loaded properly.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Upload",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr183",
+   "text": "Enter or select a vendor.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Enter",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr184",
+   "text": "Import target groups",
+   "source": "prose-ast/04-any-english/north-star/variants/spec.terse.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Import",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr185",
+   "text": "Start date and end date use YYYY-MM-DD and are inclusive.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "Start",
+    "pos": "NOUN"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr186",
+   "text": "The created or updated component appears in the relevant table.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-from-user-manual-latest.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr187",
+   "text": "The created or updated assignment, campaign, subscription, experiment, or override appears in the relevant table.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-from-user-manual-latest.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr188",
+   "text": "The Vendors table shows the filtered vendor row and the expected details panel or menu.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-from-user-manual-latest.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr189",
+   "text": "The Validator form accepts the visible customer, subscription, and order inputs.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-from-user-manual-latest.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr190",
+   "text": "The DPS dashboard or the selected Global Entity state is visible.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-from-user-manual-latest.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr191",
+   "text": "The comment prompt, tooltip, search result, or configuration comment field is visible.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-from-user-manual-latest.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr192",
+   "text": "The co-funding template, upload control, or CSV validation state is visible.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-from-user-manual-latest.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr193",
+   "text": "The same campaign or subscription must not overlap date ranges for the same vendor or chain.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-from-user-manual-latest.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr194",
+   "text": "The expected tab, page, drawer, dialog, form, or editor is visible.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-from-user-manual-latest.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr195",
+   "text": "The reordered priority list remains visible after saving.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-from-user-manual-latest.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr196",
+   "text": "The validator output shows fee sections, contributing assignments, IDs, and JSON details.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-from-user-manual-latest.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr197",
+   "text": "The external request review or submission state is visible.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-from-user-manual-latest.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr198",
+   "text": "The request should include time period, vendor IDs or ASA ID, and pricing values for Delivery Fee, Service Fee, and Minimum Order Value.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-from-user-manual-latest.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr199",
+   "text": "The DPS dashboard, selected portal page, or selected entity state is visible.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr200",
+   "text": "The visible UI state matches the described user action.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr201",
+   "text": "The created or updated record appears in the relevant DPS listing table.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr202",
+   "text": "All cases under this folder start as a logged-in user.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-from-user-manual-latest.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "All",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr203",
+   "text": "All cases under this folder use the Dynamic Pricing Service Dashboard.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-from-user-manual-latest.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "All",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr204",
+   "text": "All descendant cases describe workflows outside the DPS Dashboard, such as access requests.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/src/external/_context.spec.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "All",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr205",
+   "text": "All descendant cases start with a logged-in user unless a child fragment explicitly overrides that context.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/src/logged/_context.spec.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "All",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr206",
+   "text": "All descendant cases run inside the Dynamic Pricing Service Dashboard.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/src/logged/dps/_context.spec.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "All",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr207",
+   "text": "All descendant stories use visible assignment surfaces such as Automatic Assignments, Component Overrides, Subscriptions, Campaigns, and Experiments.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/src/logged/dps/assignments/_context.spec.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "All",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr208",
+   "text": "All descendant stories use visible Price Schemes navigation, component tabs, and form labels.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/src/logged/dps/price-schemes/_context.spec.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "All",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr209",
+   "text": "All descendant stories use the Validate tab to inspect vendor configuration or simulate pricing with the DPS Validator.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/src/logged/dps/validate/_context.spec.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "All",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr210",
+   "text": "All specs in this tree describe visible user behavior.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "All",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr211",
+   "text": "All specs under this folder start from an authenticated user session.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "All",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr212",
+   "text": "All specs under this folder use the DPS Dashboard.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "All",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr213",
+   "text": "All descendant specs are human-language source inputs generated from the DPS User Manual.",
+   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/_context.spec.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "All",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr214",
+   "text": "All cases under this folder start from a logged-in user unless a child fragment explicitly says otherwise.",
+   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/logged/_context.spec.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "All",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr215",
+   "text": "All descendant cases interact with Price Schemes through visible navigation, tabs, component type labels, and form labels.",
+   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/logged/dps/price-schemes/_context.spec.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "All",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr216",
+   "text": "All descendant cases use the Validate tab to inspect vendor configuration details or simulate pricing through the DPS Validator.",
+   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/logged/dps/validate/_context.spec.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "All",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr217",
+   "text": "I choose Standard Experiments in case it is not the active tab",
+   "source": "prose-ast/04-any-english/north-star/variants/spec.gherkin.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "I",
+    "pos": "PRON"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr218",
+   "text": "I click the Create New Experiment button",
+   "source": "prose-ast/04-any-english/north-star/variants/spec.gherkin.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "I",
+    "pos": "PRON"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr219",
+   "text": "I fill the initial fields",
+   "source": "prose-ast/04-any-english/north-star/variants/spec.gherkin.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "I",
+    "pos": "PRON"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr220",
+   "text": "I import the target groups",
+   "source": "prose-ast/04-any-english/north-star/variants/spec.gherkin.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "I",
+    "pos": "PRON"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr221",
+   "text": "I select QA-2277-BWC - 8154 on the Select Automatic Assignment Name or ID field",
+   "source": "prose-ast/04-any-english/north-star/variants/spec.gherkin.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "I",
+    "pos": "PRON"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr222",
+   "text": "I click the Import button",
+   "source": "prose-ast/04-any-english/north-star/variants/spec.gherkin.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "I",
+    "pos": "PRON"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr223",
+   "text": "I wait for the Successfully imported Automatic Assignment(s) notification",
+   "source": "prose-ast/04-any-english/north-star/variants/spec.gherkin.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "I",
+    "pos": "PRON"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr224",
+   "text": "I edit the imported target group",
+   "source": "prose-ast/04-any-english/north-star/variants/spec.gherkin.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "I",
+    "pos": "PRON"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr225",
+   "text": "I scroll to the Variation Components widget",
+   "source": "prose-ast/04-any-english/north-star/variants/spec.gherkin.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "I",
+    "pos": "PRON"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr226",
+   "text": "I click the Add Component Type menu",
+   "source": "prose-ast/04-any-english/north-star/variants/spec.gherkin.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "I",
+    "pos": "PRON"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr227",
+   "text": "I click Minimum Order Value",
+   "source": "prose-ast/04-any-english/north-star/variants/spec.gherkin.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "I",
+    "pos": "PRON"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr228",
+   "text": "I click the Save Experiment button",
+   "source": "prose-ast/04-any-english/north-star/variants/spec.gherkin.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "I",
+    "pos": "PRON"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr229",
+   "text": "I wait for the Successfully created Experiment notification",
+   "source": "prose-ast/04-any-english/north-star/variants/spec.gherkin.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "I",
+    "pos": "PRON"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr230",
+   "text": "A save confirmation or comment prompt appears.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-from-user-manual-latest.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "A",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr231",
+   "text": "A save confirmation or comment prompt appears when the record is saved.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "A",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr232",
+   "text": "This package is intended for stakeholder review.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/README.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "This",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr233",
+   "text": "This is the thing to react to.",
+   "source": "prose-ast/04-any-english/north-star/spec.tree.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "This",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr234",
+   "text": "These examples show the intended authoring style: concrete UI stories, visible labels, no CSS selectors, and no generated Gherkin in the source.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/STAKEHOLDER_PREVIEW.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "These",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr235",
+   "text": "Every descendant file is a human-language source spec sample for the DPS UI automation compiler.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/src/_context.spec.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "Every",
+    "pos": "DET"
+   },
+   "mood": null,
+   "review": false
+  },
+  {
+   "id": "sr236",
+   "text": "Specs under this folder describe flows outside the DPS Dashboard, such as access requests.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "Specs",
+    "pos": "NOUN"
+   },
+   "mood": null,
+   "review": false
+  }
+ ]
+}
