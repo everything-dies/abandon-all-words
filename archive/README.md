@@ -14,6 +14,9 @@ build.** Nothing here is imported by the live parser pipeline (`packages/core`, 
   `prose-ast/04-any-english/`.
 - `packages/aaw/` — legacy deterministic human-spec interpreter package, including its old tests and
   compiled artifacts. Superseded by the active `packages/{core,markdown,prose-ast,cli}` stack.
+- `packages/prose-ast-register-parser/` — old Slice-0-2 register parser, its slice tests, and the
+  now-orphaned slice gold fixtures. Archived because it carried hardcoded register word lists; the
+  active `@aaw/prose-ast` package now exposes only the agnostic `v1` engine.
 - `lab/` — archived `.lab` DPS fixtures, evaluation labels, visitor/binding experiments, and
   prose-ast spikes. This is no longer part of lint/build/test.
 - `prose-ast/01-current-state/` — early prose-ast notes superseded by the live A1/A2 work under
