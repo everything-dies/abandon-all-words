@@ -1,0 +1,2118 @@
+{
+ "schemaVersion": "aaw/imperative-ood-validation/v1",
+ "purpose": "Out-of-distribution validation: does an imperative-trained model (stanza-gum/combined) generalize to NON-GUM imperatives, or did it just match its own GUM training corpus? Leading-token POS only; engine measured gold-blind.",
+ "method": "NO verb whitelist in the gold's MEANING — leading POS is hand-judged per sentence (an imperative's initial bare verb is VERB even when noun-ambiguous). Sources are NON-GUM: diverse authored general imperatives (heavy on noun-ambiguous verbs), real DPS spec lines, and authored declarative controls.",
+ "ratifiedBy": "claude (authored+judged); non-GUM by construction",
+ "counts": {
+  "imperative": 182,
+  "declarative": 28,
+  "bySource": {
+   "authored-diverse": 122,
+   "dps-real": 60,
+   "authored-control": 28
+  }
+ },
+ "n": 210,
+ "sentences": [
+  {
+   "id": "ood000",
+   "text": "Cover the pot with a tight lid.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Cover",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood001",
+   "text": "Press the dough flat with your palm.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Press",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood002",
+   "text": "Season the broth to taste.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Season",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood003",
+   "text": "Plate the fish beside the greens.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Plate",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood004",
+   "text": "Chill the bowl before whipping.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Chill",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood005",
+   "text": "Grate the cheese over the pasta.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Grate",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood006",
+   "text": "Core the apples before baking.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Core",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood007",
+   "text": "Stuff the peppers with rice.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Stuff",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood008",
+   "text": "Glaze the ham with honey.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Glaze",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood009",
+   "text": "Drizzle oil across the salad.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Drizzle",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood010",
+   "text": "Sift the flour into the bowl.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Sift",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood011",
+   "text": "Knead the dough for ten minutes.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Knead",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood012",
+   "text": "Fold the egg whites gently.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fold",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood013",
+   "text": "Stock the pantry before the storm.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Stock",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood014",
+   "text": "Brush the loaf with butter.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Brush",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood015",
+   "text": "Sauce the ribs generously.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Sauce",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood016",
+   "text": "Garnish each plate with parsley.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Garnish",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood017",
+   "text": "Toast the buns lightly.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Toast",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood018",
+   "text": "File the bug under the auth label.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "File",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood019",
+   "text": "Stage the changes before committing.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Stage",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood020",
+   "text": "Branch off main for the fix.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Branch",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood021",
+   "text": "Patch the server tonight.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Patch",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood022",
+   "text": "Cache the response for an hour.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Cache",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood023",
+   "text": "Mount the volume read-only.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Mount",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood024",
+   "text": "Tag the release as stable.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Tag",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood025",
+   "text": "Flag the account for review.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Flag",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood026",
+   "text": "Queue the job for the worker.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Queue",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood027",
+   "text": "Stack the middleware in order.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Stack",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood028",
+   "text": "Block the suspicious range.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Block",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood029",
+   "text": "Filter the logs by severity.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Filter",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood030",
+   "text": "Fork the repository first.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fork",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood031",
+   "text": "Merge the branch after review.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Merge",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood032",
+   "text": "Push the image to the registry.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Push",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood033",
+   "text": "Boot the node into recovery.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Boot",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood034",
+   "text": "Address the envelope clearly.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Address",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood035",
+   "text": "Stamp each form before filing.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Stamp",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood036",
+   "text": "Order more toner today.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Order",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood037",
+   "text": "Bill the client monthly.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Bill",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood038",
+   "text": "Charge the meeting to project nine.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Charge",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood039",
+   "text": "Mark the invoice as paid.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Mark",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood040",
+   "text": "Forward the thread to legal.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Forward",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood041",
+   "text": "Mail the contract by Friday.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Mail",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood042",
+   "text": "Post the notice on the board.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Post",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood043",
+   "text": "Book the room for noon.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Book",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood044",
+   "text": "Table the motion until Tuesday.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Table",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood045",
+   "text": "Bank the cheque this afternoon.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Bank",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood046",
+   "text": "Plant the seedlings a foot apart.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Plant",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood047",
+   "text": "Stake the tomatoes early.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Stake",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood048",
+   "text": "Mulch the beds before frost.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Mulch",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood049",
+   "text": "Prune the roses in spring.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Prune",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood050",
+   "text": "Water the ferns at dawn.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Water",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood051",
+   "text": "Trail the vine along the fence.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Trail",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood052",
+   "text": "Pot the cuttings in sand.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Pot",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood053",
+   "text": "Bag the leaves for compost.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Bag",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood054",
+   "text": "Bolt the bracket to the wall.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Bolt",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood055",
+   "text": "Screw the hinge into the frame.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Screw",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood056",
+   "text": "Nail the trim along the edge.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Nail",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood057",
+   "text": "Hammer the stake into the soil.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Hammer",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood058",
+   "text": "Sand the surface until smooth.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Sand",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood059",
+   "text": "Drill a pilot hole first.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Drill",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood060",
+   "text": "Clamp the boards while gluing.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Clamp",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood061",
+   "text": "Saw the plank to length.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Saw",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood062",
+   "text": "Level the shelf before mounting.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Level",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood063",
+   "text": "Wire the switch to the panel.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Wire",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood064",
+   "text": "Caulk the seam around the tub.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Caulk",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood065",
+   "text": "Paint the door with two coats.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Paint",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood066",
+   "text": "Pipette the sample into each well.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Pipette",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood067",
+   "text": "Label the vials by date.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Label",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood068",
+   "text": "Spin the tubes for five minutes.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Spin",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood069",
+   "text": "Plate the culture overnight.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Plate",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood070",
+   "text": "Mask the area before spraying.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Mask",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood071",
+   "text": "Dose the solution carefully.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Dose",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood072",
+   "text": "Chart the readings hourly.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Chart",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood073",
+   "text": "Plot the curve against time.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Plot",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood074",
+   "text": "Jack the car before removing the wheel.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Jack",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood075",
+   "text": "Torque the bolts to spec.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Torque",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood076",
+   "text": "Flush the coolant system.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Flush",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood077",
+   "text": "Gap the spark plugs correctly.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Gap",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood078",
+   "text": "Bleed the brakes after refilling.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Bleed",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood079",
+   "text": "Prime the pump before starting.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Prime",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood080",
+   "text": "Idle the engine for a minute.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Idle",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood081",
+   "text": "Park the truck on level ground.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Park",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood082",
+   "text": "String the guitar with fresh strings.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "String",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood083",
+   "text": "Pencil the outline lightly.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Pencil",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood084",
+   "text": "Frame the print before hanging.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Frame",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood085",
+   "text": "Pin the pattern to the fabric.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Pin",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood086",
+   "text": "Thread the needle slowly.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Thread",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood087",
+   "text": "Tune the lower strings first.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Tune",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood088",
+   "text": "Sketch the figure in proportion.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Sketch",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood089",
+   "text": "Iron the seam flat.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Iron",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood090",
+   "text": "Brace your core before lifting.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Brace",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood091",
+   "text": "Curl the weights slowly.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Curl",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood092",
+   "text": "Plank for thirty seconds.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Plank",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood093",
+   "text": "Stretch the hamstrings gently.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Stretch",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood094",
+   "text": "Time each interval precisely.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Time",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood095",
+   "text": "Pace your breathing on the climb.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Pace",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood096",
+   "text": "Cool down after the sprint.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Cool",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood097",
+   "text": "Rest the joint for a week.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Rest",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood098",
+   "text": "Stock the shelves before opening.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Stock",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood099",
+   "text": "Price the items by weight.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Price",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood100",
+   "text": "Total the receipts nightly.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Total",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood101",
+   "text": "Ring up the order quickly.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Ring",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood102",
+   "text": "Issue a refund to the buyer.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Issue",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood103",
+   "text": "Credit the account today.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Credit",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood104",
+   "text": "Audit the ledger each quarter.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Audit",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood105",
+   "text": "Invoice the vendor on delivery.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Invoice",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood106",
+   "text": "Map the route before leaving.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Map",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood107",
+   "text": "Board the train at platform two.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Board",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood108",
+   "text": "Dock the boat at the marina.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Dock",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood109",
+   "text": "Ferry the supplies across.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Ferry",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood110",
+   "text": "Pilot the drone above the field.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Pilot",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood111",
+   "text": "Anchor the tent against the wind.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Anchor",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood112",
+   "text": "Shoulder the pack and go.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Shoulder",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood113",
+   "text": "Trek the ridge by daylight.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Trek",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood114",
+   "text": "Mind the gap when boarding.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Mind",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood115",
+   "text": "Eye the horizon for storms.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Eye",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood116",
+   "text": "Voice your concerns clearly.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Voice",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood117",
+   "text": "Pocket the change for later.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Pocket",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood118",
+   "text": "Shoulder the blame if needed.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Shoulder",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood119",
+   "text": "Weather the delay calmly.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Weather",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood120",
+   "text": "Pepper the steak before searing.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Pepper",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood121",
+   "text": "Salt the pasta water well.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Salt",
+    "pos": "VERB"
+   },
+   "source": "authored-diverse"
+  },
+  {
+   "id": "ood122",
+   "text": "Open the Service Desk application access request form.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood123",
+   "text": "Continue from the welcome page.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Continue",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood124",
+   "text": "Search for \"Dynamic Pricing Service (logistics-dynamic-pricing)\".",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Search",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood125",
+   "text": "Continue to attributes.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Continue",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood126",
+   "text": "Add each entity namespace of interest with \"+ Namespace\".",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Add",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood127",
+   "text": "Select either read or write permission.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Select",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood128",
+   "text": "Fill the reason field.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fill",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood129",
+   "text": "Continue to review.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Continue",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood130",
+   "text": "Review the request.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Review",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood131",
+   "text": "Add the namespace GLOBAL for staging access.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Add",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood132",
+   "text": "Open the Ops Portal for the brand of interest.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood133",
+   "text": "Open the Dynamic Pricing Service Dashboard.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood134",
+   "text": "Open the DH Ops Portal.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood135",
+   "text": "Press \"Dynamic Pricing Service Dashboard\".",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Press",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood136",
+   "text": "Select the country of interest from the Country dropdown menu.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Select",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood137",
+   "text": "Select the Global Entity ID from the top-right dropdown menu.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Select",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood138",
+   "text": "Open the relevant DPS component or assignment record.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood139",
+   "text": "Open a component or assignment that already has a comment.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood140",
+   "text": "Open the component or assignment configuration page.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood141",
+   "text": "Review the comment field on the configuration page.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Review",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood142",
+   "text": "Save a component or assignment configuration.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Save",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood143",
+   "text": "Wait for the save comment prompt to appear.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Wait",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood144",
+   "text": "Fill the comment field with a concise reason for the change.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fill",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood145",
+   "text": "Save the comment prompt.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Save",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood146",
+   "text": "Search for the comment text from DPS search.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Search",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood147",
+   "text": "Open Validate.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood148",
+   "text": "Open the Co-Funding area.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood149",
+   "text": "Open the Validate tab.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood150",
+   "text": "Open the Co-Funding menu.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood151",
+   "text": "Fill the CSV fields and save the file.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fill",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood152",
+   "text": "Choose the saved CSV file.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Choose",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood153",
+   "text": "Upload the CSV file when the file is complete and loaded properly.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Upload",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood154",
+   "text": "Open Price Schemes.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood155",
+   "text": "Open Components.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood156",
+   "text": "Choose the component type of interest.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Choose",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood157",
+   "text": "Create a new component.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Create",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood158",
+   "text": "Choose Delivery Fee.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Choose",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood159",
+   "text": "Fill \"Base Component Name\" with a unique, meaningful value.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fill",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood160",
+   "text": "Press \"Add More Intervals\" if additional Drive Distance/ Drive Time thresholds are needed.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Press",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood161",
+   "text": "Press Remove to take off unwanted thresholds.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Press",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood162",
+   "text": "Save the component.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Save",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood163",
+   "text": "Check \"Flat Delivery Fee\".",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Check",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood164",
+   "text": "Fill \"Delivery Fee\" with a value.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fill",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood165",
+   "text": "Choose Minimum Order Value.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Choose",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood166",
+   "text": "Open the Minimum Order Value component create form.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood167",
+   "text": "Open the MOV Type selector.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Open",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood168",
+   "text": "Confirm that the form displays the fields for the selected MOV type.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Confirm",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood169",
+   "text": "Fill a Minimum Order Value.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fill",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood170",
+   "text": "Fill a Flat Minimum Order Value.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fill",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood171",
+   "text": "Fill Fleet Delay thresholds with the Minimum Order Value corresponding to said threshold.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Fill",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood172",
+   "text": "Press \"Add Fleet Delay Intervals\" if additional Fleet Delay thresholds are needed.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Press",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood173",
+   "text": "Choose Fleet Delay Fee.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Choose",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood174",
+   "text": "Select Percentage for the type.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Select",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood175",
+   "text": "Set Drive Distance range and Add More Intervals if needed.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Set",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood176",
+   "text": "Set Fleet Delay Thresholds and Add More Intervals if needed.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Set",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood177",
+   "text": "Choose Basket Value.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Choose",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood178",
+   "text": "Add More Values if more range(s) is (are) needed.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Add",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood179",
+   "text": "Remove to drop a range and its associated Surchage/Discount.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Remove",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood180",
+   "text": "Choose Service Fee.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Choose",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood181",
+   "text": "Select Absolute for the type.",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Select",
+    "pos": "VERB"
+   },
+   "source": "dps-real"
+  },
+  {
+   "id": "ood182",
+   "text": "The recipe yields four servings.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood183",
+   "text": "Each well holds two milliliters.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "Each",
+    "pos": "DET"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood184",
+   "text": "Cooking times vary by altitude.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "Cooking",
+    "pos": "NOUN"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood185",
+   "text": "A pilot hole prevents splitting.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "A",
+    "pos": "DET"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood186",
+   "text": "The server restarts every night.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood187",
+   "text": "Most clients prefer monthly billing.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "Most",
+    "pos": "DET"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood188",
+   "text": "All forms require a signature.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "All",
+    "pos": "DET"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood189",
+   "text": "The vine grows toward light.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood190",
+   "text": "This bracket supports forty pounds.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "This",
+    "pos": "DET"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood191",
+   "text": "The culture matures overnight.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood192",
+   "text": "Brakes lose pressure when low on fluid.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "Brakes",
+    "pos": "NOUN"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood193",
+   "text": "The route crosses two bridges.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood194",
+   "text": "Fresh strings hold tune longer.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "Fresh",
+    "pos": "ADJ"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood195",
+   "text": "The ledger balances at quarter-end.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood196",
+   "text": "These seedlings tolerate shade.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "These",
+    "pos": "DET"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood197",
+   "text": "Your core stabilizes the lift.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "Your",
+    "pos": "DET"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood198",
+   "text": "The pump primes within seconds.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood199",
+   "text": "Refunds post in three days.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "Refunds",
+    "pos": "NOUN"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood200",
+   "text": "The pattern repeats every inch.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood201",
+   "text": "Coolant degrades over years.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "Coolant",
+    "pos": "NOUN"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood202",
+   "text": "Subscribers see lower fees.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "Subscribers",
+    "pos": "NOUN"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood203",
+   "text": "The drone hovers in light wind.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood204",
+   "text": "Compost needs both green and brown.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "Compost",
+    "pos": "NOUN"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood205",
+   "text": "The hinge squeaks without oil.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood206",
+   "text": "Saltwater raises the boiling point.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "Saltwater",
+    "pos": "NOUN"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood207",
+   "text": "The thread tangles when rushed.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood208",
+   "text": "Invoices are due on delivery.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "Invoices",
+    "pos": "NOUN"
+   },
+   "source": "authored-control"
+  },
+  {
+   "id": "ood209",
+   "text": "The trail forks near the summit.",
+   "clauseType": "declarative",
+   "leading": {
+    "text": "The",
+    "pos": "DET"
+   },
+   "source": "authored-control"
+  }
+ ]
+}
