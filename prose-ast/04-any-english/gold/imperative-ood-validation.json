@@ -2114,5 +2114,6 @@
    },
    "source": "authored-control"
   }
- ]
+ ],
+ "limitations": "The `authored-diverse` set (122, 98 noun-ambiguous, 135 distinct verbs, hand-judged) is the whitelist-FREE ADVERSARIAL core. The `dps-real` set (60) was sampled with a common-action-verb heuristic — labels are correct but it is biased to easy/common verbs and is NOT adversarial. READ RESULTS PER SOURCE (and per verb): the authored-diverse mis-tag rate is the signal that matters; do not let dps-real dilute it."
 }
