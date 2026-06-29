@@ -273,6 +273,109 @@ void test("derives constituency function tags from dependency attachments", () =
   assert.equal(locative?.attrs["role"], "Oblique");
 });
 
+void test("derives residual constituency function tags from dependency evidence", () => {
+  const document = v1.fromRawLinguisticsDocument({
+    document: rawDocument({
+      parse:
+        "(S (NP (NNS Cats)) (VP (VBP sleep) (ADVP (RB quickly)) (PP (IN to) (NNP Paris)) (S (TO to) (VP (VB rest)))) (. .))",
+      text: "Cats sleep quickly to Paris to rest.",
+      tokens: [
+        token({
+          deprel: "nsubj",
+          head: 1,
+          lemma: "cat",
+          pos: "NOUN",
+          span: { start: 0, end: 4 },
+          tag: "NNS",
+          text: "Cats",
+        }),
+        token({
+          deprel: "root",
+          head: null,
+          index: 1,
+          lemma: "sleep",
+          pos: "VERB",
+          span: { start: 5, end: 10 },
+          tag: "VBP",
+          text: "sleep",
+        }),
+        token({
+          deprel: "advmod",
+          head: 1,
+          index: 2,
+          lemma: "quickly",
+          pos: "ADV",
+          span: { start: 11, end: 18 },
+          tag: "RB",
+          text: "quickly",
+        }),
+        token({
+          deprel: "case",
+          head: 4,
+          index: 3,
+          lemma: "to",
+          pos: "ADP",
+          span: { start: 19, end: 21 },
+          tag: "IN",
+          text: "to",
+        }),
+        token({
+          deprel: "obl:dir",
+          head: 1,
+          index: 4,
+          lemma: "Paris",
+          ner: "GPE",
+          pos: "PROPN",
+          span: { start: 22, end: 27 },
+          tag: "NNP",
+          text: "Paris",
+        }),
+        token({
+          deprel: "mark",
+          head: 6,
+          index: 5,
+          lemma: "to",
+          pos: "PART",
+          span: { start: 28, end: 30 },
+          tag: "TO",
+          text: "to",
+        }),
+        token({
+          deprel: "advcl",
+          head: 1,
+          index: 6,
+          lemma: "rest",
+          pos: "VERB",
+          span: { start: 31, end: 35 },
+          tag: "VB",
+          text: "rest",
+        }),
+        token({
+          deprel: "punct",
+          head: 1,
+          index: 7,
+          lemma: ".",
+          pos: "PUNCT",
+          span: { start: 35, end: 36 },
+          tag: ".",
+          text: ".",
+        }),
+      ],
+    }),
+  });
+  const phrases = nodesAtAnyLevel(firstSentence(document.root), ["clause", "phrase"]);
+  const manner = phrases.find((phrase) => phrase.text === "quickly");
+  const directional = phrases.find((phrase) => phrase.text === "to Paris");
+  const purpose = phrases.find((phrase) => phrase.text === "to rest");
+
+  assert.equal(manner?.attrs["cat"], "ADVP");
+  assert.equal(manner?.attrs["func"], undefined);
+  assert.equal(directional?.attrs["cat"], "PP");
+  assert.equal(directional?.attrs["func"], "DIR");
+  assert.equal(purpose?.attrs["cat"], "S");
+  assert.equal(purpose?.attrs["func"], "PRP");
+});
+
 function rawDocument(input: {
   readonly parse: string;
   readonly text: string;

@@ -473,6 +473,7 @@ function missingTokenNode(input: {
 
 function phraseFunction(input: PhraseFunctionInput): string | null {
   const head = phraseHeadToken(input);
+  const attachmentTokens = phraseAttachmentTokens(input);
 
   if (head === undefined) {
     return null;
@@ -480,8 +481,12 @@ function phraseFunction(input: PhraseFunctionInput): string | null {
 
   const deprel = normalizedDeprel(head.deprel);
 
-  if (["nsubj", "csubj"].includes(baseDeprel(deprel))) {
+  if (subjectPhrase(attachmentTokens)) {
     return "SBJ";
+  }
+
+  if (purposeClause({ ...input, attachmentTokens })) {
+    return "PRP";
   }
 
   if (deprel === "advcl" && ["S", "SBAR"].includes(baseCategory(input.cat))) {
@@ -496,6 +501,10 @@ function phraseFunction(input: PhraseFunctionInput): string | null {
     if (deprel === "xcomp" || copDependent(input.sentence.tokens, head.index)) {
       return "PRD";
     }
+  }
+
+  if (directionalPhrase({ ...input, head })) {
+    return "DIR";
   }
 
   if (locativePhrase(input)) {
@@ -522,21 +531,50 @@ function temporalPhrase(input: PhraseFunctionInput & { readonly head: RawTokenIn
   return (cat === "ADVP" || cat === "NP" || cat === "PP") && entityType(input, ["DATE", "TIME"]);
 }
 
+function directionalPhrase(input: PhraseFunctionInput & { readonly head: RawTokenInput }): boolean {
+  return (
+    ["PP", "ADVP"].includes(baseCategory(input.cat)) &&
+    ["nmod:dir", "obl:dir"].includes(normalizedDeprel(input.head.deprel))
+  );
+}
+
 function locativePhrase(input: PhraseFunctionInput): boolean {
   return ["NP", "PP"].includes(baseCategory(input.cat)) && entityType(input, ["FAC", "GPE", "LOC"]);
 }
 
+function purposeClause(
+  input: PhraseFunctionInput & { readonly attachmentTokens: readonly RawTokenInput[] },
+): boolean {
+  return (
+    ["S", "SBAR"].includes(baseCategory(input.cat)) &&
+    input.attachmentTokens.some(
+      (token) => baseDeprel(normalizedDeprel(token.deprel)) === "advcl",
+    ) &&
+    input.sentence.tokens
+      .slice(input.startTokenIndex, input.endTokenIndex)
+      .some((token) => normalizedDeprel(token.deprel) === "mark" && token.tag === "TO")
+  );
+}
+
+function subjectPhrase(tokens: readonly RawTokenInput[]): boolean {
+  return tokens.some((token) =>
+    ["nsubj", "csubj"].includes(baseDeprel(normalizedDeprel(token.deprel))),
+  );
+}
+
 function phraseHeadToken(input: PhraseFunctionInput): RawTokenInput | undefined {
+  return phraseAttachmentTokens(input)[0];
+}
+
+function phraseAttachmentTokens(input: PhraseFunctionInput): readonly RawTokenInput[] {
   const tokens = input.sentence.tokens.slice(input.startTokenIndex, input.endTokenIndex);
-  const candidates = tokens.filter(
+  return tokens.filter(
     (token) =>
       token.pos !== "PUNCT" &&
       (token.head === null ||
         token.head < input.startTokenIndex ||
         token.head >= input.endTokenIndex),
   );
-
-  return candidates[0];
 }
 
 function predicateCategory(cat: string): boolean {
