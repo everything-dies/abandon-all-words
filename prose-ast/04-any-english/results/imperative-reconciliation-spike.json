@@ -1,0 +1,3136 @@
+{
+  "determinism": {
+    "byteIdenticalTwice": true,
+    "firstHash": "a4388f0e9c3e3a432bb04e46ebd72e1c9e4135d311df452c213432f907d69019",
+    "secondHash": "a4388f0e9c3e3a432bb04e46ebd72e1c9e4135d311df452c213432f907d69019"
+  },
+  "discipline": {
+    "engineChanged": false,
+    "engineReceivesGold": false,
+    "evaluatorOnlyGoldConsumer": true,
+    "existingEnginePipeline": true,
+    "noReconciliationRuleBuilt": true
+  },
+  "precision": {
+    "alignedGoldLeadingNonVerbCount": 734,
+    "distributions": {
+      "enginePosOnFalsePositive": [
+        {
+          "count": 23,
+          "rate": 0.359375,
+          "value": "PROPN"
+        },
+        {
+          "count": 16,
+          "rate": 0.25,
+          "value": "NOUN"
+        },
+        {
+          "count": 15,
+          "rate": 0.234375,
+          "value": "INTJ"
+        },
+        {
+          "count": 2,
+          "rate": 0.03125,
+          "value": "ADJ"
+        },
+        {
+          "count": 2,
+          "rate": 0.03125,
+          "value": "NUM"
+        },
+        {
+          "count": 1,
+          "rate": 0.015625,
+          "value": "ADV"
+        },
+        {
+          "count": 1,
+          "rate": 0.015625,
+          "value": "DET"
+        },
+        {
+          "count": 1,
+          "rate": 0.015625,
+          "value": "PRON"
+        },
+        {
+          "count": 1,
+          "rate": 0.015625,
+          "value": "PUNCT"
+        },
+        {
+          "count": 1,
+          "rate": 0.015625,
+          "value": "SYM"
+        },
+        {
+          "count": 1,
+          "rate": 0.015625,
+          "value": "VERB"
+        }
+      ],
+      "goldPos": [
+        {
+          "count": 192,
+          "rate": 0.256,
+          "value": "PRON"
+        },
+        {
+          "count": 95,
+          "rate": 0.12666666666666668,
+          "value": "DET"
+        },
+        {
+          "count": 71,
+          "rate": 0.09466666666666666,
+          "value": "ADV"
+        },
+        {
+          "count": 69,
+          "rate": 0.092,
+          "value": "PROPN"
+        },
+        {
+          "count": 62,
+          "rate": 0.08266666666666667,
+          "value": "ADP"
+        },
+        {
+          "count": 48,
+          "rate": 0.064,
+          "value": "NOUN"
+        },
+        {
+          "count": 47,
+          "rate": 0.06266666666666666,
+          "value": "INTJ"
+        },
+        {
+          "count": 41,
+          "rate": 0.05466666666666667,
+          "value": "ADJ"
+        },
+        {
+          "count": 39,
+          "rate": 0.052,
+          "value": "CCONJ"
+        },
+        {
+          "count": 27,
+          "rate": 0.036,
+          "value": "SCONJ"
+        },
+        {
+          "count": 20,
+          "rate": 0.02666666666666667,
+          "value": "PUNCT"
+        },
+        {
+          "count": 19,
+          "rate": 0.025333333333333333,
+          "value": "AUX"
+        },
+        {
+          "count": 9,
+          "rate": 0.012,
+          "value": "NUM"
+        },
+        {
+          "count": 6,
+          "rate": 0.008,
+          "value": "X"
+        },
+        {
+          "count": 5,
+          "rate": 0.006666666666666667,
+          "value": "PART"
+        }
+      ],
+      "leadingTextOnFalsePositive": [
+        {
+          "count": 3,
+          "rate": 0.046875,
+          "value": "Okay"
+        },
+        {
+          "count": 3,
+          "rate": 0.046875,
+          "value": "Right"
+        },
+        {
+          "count": 2,
+          "rate": 0.03125,
+          "value": "Image"
+        },
+        {
+          "count": 2,
+          "rate": 0.03125,
+          "value": "Interview"
+        },
+        {
+          "count": 2,
+          "rate": 0.03125,
+          "value": "Oh"
+        },
+        {
+          "count": 2,
+          "rate": 0.03125,
+          "value": "Sorry"
+        },
+        {
+          "count": 1,
+          "rate": 0.015625,
+          "value": "____"
+        },
+        {
+          "count": 1,
+          "rate": 0.015625,
+          "value": "_________________________________________"
+        },
+        {
+          "count": 1,
+          "rate": 0.015625,
+          "value": "A"
+        },
+        {
+          "count": 1,
+          "rate": 0.015625,
+          "value": "Alright"
+        },
+        {
+          "count": 1,
+          "rate": 0.015625,
+          "value": "August"
+        },
+        {
+          "count": 1,
+          "rate": 0.015625,
+          "value": "Awesome"
+        },
+        {
+          "count": 1,
+          "rate": 0.015625,
+          "value": "Background"
+        },
+        {
+          "count": 1,
+          "rate": 0.015625,
+          "value": "Boy"
+        },
+        {
+          "count": 1,
+          "rate": 0.015625,
+          "value": "Brock"
+        },
+        {
+          "count": 1,
+          "rate": 0.015625,
+          "value": "Cheers"
+        },
+        {
+          "count": 1,
+          "rate": 0.015625,
+          "value": "Conclusion"
+        },
+        {
+          "count": 1,
+          "rate": 0.015625,
+          "value": "Congratulations"
+        },
+        {
+          "count": 1,
+          "rate": 0.015625,
+          "value": "D."
+        },
+        {
+          "count": 1,
+          "rate": 0.015625,
+          "value": "Daniel"
+        }
+      ]
+    },
+    "falsePositiveRisk": {
+      "rootNoNsubjDependent": {
+        "count": 64,
+        "denominator": 750,
+        "rate": 0.08533333333333333
+      },
+      "rootNoNsubjDependentAlignedOnly": {
+        "count": 64,
+        "denominator": 734,
+        "rate": 0.08719346049046321
+      },
+      "rootNoNsubjDependentAndAnySOrVPAncestor": {
+        "count": 3,
+        "denominator": 750,
+        "rate": 0.004
+      },
+      "rootNoNsubjDependentAndImmediateParentSOrVP": {
+        "count": 2,
+        "denominator": 750,
+        "rate": 0.0026666666666666666
+      }
+    },
+    "goldLeadingNonVerbCount": 750,
+    "observations": [
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "ADD",
+          "text": "pabloruizfabo@gmail.com"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "pabloruizfabo@gmail.com"
+        },
+        "id": "GUM_academic_enjambment-3",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "pabloruizfabo@gmail.com"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Michiel"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Michiel"
+        },
+        "id": "GUM_academic_librarians-3",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Michiel Cock m.p.cock@vu.nl Vrije Universiteit Amsterdam, the Netherlands"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Conclusion"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Conclusion"
+        },
+        "id": "GUM_academic_thrones-25",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Conclusion"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Daniel"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Daniel"
+        },
+        "id": "GUM_bio_bernoulli-1",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Daniel Bernoulli"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Brock"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Brock"
+        },
+        "id": "GUM_bio_holt-22",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Brock Holt"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Theodorus"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Theodorus"
+        },
+        "id": "GUM_bio_theodorus-1",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Theodorus of Tabennese"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Boy"
+        },
+        "gold": {
+          "deprel": "discourse",
+          "head": "t6",
+          "id": "t1",
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Boy"
+        },
+        "id": "GUM_conversation_atoms-103",
+        "signals": {
+          "anySOrVPAncestor": true,
+          "hasNsubjAnywhere": true,
+          "immediateParentSOrVP": true,
+          "noNsubjAnywhere": false,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": false,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": true,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": true
+        },
+        "text": "Boy you people didn't watch enough Sesame Street as a child."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Liquid"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Liquid"
+        },
+        "id": "GUM_conversation_atoms-44",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Liquid."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Okay"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Okay"
+        },
+        "id": "GUM_conversation_christmas-46",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Okay."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Yep"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Yep"
+        },
+        "id": "GUM_conversation_christmas-82",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Yep."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Oh"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Oh"
+        },
+        "id": "GUM_conversation_family-117",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Oh."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Doctor"
+        },
+        "gold": {
+          "deprel": "nmod:desc",
+          "head": "t2",
+          "id": "t1",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Doctor"
+        },
+        "id": "GUM_conversation_family-153",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Doctor Spock."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Oh"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Oh"
+        },
+        "id": "GUM_conversation_grounded-119",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Oh."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "ADV",
+          "tag": "WRB",
+          "text": "Why"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "ADV",
+          "tag": "WRB",
+          "text": "Why"
+        },
+        "id": "GUM_conversation_lambada-30",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Why?"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Mm"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Mm"
+        },
+        "id": "GUM_conversation_retirement-91",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Mm."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Yeah"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Yeah"
+        },
+        "id": "GUM_conversation_toys-145",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Yeah."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Tomorrow"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Tomorrow"
+        },
+        "id": "GUM_conversation_toys-27",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Tomorrow?"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Mhm"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Mhm"
+        },
+        "id": "GUM_conversation_vet-78",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Mhm?"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Leah"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Leah"
+        },
+        "id": "GUM_conversation_zero-114",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Leah."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Okay"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Okay"
+        },
+        "id": "GUM_court_carpet-99",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Okay."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Okay"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Okay"
+        },
+        "id": "GUM_court_fire-32",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Okay."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Right"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "text": "Right"
+        },
+        "id": "GUM_court_mountain-54",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Right."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Right"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "text": "Right"
+        },
+        "id": "GUM_court_property-69",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Right."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NUM",
+          "tag": "CD",
+          "text": "Two"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "NUM",
+          "tag": "CD",
+          "text": "Two"
+        },
+        "id": "GUM_essay_public-7",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": true,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": false,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": false,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Two of the documented examples: an $8,000 special stress test for which Medicare would have paid $554; and a $60,000 gall bladder operation, for which a private insurance company was willing to pay $2,000."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Prologue"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Prologue"
+        },
+        "id": "GUM_fiction_pag-1",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Prologue"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Image"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Image"
+        },
+        "id": "GUM_interview_cocktail-9",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Image; Zach Weiner."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Jack"
+        },
+        "gold": {
+          "deprel": "nsubj:pass",
+          "head": "t6",
+          "id": "t1",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Jack"
+        },
+        "id": "GUM_interview_herrick-1",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Jack Herrick, wikiHow founder interviewed by Wikinews"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Herrick"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Herrick"
+        },
+        "id": "GUM_interview_herrick-3",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Herrick at RecentChangesCamp 2008 Image: ShakataGaNai."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Interview"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Interview"
+        },
+        "id": "GUM_interview_hill-2",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Interview"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Interview"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Interview"
+        },
+        "id": "GUM_interview_shalev-7",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Interview"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "August"
+        },
+        "gold": {
+          "deprel": "compound",
+          "head": "t2",
+          "id": "t1",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "August"
+        },
+        "id": "GUM_letter_arendt-1",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "August 19, 1975"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "John"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "John"
+        },
+        "id": "GUM_letter_attorney-3",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "John K. Bartram, Esquire"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "O."
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "O."
+        },
+        "id": "GUM_letter_critique-31",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "O. A. BROWNSON D.D. LL.D."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "VERB",
+          "tag": "VB",
+          "text": "Open"
+        },
+        "gold": {
+          "deprel": "amod",
+          "head": "t2",
+          "id": "t1",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "text": "Open"
+        },
+        "id": "GUM_letter_gorbachev-1",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Open letter to Mikhail Gorbachev (1990)"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Sir"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Sir"
+        },
+        "id": "GUM_letter_mandela-4",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Sir,"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PRON",
+          "tag": "PRP",
+          "text": "Yours"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "PRON",
+          "tag": "PRP",
+          "text": "Yours"
+        },
+        "id": "GUM_letter_mandela-54",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Yours faithfully"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "ADJ",
+          "tag": "JJ",
+          "text": "Sorry"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "text": "Sorry"
+        },
+        "id": "GUM_letter_marcie2-8",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Sorry for the delay of this letter."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Please"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Please"
+        },
+        "id": "GUM_letter_marcie3-21",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Please …."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "May"
+        },
+        "gold": {
+          "deprel": "nmod:unmarked",
+          "head": "t2",
+          "id": "t1",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "May"
+        },
+        "id": "GUM_letter_sacco-51",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "May 27, 1963"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Image"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Image"
+        },
+        "id": "GUM_news_nasa-14",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Image: NASA."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Peter"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Peter"
+        },
+        "id": "GUM_news_sensitive-26",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Peter Zimonjic."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Sunday"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Sunday"
+        },
+        "id": "GUM_news_taxes-2",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Sunday, August 2, 2015"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Kristen"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Kristen"
+        },
+        "id": "GUM_news_warhol-22",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Kristen Wilkins, curator of \"Andy Warhol: Photographs and Prints from the University Collection\" at the University of Southern Indiana, January 23 - March 9 2014."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Right"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "text": "Right"
+        },
+        "id": "GUM_podcast_addiction-60",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Right."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Alright"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Alright"
+        },
+        "id": "GUM_podcast_pandemic-16",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Alright."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "King"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "King"
+        },
+        "id": "GUM_podcast_wrestling-67",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "King of Fighters XIV."
+      },
+      {
+        "aligned": false,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PUNCT",
+          "tag": "NFP",
+          "text": "_____"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "ADV",
+          "tag": "RB",
+          "text": "____"
+        },
+        "id": "GUM_reddit_space-19",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "_____"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "SYM",
+          "tag": "NFP",
+          "text": "_________________________________________"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "_________________________________________"
+        },
+        "id": "GUM_reddit_space-51",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "_________________________________________"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Senator"
+        },
+        "gold": {
+          "deprel": "nmod:desc",
+          "head": "t2",
+          "id": "t1",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Senator"
+        },
+        "id": "GUM_speech_inauguration-1",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Senator Hatfield, Mr. Chief Justice, Mr. President, Vice President Bush, Vice President Mondale, Senator Baker, Speaker O'Neill, Reverend Moomaw, and my fellow citizens:"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "E.g."
+        },
+        "gold": {
+          "deprel": "advmod",
+          "head": "t2",
+          "id": "t1",
+          "pos": "ADV",
+          "tag": "FW",
+          "text": "E.g."
+        },
+        "id": "GUM_textbook_evoethics-29",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "E.g. Enoch (2010)"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "D."
+        },
+        "gold": {
+          "deprel": "discourse",
+          "head": "t2",
+          "id": "t1",
+          "pos": "X",
+          "tag": "LS",
+          "text": "D."
+        },
+        "id": "GUM_textbook_history-82",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "D. Pueblo"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "ADJ",
+          "tag": "JJ",
+          "text": "Awesome"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "text": "Awesome"
+        },
+        "id": "GUM_vlog_exams-131",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Awesome!"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NNS",
+          "text": "Cheers"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "text": "Cheers"
+        },
+        "id": "GUM_vlog_hiking-71",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Cheers."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Sorry"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "text": "Sorry"
+        },
+        "id": "GUM_vlog_mermaid-89",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Sorry!"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Uh"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "INTJ",
+          "tag": "UH",
+          "text": "Uh"
+        },
+        "id": "GUM_vlog_wine-74",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Uh –"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Background"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Background"
+        },
+        "id": "GUM_voyage_coron-4",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Background"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NUM",
+          "tag": "CD",
+          "text": "A"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "A"
+        },
+        "id": "GUM_voyage_fortlee-33",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "A-1 2470 Lemoine Avenue, tel: 1 201 944-3737."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Zócalo"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Zócalo"
+        },
+        "id": "GUM_voyage_merida-5",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Zócalo or Main Plaza, with the Cathedral in the distance"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "DET",
+          "tag": "DT",
+          "text": "Some"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "DET",
+          "tag": "DT",
+          "text": "Some"
+        },
+        "id": "GUM_voyage_oakland-2",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Some of the distinctive skyline of Downtown, including the Kaiser Building and the Cathedral of Christ the Light."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Pinch"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Pinch"
+        },
+        "id": "GUM_whow_cupcakes-27",
+        "signals": {
+          "anySOrVPAncestor": true,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": true,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": true,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": true
+        },
+        "text": "Pinch of salt"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Method"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Method"
+        },
+        "id": "GUM_whow_cupcakes-9",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Method 1: Basic Vanilla Vegan Cupcakes:"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NNS",
+          "text": "Congratulations"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "text": "Congratulations"
+        },
+        "id": "GUM_whow_flirt-3",
+        "signals": {
+          "anySOrVPAncestor": true,
+          "hasNsubjAnywhere": true,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": false,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": false,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": true,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Congratulations — by seeking help, you've already demonstrated more self-awareness than the vast majority of online flirts."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Part"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Part"
+        },
+        "id": "GUM_whow_flirt-5",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Part 1 of 2: Flirting Dos"
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NNS",
+          "text": "Things"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "text": "Things"
+        },
+        "id": "GUM_whow_quidditch-66",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": true,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": false,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": false,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Things You'll Need"
+      }
+    ],
+    "sentenceCount": 800,
+    "signalBreakdown": {
+      "anySOrVPAncestor": {
+        "count": 561,
+        "denominator": 750,
+        "rate": 0.748
+      },
+      "immediateParentSOrVP": {
+        "count": 70,
+        "denominator": 750,
+        "rate": 0.09333333333333334
+      },
+      "root": {
+        "count": 66,
+        "denominator": 750,
+        "rate": 0.088
+      }
+    },
+    "tier": "hybrid"
+  },
+  "read": {
+    "buildSignal": "weak-or-mixed",
+    "rationale": "The root + no-nsubj signal is not clean enough on these measurements to build without more constraints.",
+    "thresholds": {
+      "falsePositiveRiskMaximumForStrongSignal": 0.05,
+      "recoverableMinimumForStrongSignal": 0.8
+    }
+  },
+  "recall": {
+    "alignedGoldLeadingVerbCount": 105,
+    "alignedMisTaggedLeadingVerbCount": 15,
+    "distributions": {
+      "enginePosOnMisTagged": [
+        {
+          "count": 12,
+          "rate": 0.75,
+          "value": "NOUN"
+        },
+        {
+          "count": 1,
+          "rate": 0.0625,
+          "value": "ADJ"
+        },
+        {
+          "count": 1,
+          "rate": 0.0625,
+          "value": "ADP"
+        },
+        {
+          "count": 1,
+          "rate": 0.0625,
+          "value": "AUX"
+        },
+        {
+          "count": 1,
+          "rate": 0.0625,
+          "value": "PROPN"
+        }
+      ],
+      "leadingTextOnMisTagged": [
+        {
+          "count": 2,
+          "rate": 0.125,
+          "value": "Cover"
+        },
+        {
+          "count": 1,
+          "rate": 0.0625,
+          "value": "Balance"
+        },
+        {
+          "count": 1,
+          "rate": 0.0625,
+          "value": "Dance"
+        },
+        {
+          "count": 1,
+          "rate": 0.0625,
+          "value": "Email"
+        },
+        {
+          "count": 1,
+          "rate": 0.0625,
+          "value": "Experiment"
+        },
+        {
+          "count": 1,
+          "rate": 0.0625,
+          "value": "Have"
+        },
+        {
+          "count": 1,
+          "rate": 0.0625,
+          "value": "Mark"
+        },
+        {
+          "count": 1,
+          "rate": 0.0625,
+          "value": "Plant"
+        },
+        {
+          "count": 1,
+          "rate": 0.0625,
+          "value": "Press"
+        },
+        {
+          "count": 1,
+          "rate": 0.0625,
+          "value": "Purchase"
+        },
+        {
+          "count": 1,
+          "rate": 0.0625,
+          "value": "Re-evaluate"
+        },
+        {
+          "count": 1,
+          "rate": 0.0625,
+          "value": "Rinse"
+        },
+        {
+          "count": 1,
+          "rate": 0.0625,
+          "value": "Separate"
+        },
+        {
+          "count": 1,
+          "rate": 0.0625,
+          "value": "Surprise"
+        },
+        {
+          "count": 1,
+          "rate": 0.0625,
+          "value": "Zap"
+        }
+      ]
+    },
+    "goldLeadingVerbCount": 106,
+    "misTaggedLeadingVerbCount": 16,
+    "observations": [
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "compound",
+          "head": 1,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Cover"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "VERB",
+          "tag": "VB",
+          "text": "Cover"
+        },
+        "id": "GUM_whow_basil-27",
+        "signals": {
+          "anySOrVPAncestor": true,
+          "hasNsubjAnywhere": true,
+          "immediateParentSOrVP": true,
+          "noNsubjAnywhere": false,
+          "noNsubjDependent": true,
+          "root": false,
+          "rootNoNsubjAnywhere": false,
+          "rootNoNsubjDependent": false,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Cover containers with clear plastic kitchen wrap, so they stay moist."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "nsubj",
+          "head": 2,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Plant"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "VERB",
+          "tag": "VB",
+          "text": "Plant"
+        },
+        "id": "GUM_whow_cactus-22",
+        "signals": {
+          "anySOrVPAncestor": true,
+          "hasNsubjAnywhere": true,
+          "immediateParentSOrVP": true,
+          "noNsubjAnywhere": false,
+          "noNsubjDependent": true,
+          "root": false,
+          "rootNoNsubjAnywhere": false,
+          "rootNoNsubjDependent": false,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Plant the cuttings."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "compound",
+          "head": 1,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Purchase"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "VERB",
+          "tag": "VB",
+          "text": "Purchase"
+        },
+        "id": "GUM_whow_cactus-6",
+        "signals": {
+          "anySOrVPAncestor": true,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": true,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": false,
+          "rootNoNsubjAnywhere": false,
+          "rootNoNsubjDependent": false,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Purchase Beavertail cactus seeds."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "nsubj",
+          "head": 2,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Press"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "VERB",
+          "tag": "VB",
+          "text": "Press"
+        },
+        "id": "GUM_whow_chicken-11",
+        "signals": {
+          "anySOrVPAncestor": true,
+          "hasNsubjAnywhere": true,
+          "immediateParentSOrVP": true,
+          "noNsubjAnywhere": false,
+          "noNsubjDependent": true,
+          "root": false,
+          "rootNoNsubjAnywhere": false,
+          "rootNoNsubjDependent": false,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Press gently down on its back, and gently move its legs back if it tries to stand up."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Experiment"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "VERB",
+          "tag": "VB",
+          "text": "Experiment"
+        },
+        "id": "GUM_whow_cupcakes-86",
+        "signals": {
+          "anySOrVPAncestor": true,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": true,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": true,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": true
+        },
+        "text": "Experiment with the flavors of either recipe by replacing the vanilla extract with fragrant ingredients like neroli orange oil, rosewater, orange blossom water or coconut extract."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Dance"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "VERB",
+          "tag": "VB",
+          "text": "Dance"
+        },
+        "id": "GUM_whow_elevator-25",
+        "signals": {
+          "anySOrVPAncestor": true,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": true,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": true,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": true
+        },
+        "text": "Dance to the elevator music."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Surprise"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "VERB",
+          "tag": "VB",
+          "text": "Surprise"
+        },
+        "id": "GUM_whow_joke-41",
+        "signals": {
+          "anySOrVPAncestor": true,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": true,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": true,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": true
+        },
+        "text": "Surprise with the punchline."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Email"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "VERB",
+          "tag": "VB",
+          "text": "Email"
+        },
+        "id": "GUM_whow_languages-66",
+        "signals": {
+          "anySOrVPAncestor": true,
+          "hasNsubjAnywhere": true,
+          "immediateParentSOrVP": true,
+          "noNsubjAnywhere": false,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": false,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": true,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": true
+        },
+        "text": "Email or text your friends the language so that they won't be so confused."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "compound",
+          "head": 1,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Zap"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "VERB",
+          "tag": "VB",
+          "text": "Zap"
+        },
+        "id": "GUM_whow_mice-30",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": false,
+          "rootNoNsubjAnywhere": false,
+          "rootNoNsubjDependent": false,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Zap mice with ultrasonic sounds."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "compound",
+          "head": 1,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Balance"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "VERB",
+          "tag": "VB",
+          "text": "Balance"
+        },
+        "id": "GUM_whow_packing-14",
+        "signals": {
+          "anySOrVPAncestor": false,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": false,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": false,
+          "rootNoNsubjAnywhere": false,
+          "rootNoNsubjDependent": false,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Balance boxes with lighter items like towels or soft toys."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "compound",
+          "head": 1,
+          "index": 0,
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Mark"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "VERB",
+          "tag": "VB",
+          "text": "Mark"
+        },
+        "id": "GUM_whow_packing-19",
+        "signals": {
+          "anySOrVPAncestor": true,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": true,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": false,
+          "rootNoNsubjAnywhere": false,
+          "rootNoNsubjDependent": false,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Mark boxes."
+      },
+      {
+        "aligned": false,
+        "engine": {
+          "deprel": "advmod",
+          "head": 2,
+          "index": 0,
+          "pos": "ADP",
+          "tag": "IN",
+          "text": "Re"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "VERB",
+          "tag": "VB",
+          "text": "Re-evaluate"
+        },
+        "id": "GUM_whow_procrastinating-15",
+        "signals": {
+          "anySOrVPAncestor": true,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": true,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": false,
+          "rootNoNsubjAnywhere": false,
+          "rootNoNsubjDependent": false,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Re-evaluate your list halfway through your day to rank your items based on highest priority."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "aux",
+          "head": 5,
+          "index": 0,
+          "pos": "AUX",
+          "tag": "VBP",
+          "text": "Have"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "VERB",
+          "tag": "VB",
+          "text": "Have"
+        },
+        "id": "GUM_whow_quidditch-58",
+        "signals": {
+          "anySOrVPAncestor": true,
+          "hasNsubjAnywhere": true,
+          "immediateParentSOrVP": true,
+          "noNsubjAnywhere": false,
+          "noNsubjDependent": true,
+          "root": false,
+          "rootNoNsubjAnywhere": false,
+          "rootNoNsubjDependent": false,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Have both of the teams turn around and have the referee throw it into the grass or pitch while the teams aren't looking."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Cover"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "VERB",
+          "tag": "VB",
+          "text": "Cover"
+        },
+        "id": "GUM_whow_quinoa-23",
+        "signals": {
+          "anySOrVPAncestor": true,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": true,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": true,
+          "rootNoNsubjAnywhere": true,
+          "rootNoNsubjDependent": true,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": true,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": true
+        },
+        "text": "Cover and reduce heat to low."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "compound",
+          "head": 2,
+          "index": 0,
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Rinse"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "VERB",
+          "tag": "VB",
+          "text": "Rinse"
+        },
+        "id": "GUM_whow_quinoa-40",
+        "signals": {
+          "anySOrVPAncestor": true,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": true,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": false,
+          "rootNoNsubjAnywhere": false,
+          "rootNoNsubjDependent": false,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Rinse 1 cup of quinoa in a fine mesh sieve under cold water."
+      },
+      {
+        "aligned": true,
+        "engine": {
+          "deprel": "amod",
+          "head": 2,
+          "index": 0,
+          "pos": "ADJ",
+          "tag": "JJ",
+          "text": "Separate"
+        },
+        "gold": {
+          "deprel": "root",
+          "head": null,
+          "id": "t1",
+          "pos": "VERB",
+          "tag": "VB",
+          "text": "Separate"
+        },
+        "id": "GUM_whow_skittles-25",
+        "signals": {
+          "anySOrVPAncestor": true,
+          "hasNsubjAnywhere": false,
+          "immediateParentSOrVP": true,
+          "noNsubjAnywhere": true,
+          "noNsubjDependent": true,
+          "root": false,
+          "rootNoNsubjAnywhere": false,
+          "rootNoNsubjDependent": false,
+          "rootNoNsubjDependentAndAnySOrVPAncestor": false,
+          "rootNoNsubjDependentAndImmediateParentSOrVP": false
+        },
+        "text": "Separate the Skittles by color."
+      }
+    ],
+    "recoverable": {
+      "rootNoNsubjDependent": {
+        "count": 5,
+        "denominator": 16,
+        "rate": 0.3125
+      },
+      "rootNoNsubjDependentAndAnySOrVPAncestor": {
+        "count": 5,
+        "denominator": 16,
+        "rate": 0.3125
+      },
+      "rootNoNsubjDependentAndImmediateParentSOrVP": {
+        "count": 5,
+        "denominator": 16,
+        "rate": 0.3125
+      }
+    },
+    "sentenceCount": 150,
+    "signalBreakdown": {
+      "anySOrVPAncestor": {
+        "count": 14,
+        "denominator": 16,
+        "rate": 0.875
+      },
+      "immediateParentSOrVP": {
+        "count": 14,
+        "denominator": 16,
+        "rate": 0.875
+      },
+      "noNsubjAnywhere": {
+        "count": 11,
+        "denominator": 16,
+        "rate": 0.6875
+      },
+      "noNsubjDependent": {
+        "count": 16,
+        "denominator": 16,
+        "rate": 1
+      },
+      "root": {
+        "count": 5,
+        "denominator": 16,
+        "rate": 0.3125
+      },
+      "rootNoNsubjAnywhere": {
+        "count": 4,
+        "denominator": 16,
+        "rate": 0.25
+      }
+    },
+    "tier": "imperative"
+  },
+  "run": {
+    "concurrency": 4,
+    "queueLimit": 4096,
+    "sentences": 950,
+    "tool": {
+      "backend": "stanza-benepar",
+      "beneparModel": "benepar_en3",
+      "stanzaModelDir": "/tmp/aaw-stanza-resources",
+      "stanzaNerPackage": "ontonotes-ww-multi_nocharlm",
+      "stanzaPackage": "ewt",
+      "stanzaProcessors": "tokenize,mwt,pos,lemma,depparse,ner",
+      "versions": {
+        "benepar": "0.2.0",
+        "spacy": "3.8.7",
+        "stanza": "1.10.1"
+      }
+    }
+  },
+  "schemaVersion": "aaw/imperative-reconciliation-spike/v0",
+  "source": {
+    "goldDir": "prose-ast/04-any-english/gold",
+    "precisionGold": "a1-hybrid.json",
+    "recallGold": "a1-imperative.json"
+  }
+}
