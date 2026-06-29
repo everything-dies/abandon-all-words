@@ -82,6 +82,15 @@ async function main() {
     heldOut,
     second: gumSecond,
   });
+  const imperativeGold = await a1ImperativeGold();
+  const imperativeGoldFirst = await timedRawRun({
+    jobs: imperativeGold.records.map(goldSentenceJob),
+    label: "a1-imperative-first",
+  });
+  const imperativeGoldSecond = await timedRawRun({
+    jobs: imperativeGold.records.map(goldSentenceJob),
+    label: "a1-imperative-second",
+  });
   const dpsFiles = await dpsMarkdownFiles();
   const dpsJobs = await Promise.all(dpsFiles.map(dpsJob));
   const dpsFirst = await timedRawRun({ jobs: dpsJobs, label: "dps-first" });
@@ -89,6 +98,11 @@ async function main() {
   const dps = evaluateDps({
     files: dpsFiles,
     first: dpsFirst,
+    imperativeGold: evaluateGoldKnownImperatives({
+      first: imperativeGoldFirst,
+      records: imperativeGold.records,
+      second: imperativeGoldSecond,
+    }),
     second: dpsSecond,
   });
   const report = {
@@ -102,7 +116,10 @@ async function main() {
     gum,
     dps,
     a4: {
-      byteIdenticalTwice: gum.determinism.byteIdentical && dps.determinism.byteIdentical,
+      byteIdenticalTwice:
+        gum.determinism.byteIdentical &&
+        dps.determinism.byteIdentical &&
+        dps.imperativeProbe.goldKnown.determinism.byteIdentical,
       throughput: dps.throughput,
     },
     goldBlind: {
@@ -175,6 +192,19 @@ async function existingGoldIds() {
   );
 
   return new Set(ids.flat().filter(Boolean));
+}
+
+async function a1ImperativeGold() {
+  const parsed = JSON.parse(await readFile(join(goldDir, "a1-imperative.json"), "utf8"));
+
+  return {
+    records: sentencesFromGold(parsed).map((sentence, index) => ({
+      index,
+      sentence,
+      sentId: String(sentence.attrs?.sent_id ?? `a1-imperative-${String(index + 1)}`),
+      text: sentence.text,
+    })),
+  };
 }
 
 function sentencesFromGold(value) {
@@ -498,6 +528,29 @@ function gumJob(record) {
   };
 }
 
+function goldSentenceJob(record) {
+  return {
+    content: record.text,
+    sentenceSourceMap: [
+      {
+        headingPath: [],
+        id: `a1-imperative/${record.sentId}.txt#sentence-1`,
+        index: 0,
+        markdownKind: "gold-sentence",
+        span: { end: record.text.length, start: 0 },
+        text: record.text,
+      },
+    ],
+    sentences: [
+      {
+        id: `a1-imperative/${record.sentId}.txt#sentence-1`,
+        text: record.text,
+      },
+    ],
+    sourcePath: `a1-imperative/${record.sentId}.txt`,
+  };
+}
+
 function evaluateGum(input) {
   const firstOutputs = input.first.outputs;
   const secondOutputs = input.second.outputs;
@@ -526,8 +579,11 @@ function evaluateGum(input) {
       constituency,
       principles: {
         alignment: "Any token/span mismatch caused by non-1:1 character-offset overlap is alignment.",
+        bracketing: "Constituency span/structure disagreements with token-boundary-aligned spans and no PTB-only scheme marker are bracketing.",
         constituencyConvention: "Same span and same PTB base category with differing function tag is convention.",
+        constituencyScheme: "PTB-only NML/NX/PRN nodes and missing function-tagged phrase nodes are scheme.",
         deprelConventionFamilies,
+        segmentation: "Same-offset deprel mismatches where either base relation is punct are segmentation, not grammatical attachment substance.",
       },
     },
     determinism: {
@@ -623,14 +679,20 @@ function tokenOutcome(input) {
     ? []
     : [
         mismatch({
-          bucket: deprelEquivalent(engine.token.deprel, stringAttr(input.gold.node, "deprel"))
-            ? "convention"
-            : "substance",
+          bucket: deprelMismatchBucket({
+            engine: engine.token.deprel,
+            gold: stringAttr(input.gold.node, "deprel"),
+          }),
           engine: baseDeprel(normalizedDeprel(engine.token.deprel)),
+          enginePos: engine.token.pos,
+          engineText: engine.token.text,
           gold: baseDeprel(stringAttr(input.gold.node, "deprel") ?? "missing"),
-          reason: deprelEquivalent(engine.token.deprel, stringAttr(input.gold.node, "deprel"))
-            ? "audited-ud-relation-equivalence-family"
-            : "same-token-offsets-different-relation",
+          goldPos: stringAttr(input.gold.node, "pos") ?? "missing",
+          goldText: input.gold.node.text,
+          reason: deprelMismatchReason({
+            engine: engine.token.deprel,
+            gold: stringAttr(input.gold.node, "deprel"),
+          }),
         }),
       ];
 
@@ -669,15 +731,15 @@ function constituencyMismatches(input) {
       mismatch({
         bucket:
           goldCat === "missing"
-            ? structuralBucket({ goldTokens: input.goldTokens, span: engine.span })
+            ? structuralBucket({ cat: engineCat, goldTokens: input.goldTokens, span: engine.span })
             : baseCategory(goldCat) === baseCategory(engineCat)
               ? "convention"
-              : "substance",
+              : "bracketing",
         engine: engineCat,
         gold: goldCat,
         reason:
           goldCat === "missing"
-            ? "engine-phrase-span-has-no-gold-span"
+            ? structuralReason({ cat: engineCat, goldTokens: input.goldTokens, span: engine.span })
             : baseCategory(goldCat) === baseCategory(engineCat)
               ? "same-ptb-base-category-function-tag-difference"
               : "same-span-different-ptb-base-category",
@@ -689,10 +751,18 @@ function constituencyMismatches(input) {
       ? []
       : [
           mismatch({
-            bucket: structuralBucket({ goldTokens: input.goldTokens, span: gold.span }),
+            bucket: structuralBucket({
+              cat: catAttr(gold),
+              goldTokens: input.goldTokens,
+              span: gold.span,
+            }),
             engine: "missing",
             gold: catAttr(gold),
-            reason: "gold-phrase-span-has-no-engine-span",
+            reason: structuralReason({
+              cat: catAttr(gold),
+              goldTokens: input.goldTokens,
+              span: gold.span,
+            }),
           }),
         ],
   );
@@ -705,9 +775,25 @@ function structuralBucket(input) {
     input.goldTokens.flatMap((gold) => [spanFor(gold.node).start, spanFor(gold.node).end]),
   );
 
-  return input.span !== null && boundaries.has(input.span.start) && boundaries.has(input.span.end)
-    ? "substance"
-    : "alignment";
+  if (input.span === null || !boundaries.has(input.span.start) || !boundaries.has(input.span.end)) {
+    return "alignment";
+  }
+
+  return schemePhrase(input.cat) ? "scheme" : "bracketing";
+}
+
+function structuralReason(input) {
+  const bucket = structuralBucket(input);
+
+  if (bucket === "alignment") {
+    return "phrase-span-boundary-not-on-gold-token-boundary";
+  }
+
+  if (bucket === "scheme") {
+    return "ptb-scheme-only-or-function-tagged-node";
+  }
+
+  return "phrase-span-present-in-one-tree-only";
 }
 
 function tokenMetricTotals(evaluated) {
@@ -749,7 +835,9 @@ function tokenMetricTotals(evaluated) {
 
 function decompositionReport(items) {
   const total = items.length;
-  const byBucket = ["convention", "alignment", "substance"].map((bucket) => {
+  const buckets = [...new Set(items.map((item) => item.bucket))]
+    .sort((left, right) => bucketOrder(left) - bucketOrder(right) || left.localeCompare(right));
+  const byBucket = buckets.map((bucket) => {
     const rows = items.filter((item) => item.bucket === bucket);
 
     return [
@@ -757,6 +845,7 @@ function decompositionReport(items) {
       {
         count: rows.length,
         share: ratio(rows.length, total),
+        ...(bucket === "segmentation" ? { mechanism: segmentationMechanism(rows) } : {}),
         topPairs: topPairs(rows),
         topReasons: topReasons(rows),
       },
@@ -771,6 +860,50 @@ function decompositionReport(items) {
 
 function mismatch(input) {
   return input;
+}
+
+function bucketOrder(bucket) {
+  return {
+    alignment: 1,
+    convention: 0,
+    bracketing: 4,
+    scheme: 3,
+    segmentation: 2,
+    substance: 5,
+  }[bucket] ?? 99;
+}
+
+function segmentationMechanism(rows) {
+  return {
+    rule: "same-offset deprel mismatch where either gold or engine base relation is punct",
+    topEngineTokenPos: topCounts(rows.map((item) => `${item.engineText ?? ""}\t${item.enginePos ?? ""}`)),
+    topGoldTokenPos: topCounts(rows.map((item) => `${item.goldText ?? ""}\t${item.goldPos ?? ""}`)),
+  };
+}
+
+function deprelMismatchBucket(input) {
+  if (deprelEquivalent(input.engine, input.gold)) {
+    return "convention";
+  }
+
+  const engine = baseDeprel(normalizedDeprel(input.engine));
+  const gold = baseDeprel(normalizedDeprel(input.gold ?? ""));
+
+  return engine === "punct" || gold === "punct" ? "segmentation" : "substance";
+}
+
+function deprelMismatchReason(input) {
+  const bucket = deprelMismatchBucket(input);
+
+  if (bucket === "convention") {
+    return "audited-ud-relation-equivalence-family";
+  }
+
+  if (bucket === "segmentation") {
+    return "same-token-offsets-punct-relation-boundary";
+  }
+
+  return "same-token-offsets-different-relation";
 }
 
 function deprelEquivalent(left, right) {
@@ -871,7 +1004,10 @@ function evaluateDps(input) {
         allAstNodes.flatMap((node) => (node.diagnostics ?? []).map((item) => item.code)),
       ),
     },
-    imperativeProbe: imperativeProbe(rawSentences),
+    imperativeProbe: imperativeProbe({
+      goldKnown: input.imperativeGold,
+      sentences: rawSentences,
+    }),
     determinism: {
       byteIdentical: input.first.hash === input.second.hash,
       firstHash: input.first.hash,
@@ -886,19 +1022,88 @@ function evaluateDps(input) {
   };
 }
 
-function imperativeProbe(sentences) {
-  const probes = sentences.flatMap((sentence) => {
+function imperativeProbe(input) {
+  const probes = input.sentences.flatMap((sentence) => {
     const token = sentence.tokens.find((item) => /^[\p{Letter}]/u.test(item.text));
 
     return token === undefined ? [] : [{ sentence, token }];
   });
   const nonVerb = probes.filter((probe) => !["AUX", "VERB"].includes(probe.token.pos));
+  const engineMoodImperatives = probes.filter((probe) =>
+    probe.sentence.tokens.some((token) => token.morph?.Mood === "Imp"),
+  );
+  const engineMoodNonVerb = engineMoodImperatives.filter(
+    (probe) => !["AUX", "VERB"].includes(probe.token.pos),
+  );
+  const lexicalAmbiguityTerms = new Set(["Import", "Open", "Press", "Select"]);
+  const lexicalAmbiguity = nonVerb.filter((probe) => lexicalAmbiguityTerms.has(probe.token.text));
 
   return {
-    leadingAlphabeticTokens: probes.length,
-    nonVerbLeadingTokens: nonVerb.length,
-    nonVerbRate: ratio(nonVerb.length, probes.length),
-    topNonVerbLeadingTokens: topCounts(nonVerb.map((probe) => `${probe.token.text}\t${probe.token.pos}`)),
+    engineMoodImperatives: {
+      leadingAlphabeticTokens: engineMoodImperatives.length,
+      nonVerbLeadingTokens: engineMoodNonVerb.length,
+      nonVerbRate: ratio(engineMoodNonVerb.length, engineMoodImperatives.length),
+      topNonVerbLeadingTokens: topCounts(
+        engineMoodNonVerb.map((probe) => `${probe.token.text}\t${probe.token.pos}`),
+      ),
+    },
+    goldKnown: input.goldKnown,
+    lexicalAmbiguity: {
+      leadingNonVerbTokens: lexicalAmbiguity.length,
+      topTokens: topCounts(
+        lexicalAmbiguity.map((probe) => `${probe.token.text}\t${probe.token.pos}`),
+      ),
+      trackedTerms: [...lexicalAmbiguityTerms].sort(),
+    },
+    unfilteredContext: {
+      leadingAlphabeticTokens: probes.length,
+      nonVerbLeadingTokens: nonVerb.length,
+      nonVerbRate: ratio(nonVerb.length, probes.length),
+      topNonVerbLeadingTokens: topCounts(
+        nonVerb.map((probe) => `${probe.token.text}\t${probe.token.pos}`),
+      ),
+    },
+  };
+}
+
+function evaluateGoldKnownImperatives(input) {
+  const firstOutputs = input.first.outputs;
+  const records = firstOutputs.map((output) => input.records[output.index]);
+  const probes = records.flatMap((record, outputIndex) => {
+    const goldToken = tokenNodes(record.sentence).find((node) => /^[\p{Letter}]/u.test(node.text));
+    const engineTokens = firstOutputs[outputIndex]?.output.raw.sentences[0]?.tokens ?? [];
+    const engineToken =
+      goldToken === undefined
+        ? undefined
+        : engineTokens.find((token) => overlaps(token.span, spanFor(goldToken)));
+
+    return goldToken === undefined || !["AUX", "VERB"].includes(stringAttr(goldToken, "pos") ?? "")
+      ? []
+      : [
+          {
+            enginePos: engineToken?.pos ?? "missing",
+            engineText: engineToken?.text ?? "missing",
+            goldPos: stringAttr(goldToken, "pos") ?? "missing",
+            goldText: goldToken.text,
+            id: record.sentId,
+            matched: engineToken !== undefined && ["AUX", "VERB"].includes(engineToken.pos),
+          },
+        ];
+  });
+  const misses = probes.filter((probe) => !probe.matched);
+
+  return {
+    determinism: {
+      byteIdentical: input.first.hash === input.second.hash,
+      firstHash: input.first.hash,
+      secondHash: input.second.hash,
+    },
+    leadingGoldVerbTokens: probes.length,
+    leadingVerbMisTagRate: ratio(misses.length, probes.length),
+    leadingVerbMisTags: misses.length,
+    topMisTaggedLeadingVerbs: topCounts(
+      misses.map((probe) => `${probe.goldText}\t${probe.goldPos}\t${probe.enginePos}`),
+    ),
   };
 }
 
@@ -946,6 +1151,12 @@ function catCandidates(node) {
 
 function baseCategory(value) {
   return String(value).split("-")[0] ?? String(value);
+}
+
+function schemePhrase(value) {
+  const base = baseCategory(value);
+
+  return ["NML", "NX", "PRN"].includes(base) || String(value).includes("-");
 }
 
 function engineHeadId(input) {
@@ -1126,7 +1337,10 @@ function summary(report) {
   return {
     dps: {
       docs: report.dps.corpus.documents,
-      imperativesNonVerbRate: report.dps.imperativeProbe.nonVerbRate,
+      imperativeGoldKnownMisTagRate:
+        report.dps.imperativeProbe.goldKnown.leadingVerbMisTagRate,
+      imperativeMoodNonVerbRate:
+        report.dps.imperativeProbe.engineMoodImperatives.nonVerbRate,
       kindFallbacks: report.dps.kindCoverage.fallbackKinds,
       sentences: report.dps.corpus.sentences,
     },

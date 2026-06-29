@@ -3,9 +3,9 @@
     "byteIdenticalTwice": true,
     "throughput": {
       "concurrency": 10,
-      "docsPerSecond": 1.4777296059880705,
-      "elapsedMs": 352568,
-      "sentencesPerSecond": 56.80040900099251
+      "docsPerSecond": 1.299903072328209,
+      "elapsedMs": 400799,
+      "sentencesPerSecond": 49.9651802810839
     }
   },
   "concurrency": 10,
@@ -25,111 +25,328 @@
       "secondHash": "fe70abcbc14394d8aa7babddd42dc80b70d081ff2bf9c316f7ddf7286c3197dd"
     },
     "imperativeProbe": {
-      "leadingAlphabeticTokens": 19672,
-      "nonVerbLeadingTokens": 10815,
-      "nonVerbRate": 0.5497661651077674,
-      "topNonVerbLeadingTokens": [
-        {
-          "count": 2455,
-          "key": "The\tDET",
-          "share": 0.22699953767914932
+      "engineMoodImperatives": {
+        "leadingAlphabeticTokens": 9268,
+        "nonVerbLeadingTokens": 1465,
+        "nonVerbRate": 0.15807078118256365,
+        "topNonVerbLeadingTokens": [
+          {
+            "count": 448,
+            "key": "Source\tNOUN",
+            "share": 0.30580204778156994
+          },
+          {
+            "count": 369,
+            "key": "When\tADV",
+            "share": 0.25187713310580206
+          },
+          {
+            "count": 220,
+            "key": "If\tSCONJ",
+            "share": 0.15017064846416384
+          },
+          {
+            "count": 131,
+            "key": "Optionally\tADV",
+            "share": 0.089419795221843
+          },
+          {
+            "count": 59,
+            "key": "optional\tADJ",
+            "share": 0.040273037542662114
+          },
+          {
+            "count": 52,
+            "key": "Reorder\tNOUN",
+            "share": 0.03549488054607509
+          },
+          {
+            "count": 40,
+            "key": "Press\tNOUN",
+            "share": 0.027303754266211604
+          },
+          {
+            "count": 35,
+            "key": "if\tSCONJ",
+            "share": 0.023890784982935155
+          },
+          {
+            "count": 29,
+            "key": "For\tADP",
+            "share": 0.019795221843003412
+          },
+          {
+            "count": 27,
+            "key": "Under\tADP",
+            "share": 0.018430034129692834
+          },
+          {
+            "count": 17,
+            "key": "Configure\tNOUN",
+            "share": 0.011604095563139932
+          },
+          {
+            "count": 17,
+            "key": "Set\tNOUN",
+            "share": 0.011604095563139932
+          },
+          {
+            "count": 9,
+            "key": "Hover\tNOUN",
+            "share": 0.0061433447098976105
+          },
+          {
+            "count": 4,
+            "key": "Open\tNOUN",
+            "share": 0.0027303754266211604
+          },
+          {
+            "count": 4,
+            "key": "They\tPRON",
+            "share": 0.0027303754266211604
+          },
+          {
+            "count": 2,
+            "key": "Purpose\tNOUN",
+            "share": 0.0013651877133105802
+          },
+          {
+            "count": 2,
+            "key": "The\tDET",
+            "share": 0.0013651877133105802
+          }
+        ]
+      },
+      "goldKnown": {
+        "determinism": {
+          "byteIdentical": true,
+          "firstHash": "6420bc0c1bc0347b731c122c2e120add2a0ab03e3658b7a3eca71a88e2a24a1c",
+          "secondHash": "6420bc0c1bc0347b731c122c2e120add2a0ab03e3658b7a3eca71a88e2a24a1c"
         },
-        {
-          "count": 1248,
-          "key": "Source\tNOUN",
-          "share": 0.11539528432732316
-        },
-        {
-          "count": 1114,
-          "key": "Runtime\tNOUN",
-          "share": 0.10300508552935737
-        },
-        {
-          "count": 693,
-          "key": "Open\tADJ",
-          "share": 0.06407766990291262
-        },
-        {
-          "count": 601,
-          "key": "This\tPRON",
-          "share": 0.0555709662505779
-        },
-        {
-          "count": 472,
-          "key": "Candidate\tNOUN",
-          "share": 0.04364308830328248
-        },
-        {
-          "count": 425,
-          "key": "A\tDET",
-          "share": 0.039297272306981046
-        },
-        {
-          "count": 369,
-          "key": "When\tADV",
-          "share": 0.034119278779472954
-        },
-        {
-          "count": 354,
-          "key": "Spec\tNOUN",
-          "share": 0.03273231622746186
-        },
-        {
-          "count": 242,
-          "key": "Automation\tNOUN",
-          "share": 0.022376329172445676
-        },
-        {
-          "count": 236,
-          "key": "case\tNOUN",
-          "share": 0.02182154415164124
-        },
-        {
-          "count": 228,
-          "key": "yes\tINTJ",
-          "share": 0.021081830790568655
-        },
-        {
-          "count": 220,
-          "key": "If\tSCONJ",
-          "share": 0.02034211742949607
-        },
-        {
-          "count": 149,
-          "key": "It\tPRON",
-          "share": 0.013777161349976884
-        },
-        {
-          "count": 131,
-          "key": "Optionally\tADV",
-          "share": 0.012112806287563569
-        },
-        {
-          "count": 130,
-          "key": "optional\tADJ",
-          "share": 0.012020342117429497
-        },
-        {
-          "count": 128,
-          "key": "Press\tNOUN",
-          "share": 0.01183541377716135
-        },
-        {
-          "count": 122,
-          "key": "Baseline\tNOUN",
-          "share": 0.011280628756356912
-        },
-        {
-          "count": 121,
-          "key": "Intent\tNOUN",
-          "share": 0.011188164586222838
-        },
-        {
-          "count": 118,
-          "key": "Manual\tNOUN",
-          "share": 0.01091077207582062
-        }
-      ]
+        "leadingGoldVerbTokens": 116,
+        "leadingVerbMisTagRate": 0.15517241379310345,
+        "leadingVerbMisTags": 18,
+        "topMisTaggedLeadingVerbs": [
+          {
+            "count": 2,
+            "key": "Cover\tVERB\tNOUN",
+            "share": 0.1111111111111111
+          },
+          {
+            "count": 2,
+            "key": "Plant\tVERB\tNOUN",
+            "share": 0.1111111111111111
+          },
+          {
+            "count": 1,
+            "key": "Balance\tVERB\tNOUN",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Dance\tVERB\tNOUN",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Email\tVERB\tNOUN",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Experiment\tVERB\tNOUN",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Mark\tVERB\tPROPN",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Pinch\tVERB\tNOUN",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Press\tVERB\tNOUN",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Purchase\tVERB\tNOUN",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Re-evaluate\tVERB\tADP",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Rinse\tVERB\tNOUN",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Separate\tVERB\tADJ",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Surprise\tVERB\tNOUN",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Transplant\tVERB\tNOUN",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Zap\tVERB\tNOUN",
+            "share": 0.05555555555555555
+          }
+        ]
+      },
+      "lexicalAmbiguity": {
+        "leadingNonVerbTokens": 829,
+        "topTokens": [
+          {
+            "count": 693,
+            "key": "Open\tADJ",
+            "share": 0.8359469240048251
+          },
+          {
+            "count": 128,
+            "key": "Press\tNOUN",
+            "share": 0.15440289505428226
+          },
+          {
+            "count": 4,
+            "key": "Import\tNOUN",
+            "share": 0.0048250904704463205
+          },
+          {
+            "count": 4,
+            "key": "Open\tNOUN",
+            "share": 0.0048250904704463205
+          }
+        ],
+        "trackedTerms": [
+          "Import",
+          "Open",
+          "Press",
+          "Select"
+        ]
+      },
+      "unfilteredContext": {
+        "leadingAlphabeticTokens": 19672,
+        "nonVerbLeadingTokens": 10815,
+        "nonVerbRate": 0.5497661651077674,
+        "topNonVerbLeadingTokens": [
+          {
+            "count": 2455,
+            "key": "The\tDET",
+            "share": 0.22699953767914932
+          },
+          {
+            "count": 1248,
+            "key": "Source\tNOUN",
+            "share": 0.11539528432732316
+          },
+          {
+            "count": 1114,
+            "key": "Runtime\tNOUN",
+            "share": 0.10300508552935737
+          },
+          {
+            "count": 693,
+            "key": "Open\tADJ",
+            "share": 0.06407766990291262
+          },
+          {
+            "count": 601,
+            "key": "This\tPRON",
+            "share": 0.0555709662505779
+          },
+          {
+            "count": 472,
+            "key": "Candidate\tNOUN",
+            "share": 0.04364308830328248
+          },
+          {
+            "count": 425,
+            "key": "A\tDET",
+            "share": 0.039297272306981046
+          },
+          {
+            "count": 369,
+            "key": "When\tADV",
+            "share": 0.034119278779472954
+          },
+          {
+            "count": 354,
+            "key": "Spec\tNOUN",
+            "share": 0.03273231622746186
+          },
+          {
+            "count": 242,
+            "key": "Automation\tNOUN",
+            "share": 0.022376329172445676
+          },
+          {
+            "count": 236,
+            "key": "case\tNOUN",
+            "share": 0.02182154415164124
+          },
+          {
+            "count": 228,
+            "key": "yes\tINTJ",
+            "share": 0.021081830790568655
+          },
+          {
+            "count": 220,
+            "key": "If\tSCONJ",
+            "share": 0.02034211742949607
+          },
+          {
+            "count": 149,
+            "key": "It\tPRON",
+            "share": 0.013777161349976884
+          },
+          {
+            "count": 131,
+            "key": "Optionally\tADV",
+            "share": 0.012112806287563569
+          },
+          {
+            "count": 130,
+            "key": "optional\tADJ",
+            "share": 0.012020342117429497
+          },
+          {
+            "count": 128,
+            "key": "Press\tNOUN",
+            "share": 0.01183541377716135
+          },
+          {
+            "count": 122,
+            "key": "Baseline\tNOUN",
+            "share": 0.011280628756356912
+          },
+          {
+            "count": 121,
+            "key": "Intent\tNOUN",
+            "share": 0.011188164586222838
+          },
+          {
+            "count": 118,
+            "key": "Manual\tNOUN",
+            "share": 0.01091077207582062
+          }
+        ]
+      }
     },
     "kindCoverage": {
       "counts": {
@@ -211,9 +428,9 @@
     },
     "throughput": {
       "concurrency": 10,
-      "docsPerSecond": 1.4777296059880705,
-      "elapsedMs": 352568,
-      "sentencesPerSecond": 56.80040900099251
+      "docsPerSecond": 1.299903072328209,
+      "elapsedMs": 400799,
+      "sentencesPerSecond": 49.9651802810839
     },
     "tool": {
       "backend": "stanza-benepar",
@@ -240,8 +457,8 @@
   },
   "gum": {
     "constituency": {
-      "exact": 26657,
-      "matchRate": 0.8468992248062015,
+      "exact": 26699,
+      "matchRate": 0.8482335747871395,
       "total": 31476
     },
     "decomposition": {
@@ -249,7 +466,7 @@
         "buckets": {
           "alignment": {
             "count": 33,
-            "share": 0.003660565723793677,
+            "share": 0.0036776997659645604,
             "topPairs": [
               {
                 "count": 12,
@@ -327,289 +544,417 @@
             "topReasons": [
               {
                 "count": 33,
-                "key": "engine-phrase-span-has-no-gold-span",
+                "key": "phrase-span-boundary-not-on-gold-token-boundary",
                 "share": 1
               }
             ]
           },
-          "convention": {
-            "count": 1635,
-            "share": 0.18136439267886856,
-            "topPairs": [
-              {
-                "count": 309,
-                "engine": "ADVP",
-                "gold": "ADVP-TMP",
-                "share": 0.1889908256880734
-              },
-              {
-                "count": 185,
-                "engine": "NP",
-                "gold": "NP-SBJ",
-                "share": 0.11314984709480122
-              },
-              {
-                "count": 136,
-                "engine": "ADVP",
-                "gold": "ADVP-MNR",
-                "share": 0.08318042813455657
-              },
-              {
-                "count": 134,
-                "engine": "PP",
-                "gold": "PP-LOC",
-                "share": 0.0819571865443425
-              },
-              {
-                "count": 97,
-                "engine": "PP",
-                "gold": "PP-DIR",
-                "share": 0.05932721712538226
-              },
-              {
-                "count": 77,
-                "engine": "S-ADV",
-                "gold": "S-NOM",
-                "share": 0.04709480122324159
-              },
-              {
-                "count": 74,
-                "engine": "NP",
-                "gold": "NP-LGS",
-                "share": 0.04525993883792049
-              },
-              {
-                "count": 69,
-                "engine": "PP",
-                "gold": "PP-TMP",
-                "share": 0.04220183486238532
-              },
-              {
-                "count": 66,
-                "engine": "S-ADV",
-                "gold": "S-PRP",
-                "share": 0.04036697247706422
-              },
-              {
-                "count": 48,
-                "engine": "PP-LOC",
-                "gold": "PP-DIR",
-                "share": 0.029357798165137616
-              },
-              {
-                "count": 42,
-                "engine": "S",
-                "gold": "S-PRD",
-                "share": 0.025688073394495414
-              },
-              {
-                "count": 32,
-                "engine": "S",
-                "gold": "S-NOM",
-                "share": 0.019571865443425075
-              },
-              {
-                "count": 29,
-                "engine": "NP",
-                "gold": "NP-ADV",
-                "share": 0.017737003058103974
-              },
-              {
-                "count": 28,
-                "engine": "NP",
-                "gold": "NP-TMP",
-                "share": 0.01712538226299694
-              },
-              {
-                "count": 24,
-                "engine": "SBAR",
-                "gold": "SBAR-ADV",
-                "share": 0.014678899082568808
-              },
-              {
-                "count": 21,
-                "engine": "ADVP",
-                "gold": "ADVP-PRD",
-                "share": 0.012844036697247707
-              },
-              {
-                "count": 19,
-                "engine": "NP-LOC",
-                "gold": "NP-ADV",
-                "share": 0.011620795107033639
-              },
-              {
-                "count": 19,
-                "engine": "NP-TMP",
-                "gold": "NP-PRD",
-                "share": 0.011620795107033639
-              },
-              {
-                "count": 17,
-                "engine": "PP",
-                "gold": "PP-DTV",
-                "share": 0.010397553516819572
-              },
-              {
-                "count": 16,
-                "engine": "S-SBJ",
-                "gold": "S-NOM-SBJ",
-                "share": 0.009785932721712538
-              }
-            ],
-            "topReasons": [
-              {
-                "count": 1635,
-                "key": "same-ptb-base-category-function-tag-difference",
-                "share": 1
-              }
-            ]
-          },
-          "substance": {
-            "count": 7347,
-            "share": 0.8149750415973378,
+          "bracketing": {
+            "count": 5743,
+            "share": 0.640031204725287,
             "topPairs": [
               {
                 "count": 983,
                 "engine": "missing",
                 "gold": "VP",
-                "share": 0.13379610725466176
+                "share": 0.17116489639561205
               },
               {
                 "count": 929,
                 "engine": "missing",
                 "gold": "NP",
-                "share": 0.12644616850415136
+                "share": 0.16176214522026816
               },
               {
                 "count": 525,
                 "engine": "missing",
                 "gold": "S",
-                "share": 0.07145773785218457
+                "share": 0.09141563642695455
               },
               {
-                "count": 481,
+                "count": 480,
                 "engine": "VP",
                 "gold": "missing",
-                "share": 0.06546889887028719
+                "share": 0.08358001044750131
               },
               {
-                "count": 475,
+                "count": 467,
                 "engine": "NP",
                 "gold": "missing",
-                "share": 0.06465223900911937
+                "share": 0.08131638516454814
               },
               {
                 "count": 366,
                 "engine": "missing",
                 "gold": "PP",
-                "share": 0.04981625153123724
-              },
-              {
-                "count": 280,
-                "engine": "missing",
-                "gold": "NP-SBJ",
-                "share": 0.0381107935211651
+                "share": 0.06372975796621974
               },
               {
                 "count": 227,
                 "engine": "WHNP-SBJ",
                 "gold": "NP-SBJ",
-                "share": 0.030896964747515993
+                "share": 0.039526379940797496
               },
               {
-                "count": 222,
-                "engine": "NML",
-                "gold": "missing",
-                "share": 0.030216414863209473
-              },
-              {
-                "count": 221,
-                "engine": "missing",
-                "gold": "PRN",
-                "share": 0.03008030488634817
-              },
-              {
-                "count": 203,
+                "count": 200,
                 "engine": "S",
                 "gold": "missing",
-                "share": 0.027630325302844698
+                "share": 0.03482500435312554
               },
               {
                 "count": 189,
                 "engine": "missing",
                 "gold": "SBAR",
-                "share": 0.025724785626786442
+                "share": 0.03290962911370364
               },
               {
-                "count": 187,
+                "count": 182,
                 "engine": "PP",
                 "gold": "missing",
-                "share": 0.025452565673063837
+                "share": 0.03169075396134424
               },
               {
                 "count": 110,
                 "engine": "missing",
                 "gold": "ADVP",
-                "share": 0.014972097454743432
+                "share": 0.01915375239421905
               },
               {
                 "count": 106,
                 "engine": "NP",
                 "gold": "S",
-                "share": 0.014427657547298217
+                "share": 0.018457252307156537
               },
               {
-                "count": 105,
+                "count": 104,
                 "engine": "ADVP",
                 "gold": "missing",
-                "share": 0.014291547570436913
+                "share": 0.018109002263625284
               },
               {
-                "count": 80,
+                "count": 79,
                 "engine": "SBAR",
                 "gold": "missing",
-                "share": 0.010888798148904314
-              },
-              {
-                "count": 74,
-                "engine": "NP-TMP",
-                "gold": "missing",
-                "share": 0.01007213828773649
+                "share": 0.01375587671948459
               },
               {
                 "count": 73,
                 "engine": "missing",
                 "gold": "ADJP",
-                "share": 0.009936028310875188
+                "share": 0.012711126588890823
               },
               {
-                "count": 65,
-                "engine": "NP-SBJ",
+                "count": 46,
+                "engine": "ADJP",
                 "gold": "missing",
-                "share": 0.008847148495984756
+                "share": 0.008009751001218875
+              },
+              {
+                "count": 30,
+                "engine": "NML",
+                "gold": "ADJP",
+                "share": 0.005223750652968832
+              },
+              {
+                "count": 30,
+                "engine": "S",
+                "gold": "VP",
+                "share": 0.005223750652968832
+              },
+              {
+                "count": 27,
+                "engine": "NML",
+                "gold": "NX",
+                "share": 0.004701375587671948
+              },
+              {
+                "count": 23,
+                "engine": "missing",
+                "gold": "WHADVP",
+                "share": 0.004004875500609437
               }
             ],
             "topReasons": [
               {
-                "count": 4196,
-                "key": "gold-phrase-span-has-no-engine-span",
-                "share": 0.5711174629100313
-              },
-              {
-                "count": 2309,
-                "key": "engine-phrase-span-has-no-gold-span",
-                "share": 0.31427793657275077
+                "count": 4901,
+                "key": "phrase-span-present-in-one-tree-only",
+                "share": 0.8533867316733414
               },
               {
                 "count": 842,
                 "key": "same-span-different-ptb-base-category",
-                "share": 0.11460460051721791
+                "share": 0.14661326832665855
+              }
+            ]
+          },
+          "convention": {
+            "count": 1593,
+            "share": 0.17753259779338015,
+            "topPairs": [
+              {
+                "count": 309,
+                "engine": "ADVP",
+                "gold": "ADVP-TMP",
+                "share": 0.19397363465160075
+              },
+              {
+                "count": 172,
+                "engine": "NP",
+                "gold": "NP-SBJ",
+                "share": 0.10797237915881984
+              },
+              {
+                "count": 136,
+                "engine": "ADVP",
+                "gold": "ADVP-MNR",
+                "share": 0.08537350910232266
+              },
+              {
+                "count": 134,
+                "engine": "PP",
+                "gold": "PP-LOC",
+                "share": 0.08411801632140616
+              },
+              {
+                "count": 96,
+                "engine": "PP",
+                "gold": "PP-DIR",
+                "share": 0.060263653483992465
+              },
+              {
+                "count": 72,
+                "engine": "NP",
+                "gold": "NP-LGS",
+                "share": 0.04519774011299435
+              },
+              {
+                "count": 70,
+                "engine": "S-ADV",
+                "gold": "S-NOM",
+                "share": 0.04394224733207784
+              },
+              {
+                "count": 69,
+                "engine": "PP",
+                "gold": "PP-TMP",
+                "share": 0.04331450094161959
+              },
+              {
+                "count": 48,
+                "engine": "PP-LOC",
+                "gold": "PP-DIR",
+                "share": 0.030131826741996232
+              },
+              {
+                "count": 42,
+                "engine": "S",
+                "gold": "S-PRD",
+                "share": 0.026365348399246705
+              },
+              {
+                "count": 34,
+                "engine": "SBAR-PRP",
+                "gold": "SBAR-ADV",
+                "share": 0.021343377275580666
+              },
+              {
+                "count": 32,
+                "engine": "S",
+                "gold": "S-NOM",
+                "share": 0.020087884494664157
+              },
+              {
+                "count": 29,
+                "engine": "NP",
+                "gold": "NP-ADV",
+                "share": 0.01820464532328939
+              },
+              {
+                "count": 28,
+                "engine": "NP",
+                "gold": "NP-TMP",
+                "share": 0.017576898932831136
+              },
+              {
+                "count": 23,
+                "engine": "SBAR",
+                "gold": "SBAR-ADV",
+                "share": 0.014438166980539862
+              },
+              {
+                "count": 21,
+                "engine": "ADVP",
+                "gold": "ADVP-PRD",
+                "share": 0.013182674199623353
+              },
+              {
+                "count": 19,
+                "engine": "NP-LOC",
+                "gold": "NP-ADV",
+                "share": 0.011927181418706842
+              },
+              {
+                "count": 19,
+                "engine": "NP-TMP",
+                "gold": "NP-PRD",
+                "share": 0.011927181418706842
+              },
+              {
+                "count": 18,
+                "engine": "S-SBJ",
+                "gold": "S-NOM-SBJ",
+                "share": 0.011299435028248588
+              },
+              {
+                "count": 17,
+                "engine": "PP",
+                "gold": "PP-DTV",
+                "share": 0.010671688637790333
+              }
+            ],
+            "topReasons": [
+              {
+                "count": 1593,
+                "key": "same-ptb-base-category-function-tag-difference",
+                "share": 1
+              }
+            ]
+          },
+          "scheme": {
+            "count": 1604,
+            "share": 0.17875849771536834,
+            "topPairs": [
+              {
+                "count": 280,
+                "engine": "missing",
+                "gold": "NP-SBJ",
+                "share": 0.1745635910224439
+              },
+              {
+                "count": 222,
+                "engine": "NML",
+                "gold": "missing",
+                "share": 0.13840399002493767
+              },
+              {
+                "count": 221,
+                "engine": "missing",
+                "gold": "PRN",
+                "share": 0.13778054862842892
+              },
+              {
+                "count": 74,
+                "engine": "NP-SBJ",
+                "gold": "missing",
+                "share": 0.046134663341645885
+              },
+              {
+                "count": 73,
+                "engine": "NP-TMP",
+                "gold": "missing",
+                "share": 0.04551122194513716
+              },
+              {
+                "count": 62,
+                "engine": "missing",
+                "gold": "ADJP-PRD",
+                "share": 0.03865336658354115
+              },
+              {
+                "count": 58,
+                "engine": "NP-LOC",
+                "gold": "missing",
+                "share": 0.03615960099750624
+              },
+              {
+                "count": 46,
+                "engine": "NP-PRD",
+                "gold": "missing",
+                "share": 0.028678304239401497
+              },
+              {
+                "count": 43,
+                "engine": "PP-TMP",
+                "gold": "missing",
+                "share": 0.02680798004987531
+              },
+              {
+                "count": 41,
+                "engine": "ADJP-PRD",
+                "gold": "missing",
+                "share": 0.025561097256857856
+              },
+              {
+                "count": 38,
+                "engine": "missing",
+                "gold": "ADVP-TMP",
+                "share": 0.02369077306733167
+              },
+              {
+                "count": 37,
+                "engine": "missing",
+                "gold": "SBAR-ADV",
+                "share": 0.023067331670822942
+              },
+              {
+                "count": 36,
+                "engine": "missing",
+                "gold": "NP-PRD",
+                "share": 0.022443890274314215
+              },
+              {
+                "count": 28,
+                "engine": "PP-LOC",
+                "gold": "missing",
+                "share": 0.017456359102244388
+              },
+              {
+                "count": 25,
+                "engine": "SBAR-ADV",
+                "gold": "missing",
+                "share": 0.015586034912718205
+              },
+              {
+                "count": 25,
+                "engine": "missing",
+                "gold": "NP-TMP",
+                "share": 0.015586034912718205
+              },
+              {
+                "count": 24,
+                "engine": "missing",
+                "gold": "NX",
+                "share": 0.014962593516209476
+              },
+              {
+                "count": 24,
+                "engine": "missing",
+                "gold": "PP-LOC",
+                "share": 0.014962593516209476
+              },
+              {
+                "count": 21,
+                "engine": "S-ADV",
+                "gold": "missing",
+                "share": 0.013092269326683292
+              },
+              {
+                "count": 19,
+                "engine": "missing",
+                "gold": "ADVP-MNR",
+                "share": 0.011845386533665835
+              }
+            ],
+            "topReasons": [
+              {
+                "count": 1604,
+                "key": "ptb-scheme-only-or-function-tagged-node",
+                "share": 1
               }
             ]
           }
         },
-        "total": 9015
+        "total": 8973
       },
       "deprel": {
         "buckets": {
@@ -783,134 +1128,474 @@
               }
             ]
           },
-          "substance": {
-            "count": 4538,
-            "share": 0.781739879414298,
+          "segmentation": {
+            "count": 1682,
+            "mechanism": {
+              "rule": "same-offset deprel mismatch where either gold or engine base relation is punct",
+              "topEngineTokenPos": [
+                {
+                  "count": 344,
+                  "key": "____\tPUNCT",
+                  "share": 0.20451843043995244
+                },
+                {
+                  "count": 337,
+                  "key": "___\tPUNCT",
+                  "share": 0.20035671819262782
+                },
+                {
+                  "count": 334,
+                  "key": "__\tPUNCT",
+                  "share": 0.1985731272294887
+                },
+                {
+                  "count": 178,
+                  "key": "_____\tPUNCT",
+                  "share": 0.10582639714625446
+                },
+                {
+                  "count": 118,
+                  "key": "______\tPUNCT",
+                  "share": 0.07015457788347206
+                },
+                {
+                  "count": 99,
+                  "key": "_______\tPUNCT",
+                  "share": 0.058858501783590964
+                },
+                {
+                  "count": 91,
+                  "key": "_\tPUNCT",
+                  "share": 0.054102259215219974
+                },
+                {
+                  "count": 64,
+                  "key": "________\tPUNCT",
+                  "share": 0.03804994054696789
+                },
+                {
+                  "count": 43,
+                  "key": "_________\tPUNCT",
+                  "share": 0.025564803804994055
+                },
+                {
+                  "count": 31,
+                  "key": "__________\tPUNCT",
+                  "share": 0.018430439952437573
+                },
+                {
+                  "count": 12,
+                  "key": "___________\tPUNCT",
+                  "share": 0.007134363852556481
+                },
+                {
+                  "count": 7,
+                  "key": "____________\tPUNCT",
+                  "share": 0.004161712247324614
+                },
+                {
+                  "count": 6,
+                  "key": "–\tPUNCT",
+                  "share": 0.0035671819262782403
+                },
+                {
+                  "count": 6,
+                  "key": "/\tSYM",
+                  "share": 0.0035671819262782403
+                },
+                {
+                  "count": 2,
+                  "key": "_____________\tPUNCT",
+                  "share": 0.0011890606420927466
+                },
+                {
+                  "count": 2,
+                  "key": "______________\tPUNCT",
+                  "share": 0.0011890606420927466
+                },
+                {
+                  "count": 2,
+                  "key": "’\tPUNCT",
+                  "share": 0.0011890606420927466
+                },
+                {
+                  "count": 1,
+                  "key": "_\tSYM",
+                  "share": 0.0005945303210463733
+                },
+                {
+                  "count": 1,
+                  "key": "_______________\tPUNCT",
+                  "share": 0.0005945303210463733
+                },
+                {
+                  "count": 1,
+                  "key": "_______________________\tPUNCT",
+                  "share": 0.0005945303210463733
+                }
+              ],
+              "topGoldTokenPos": [
+                {
+                  "count": 119,
+                  "key": "__\tADP",
+                  "share": 0.07074910820451843
+                },
+                {
+                  "count": 90,
+                  "key": "___\tDET",
+                  "share": 0.0535077288941736
+                },
+                {
+                  "count": 75,
+                  "key": "____\tVERB",
+                  "share": 0.044589774078478
+                },
+                {
+                  "count": 67,
+                  "key": "___\tCCONJ",
+                  "share": 0.03983353151010702
+                },
+                {
+                  "count": 60,
+                  "key": "____\tNOUN",
+                  "share": 0.0356718192627824
+                },
+                {
+                  "count": 55,
+                  "key": "____\tADV",
+                  "share": 0.032699167657550536
+                },
+                {
+                  "count": 54,
+                  "key": "__\tPRON",
+                  "share": 0.03210463733650416
+                },
+                {
+                  "count": 49,
+                  "key": "__\tPART",
+                  "share": 0.029131985731272295
+                },
+                {
+                  "count": 48,
+                  "key": "___\tPRON",
+                  "share": 0.028537455410225922
+                },
+                {
+                  "count": 45,
+                  "key": "__\tAUX",
+                  "share": 0.0267538644470868
+                },
+                {
+                  "count": 44,
+                  "key": "______\tNOUN",
+                  "share": 0.026159334126040427
+                },
+                {
+                  "count": 43,
+                  "key": "_\tPRON",
+                  "share": 0.025564803804994055
+                },
+                {
+                  "count": 43,
+                  "key": "_____\tNOUN",
+                  "share": 0.025564803804994055
+                },
+                {
+                  "count": 42,
+                  "key": "____\tPRON",
+                  "share": 0.02497027348394768
+                },
+                {
+                  "count": 40,
+                  "key": "_\tDET",
+                  "share": 0.023781212841854936
+                },
+                {
+                  "count": 37,
+                  "key": "_____\tVERB",
+                  "share": 0.021997621878715814
+                },
+                {
+                  "count": 37,
+                  "key": "______\tVERB",
+                  "share": 0.021997621878715814
+                },
+                {
+                  "count": 34,
+                  "key": "___\tAUX",
+                  "share": 0.020214030915576695
+                },
+                {
+                  "count": 32,
+                  "key": "_______\tVERB",
+                  "share": 0.019024970273483946
+                },
+                {
+                  "count": 31,
+                  "key": "___\tVERB",
+                  "share": 0.018430439952437573
+                }
+              ]
+            },
+            "share": 0.28975021533161066,
             "topPairs": [
               {
                 "count": 195,
                 "engine": "punct",
                 "gold": "nsubj",
-                "share": 0.042970471573380346
+                "share": 0.1159334126040428
               },
               {
                 "count": 173,
                 "engine": "punct",
                 "gold": "case",
-                "share": 0.038122520934332306
+                "share": 0.1028537455410226
               },
               {
                 "count": 168,
                 "engine": "punct",
                 "gold": "det",
-                "share": 0.0370207139709123
+                "share": 0.09988109393579073
               },
               {
                 "count": 138,
                 "engine": "punct",
                 "gold": "advmod",
-                "share": 0.030409872190392245
+                "share": 0.08204518430439953
               },
               {
                 "count": 105,
                 "engine": "punct",
                 "gold": "mark",
-                "share": 0.023137946231820184
+                "share": 0.0624256837098692
               },
               {
                 "count": 87,
                 "engine": "punct",
                 "gold": "root",
-                "share": 0.019171441163508152
+                "share": 0.05172413793103448
               },
               {
                 "count": 79,
                 "engine": "punct",
                 "gold": "cc",
-                "share": 0.01740855002203614
+                "share": 0.0469678953626635
               },
               {
                 "count": 79,
                 "engine": "punct",
                 "gold": "obj",
-                "share": 0.01740855002203614
-              },
-              {
-                "count": 78,
-                "engine": "advcl",
-                "gold": "acl",
-                "share": 0.017188188629352136
+                "share": 0.0469678953626635
               },
               {
                 "count": 77,
                 "engine": "punct",
                 "gold": "nmod",
-                "share": 0.016967827236668134
+                "share": 0.045778834720570746
               },
               {
                 "count": 66,
                 "engine": "punct",
                 "gold": "amod",
-                "share": 0.014543851917144116
+                "share": 0.039239001189060645
               },
               {
                 "count": 65,
                 "engine": "punct",
                 "gold": "obl",
-                "share": 0.014323490524460115
+                "share": 0.03864447086801427
               },
               {
                 "count": 64,
                 "engine": "punct",
                 "gold": "aux",
-                "share": 0.014103129131776113
+                "share": 0.03804994054696789
               },
               {
                 "count": 61,
                 "engine": "punct",
                 "gold": "conj",
-                "share": 0.013442044953724107
-              },
-              {
-                "count": 60,
-                "engine": "nummod",
-                "gold": "nmod",
-                "share": 0.013221683561040106
-              },
-              {
-                "count": 58,
-                "engine": "compound",
-                "gold": "amod",
-                "share": 0.012780960775672102
-              },
-              {
-                "count": 57,
-                "engine": "amod",
-                "gold": "compound",
-                "share": 0.0125605993829881
-              },
-              {
-                "count": 57,
-                "engine": "appos",
-                "gold": "parataxis",
-                "share": 0.0125605993829881
-              },
-              {
-                "count": 52,
-                "engine": "nsubj",
-                "gold": "nsubj",
-                "share": 0.011458792419568091
+                "share": 0.03626634958382877
               },
               {
                 "count": 50,
                 "engine": "punct",
                 "gold": "advcl",
-                "share": 0.011018069634200088
+                "share": 0.029726516052318668
+              },
+              {
+                "count": 46,
+                "engine": "punct",
+                "gold": "cop",
+                "share": 0.027348394768133173
+              },
+              {
+                "count": 45,
+                "engine": "punct",
+                "gold": "acl",
+                "share": 0.0267538644470868
+              },
+              {
+                "count": 43,
+                "engine": "punct",
+                "gold": "compound",
+                "share": 0.025564803804994055
+              },
+              {
+                "count": 33,
+                "engine": "punct",
+                "gold": "ccomp",
+                "share": 0.019619500594530322
+              },
+              {
+                "count": 32,
+                "engine": "punct",
+                "gold": "xcomp",
+                "share": 0.019024970273483946
+              },
+              {
+                "count": 13,
+                "engine": "punct",
+                "gold": "nummod",
+                "share": 0.0077288941736028535
               }
             ],
             "topReasons": [
               {
-                "count": 4538,
+                "count": 1682,
+                "key": "same-token-offsets-punct-relation-boundary",
+                "share": 1
+              }
+            ]
+          },
+          "substance": {
+            "count": 2856,
+            "share": 0.49198966408268735,
+            "topPairs": [
+              {
+                "count": 78,
+                "engine": "advcl",
+                "gold": "acl",
+                "share": 0.0273109243697479
+              },
+              {
+                "count": 60,
+                "engine": "nummod",
+                "gold": "nmod",
+                "share": 0.02100840336134454
+              },
+              {
+                "count": 58,
+                "engine": "compound",
+                "gold": "amod",
+                "share": 0.02030812324929972
+              },
+              {
+                "count": 57,
+                "engine": "amod",
+                "gold": "compound",
+                "share": 0.01995798319327731
+              },
+              {
+                "count": 57,
+                "engine": "appos",
+                "gold": "parataxis",
+                "share": 0.01995798319327731
+              },
+              {
+                "count": 52,
+                "engine": "nsubj",
+                "gold": "nsubj",
+                "share": 0.018207282913165267
+              },
+              {
+                "count": 45,
+                "engine": "compound",
+                "gold": "nmod",
+                "share": 0.015756302521008403
+              },
+              {
+                "count": 42,
+                "engine": "obl",
+                "gold": "compound",
+                "share": 0.014705882352941176
+              },
+              {
+                "count": 42,
+                "engine": "appos",
+                "gold": "nmod",
+                "share": 0.014705882352941176
+              },
+              {
+                "count": 37,
+                "engine": "nummod",
+                "gold": "flat",
+                "share": 0.012955182072829132
+              },
+              {
+                "count": 35,
+                "engine": "root",
+                "gold": "nsubj",
+                "share": 0.012254901960784314
+              },
+              {
+                "count": 34,
+                "engine": "appos",
+                "gold": "conj",
+                "share": 0.011904761904761904
+              },
+              {
+                "count": 33,
+                "engine": "case",
+                "gold": "mark",
+                "share": 0.011554621848739496
+              },
+              {
+                "count": 32,
+                "engine": "discourse",
+                "gold": "parataxis",
+                "share": 0.011204481792717087
+              },
+              {
+                "count": 30,
+                "engine": "ccomp",
+                "gold": "acl",
+                "share": 0.01050420168067227
+              },
+              {
+                "count": 30,
+                "engine": "advmod",
+                "gold": "discourse",
+                "share": 0.01050420168067227
+              },
+              {
+                "count": 28,
+                "engine": "acl",
+                "gold": "advcl",
+                "share": 0.00980392156862745
+              },
+              {
+                "count": 27,
+                "engine": "advmod",
+                "gold": "compound",
+                "share": 0.009453781512605041
+              },
+              {
+                "count": 26,
+                "engine": "advcl",
+                "gold": "xcomp",
+                "share": 0.009103641456582634
+              },
+              {
+                "count": 25,
+                "engine": "nummod",
+                "gold": "compound",
+                "share": 0.008753501400560224
+              }
+            ],
+            "topReasons": [
+              {
+                "count": 2856,
                 "key": "same-token-offsets-different-relation",
                 "share": 1
               }
@@ -921,7 +1606,9 @@
       },
       "principles": {
         "alignment": "Any token/span mismatch caused by non-1:1 character-offset overlap is alignment.",
+        "bracketing": "Constituency span/structure disagreements with token-boundary-aligned spans and no PTB-only scheme marker are bracketing.",
         "constituencyConvention": "Same span and same PTB base category with differing function tag is convention.",
+        "constituencyScheme": "PTB-only NML/NX/PRN nodes and missing function-tagged phrase nodes are scheme.",
         "deprelConventionFamilies": [
           {
             "members": [
@@ -939,7 +1626,8 @@
             "name": "nominal-oblique-analysis",
             "rationale": "UD nominal dependents headed through adposition/case alternate between nmod and obl."
           }
-        ]
+        ],
+        "segmentation": "Same-offset deprel mismatches where either base relation is punct are segmentation, not grammatical attachment substance."
       }
     },
     "determinism": {
@@ -987,7 +1675,7 @@
         }
       },
       "constituency": {
-        "exact": 26657,
+        "exact": 26699,
         "total": 31476
       },
       "tokens": 40358
@@ -1017,9 +1705,9 @@
     "sourceRecords": 15248,
     "throughput": {
       "concurrency": 10,
-      "docsPerSecond": 10.564352110904617,
-      "elapsedMs": 193859,
-      "sentencesPerSecond": 10.564352110904617
+      "docsPerSecond": 8.92574574762216,
+      "elapsedMs": 229449,
+      "sentencesPerSecond": 8.92574574762216
     },
     "tool": {
       "backend": "stanza-benepar",
