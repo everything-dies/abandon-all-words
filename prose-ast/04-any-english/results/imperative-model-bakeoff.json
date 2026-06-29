@@ -1,0 +1,887 @@
+{
+  "candidates": [
+    {
+      "backend": "stanza",
+      "determinism": {
+        "byteIdenticalTwice": true,
+        "firstHash": "779ca62941fada8e9155673786ff540ca4fc052a27586f17d766ae4f9f4ba122",
+        "secondHash": "779ca62941fada8e9155673786ff540ca4fc052a27586f17d766ae4f9f4ba122"
+      },
+      "imperative": {
+        "alignedGoldLeadingVerbCount": 106,
+        "cascade": {
+          "goldLeadingVerbRootRetained": {
+            "count": 95,
+            "denominator": 106,
+            "rate": 0.8962264150943396
+          },
+          "misTaggedLeadingVerbCascadedNonRoot": {
+            "count": 11,
+            "denominator": 16,
+            "rate": 0.6875
+          },
+          "misTaggedLeadingVerbRootRetained": {
+            "count": 5,
+            "denominator": 16,
+            "rate": 0.3125
+          }
+        },
+        "distributions": {
+          "engineDeprelOnMistagged": [
+            {
+              "count": 6,
+              "rate": 0.375,
+              "value": "compound"
+            },
+            {
+              "count": 5,
+              "rate": 0.3125,
+              "value": "root"
+            },
+            {
+              "count": 2,
+              "rate": 0.125,
+              "value": "nsubj"
+            },
+            {
+              "count": 1,
+              "rate": 0.0625,
+              "value": "advmod"
+            },
+            {
+              "count": 1,
+              "rate": 0.0625,
+              "value": "amod"
+            },
+            {
+              "count": 1,
+              "rate": 0.0625,
+              "value": "aux"
+            }
+          ],
+          "enginePosOnMistagged": [
+            {
+              "count": 12,
+              "rate": 0.75,
+              "value": "NOUN"
+            },
+            {
+              "count": 1,
+              "rate": 0.0625,
+              "value": "ADJ"
+            },
+            {
+              "count": 1,
+              "rate": 0.0625,
+              "value": "ADP"
+            },
+            {
+              "count": 1,
+              "rate": 0.0625,
+              "value": "AUX"
+            },
+            {
+              "count": 1,
+              "rate": 0.0625,
+              "value": "PROPN"
+            }
+          ],
+          "leadingTextOnMistagged": [
+            {
+              "count": 2,
+              "rate": 0.125,
+              "value": "Cover"
+            },
+            {
+              "count": 1,
+              "rate": 0.0625,
+              "value": "Balance"
+            },
+            {
+              "count": 1,
+              "rate": 0.0625,
+              "value": "Dance"
+            },
+            {
+              "count": 1,
+              "rate": 0.0625,
+              "value": "Email"
+            },
+            {
+              "count": 1,
+              "rate": 0.0625,
+              "value": "Experiment"
+            },
+            {
+              "count": 1,
+              "rate": 0.0625,
+              "value": "Have"
+            },
+            {
+              "count": 1,
+              "rate": 0.0625,
+              "value": "Mark"
+            },
+            {
+              "count": 1,
+              "rate": 0.0625,
+              "value": "Plant"
+            },
+            {
+              "count": 1,
+              "rate": 0.0625,
+              "value": "Press"
+            },
+            {
+              "count": 1,
+              "rate": 0.0625,
+              "value": "Purchase"
+            },
+            {
+              "count": 1,
+              "rate": 0.0625,
+              "value": "Re-evaluate"
+            },
+            {
+              "count": 1,
+              "rate": 0.0625,
+              "value": "Rinse"
+            },
+            {
+              "count": 1,
+              "rate": 0.0625,
+              "value": "Separate"
+            },
+            {
+              "count": 1,
+              "rate": 0.0625,
+              "value": "Surprise"
+            },
+            {
+              "count": 1,
+              "rate": 0.0625,
+              "value": "Zap"
+            }
+          ]
+        },
+        "goldLeadingVerbCount": 106,
+        "leadingVerbMisTag": {
+          "count": 16,
+          "denominator": 106,
+          "rate": 0.1509433962264151
+        },
+        "observations": [
+          {
+            "aligned": true,
+            "engine": {
+              "deprel": "compound",
+              "head": 1,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Cover"
+            },
+            "gold": {
+              "deprel": "root",
+              "head": null,
+              "id": "t1",
+              "pos": "VERB",
+              "tag": "VB",
+              "text": "Cover"
+            },
+            "id": "GUM_whow_basil-27",
+            "signals": {
+              "root": false
+            },
+            "text": "Cover containers with clear plastic kitchen wrap, so they stay moist."
+          },
+          {
+            "aligned": true,
+            "engine": {
+              "deprel": "nsubj",
+              "head": 2,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Plant"
+            },
+            "gold": {
+              "deprel": "root",
+              "head": null,
+              "id": "t1",
+              "pos": "VERB",
+              "tag": "VB",
+              "text": "Plant"
+            },
+            "id": "GUM_whow_cactus-22",
+            "signals": {
+              "root": false
+            },
+            "text": "Plant the cuttings."
+          },
+          {
+            "aligned": true,
+            "engine": {
+              "deprel": "compound",
+              "head": 1,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Purchase"
+            },
+            "gold": {
+              "deprel": "root",
+              "head": null,
+              "id": "t1",
+              "pos": "VERB",
+              "tag": "VB",
+              "text": "Purchase"
+            },
+            "id": "GUM_whow_cactus-6",
+            "signals": {
+              "root": false
+            },
+            "text": "Purchase Beavertail cactus seeds."
+          },
+          {
+            "aligned": true,
+            "engine": {
+              "deprel": "nsubj",
+              "head": 2,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Press"
+            },
+            "gold": {
+              "deprel": "root",
+              "head": null,
+              "id": "t1",
+              "pos": "VERB",
+              "tag": "VB",
+              "text": "Press"
+            },
+            "id": "GUM_whow_chicken-11",
+            "signals": {
+              "root": false
+            },
+            "text": "Press gently down on its back, and gently move its legs back if it tries to stand up."
+          },
+          {
+            "aligned": true,
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Experiment"
+            },
+            "gold": {
+              "deprel": "root",
+              "head": null,
+              "id": "t1",
+              "pos": "VERB",
+              "tag": "VB",
+              "text": "Experiment"
+            },
+            "id": "GUM_whow_cupcakes-86",
+            "signals": {
+              "root": true
+            },
+            "text": "Experiment with the flavors of either recipe by replacing the vanilla extract with fragrant ingredients like neroli orange oil, rosewater, orange blossom water or coconut extract."
+          },
+          {
+            "aligned": true,
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Dance"
+            },
+            "gold": {
+              "deprel": "root",
+              "head": null,
+              "id": "t1",
+              "pos": "VERB",
+              "tag": "VB",
+              "text": "Dance"
+            },
+            "id": "GUM_whow_elevator-25",
+            "signals": {
+              "root": true
+            },
+            "text": "Dance to the elevator music."
+          },
+          {
+            "aligned": true,
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Surprise"
+            },
+            "gold": {
+              "deprel": "root",
+              "head": null,
+              "id": "t1",
+              "pos": "VERB",
+              "tag": "VB",
+              "text": "Surprise"
+            },
+            "id": "GUM_whow_joke-41",
+            "signals": {
+              "root": true
+            },
+            "text": "Surprise with the punchline."
+          },
+          {
+            "aligned": true,
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Email"
+            },
+            "gold": {
+              "deprel": "root",
+              "head": null,
+              "id": "t1",
+              "pos": "VERB",
+              "tag": "VB",
+              "text": "Email"
+            },
+            "id": "GUM_whow_languages-66",
+            "signals": {
+              "root": true
+            },
+            "text": "Email or text your friends the language so that they won't be so confused."
+          },
+          {
+            "aligned": true,
+            "engine": {
+              "deprel": "compound",
+              "head": 1,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Zap"
+            },
+            "gold": {
+              "deprel": "root",
+              "head": null,
+              "id": "t1",
+              "pos": "VERB",
+              "tag": "VB",
+              "text": "Zap"
+            },
+            "id": "GUM_whow_mice-30",
+            "signals": {
+              "root": false
+            },
+            "text": "Zap mice with ultrasonic sounds."
+          },
+          {
+            "aligned": true,
+            "engine": {
+              "deprel": "compound",
+              "head": 1,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Balance"
+            },
+            "gold": {
+              "deprel": "root",
+              "head": null,
+              "id": "t1",
+              "pos": "VERB",
+              "tag": "VB",
+              "text": "Balance"
+            },
+            "id": "GUM_whow_packing-14",
+            "signals": {
+              "root": false
+            },
+            "text": "Balance boxes with lighter items like towels or soft toys."
+          },
+          {
+            "aligned": true,
+            "engine": {
+              "deprel": "compound",
+              "head": 1,
+              "index": 0,
+              "pos": "PROPN",
+              "tag": "NNP",
+              "text": "Mark"
+            },
+            "gold": {
+              "deprel": "root",
+              "head": null,
+              "id": "t1",
+              "pos": "VERB",
+              "tag": "VB",
+              "text": "Mark"
+            },
+            "id": "GUM_whow_packing-19",
+            "signals": {
+              "root": false
+            },
+            "text": "Mark boxes."
+          },
+          {
+            "aligned": true,
+            "engine": {
+              "deprel": "advmod",
+              "head": 2,
+              "index": 0,
+              "pos": "ADP",
+              "tag": "IN",
+              "text": "Re"
+            },
+            "gold": {
+              "deprel": "root",
+              "head": null,
+              "id": "t1",
+              "pos": "VERB",
+              "tag": "VB",
+              "text": "Re-evaluate"
+            },
+            "id": "GUM_whow_procrastinating-15",
+            "signals": {
+              "root": false
+            },
+            "text": "Re-evaluate your list halfway through your day to rank your items based on highest priority."
+          },
+          {
+            "aligned": true,
+            "engine": {
+              "deprel": "aux",
+              "head": 5,
+              "index": 0,
+              "pos": "AUX",
+              "tag": "VBP",
+              "text": "Have"
+            },
+            "gold": {
+              "deprel": "root",
+              "head": null,
+              "id": "t1",
+              "pos": "VERB",
+              "tag": "VB",
+              "text": "Have"
+            },
+            "id": "GUM_whow_quidditch-58",
+            "signals": {
+              "root": false
+            },
+            "text": "Have both of the teams turn around and have the referee throw it into the grass or pitch while the teams aren't looking."
+          },
+          {
+            "aligned": true,
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Cover"
+            },
+            "gold": {
+              "deprel": "root",
+              "head": null,
+              "id": "t1",
+              "pos": "VERB",
+              "tag": "VB",
+              "text": "Cover"
+            },
+            "id": "GUM_whow_quinoa-23",
+            "signals": {
+              "root": true
+            },
+            "text": "Cover and reduce heat to low."
+          },
+          {
+            "aligned": true,
+            "engine": {
+              "deprel": "compound",
+              "head": 2,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Rinse"
+            },
+            "gold": {
+              "deprel": "root",
+              "head": null,
+              "id": "t1",
+              "pos": "VERB",
+              "tag": "VB",
+              "text": "Rinse"
+            },
+            "id": "GUM_whow_quinoa-40",
+            "signals": {
+              "root": false
+            },
+            "text": "Rinse 1 cup of quinoa in a fine mesh sieve under cold water."
+          },
+          {
+            "aligned": true,
+            "engine": {
+              "deprel": "amod",
+              "head": 2,
+              "index": 0,
+              "pos": "ADJ",
+              "tag": "JJ",
+              "text": "Separate"
+            },
+            "gold": {
+              "deprel": "root",
+              "head": null,
+              "id": "t1",
+              "pos": "VERB",
+              "tag": "VB",
+              "text": "Separate"
+            },
+            "id": "GUM_whow_skittles-25",
+            "signals": {
+              "root": false
+            },
+            "text": "Separate the Skittles by color."
+          }
+        ],
+        "sentenceCount": 150,
+        "unalignedGoldLeadingVerbCount": 0
+      },
+      "label": "stanza-ewt",
+      "package": "ewt",
+      "regressionGuard": {
+        "alignedTokens": 14296,
+        "deprelBase": {
+          "count": 13104,
+          "denominator": 14358,
+          "rate": 0.9126619306310071
+        },
+        "deprelStrict": {
+          "count": 13073,
+          "denominator": 14358,
+          "rate": 0.9105028555509124
+        },
+        "goldTokens": 14358,
+        "ignoredGoldTokens": 742,
+        "sentenceCount": 800,
+        "unalignedTokens": 62,
+        "upos": {
+          "count": 13872,
+          "denominator": 14358,
+          "rate": 0.9661512745507731
+        }
+      },
+      "role": "baseline",
+      "status": "measured",
+      "tool": {
+        "backend": "stanza",
+        "stanzaModelDir": "/tmp/aaw-stanza-resources",
+        "stanzaNerPackage": "ontonotes-ww-multi_nocharlm",
+        "stanzaPackage": "ewt",
+        "stanzaProcessors": "tokenize,mwt,pos,lemma,depparse",
+        "versions": {
+          "stanza": "1.10.1"
+        }
+      }
+    },
+    {
+      "backend": "stanza",
+      "determinism": {
+        "byteIdenticalTwice": true,
+        "firstHash": "9f2cd29cfcd9a653ab6ae2b593740fe612c18db1376743a0145250e2ef566a00",
+        "secondHash": "9f2cd29cfcd9a653ab6ae2b593740fe612c18db1376743a0145250e2ef566a00"
+      },
+      "imperative": {
+        "alignedGoldLeadingVerbCount": 106,
+        "cascade": {
+          "goldLeadingVerbRootRetained": {
+            "count": 106,
+            "denominator": 106,
+            "rate": 1
+          },
+          "misTaggedLeadingVerbCascadedNonRoot": {
+            "count": 0,
+            "denominator": 1,
+            "rate": 0
+          },
+          "misTaggedLeadingVerbRootRetained": {
+            "count": 1,
+            "denominator": 1,
+            "rate": 1
+          }
+        },
+        "distributions": {
+          "engineDeprelOnMistagged": [
+            {
+              "count": 1,
+              "rate": 1,
+              "value": "root"
+            }
+          ],
+          "enginePosOnMistagged": [
+            {
+              "count": 1,
+              "rate": 1,
+              "value": "PROPN"
+            }
+          ],
+          "leadingTextOnMistagged": [
+            {
+              "count": 1,
+              "rate": 1,
+              "value": "Zap"
+            }
+          ]
+        },
+        "goldLeadingVerbCount": 106,
+        "leadingVerbMisTag": {
+          "count": 1,
+          "denominator": 106,
+          "rate": 0.009433962264150943
+        },
+        "observations": [
+          {
+            "aligned": true,
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "PROPN",
+              "tag": "NNP",
+              "text": "Zap"
+            },
+            "gold": {
+              "deprel": "root",
+              "head": null,
+              "id": "t1",
+              "pos": "VERB",
+              "tag": "VB",
+              "text": "Zap"
+            },
+            "id": "GUM_whow_mice-30",
+            "signals": {
+              "root": true
+            },
+            "text": "Zap mice with ultrasonic sounds."
+          }
+        ],
+        "sentenceCount": 150,
+        "unalignedGoldLeadingVerbCount": 0
+      },
+      "label": "stanza-gum",
+      "package": "gum",
+      "regressionGuard": {
+        "alignedTokens": 14318,
+        "deprelBase": {
+          "count": 13806,
+          "denominator": 14358,
+          "rate": 0.9615545340576682
+        },
+        "deprelStrict": {
+          "count": 13800,
+          "denominator": 14358,
+          "rate": 0.9611366485582951
+        },
+        "goldTokens": 14358,
+        "ignoredGoldTokens": 742,
+        "sentenceCount": 800,
+        "unalignedTokens": 40,
+        "upos": {
+          "count": 14187,
+          "denominator": 14358,
+          "rate": 0.9880902632678646
+        }
+      },
+      "role": "cheap-alternative",
+      "status": "measured",
+      "tool": {
+        "backend": "stanza",
+        "stanzaModelDir": "/tmp/aaw-stanza-resources",
+        "stanzaNerPackage": "ontonotes-ww-multi_nocharlm",
+        "stanzaPackage": "gum",
+        "stanzaProcessors": "tokenize,mwt,pos,lemma,depparse",
+        "versions": {
+          "stanza": "1.10.1"
+        }
+      }
+    },
+    {
+      "backend": "stanza",
+      "determinism": {
+        "byteIdenticalTwice": true,
+        "firstHash": "b608d6a3538b811eed58116bc4e9f1e4816f1b54eba5bf9697e2880dee6acbae",
+        "secondHash": "b608d6a3538b811eed58116bc4e9f1e4816f1b54eba5bf9697e2880dee6acbae"
+      },
+      "imperative": {
+        "alignedGoldLeadingVerbCount": 106,
+        "cascade": {
+          "goldLeadingVerbRootRetained": {
+            "count": 106,
+            "denominator": 106,
+            "rate": 1
+          },
+          "misTaggedLeadingVerbCascadedNonRoot": {
+            "count": 0,
+            "denominator": 0,
+            "rate": 0
+          },
+          "misTaggedLeadingVerbRootRetained": {
+            "count": 0,
+            "denominator": 0,
+            "rate": 0
+          }
+        },
+        "distributions": {
+          "engineDeprelOnMistagged": [],
+          "enginePosOnMistagged": [],
+          "leadingTextOnMistagged": []
+        },
+        "goldLeadingVerbCount": 106,
+        "leadingVerbMisTag": {
+          "count": 0,
+          "denominator": 106,
+          "rate": 0
+        },
+        "observations": [],
+        "sentenceCount": 150,
+        "unalignedGoldLeadingVerbCount": 0
+      },
+      "label": "stanza-combined",
+      "package": "combined",
+      "regressionGuard": {
+        "alignedTokens": 14326,
+        "deprelBase": {
+          "count": 13584,
+          "denominator": 14358,
+          "rate": 0.9460927705808608
+        },
+        "deprelStrict": {
+          "count": 13566,
+          "denominator": 14358,
+          "rate": 0.9448391140827413
+        },
+        "goldTokens": 14358,
+        "ignoredGoldTokens": 742,
+        "sentenceCount": 800,
+        "unalignedTokens": 32,
+        "upos": {
+          "count": 14090,
+          "denominator": 14358,
+          "rate": 0.981334447694665
+        }
+      },
+      "role": "cheap-alternative",
+      "status": "measured",
+      "tool": {
+        "backend": "stanza",
+        "stanzaModelDir": "/tmp/aaw-stanza-resources",
+        "stanzaNerPackage": "ontonotes-ww-multi_nocharlm",
+        "stanzaPackage": "combined",
+        "stanzaProcessors": "tokenize,mwt,pos,lemma,depparse",
+        "versions": {
+          "stanza": "1.10.1"
+        }
+      }
+    },
+    {
+      "backend": "trankit",
+      "label": "trankit-english",
+      "package": "english",
+      "role": "primary-candidate",
+      "setup": {
+        "cacheDir": "/tmp/aaw-trankit-cache",
+        "modelUrl": "http://nlp.uoregon.edu/download/trankit/v1.0.0/xlm-roberta-base/english.zip",
+        "pin": {
+          "tokenizers": "0.19.1",
+          "torch": "2.0.1 required by trankit, but incompatible with the active Stanza venv",
+          "trankit": "1.1.2",
+          "transformers": "4.44.2"
+        },
+        "status": "blocked",
+        "statusReason": "Trankit 1.1.2 installs, but its English model zip host timed out from this environment; installing its torch<=2.0.1 pin in the shared venv also breaks Stanza under NumPy 2, so it was not run inside the active engine venv."
+      },
+      "status": "setup-blocked"
+    }
+  ],
+  "comparison": {
+    "baseline": "stanza-ewt",
+    "measuredCandidates": 3,
+    "rows": [
+      {
+        "deprelBaseAccuracy": 0.9126619306310071,
+        "deprelStrictAccuracy": 0.9105028555509124,
+        "imperativeCascadeNonRootRate": 0.6875,
+        "imperativeLeadingMisTagRate": 0.1509433962264151,
+        "label": "stanza-ewt",
+        "uposAccuracy": 0.9661512745507731,
+        "vsBaseline": {
+          "deprelBaseDelta": 0,
+          "leadingMisTagDelta": 0,
+          "uposDelta": 0
+        }
+      },
+      {
+        "deprelBaseAccuracy": 0.9615545340576682,
+        "deprelStrictAccuracy": 0.9611366485582951,
+        "imperativeCascadeNonRootRate": 0,
+        "imperativeLeadingMisTagRate": 0.009433962264150943,
+        "label": "stanza-gum",
+        "uposAccuracy": 0.9880902632678646,
+        "vsBaseline": {
+          "deprelBaseDelta": 0.04889260342666113,
+          "leadingMisTagDelta": -0.14150943396226415,
+          "uposDelta": 0.021938988717091545
+        }
+      },
+      {
+        "deprelBaseAccuracy": 0.9460927705808608,
+        "deprelStrictAccuracy": 0.9448391140827413,
+        "imperativeCascadeNonRootRate": 0,
+        "imperativeLeadingMisTagRate": 0,
+        "label": "stanza-combined",
+        "uposAccuracy": 0.981334447694665,
+        "vsBaseline": {
+          "deprelBaseDelta": 0.03343083994985374,
+          "leadingMisTagDelta": -0.1509433962264151,
+          "uposDelta": 0.015183173143891948
+        }
+      }
+    ],
+    "unavailableCandidates": 1
+  },
+  "discipline": {
+    "engineChanged": false,
+    "engineReceivesGold": false,
+    "evaluatorOnlyGoldConsumer": true,
+    "noEngineSwap": true
+  },
+  "read": {
+    "bestMeasuredCandidate": "stanza-combined",
+    "deterministicOffTheShelfSolvesIt": true,
+    "recommendation": "A measured deterministic candidate improves imperatives without regressing the hybrid guard; review before any engine swap.",
+    "trankitStatus": "setup-blocked"
+  },
+  "run": {
+    "concurrency": 2,
+    "queueLimit": 4096,
+    "sentences": 950
+  },
+  "schemaVersion": "aaw/imperative-model-bakeoff/v0",
+  "source": {
+    "goldDir": "prose-ast/04-any-english/gold",
+    "hybridGold": "a1-hybrid.json",
+    "imperativeGold": "a1-imperative.json"
+  }
+}
