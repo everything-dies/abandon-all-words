@@ -18,11 +18,21 @@ are **exactly the most noun-ambiguous ones** — `Open` (adj/noun), `Select`, `I
 **maximally exposed** to this failure, on a vocabulary the existing gold never tests. We must measure it on
 the domain verbs, not GUM's.
 
-## The contract (what's gold)
+## The contract (what's gold) — **both directions**
 
-**v1 — cheap, hits the weakness directly.** For each sampled real spec imperative sentence:
-- **leading action-verb POS** — gold `VERB`; metric = does the engine tag it `VERB` (not NOUN/ADJ)?
-- **imperative root** — the root token carries `Mood=Imp`.
+Grounding the corpus (below) showed the spec register **mixes** imperatives and declaratives, so a
+one-sided "is the verb a VERB?" metric would be dishonest — it must also check the engine doesn't
+**over-call** a declarative's leading noun as a verb. v1 golds **both classes**:
+
+**v1 — cheap, hits the weakness directly.** For each sampled sentence:
+- **`clauseType`** — `imperative` vs `declarative` (precondition / assertion / metadata).
+- **imperative** → leading action-verb gold `VERB`; root carries `Mood=Imp`. *(measures the mis-tag:
+  `Open→ADJ`.)*
+- **declarative** → leading token gold POS (`DET`/`NOUN`/`PRON`…); **not** `Mood=Imp`. *(the control —
+  measures the over-tag: does the engine wrongly verb-ify `Source`/`The`?)*
+
+So the metric is two-sided: imperative leading-verb **recall** + declarative leading-token **precision** +
+`Mood=Imp` **F1**. Right-or-honest, both directions.
 
 **v2 — optional, later.** Full UD POS + deprel over the imperative clause (verb → object → target field →
 value), to measure the whole action structure the visitor will read.
@@ -61,12 +71,38 @@ becomes evidence-based: **accept** it, route the register through the **normaliz
 terse imperatives before the parser), patch the **parser**, or harden the **visitor** to the mis-tag.
 Today all four are guesses.
 
-## Open for Fernando (gate)
+## v1 build spec — grounded in the corpus
 
-1. **Scope** — v1 (leading-verb + root) only, or v1 + v2 (full imperative-clause UD)?
-2. **Sample** — DPS specs only, or + north-star/variants? Size (≈200–400)?
-3. **Annotation** — Claude drafts gold from engine output and corrects, you ratify the sample? Or a
-   different division?
+**The frame (measured).** 526 spec files yield **9,526 candidate step-lines** (list items + numbered
+steps), plus inline imperatives. Leading-word distribution confirms feasibility:
+- **Action verbs, well-supplied:** `Open` 669 · `Create` 455 · `Fill` 319 · `Select` 281 · `Save` 180 ·
+  `Set` 156 · `Choose` 136 · `Add` 125 · `Press` 84 · `Click` 31 — the noun-ambiguous core is all present.
+- **Sparse (pull from inline prose):** `Import` · `Enter` · `Scroll` · `Edit` · `Navigate`.
+- **Declaratives/metadata (the control class):** `The` 1946 · `Source` 732 · `This` 493 · `Candidate` 472 ·
+  `If`/`When` conditionals. These are *correct* non-verbs — the precision side of the metric.
+
+**Stratified sample (~300).**
+- **~200 imperatives**, stratified by leading verb so each ambiguous action verb gets ≥10 where available;
+  pull the sparse verbs (`Import`/`Enter`/`Scroll`/`Edit`/`Navigate`) from inline prose to guarantee coverage.
+- **~100 declaratives** (control) — `The`/`Source`/`This`/`Candidate`-led + `If`/`When` conditionals — to
+  measure the over-tag/precision side.
+- **Dedup** near-identical boilerplate (the specs repeat lines like `Source slide: N`).
+
+**Annotation workflow (cheap path).** Claude drafts each gold row from engine output, then corrects only
+`clauseType` + leading-token POS + root `Mood`. Format = the `gold/a1-spec-register.json` envelope (`id`,
+`text`, `span`, `attrs` with gold POS/deprel/`Mood`). A short conventions note pins the imperative test
+(UD: 2nd-person implied subject, root `Mood=Imp`; the action verb is `VERB` even when noun-ambiguous).
+
+**Eval (Codex, on GO).** A new `spec-register-volume` tier in `a1-evaluate.ts` — gold-blind + canary,
+deterministic ×2 — reporting the two-sided metric (imperative-verb recall · declarative precision ·
+`Mood=Imp` F1) + the **per-verb mis-tag breakdown** (which action verbs fail, and to what).
+
+## Gates resolved + what you ratify
+
+Per "go further," the three gates are set: **v1** (both-classes, leading-verb + root) · **DPS + north-star,
+≈300** · **Claude drafts gold, Fernando ratifies**. What remains on you: **ratify the drawn sample + the
+imperative/declarative conventions** (a spot-check), then a **`GO` for the `spec-register-volume` eval tier**
+(Codex). I can start drafting the gold from the frame now — it's my lane and needs no GO.
 
 _Grounding: Universal Dependencies imperative analysis (root `Mood=Imp`); extends `a1-gold-design.md` +
 `gold/a1-spec-register.json`; complements `gold/a1-imperative.json` (GUM how-to) with the **domain** register._
