@@ -1,0 +1,2608 @@
+{
+  "candidates": [
+    {
+      "backend": "stanza",
+      "controls": {
+        "distributions": {
+          "engineDeprelOnOverfire": [],
+          "enginePosOnControls": [
+            {
+              "count": 17,
+              "rate": 0.6071428571428571,
+              "value": "DET"
+            },
+            {
+              "count": 6,
+              "rate": 0.21428571428571427,
+              "value": "NOUN"
+            },
+            {
+              "count": 2,
+              "rate": 0.07142857142857142,
+              "value": "ADJ"
+            },
+            {
+              "count": 2,
+              "rate": 0.07142857142857142,
+              "value": "PROPN"
+            },
+            {
+              "count": 1,
+              "rate": 0.03571428571428571,
+              "value": "PRON"
+            }
+          ],
+          "leadingTextOnOverfire": [],
+          "sourceOnOverfire": []
+        },
+        "goldLeadingNonVerbCount": 28,
+        "leadingTextAlignment": {
+          "count": 28,
+          "denominator": 28,
+          "rate": 1
+        },
+        "observations": [],
+        "overfire": {
+          "count": 0,
+          "denominator": 28,
+          "rate": 0
+        },
+        "sentenceCount": 28
+      },
+      "determinism": {
+        "byteIdenticalTwice": true,
+        "firstHash": "80fa6f6b18cb9fe6679940c95955cec33560aef06906aaeee2b03aae9cc07bab",
+        "secondHash": "80fa6f6b18cb9fe6679940c95955cec33560aef06906aaeee2b03aae9cc07bab"
+      },
+      "imperative": {
+        "cascade": {
+          "goldLeadingVerbRootRetained": {
+            "count": 163,
+            "denominator": 182,
+            "rate": 0.8956043956043956
+          },
+          "misTaggedLeadingVerbCascadedNonRoot": {
+            "count": 19,
+            "denominator": 43,
+            "rate": 0.4418604651162791
+          },
+          "misTaggedLeadingVerbRootRetained": {
+            "count": 24,
+            "denominator": 43,
+            "rate": 0.5581395348837209
+          }
+        },
+        "distributions": {
+          "engineDeprelOnMistagged": [
+            {
+              "count": 24,
+              "rate": 0.5581395348837209,
+              "value": "root"
+            },
+            {
+              "count": 9,
+              "rate": 0.20930232558139536,
+              "value": "nsubj"
+            },
+            {
+              "count": 4,
+              "rate": 0.09302325581395349,
+              "value": "amod"
+            },
+            {
+              "count": 4,
+              "rate": 0.09302325581395349,
+              "value": "compound"
+            },
+            {
+              "count": 2,
+              "rate": 0.046511627906976744,
+              "value": "vocative"
+            }
+          ],
+          "enginePosOnMistagged": [
+            {
+              "count": 30,
+              "rate": 0.6976744186046512,
+              "value": "NOUN"
+            },
+            {
+              "count": 7,
+              "rate": 0.16279069767441862,
+              "value": "PROPN"
+            },
+            {
+              "count": 5,
+              "rate": 0.11627906976744186,
+              "value": "ADJ"
+            },
+            {
+              "count": 1,
+              "rate": 0.023255813953488372,
+              "value": "PRON"
+            }
+          ],
+          "leadingTextOnMistagged": [
+            {
+              "count": 4,
+              "rate": 0.09302325581395349,
+              "value": "Press"
+            },
+            {
+              "count": 2,
+              "rate": 0.046511627906976744,
+              "value": "Open"
+            },
+            {
+              "count": 2,
+              "rate": 0.046511627906976744,
+              "value": "Plate"
+            },
+            {
+              "count": 1,
+              "rate": 0.023255813953488372,
+              "value": "Anchor"
+            },
+            {
+              "count": 1,
+              "rate": 0.023255813953488372,
+              "value": "Audit"
+            },
+            {
+              "count": 1,
+              "rate": 0.023255813953488372,
+              "value": "Bank"
+            },
+            {
+              "count": 1,
+              "rate": 0.023255813953488372,
+              "value": "Bill"
+            },
+            {
+              "count": 1,
+              "rate": 0.023255813953488372,
+              "value": "Bolt"
+            },
+            {
+              "count": 1,
+              "rate": 0.023255813953488372,
+              "value": "Branch"
+            },
+            {
+              "count": 1,
+              "rate": 0.023255813953488372,
+              "value": "Cache"
+            },
+            {
+              "count": 1,
+              "rate": 0.023255813953488372,
+              "value": "Caulk"
+            },
+            {
+              "count": 1,
+              "rate": 0.023255813953488372,
+              "value": "Cool"
+            },
+            {
+              "count": 1,
+              "rate": 0.023255813953488372,
+              "value": "Credit"
+            },
+            {
+              "count": 1,
+              "rate": 0.023255813953488372,
+              "value": "Drizzle"
+            },
+            {
+              "count": 1,
+              "rate": 0.023255813953488372,
+              "value": "Ferry"
+            },
+            {
+              "count": 1,
+              "rate": 0.023255813953488372,
+              "value": "Garnish"
+            },
+            {
+              "count": 1,
+              "rate": 0.023255813953488372,
+              "value": "Idle"
+            },
+            {
+              "count": 1,
+              "rate": 0.023255813953488372,
+              "value": "Iron"
+            },
+            {
+              "count": 1,
+              "rate": 0.023255813953488372,
+              "value": "Jack"
+            },
+            {
+              "count": 1,
+              "rate": 0.023255813953488372,
+              "value": "Mark"
+            }
+          ],
+          "sourceOnMistagged": [
+            {
+              "count": 36,
+              "rate": 0.8372093023255814,
+              "value": "authored-diverse"
+            },
+            {
+              "count": 7,
+              "rate": 0.16279069767441862,
+              "value": "dps-real"
+            }
+          ]
+        },
+        "goldLeadingVerbCount": 182,
+        "leadingTextAlignment": {
+          "count": 181,
+          "denominator": 182,
+          "rate": 0.9945054945054945
+        },
+        "leadingVerbMisTag": {
+          "count": 43,
+          "denominator": 182,
+          "rate": 0.23626373626373626
+        },
+        "observations": [
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Season"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Season"
+            },
+            "id": "ood002",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Season the broth to taste."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Plate"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Plate"
+            },
+            "id": "ood003",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Plate the fish beside the greens."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Stuff"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Stuff"
+            },
+            "id": "ood007",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Stuff the peppers with rice."
+          },
+          {
+            "engine": {
+              "deprel": "compound",
+              "head": 1,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Drizzle"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Drizzle"
+            },
+            "id": "ood009",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "authored-diverse",
+            "text": "Drizzle oil across the salad."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Garnish"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Garnish"
+            },
+            "id": "ood016",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Garnish each plate with parsley."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Branch"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Branch"
+            },
+            "id": "ood020",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Branch off main for the fix."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Cache"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Cache"
+            },
+            "id": "ood022",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Cache the response for an hour."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Queue"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Queue"
+            },
+            "id": "ood026",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Queue the job for the worker."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "PROPN",
+              "tag": "NNP",
+              "text": "Bill"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Bill"
+            },
+            "id": "ood037",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Bill the client monthly."
+          },
+          {
+            "engine": {
+              "deprel": "vocative",
+              "head": 2,
+              "index": 0,
+              "pos": "PROPN",
+              "tag": "NNP",
+              "text": "Mark"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Mark"
+            },
+            "id": "ood039",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "authored-diverse",
+            "text": "Mark the invoice as paid."
+          },
+          {
+            "engine": {
+              "deprel": "nsubj",
+              "head": 2,
+              "index": 0,
+              "pos": "PROPN",
+              "tag": "NNP",
+              "text": "Bank"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Bank"
+            },
+            "id": "ood045",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "authored-diverse",
+            "text": "Bank the cheque this afternoon."
+          },
+          {
+            "engine": {
+              "deprel": "nsubj",
+              "head": 2,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Mulch"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Mulch"
+            },
+            "id": "ood048",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "authored-diverse",
+            "text": "Mulch the beds before frost."
+          },
+          {
+            "engine": {
+              "deprel": "nsubj",
+              "head": 2,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Water"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Water"
+            },
+            "id": "ood050",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "authored-diverse",
+            "text": "Water the ferns at dawn."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Bolt"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Bolt"
+            },
+            "id": "ood054",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Bolt the bracket to the wall."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Wire"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Wire"
+            },
+            "id": "ood063",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Wire the switch to the panel."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Caulk"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Caulk"
+            },
+            "id": "ood064",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Caulk the seam around the tub."
+          },
+          {
+            "engine": {
+              "deprel": "nsubj",
+              "head": 2,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Pipette"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Pipette"
+            },
+            "id": "ood066",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "authored-diverse",
+            "text": "Pipette the sample into each well."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Plate"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Plate"
+            },
+            "id": "ood069",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Plate the culture overnight."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Plot"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Plot"
+            },
+            "id": "ood073",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Plot the curve against time."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "PROPN",
+              "tag": "NNP",
+              "text": "Jack"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Jack"
+            },
+            "id": "ood074",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Jack the car before removing the wheel."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Torque"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Torque"
+            },
+            "id": "ood075",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Torque the bolts to spec."
+          },
+          {
+            "engine": {
+              "deprel": "amod",
+              "head": 2,
+              "index": 0,
+              "pos": "ADJ",
+              "tag": "JJ",
+              "text": "Prime"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Prime"
+            },
+            "id": "ood079",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "authored-diverse",
+            "text": "Prime the pump before starting."
+          },
+          {
+            "engine": {
+              "deprel": "nsubj",
+              "head": 1,
+              "index": 0,
+              "pos": "PRON",
+              "tag": "PRP",
+              "text": "I"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Idle"
+            },
+            "id": "ood080",
+            "signals": {
+              "leadingTextAligned": false,
+              "root": false
+            },
+            "source": "authored-diverse",
+            "text": "Idle the engine for a minute."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Park"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Park"
+            },
+            "id": "ood081",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Park the truck on level ground."
+          },
+          {
+            "engine": {
+              "deprel": "nsubj",
+              "head": 3,
+              "index": 0,
+              "pos": "PROPN",
+              "tag": "NNP",
+              "text": "Iron"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Iron"
+            },
+            "id": "ood089",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "authored-diverse",
+            "text": "Iron the seam flat."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Plank"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Plank"
+            },
+            "id": "ood092",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Plank for thirty seconds."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Time"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Time"
+            },
+            "id": "ood094",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Time each interval precisely."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "ADJ",
+              "tag": "JJ",
+              "text": "Cool"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Cool"
+            },
+            "id": "ood096",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Cool down after the sprint."
+          },
+          {
+            "engine": {
+              "deprel": "amod",
+              "head": 2,
+              "index": 0,
+              "pos": "ADJ",
+              "tag": "JJ",
+              "text": "Total"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Total"
+            },
+            "id": "ood100",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "authored-diverse",
+            "text": "Total the receipts nightly."
+          },
+          {
+            "engine": {
+              "deprel": "nsubj",
+              "head": 2,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Credit"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Credit"
+            },
+            "id": "ood103",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "authored-diverse",
+            "text": "Credit the account today."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Audit"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Audit"
+            },
+            "id": "ood104",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Audit the ledger each quarter."
+          },
+          {
+            "engine": {
+              "deprel": "vocative",
+              "head": 2,
+              "index": 0,
+              "pos": "PROPN",
+              "tag": "NNP",
+              "text": "Ferry"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Ferry"
+            },
+            "id": "ood109",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "authored-diverse",
+            "text": "Ferry the supplies across."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Pilot"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Pilot"
+            },
+            "id": "ood110",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Pilot the drone above the field."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Anchor"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Anchor"
+            },
+            "id": "ood111",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Anchor the tent against the wind."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "PROPN",
+              "tag": "NNP",
+              "text": "Trek"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Trek"
+            },
+            "id": "ood113",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Trek the ridge by daylight."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Weather"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Weather"
+            },
+            "id": "ood119",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Weather the delay calmly."
+          },
+          {
+            "engine": {
+              "deprel": "compound",
+              "head": 5,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Press"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Press"
+            },
+            "id": "ood135",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "dps-real",
+            "text": "Press \"Dynamic Pricing Service Dashboard\"."
+          },
+          {
+            "engine": {
+              "deprel": "amod",
+              "head": 1,
+              "index": 0,
+              "pos": "ADJ",
+              "tag": "JJ",
+              "text": "Open"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Open"
+            },
+            "id": "ood154",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "dps-real",
+            "text": "Open Price Schemes."
+          },
+          {
+            "engine": {
+              "deprel": "amod",
+              "head": 1,
+              "index": 0,
+              "pos": "ADJ",
+              "tag": "JJ",
+              "text": "Open"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Open"
+            },
+            "id": "ood155",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "dps-real",
+            "text": "Open Components."
+          },
+          {
+            "engine": {
+              "deprel": "nsubj",
+              "head": 2,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Press"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Press"
+            },
+            "id": "ood160",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "dps-real",
+            "text": "Press \"Add More Intervals\" if additional Drive Distance/ Drive Time thresholds are needed."
+          },
+          {
+            "engine": {
+              "deprel": "compound",
+              "head": 1,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Press"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Press"
+            },
+            "id": "ood161",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "dps-real",
+            "text": "Press Remove to take off unwanted thresholds."
+          },
+          {
+            "engine": {
+              "deprel": "nsubj",
+              "head": 2,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Press"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Press"
+            },
+            "id": "ood172",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "dps-real",
+            "text": "Press \"Add Fleet Delay Intervals\" if additional Fleet Delay thresholds are needed."
+          },
+          {
+            "engine": {
+              "deprel": "compound",
+              "head": 1,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Set"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Set"
+            },
+            "id": "ood175",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "dps-real",
+            "text": "Set Drive Distance range and Add More Intervals if needed."
+          }
+        ],
+        "sentenceCount": 182
+      },
+      "label": "stanza-ewt",
+      "package": "ewt",
+      "role": "baseline",
+      "status": "measured",
+      "tool": {
+        "backend": "stanza",
+        "stanzaModelDir": "/tmp/aaw-stanza-resources",
+        "stanzaNerPackage": "ontonotes-ww-multi_nocharlm",
+        "stanzaPackage": "ewt",
+        "stanzaProcessors": "tokenize,mwt,pos,lemma,depparse",
+        "versions": {
+          "stanza": "1.10.1"
+        }
+      }
+    },
+    {
+      "backend": "stanza",
+      "controls": {
+        "distributions": {
+          "engineDeprelOnOverfire": [
+            {
+              "count": 1,
+              "rate": 1,
+              "value": "csubj"
+            }
+          ],
+          "enginePosOnControls": [
+            {
+              "count": 17,
+              "rate": 0.6071428571428571,
+              "value": "DET"
+            },
+            {
+              "count": 7,
+              "rate": 0.25,
+              "value": "NOUN"
+            },
+            {
+              "count": 2,
+              "rate": 0.07142857142857142,
+              "value": "ADJ"
+            },
+            {
+              "count": 1,
+              "rate": 0.03571428571428571,
+              "value": "PRON"
+            },
+            {
+              "count": 1,
+              "rate": 0.03571428571428571,
+              "value": "VERB"
+            }
+          ],
+          "leadingTextOnOverfire": [
+            {
+              "count": 1,
+              "rate": 1,
+              "value": "Cooking"
+            }
+          ],
+          "sourceOnOverfire": [
+            {
+              "count": 1,
+              "rate": 1,
+              "value": "authored-control"
+            }
+          ]
+        },
+        "goldLeadingNonVerbCount": 28,
+        "leadingTextAlignment": {
+          "count": 28,
+          "denominator": 28,
+          "rate": 1
+        },
+        "observations": [
+          {
+            "engine": {
+              "deprel": "csubj",
+              "head": 2,
+              "index": 0,
+              "pos": "VERB",
+              "tag": "VBG",
+              "text": "Cooking"
+            },
+            "gold": {
+              "pos": "NOUN",
+              "text": "Cooking"
+            },
+            "id": "ood184",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "authored-control",
+            "text": "Cooking times vary by altitude."
+          }
+        ],
+        "overfire": {
+          "count": 1,
+          "denominator": 28,
+          "rate": 0.03571428571428571
+        },
+        "sentenceCount": 28
+      },
+      "determinism": {
+        "byteIdenticalTwice": true,
+        "firstHash": "9da86c503bb9324a0bbc5625fa147d31a56d47c25e397e2590659748d886f120",
+        "secondHash": "9da86c503bb9324a0bbc5625fa147d31a56d47c25e397e2590659748d886f120"
+      },
+      "imperative": {
+        "cascade": {
+          "goldLeadingVerbRootRetained": {
+            "count": 174,
+            "denominator": 182,
+            "rate": 0.9560439560439561
+          },
+          "misTaggedLeadingVerbCascadedNonRoot": {
+            "count": 8,
+            "denominator": 26,
+            "rate": 0.3076923076923077
+          },
+          "misTaggedLeadingVerbRootRetained": {
+            "count": 18,
+            "denominator": 26,
+            "rate": 0.6923076923076923
+          }
+        },
+        "distributions": {
+          "engineDeprelOnMistagged": [
+            {
+              "count": 18,
+              "rate": 0.6923076923076923,
+              "value": "root"
+            },
+            {
+              "count": 4,
+              "rate": 0.15384615384615385,
+              "value": "amod"
+            },
+            {
+              "count": 2,
+              "rate": 0.07692307692307693,
+              "value": "dep"
+            },
+            {
+              "count": 1,
+              "rate": 0.038461538461538464,
+              "value": "nsubj"
+            },
+            {
+              "count": 1,
+              "rate": 0.038461538461538464,
+              "value": "vocative"
+            }
+          ],
+          "enginePosOnMistagged": [
+            {
+              "count": 13,
+              "rate": 0.5,
+              "value": "NOUN"
+            },
+            {
+              "count": 7,
+              "rate": 0.2692307692307692,
+              "value": "PROPN"
+            },
+            {
+              "count": 5,
+              "rate": 0.19230769230769232,
+              "value": "ADJ"
+            },
+            {
+              "count": 1,
+              "rate": 0.038461538461538464,
+              "value": "ADV"
+            }
+          ],
+          "leadingTextOnMistagged": [
+            {
+              "count": 3,
+              "rate": 0.11538461538461539,
+              "value": "Open"
+            },
+            {
+              "count": 2,
+              "rate": 0.07692307692307693,
+              "value": "Search"
+            },
+            {
+              "count": 1,
+              "rate": 0.038461538461538464,
+              "value": "Anchor"
+            },
+            {
+              "count": 1,
+              "rate": 0.038461538461538464,
+              "value": "Bank"
+            },
+            {
+              "count": 1,
+              "rate": 0.038461538461538464,
+              "value": "Bill"
+            },
+            {
+              "count": 1,
+              "rate": 0.038461538461538464,
+              "value": "Bolt"
+            },
+            {
+              "count": 1,
+              "rate": 0.038461538461538464,
+              "value": "Cache"
+            },
+            {
+              "count": 1,
+              "rate": 0.038461538461538464,
+              "value": "Cool"
+            },
+            {
+              "count": 1,
+              "rate": 0.038461538461538464,
+              "value": "Credit"
+            },
+            {
+              "count": 1,
+              "rate": 0.038461538461538464,
+              "value": "Eye"
+            },
+            {
+              "count": 1,
+              "rate": 0.038461538461538464,
+              "value": "Ferry"
+            },
+            {
+              "count": 1,
+              "rate": 0.038461538461538464,
+              "value": "Forward"
+            },
+            {
+              "count": 1,
+              "rate": 0.038461538461538464,
+              "value": "Iron"
+            },
+            {
+              "count": 1,
+              "rate": 0.038461538461538464,
+              "value": "Jack"
+            },
+            {
+              "count": 1,
+              "rate": 0.038461538461538464,
+              "value": "Map"
+            },
+            {
+              "count": 1,
+              "rate": 0.038461538461538464,
+              "value": "Mount"
+            },
+            {
+              "count": 1,
+              "rate": 0.038461538461538464,
+              "value": "Plank"
+            },
+            {
+              "count": 1,
+              "rate": 0.038461538461538464,
+              "value": "Pocket"
+            },
+            {
+              "count": 1,
+              "rate": 0.038461538461538464,
+              "value": "Prime"
+            },
+            {
+              "count": 1,
+              "rate": 0.038461538461538464,
+              "value": "Stuff"
+            }
+          ],
+          "sourceOnMistagged": [
+            {
+              "count": 21,
+              "rate": 0.8076923076923077,
+              "value": "authored-diverse"
+            },
+            {
+              "count": 5,
+              "rate": 0.19230769230769232,
+              "value": "dps-real"
+            }
+          ]
+        },
+        "goldLeadingVerbCount": 182,
+        "leadingTextAlignment": {
+          "count": 182,
+          "denominator": 182,
+          "rate": 1
+        },
+        "leadingVerbMisTag": {
+          "count": 26,
+          "denominator": 182,
+          "rate": 0.14285714285714285
+        },
+        "observations": [
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Stuff"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Stuff"
+            },
+            "id": "ood007",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Stuff the peppers with rice."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Cache"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Cache"
+            },
+            "id": "ood022",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Cache the response for an hour."
+          },
+          {
+            "engine": {
+              "deprel": "nsubj",
+              "head": 3,
+              "index": 0,
+              "pos": "PROPN",
+              "tag": "NNP",
+              "text": "Mount"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Mount"
+            },
+            "id": "ood023",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "authored-diverse",
+            "text": "Mount the volume read-only."
+          },
+          {
+            "engine": {
+              "deprel": "vocative",
+              "head": 2,
+              "index": 0,
+              "pos": "PROPN",
+              "tag": "NNP",
+              "text": "Bill"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Bill"
+            },
+            "id": "ood037",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "authored-diverse",
+            "text": "Bill the client monthly."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "ADV",
+              "tag": "RB",
+              "text": "Forward"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Forward"
+            },
+            "id": "ood040",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Forward the thread to legal."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "PROPN",
+              "tag": "NNP",
+              "text": "Bank"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Bank"
+            },
+            "id": "ood045",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Bank the cheque this afternoon."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Bolt"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Bolt"
+            },
+            "id": "ood054",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Bolt the bracket to the wall."
+          },
+          {
+            "engine": {
+              "deprel": "dep",
+              "head": 2,
+              "index": 0,
+              "pos": "PROPN",
+              "tag": "NNP",
+              "text": "Jack"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Jack"
+            },
+            "id": "ood074",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "authored-diverse",
+            "text": "Jack the car before removing the wheel."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "PROPN",
+              "tag": "NNP",
+              "text": "Prime"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Prime"
+            },
+            "id": "ood079",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Prime the pump before starting."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "PROPN",
+              "tag": "NNP",
+              "text": "Iron"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Iron"
+            },
+            "id": "ood089",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Iron the seam flat."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Plank"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Plank"
+            },
+            "id": "ood092",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Plank for thirty seconds."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Time"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Time"
+            },
+            "id": "ood094",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Time each interval precisely."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "ADJ",
+              "tag": "JJ",
+              "text": "Cool"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Cool"
+            },
+            "id": "ood096",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Cool down after the sprint."
+          },
+          {
+            "engine": {
+              "deprel": "amod",
+              "head": 2,
+              "index": 0,
+              "pos": "ADJ",
+              "tag": "JJ",
+              "text": "Total"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Total"
+            },
+            "id": "ood100",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "authored-diverse",
+            "text": "Total the receipts nightly."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Credit"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Credit"
+            },
+            "id": "ood103",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Credit the account today."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Map"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Map"
+            },
+            "id": "ood106",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Map the route before leaving."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Ferry"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Ferry"
+            },
+            "id": "ood109",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Ferry the supplies across."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "PROPN",
+              "tag": "NNP",
+              "text": "Anchor"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Anchor"
+            },
+            "id": "ood111",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Anchor the tent against the wind."
+          },
+          {
+            "engine": {
+              "deprel": "dep",
+              "head": 2,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Eye"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Eye"
+            },
+            "id": "ood115",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "authored-diverse",
+            "text": "Eye the horizon for storms."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Pocket"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Pocket"
+            },
+            "id": "ood117",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Pocket the change for later."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Weather"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Weather"
+            },
+            "id": "ood119",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Weather the delay calmly."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Search"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Search"
+            },
+            "id": "ood124",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "dps-real",
+            "text": "Search for \"Dynamic Pricing Service (logistics-dynamic-pricing)\"."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Search"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Search"
+            },
+            "id": "ood146",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "dps-real",
+            "text": "Search for the comment text from DPS search."
+          },
+          {
+            "engine": {
+              "deprel": "amod",
+              "head": 1,
+              "index": 0,
+              "pos": "ADJ",
+              "tag": "JJ",
+              "text": "Open"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Open"
+            },
+            "id": "ood147",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "dps-real",
+            "text": "Open Validate."
+          },
+          {
+            "engine": {
+              "deprel": "amod",
+              "head": 1,
+              "index": 0,
+              "pos": "ADJ",
+              "tag": "NNP",
+              "text": "Open"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Open"
+            },
+            "id": "ood154",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "dps-real",
+            "text": "Open Price Schemes."
+          },
+          {
+            "engine": {
+              "deprel": "amod",
+              "head": 1,
+              "index": 0,
+              "pos": "ADJ",
+              "tag": "JJ",
+              "text": "Open"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Open"
+            },
+            "id": "ood155",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "dps-real",
+            "text": "Open Components."
+          }
+        ],
+        "sentenceCount": 182
+      },
+      "label": "stanza-gum",
+      "package": "gum",
+      "role": "candidate",
+      "status": "measured",
+      "tool": {
+        "backend": "stanza",
+        "stanzaModelDir": "/tmp/aaw-stanza-resources",
+        "stanzaNerPackage": "ontonotes-ww-multi_nocharlm",
+        "stanzaPackage": "gum",
+        "stanzaProcessors": "tokenize,mwt,pos,lemma,depparse",
+        "versions": {
+          "stanza": "1.10.1"
+        }
+      }
+    },
+    {
+      "backend": "stanza",
+      "controls": {
+        "distributions": {
+          "engineDeprelOnOverfire": [],
+          "enginePosOnControls": [
+            {
+              "count": 17,
+              "rate": 0.6071428571428571,
+              "value": "DET"
+            },
+            {
+              "count": 7,
+              "rate": 0.25,
+              "value": "NOUN"
+            },
+            {
+              "count": 2,
+              "rate": 0.07142857142857142,
+              "value": "ADJ"
+            },
+            {
+              "count": 1,
+              "rate": 0.03571428571428571,
+              "value": "PRON"
+            },
+            {
+              "count": 1,
+              "rate": 0.03571428571428571,
+              "value": "PROPN"
+            }
+          ],
+          "leadingTextOnOverfire": [],
+          "sourceOnOverfire": []
+        },
+        "goldLeadingNonVerbCount": 28,
+        "leadingTextAlignment": {
+          "count": 28,
+          "denominator": 28,
+          "rate": 1
+        },
+        "observations": [],
+        "overfire": {
+          "count": 0,
+          "denominator": 28,
+          "rate": 0
+        },
+        "sentenceCount": 28
+      },
+      "determinism": {
+        "byteIdenticalTwice": true,
+        "firstHash": "1f9e32902c99d84566818252440f06efa0011c2a711081e85ace0d641c40cf52",
+        "secondHash": "1f9e32902c99d84566818252440f06efa0011c2a711081e85ace0d641c40cf52"
+      },
+      "imperative": {
+        "cascade": {
+          "goldLeadingVerbRootRetained": {
+            "count": 177,
+            "denominator": 182,
+            "rate": 0.9725274725274725
+          },
+          "misTaggedLeadingVerbCascadedNonRoot": {
+            "count": 5,
+            "denominator": 15,
+            "rate": 0.3333333333333333
+          },
+          "misTaggedLeadingVerbRootRetained": {
+            "count": 10,
+            "denominator": 15,
+            "rate": 0.6666666666666666
+          }
+        },
+        "distributions": {
+          "engineDeprelOnMistagged": [
+            {
+              "count": 10,
+              "rate": 0.6666666666666666,
+              "value": "root"
+            },
+            {
+              "count": 5,
+              "rate": 0.3333333333333333,
+              "value": "amod"
+            }
+          ],
+          "enginePosOnMistagged": [
+            {
+              "count": 6,
+              "rate": 0.4,
+              "value": "ADJ"
+            },
+            {
+              "count": 6,
+              "rate": 0.4,
+              "value": "NOUN"
+            },
+            {
+              "count": 3,
+              "rate": 0.2,
+              "value": "PROPN"
+            }
+          ],
+          "leadingTextOnMistagged": [
+            {
+              "count": 3,
+              "rate": 0.2,
+              "value": "Open"
+            },
+            {
+              "count": 1,
+              "rate": 0.06666666666666667,
+              "value": "Bill"
+            },
+            {
+              "count": 1,
+              "rate": 0.06666666666666667,
+              "value": "Branch"
+            },
+            {
+              "count": 1,
+              "rate": 0.06666666666666667,
+              "value": "Cool"
+            },
+            {
+              "count": 1,
+              "rate": 0.06666666666666667,
+              "value": "Credit"
+            },
+            {
+              "count": 1,
+              "rate": 0.06666666666666667,
+              "value": "Ferry"
+            },
+            {
+              "count": 1,
+              "rate": 0.06666666666666667,
+              "value": "Jack"
+            },
+            {
+              "count": 1,
+              "rate": 0.06666666666666667,
+              "value": "Mark"
+            },
+            {
+              "count": 1,
+              "rate": 0.06666666666666667,
+              "value": "Pipette"
+            },
+            {
+              "count": 1,
+              "rate": 0.06666666666666667,
+              "value": "Prime"
+            },
+            {
+              "count": 1,
+              "rate": 0.06666666666666667,
+              "value": "Time"
+            },
+            {
+              "count": 1,
+              "rate": 0.06666666666666667,
+              "value": "Torque"
+            },
+            {
+              "count": 1,
+              "rate": 0.06666666666666667,
+              "value": "Total"
+            }
+          ],
+          "sourceOnMistagged": [
+            {
+              "count": 12,
+              "rate": 0.8,
+              "value": "authored-diverse"
+            },
+            {
+              "count": 3,
+              "rate": 0.2,
+              "value": "dps-real"
+            }
+          ]
+        },
+        "goldLeadingVerbCount": 182,
+        "leadingTextAlignment": {
+          "count": 182,
+          "denominator": 182,
+          "rate": 1
+        },
+        "leadingVerbMisTag": {
+          "count": 15,
+          "denominator": 182,
+          "rate": 0.08241758241758242
+        },
+        "observations": [
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Branch"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Branch"
+            },
+            "id": "ood020",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Branch off main for the fix."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "PROPN",
+              "tag": "NNP",
+              "text": "Bill"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Bill"
+            },
+            "id": "ood037",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Bill the client monthly."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "PROPN",
+              "tag": "NNP",
+              "text": "Mark"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Mark"
+            },
+            "id": "ood039",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Mark the invoice as paid."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Pipette"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Pipette"
+            },
+            "id": "ood066",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Pipette the sample into each well."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "PROPN",
+              "tag": "NNP",
+              "text": "Jack"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Jack"
+            },
+            "id": "ood074",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Jack the car before removing the wheel."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Torque"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Torque"
+            },
+            "id": "ood075",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Torque the bolts to spec."
+          },
+          {
+            "engine": {
+              "deprel": "amod",
+              "head": 2,
+              "index": 0,
+              "pos": "ADJ",
+              "tag": "JJ",
+              "text": "Prime"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Prime"
+            },
+            "id": "ood079",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "authored-diverse",
+            "text": "Prime the pump before starting."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Time"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Time"
+            },
+            "id": "ood094",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Time each interval precisely."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "ADJ",
+              "tag": "JJ",
+              "text": "Cool"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Cool"
+            },
+            "id": "ood096",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Cool down after the sprint."
+          },
+          {
+            "engine": {
+              "deprel": "amod",
+              "head": 2,
+              "index": 0,
+              "pos": "ADJ",
+              "tag": "JJ",
+              "text": "Total"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Total"
+            },
+            "id": "ood100",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "authored-diverse",
+            "text": "Total the receipts nightly."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Credit"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Credit"
+            },
+            "id": "ood103",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Credit the account today."
+          },
+          {
+            "engine": {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "pos": "NOUN",
+              "tag": "NN",
+              "text": "Ferry"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Ferry"
+            },
+            "id": "ood109",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": true
+            },
+            "source": "authored-diverse",
+            "text": "Ferry the supplies across."
+          },
+          {
+            "engine": {
+              "deprel": "amod",
+              "head": 1,
+              "index": 0,
+              "pos": "ADJ",
+              "tag": "JJ",
+              "text": "Open"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Open"
+            },
+            "id": "ood147",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "dps-real",
+            "text": "Open Validate."
+          },
+          {
+            "engine": {
+              "deprel": "amod",
+              "head": 2,
+              "index": 0,
+              "pos": "ADJ",
+              "tag": "JJ",
+              "text": "Open"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Open"
+            },
+            "id": "ood154",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "dps-real",
+            "text": "Open Price Schemes."
+          },
+          {
+            "engine": {
+              "deprel": "amod",
+              "head": 1,
+              "index": 0,
+              "pos": "ADJ",
+              "tag": "JJ",
+              "text": "Open"
+            },
+            "gold": {
+              "pos": "VERB",
+              "text": "Open"
+            },
+            "id": "ood155",
+            "signals": {
+              "leadingTextAligned": true,
+              "root": false
+            },
+            "source": "dps-real",
+            "text": "Open Components."
+          }
+        ],
+        "sentenceCount": 182
+      },
+      "label": "stanza-combined",
+      "package": "combined",
+      "role": "candidate",
+      "status": "measured",
+      "tool": {
+        "backend": "stanza",
+        "stanzaModelDir": "/tmp/aaw-stanza-resources",
+        "stanzaNerPackage": "ontonotes-ww-multi_nocharlm",
+        "stanzaPackage": "combined",
+        "stanzaProcessors": "tokenize,mwt,pos,lemma,depparse",
+        "versions": {
+          "stanza": "1.10.1"
+        }
+      }
+    }
+  ],
+  "comparison": {
+    "rows": [
+      {
+        "controlOverfireRate": 0,
+        "gumInternalCascadeNonRootRate": 0.6875,
+        "gumInternalLeadingMisTagRate": 0.1509433962264151,
+        "label": "stanza-ewt",
+        "oodCascadeNonRootRate": 0.4418604651162791,
+        "oodLeadingMisTagRate": 0.23626373626373626,
+        "oodMinusGumLeadingMisTagDelta": 0.08532034003732117
+      },
+      {
+        "controlOverfireRate": 0.03571428571428571,
+        "gumInternalCascadeNonRootRate": 0,
+        "gumInternalLeadingMisTagRate": 0.009433962264150943,
+        "label": "stanza-gum",
+        "oodCascadeNonRootRate": 0.3076923076923077,
+        "oodLeadingMisTagRate": 0.14285714285714285,
+        "oodMinusGumLeadingMisTagDelta": 0.1334231805929919
+      },
+      {
+        "controlOverfireRate": 0,
+        "gumInternalCascadeNonRootRate": 0,
+        "gumInternalLeadingMisTagRate": 0,
+        "label": "stanza-combined",
+        "oodCascadeNonRootRate": 0.3333333333333333,
+        "oodLeadingMisTagRate": 0.08241758241758242,
+        "oodMinusGumLeadingMisTagDelta": 0.08241758241758242
+      }
+    ]
+  },
+  "discipline": {
+    "engineChanged": false,
+    "engineReceivesGold": false,
+    "evaluatorOnlyGoldConsumer": true,
+    "noEngineSwap": true
+  },
+  "read": {
+    "bestMeasuredCandidate": "stanza-combined",
+    "decisionSignal": "contamination-or-insufficient",
+    "recommendation": "The non-GUM validation jumps away from the GUM-internal result; treat #66 as contaminated and move toward fine-tuning Phase 2."
+  },
+  "run": {
+    "concurrency": 2,
+    "controls": 28,
+    "imperatives": 182,
+    "queueLimit": 4096,
+    "sentences": 210
+  },
+  "schemaVersion": "aaw/imperative-ood-validation/v0",
+  "source": {
+    "gold": "prose-ast/04-any-english/gold/imperative-ood-validation.json",
+    "gumInternalComparison": "prose-ast/04-any-english/results/imperative-model-bakeoff.json"
+  }
+}
