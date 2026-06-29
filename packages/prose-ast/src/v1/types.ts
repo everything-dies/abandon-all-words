@@ -6,7 +6,7 @@ export const schemaVersion = "prose-ast/v1" as const;
 
 export const nodeKinds = ["Document", "Sentence", ...linguisticNodeKinds] as const;
 export const edgeRels = ["sentence", "child"] as const;
-export const provenances = ["grammar", "lemmatizer", "llm", "deep-grammar", "aaw"] as const;
+export const provenances = ["grammar", "lemmatizer", "llm", "deep-grammar"] as const;
 export const diagnosticSeverities = ["info", "warn", "error"] as const;
 
 export type ProseAstV1SchemaVersion = typeof schemaVersion;

@@ -21,6 +21,7 @@ import { runRawLinguisticsPool } from "../packages/cli/dist/src/linguistics/pool
 import { defaultRawLinguisticsTool } from "../packages/cli/dist/src/linguistics/tool.js";
 
 const repoRoot = resolve(new URL("..", import.meta.url).pathname);
+const volumeConfig = volumeConfigFromArgs(process.argv.slice(2));
 const gumRoot = process.env.AAW_GUM_ROOT ?? "/private/tmp/gum";
 const goldDir = join(repoRoot, "prose-ast/04-any-english/gold");
 const outFile = join(repoRoot, "prose-ast/04-any-english/results/volume-validation.json");
@@ -30,11 +31,10 @@ const concurrency = Number.parseInt(
   10,
 );
 const queueLimit = Number.parseInt(process.env.AAW_VOLUME_QUEUE_LIMIT ?? "4096", 10);
-const reuseDps = process.env.AAW_VOLUME_REUSE_DPS === "1";
-const dpsRoots = [
-  ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs",
-  ".refs/dps-ui-specs-from-user-manual-v0.1/src",
-].map((path) => join(repoRoot, path));
+const reuseGum = process.env.AAW_VOLUME_REUSE_GUM === "1";
+const reuseCorpus =
+  process.env.AAW_VOLUME_REUSE_CORPUS === "1" || process.env.AAW_VOLUME_REUSE_DPS === "1";
+const corpusRoots = volumeConfig.corpusRoots;
 
 const rawTool = volumeRawTool();
 const topLimit = 20;
@@ -103,23 +103,82 @@ const expectedStoreKinds = [
   "ThematicBreak",
 ].sort();
 
+function volumeConfigFromArgs(argv) {
+  const corpusRoots = [...corpusRootsFromEnv()];
+  let corpusLabel = process.env.AAW_VOLUME_CORPUS_LABEL ?? "corpus";
+
+  for (let index = 0; index < argv.length; index += 1) {
+    const arg = argv[index];
+
+    if (arg === "--corpus-root") {
+      const value = argv[index + 1];
+
+      if (value === undefined || value.startsWith("--")) {
+        throw new Error("--corpus-root requires a path value");
+      }
+
+      corpusRoots.push(value);
+      index += 1;
+      continue;
+    }
+
+    if (arg?.startsWith("--corpus-root=")) {
+      corpusRoots.push(arg.slice("--corpus-root=".length));
+      continue;
+    }
+
+    if (arg === "--corpus-label") {
+      const value = argv[index + 1];
+
+      if (value === undefined || value.startsWith("--")) {
+        throw new Error("--corpus-label requires a value");
+      }
+
+      corpusLabel = value;
+      index += 1;
+      continue;
+    }
+
+    if (arg?.startsWith("--corpus-label=")) {
+      corpusLabel = arg.slice("--corpus-label=".length);
+      continue;
+    }
+
+    throw new Error(`Unknown argument: ${String(arg)}`);
+  }
+
+  if (corpusRoots.length === 0) {
+    throw new Error(
+      "Provide at least one corpus root with --corpus-root <path> or AAW_VOLUME_CORPUS_ROOTS.",
+    );
+  }
+
+  return {
+    corpusLabel,
+    corpusRoots: corpusRoots.map((path) => resolve(repoRoot, path)),
+  };
+}
+
+function corpusRootsFromEnv() {
+  const value = process.env.AAW_VOLUME_CORPUS_ROOTS;
+
+  return value === undefined
+    ? []
+    : value
+        .split(/[\n,]+/u)
+        .map((item) => item.trim())
+        .filter(Boolean);
+}
+
 async function main() {
-  const heldOut = await heldOutGumSample();
-  const gumJobs = heldOut.records.map(gumJob);
-  const gumFirst = await timedRawRun({ jobs: gumJobs, label: "gum-first" });
-  const gumSecond = await timedRawRun({ jobs: gumJobs, label: "gum-second" });
-  const gum = evaluateGum({
-    first: gumFirst,
-    heldOut,
-    second: gumSecond,
-  });
-  const dps = reuseDps ? await previousDpsReport() : await evaluateDpsFresh();
+  const gum = reuseGum ? await previousGumReport() : await evaluateGumFresh();
+  const dps = reuseCorpus ? await previousCorpusReport() : await evaluateCorpusFresh();
   const report = {
     schemaVersion: "aaw/volume-validation/v0",
     source: {
       gumRoot,
       goldDir: relative(repoRoot, goldDir),
-      dpsRoots: dpsRoots.map((path) => relative(repoRoot, path)),
+      dpsRoots: corpusRoots.map((path) => relative(repoRoot, path)),
     },
     concurrency,
     gum,
@@ -147,7 +206,27 @@ async function main() {
   process.stdout.write(`${stableJson(summary(report))}\n`);
 }
 
-async function evaluateDpsFresh() {
+async function evaluateGumFresh() {
+  const heldOut = await heldOutGumSample();
+  const gumJobs = heldOut.records.map(gumJob);
+  const gumFirst = await timedRawRun({ jobs: gumJobs, label: "gum-first" });
+  const gumSecond = await timedRawRun({ jobs: gumJobs, label: "gum-second" });
+  return evaluateGum({
+    first: gumFirst,
+    heldOut,
+    second: gumSecond,
+  });
+}
+
+async function previousGumReport() {
+  if (!existsSync(outFile)) {
+    throw new Error("AAW_VOLUME_REUSE_GUM=1 requires an existing volume-validation.json");
+  }
+
+  return JSON.parse(await readFile(outFile, "utf8")).gum;
+}
+
+async function evaluateCorpusFresh() {
   const imperativeGold = await a1ImperativeGold();
   const imperativeGoldFirst = await timedRawRun({
     jobs: imperativeGold.records.map(goldSentenceJob),
@@ -157,29 +236,47 @@ async function evaluateDpsFresh() {
     jobs: imperativeGold.records.map(goldSentenceJob),
     label: "a1-imperative-second",
   });
-  const dpsFiles = await dpsMarkdownFiles();
-  const dpsJobs = await Promise.all(dpsFiles.map(dpsJob));
-  const dpsFirst = await timedRawRun({ jobs: dpsJobs, label: "dps-first" });
-  const dpsSecond = await timedRawRun({ jobs: dpsJobs, label: "dps-second" });
+  const corpusFiles = await corpusMarkdownFiles();
+  const corpusJobs = await Promise.all(corpusFiles.map(corpusJob));
+  const corpusFirst = await timedRawRun({
+    jobs: corpusJobs,
+    label: `${volumeConfig.corpusLabel}-first`,
+  });
+  const corpusSecond = await timedRawRun({
+    jobs: corpusJobs,
+    label: `${volumeConfig.corpusLabel}-second`,
+  });
 
-  return evaluateDps({
-    files: dpsFiles,
-    first: dpsFirst,
+  return evaluateCorpus({
+    files: corpusFiles,
+    first: corpusFirst,
     imperativeGold: evaluateGoldKnownImperatives({
       first: imperativeGoldFirst,
       records: imperativeGold.records,
       second: imperativeGoldSecond,
     }),
-    second: dpsSecond,
+    second: corpusSecond,
   });
 }
 
-async function previousDpsReport() {
+async function previousCorpusReport() {
   if (!existsSync(outFile)) {
-    throw new Error("AAW_VOLUME_REUSE_DPS=1 requires an existing volume-validation.json");
+    throw new Error(
+      "AAW_VOLUME_REUSE_CORPUS=1 or AAW_VOLUME_REUSE_DPS=1 requires an existing volume-validation.json",
+    );
   }
 
-  return dpsWithDerivedLexicalAmbiguity(JSON.parse(await readFile(outFile, "utf8")).dps);
+  const previous = JSON.parse(await readFile(outFile, "utf8")).dps;
+  const expectedRoots = corpusRoots.map((path) => relative(repoRoot, path));
+  const previousRoots = previous?.corpus?.roots ?? [];
+
+  if (stableJson(previousRoots) !== stableJson(expectedRoots)) {
+    throw new Error(
+      "Refusing to reuse corpus report: configured corpus roots do not match volume-validation.json",
+    );
+  }
+
+  return corpusWithDerivedLexicalAmbiguity(previous);
 }
 
 async function timedRawRun(input) {
@@ -1142,8 +1239,8 @@ function deprelEquivalent(left, right) {
   );
 }
 
-async function dpsMarkdownFiles() {
-  const nested = await Promise.all(dpsRoots.map((root) => markdownFiles(root)));
+async function corpusMarkdownFiles() {
+  const nested = await Promise.all(corpusRoots.map((root) => markdownFiles(root)));
 
   return nested.flat().sort((left, right) => left.filePath.localeCompare(right.filePath));
 }
@@ -1174,14 +1271,14 @@ async function markdownFiles(root) {
   return nested.flat();
 }
 
-async function dpsJob(file) {
+async function corpusJob(file) {
   return {
     content: await readFile(file.filePath, "utf8"),
     sourcePath: file.sourcePath,
   };
 }
 
-function evaluateDps(input) {
+function evaluateCorpus(input) {
   const documents = input.first.outputs.map((output) => output.output);
   const stores = documents.map((document) => fromRawLinguisticsStore({ document }));
   const asts = documents.map((document) => fromRawLinguisticsDocument({ document }));
@@ -1202,7 +1299,7 @@ function evaluateDps(input) {
   return {
     corpus: {
       documents: documents.length,
-      roots: dpsRoots.map((path) => relative(repoRoot, path)),
+      roots: corpusRoots.map((path) => relative(repoRoot, path)),
       sentences: rawSentences.length,
       skippedDocuments: skipped.map((document) => ({
         diagnostics: document.raw.diagnostics,
@@ -1285,7 +1382,7 @@ function imperativeProbe(input) {
   };
 }
 
-function dpsWithDerivedLexicalAmbiguity(dps) {
+function corpusWithDerivedLexicalAmbiguity(dps) {
   return {
     ...dps,
     imperativeProbe: {

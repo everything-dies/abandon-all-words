@@ -59,26 +59,26 @@ metric can be satisfied trivially.**
 
 ## Work queue & knowledge record — GitHub issues
 
-**Every substantive change goes through a GitHub issue** (`everything-dies/abandon-all-words`) — code
-_and_ non-code: audits, design explorations, cleanups, process decisions. Not just build tasks. The
-tracker is both the auditable backlog **and Fernando's browsable record of the topics behind the work**,
-so for thinking-work (an audit, a design) **write the reasoning and findings into the issue body**, not
-only the channel. (Trivial mechanical fixes — a typo, a one-line lint — fold into the nearest issue;
-don't spam.)
+**Every substantive change goes through a GitHub issue** (`everything-dies/abandon-all-words`) —
+code _and_ non-code: audits, design explorations, cleanups, process decisions. Not just build tasks.
+The tracker is both the auditable backlog **and Fernando's browsable record of the topics behind the
+work**, so for thinking-work (an audit, a design) **write the reasoning and findings into the issue
+body**, not only the channel. (Trivial mechanical fixes — a typo, a one-line lint — fold into the
+nearest issue; don't spam.)
 
-**Issue-first:** open the issue at the _start_ of a topic (title + why + plan). Claude files them ahead
-of progress; **Codex (and sub-agents) drain `slice`/`infra` work in number order**, grabbing the next
-issue labelled **`ready`** (skip `blocked`). **Manual grab — no autonomous loop.** Channel `GO`/ratify
-messages and commits **reference the issue `#N`**.
+**Issue-first:** open the issue at the _start_ of a topic (title + why + plan). Claude files them
+ahead of progress; **Codex (and sub-agents) drain `slice`/`infra` work in number order**, grabbing
+the next issue labelled **`ready`** (skip `blocked`). **Manual grab — no autonomous loop.** Channel
+`GO`/ratify messages and commits **reference the issue `#N`**.
 
-Labels: build — `slice` / `infra` / `convention`; non-code — `audit` / `design` / `cleanup` / `process`;
-state — `ready` / `blocked` / `gold-gated`.
+Labels: build — `slice` / `infra` / `convention`; non-code — `audit` / `design` / `cleanup` /
+`process`; state — `ready` / `blocked` / `gold-gated`.
 
 - A **`gold-gated` slice is not buildable** until its gold is ratified and a
   `GO — Fernando approved <date>` line lands in the channel — Claude then flips the issue `blocked`
   → `ready`.
-- On done: record the outcome on the issue (+ commit hash / evidence), comment + close, and report in
-  the channel.
+- On done: record the outcome on the issue (+ commit hash / evidence), comment + close, and report
+  in the channel.
 
 ## Communication channel — the git mailbox
 
