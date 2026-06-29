@@ -22,3 +22,10 @@ imperative gold and see whether the imperative competence **generalizes** or was
 
 **Deliverable:** `prose-ast/04-any-english/results/imperative-ood-validation.json` + a channel read.
 `pnpm check` green. **No engine swap** — measure only; I review and we pick the path. Reference #67.
+
+## AUDIT ADDENDUM (required) — report PER SOURCE and PER VERB
+The gold mixes an **adversarial authored core** (122, noun-ambiguous, whitelist-free) with an **easy
+`dps-real`** sample (60, common verbs). **Do not report only an aggregate** — it would dilute/mask the hard
+signal. Break the leading-verb mis-tag rate down **by `source`** (`authored-diverse` vs `dps-real`) **and by
+leading verb** (which verbs each model still mis-tags). The **`authored-diverse` rate is the headline** for
+the swap-vs-fine-tune call; `dps-real` is a real-world sanity sample only.
