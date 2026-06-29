@@ -1,5 +1,5 @@
 import type { DataValue } from "@aaw/core/schema/types";
-import type { ProseAstV1Span } from "@aaw/prose-ast/v1/index";
+import type { Span } from "@aaw/prose-ast/v1/index";
 
 export const rawLinguisticsSchemaVersion = "linguistics/raw-document/v0" as const;
 export const rawToolSchemaVersion = "linguistics/raw/v0" as const;
@@ -23,7 +23,7 @@ export type RawLinguisticsDiagnostic = {
   readonly code: string;
   readonly message: string;
   readonly severity: "info" | "warn" | "error";
-  readonly span?: ProseAstV1Span | undefined;
+  readonly span?: Span | undefined;
 };
 
 export type RawLinguisticsToken = {
@@ -35,7 +35,7 @@ export type RawLinguisticsToken = {
   readonly morph: Record<string, string>;
   readonly ner?: string | undefined;
   readonly pos: string;
-  readonly span: ProseAstV1Span;
+  readonly span: Span;
   readonly tag: string;
   readonly text: string;
 };
@@ -73,7 +73,7 @@ export type RawMarkdownNode = {
   readonly parent: string | null;
   readonly raw: Record<string, DataValue>;
   readonly sentenceIndex: number | null;
-  readonly span: ProseAstV1Span | null;
+  readonly span: Span | null;
   readonly text: string;
 };
 
@@ -86,8 +86,8 @@ export type RawLinguisticsSentenceSource = {
   readonly listItem?: DataValue | undefined;
   readonly markdownKind: string;
   readonly markdownSemanticId?: string | undefined;
-  readonly sourceRanges?: readonly ProseAstV1Span[] | undefined;
-  readonly span: ProseAstV1Span | null;
+  readonly sourceRanges?: readonly Span[] | undefined;
+  readonly span: Span | null;
   readonly table?: DataValue | undefined;
   readonly text: string;
 };

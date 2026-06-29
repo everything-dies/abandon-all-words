@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import type { Readable } from "node:stream";
 import { sortBy } from "ramda";
 
-import type { ProseAstV1Diagnostic, ProseAstV1Node } from "@aaw/prose-ast/v1/index";
+import type { Diagnostic, Node } from "@aaw/prose-ast/v1/index";
 
 import { stableJsonLine } from "./json.js";
 
@@ -24,7 +24,7 @@ export type DeepGrammarSentenceInput = {
 };
 
 export type DeepGrammarBatch = {
-  readonly diagnostics: readonly ProseAstV1Diagnostic[];
+  readonly diagnostics: readonly Diagnostic[];
   readonly requestId: string;
   readonly schemaVersion: typeof deepGrammarSchemaVersion;
   readonly sentences: readonly DeepGrammarSentence[];
@@ -33,9 +33,9 @@ export type DeepGrammarBatch = {
 
 export type DeepGrammarSentence = {
   readonly confidence: number;
-  readonly diagnostics: readonly ProseAstV1Diagnostic[];
+  readonly diagnostics: readonly Diagnostic[];
   readonly id: string;
-  readonly node: ProseAstV1Node;
+  readonly node: Node;
   readonly raw: DeepGrammarRawRun;
   readonly text: string;
   readonly verdict: DeepGrammarVerdict;
@@ -247,7 +247,7 @@ function diagnosticsFor(input: {
   readonly raw: DeepGrammarRawRun;
   readonly sentence: DeepGrammarSentenceInput;
   readonly verdict: DeepGrammarVerdict;
-}): readonly ProseAstV1Diagnostic[] {
+}): readonly Diagnostic[] {
   if (input.raw.timedOut) {
     return [
       diagnostic({
@@ -274,10 +274,10 @@ function diagnosticsFor(input: {
 
 function sentenceNode(input: {
   readonly confidence: number;
-  readonly diagnostics: readonly ProseAstV1Diagnostic[];
+  readonly diagnostics: readonly Diagnostic[];
   readonly sentence: DeepGrammarSentenceInput;
   readonly verdict: DeepGrammarVerdict;
-}): ProseAstV1Node {
+}): Node {
   return {
     id: input.sentence.id,
     kind: "Sentence",
@@ -300,7 +300,7 @@ function diagnostic(input: {
   readonly code: string;
   readonly message: string;
   readonly severity: "info" | "warn" | "error";
-}): ProseAstV1Diagnostic {
+}): Diagnostic {
   return {
     code: input.code,
     message: input.message,

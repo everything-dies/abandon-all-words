@@ -4,12 +4,12 @@ import { phraseKind, phraseLevel, roleFromDeprel, tokenKind } from "./kinds.js";
 import { parsePtb, isPreterminal, type PtbTree } from "./ptb.js";
 import {
   schemaVersion,
-  type ProseAstV1Attrs,
-  type ProseAstV1Diagnostic,
-  type ProseAstV1Document,
-  type ProseAstV1Edge,
-  type ProseAstV1Node,
-  type ProseAstV1Span,
+  type Attrs,
+  type Diagnostic,
+  type Document,
+  type Edge,
+  type Node,
+  type Span,
 } from "./types.js";
 
 export type RawLinguisticsDocumentInput = {
@@ -36,7 +36,7 @@ export type RawMarkdownNodeInput = {
   readonly parent: string | null;
   readonly raw: Record<string, DataValue>;
   readonly sentenceIndex: number | null;
-  readonly span: ProseAstV1Span | null;
+  readonly span: Span | null;
   readonly text: string;
 };
 
@@ -60,7 +60,7 @@ export type RawTokenInput = {
   readonly morph: Record<string, string>;
   readonly ner?: string | undefined;
   readonly pos: string;
-  readonly span: ProseAstV1Span;
+  readonly span: Span;
   readonly tag: string;
   readonly text: string;
 };
@@ -69,7 +69,7 @@ export type RawDiagnosticInput = {
   readonly code: string;
   readonly message: string;
   readonly severity: "info" | "warn" | "error";
-  readonly span?: ProseAstV1Span | undefined;
+  readonly span?: Span | undefined;
 };
 
 export type RawLinguisticsSentenceSourceInput = {
@@ -81,15 +81,15 @@ export type RawLinguisticsSentenceSourceInput = {
   readonly listItem?: DataValue | undefined;
   readonly markdownKind: string;
   readonly markdownSemanticId?: string | undefined;
-  readonly sourceRanges?: readonly ProseAstV1Span[] | undefined;
-  readonly span: ProseAstV1Span | null;
+  readonly sourceRanges?: readonly Span[] | undefined;
+  readonly span: Span | null;
   readonly table?: DataValue | undefined;
   readonly text: string;
 };
 
 type TokenBuild = {
   readonly index: number;
-  readonly node: ProseAstV1Node;
+  readonly node: Node;
 };
 
 type BuildState = {
@@ -99,7 +99,7 @@ type BuildState = {
 };
 
 type BuildResult = {
-  readonly node: ProseAstV1Node;
+  readonly node: Node;
   readonly state: BuildState;
 };
 
@@ -115,7 +115,7 @@ const flaggedConfidence = 0.5;
 
 export function fromRawLinguisticsDocument(input: {
   readonly document: RawLinguisticsDocumentInput;
-}): ProseAstV1Document {
+}): Document {
   const sentences = input.document.raw.sentences.map((sentence, index) =>
     sentenceNode({
       sentence,
@@ -148,7 +148,7 @@ export function fromRawLinguisticsDocument(input: {
 function sentenceNode(input: {
   readonly sentence: RawLinguisticsSentenceInput;
   readonly source: RawLinguisticsSentenceSourceInput;
-}): ProseAstV1Node {
+}): Node {
   const child =
     input.sentence.constituency?.format === "ptb"
       ? phraseFromPtb({
@@ -195,7 +195,7 @@ function sentenceNode(input: {
   };
 }
 
-function markdownSourceAttrs(source: RawLinguisticsSentenceSourceInput): ProseAstV1Attrs {
+function markdownSourceAttrs(source: RawLinguisticsSentenceSourceInput): Attrs {
   return {
     ...(source.inlineMarks === undefined ? {} : { inlineMarks: source.inlineMarks }),
     ...(source.links === undefined ? {} : { links: source.links }),
@@ -220,7 +220,7 @@ function phraseFromPtb(input: {
   }
 
   const childResult = input.tree.children.reduce<{
-    readonly nodes: readonly ProseAstV1Node[];
+    readonly nodes: readonly Node[];
     readonly state: BuildState;
   }>(
     (current, child) => {
@@ -281,7 +281,7 @@ function phraseFromPtb(input: {
 function directTokenPhrase(input: {
   readonly sentence: RawLinguisticsSentenceInput;
   readonly source: RawLinguisticsSentenceSourceInput;
-}): ProseAstV1Node {
+}): Node {
   const nodes = input.sentence.tokens.map(
     (token, tokenIndex) =>
       tokenNode({
@@ -415,9 +415,9 @@ function tokenNode(input: {
 
 function preterminalDiagnostics(input: {
   readonly preterminal?: string | undefined;
-  readonly span: ProseAstV1Span;
+  readonly span: Span;
   readonly token: RawTokenInput;
-}): readonly ProseAstV1Diagnostic[] {
+}): readonly Diagnostic[] {
   const preterminal = normalizedObservableTag(input.preterminal);
   const tag = normalizedObservableTag(input.token.tag);
 
@@ -447,7 +447,7 @@ function normalizedObservableTag(value: string | undefined): string | null {
 function missingTokenNode(input: {
   readonly source: RawLinguisticsSentenceSourceInput;
   readonly tokenIndex: number;
-}): ProseAstV1Node {
+}): Node {
   const diagnostics = [
     diagnostic({
       code: "token-missing",
@@ -615,8 +615,8 @@ function tokenId(index: number): string {
 
 function sourceSpan(input: {
   readonly source: RawLinguisticsSentenceSourceInput;
-  readonly span: ProseAstV1Span;
-}): ProseAstV1Span {
+  readonly span: Span;
+}): Span {
   const { sourceRanges } = input.source;
 
   if (sourceRanges === undefined) {
@@ -641,13 +641,13 @@ function sourceSpan(input: {
 
 function inlineMarkAttrs(input: {
   readonly source: RawLinguisticsSentenceSourceInput;
-  readonly span: ProseAstV1Span;
-}): ProseAstV1Attrs {
+  readonly span: Span;
+}): Attrs {
   const marks = dataArray(input.source.inlineMarks).filter((mark) =>
     overlaps(recordSpan(recordValue(mark)["span"]), input.span),
   );
 
-  return marks.reduce<ProseAstV1Attrs>(
+  return marks.reduce<Attrs>(
     (attrs, mark) => ({
       ...attrs,
       ...inlineMarkBooleans(recordValue(mark)),
@@ -656,7 +656,7 @@ function inlineMarkAttrs(input: {
   );
 }
 
-function inlineMarkBooleans(mark: Record<string, DataValue>): ProseAstV1Attrs {
+function inlineMarkBooleans(mark: Record<string, DataValue>): Attrs {
   return {
     ...(mark["code"] === true ? { code: true } : {}),
     ...(mark["emphasis"] === true ? { emphasis: true } : {}),
@@ -678,7 +678,7 @@ function recordValue(value: DataValue): Record<string, DataValue> {
   return isDataRecord(value) ? value : {};
 }
 
-function recordSpan(value: DataValue | undefined): ProseAstV1Span | null {
+function recordSpan(value: DataValue | undefined): Span | null {
   return isDataRecord(value) &&
     typeof value["start"] === "number" &&
     typeof value["end"] === "number"
@@ -697,11 +697,11 @@ function isDataRecord(value: DataValue | undefined): value is Record<string, Dat
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function overlaps(left: ProseAstV1Span | null, right: ProseAstV1Span): boolean {
+function overlaps(left: Span | null, right: Span): boolean {
   return left !== null && left.start < right.end && right.start < left.end;
 }
 
-function nodeSpan(nodes: readonly ProseAstV1Node[]): ProseAstV1Span | null {
+function nodeSpan(nodes: readonly Node[]): Span | null {
   const spans = nodes.flatMap((node) => (node.span === null ? [] : [node.span]));
 
   return spans.length === 0
@@ -712,7 +712,7 @@ function nodeSpan(nodes: readonly ProseAstV1Node[]): ProseAstV1Span | null {
       };
 }
 
-function documentSpan(nodes: readonly ProseAstV1Node[]): ProseAstV1Span | null {
+function documentSpan(nodes: readonly Node[]): Span | null {
   return nodeSpan(nodes);
 }
 
@@ -739,7 +739,7 @@ function sentenceSource(input: {
 
 function textForSpan(input: {
   readonly source: RawLinguisticsSentenceSourceInput;
-  readonly span: ProseAstV1Span | null;
+  readonly span: Span | null;
 }): string {
   if (input.span === null || input.source.span === null) {
     return "";
@@ -751,7 +751,7 @@ function textForSpan(input: {
   return input.source.text.slice(relativeStart, relativeEnd);
 }
 
-function confidenceFor(diagnostics: readonly ProseAstV1Diagnostic[]): number {
+function confidenceFor(diagnostics: readonly Diagnostic[]): number {
   return diagnostics.length === 0 ? fullConfidence : flaggedConfidence;
 }
 
@@ -759,8 +759,8 @@ function diagnostic(input: {
   readonly code: string;
   readonly message: string;
   readonly severity?: "info" | "warn" | "error" | undefined;
-  readonly span?: ProseAstV1Span | undefined;
-}): ProseAstV1Diagnostic {
+  readonly span?: Span | undefined;
+}): Diagnostic {
   return {
     code: input.code,
     message: input.message,
@@ -769,7 +769,7 @@ function diagnostic(input: {
   };
 }
 
-function edge(rel: "child" | "sentence", node: ProseAstV1Node): ProseAstV1Edge {
+function edge(rel: "child" | "sentence", node: Node): Edge {
   return { rel, node };
 }
 

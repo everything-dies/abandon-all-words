@@ -16,7 +16,7 @@ import {
   type PhraseNodeKind,
 } from "./kinds.js";
 import { isPreterminal, parsePtb, type PtbTree } from "./ptb.js";
-import type { ProseAstV1Span } from "./types.js";
+import type { Span } from "./types.js";
 
 export type AstStoreNodeId = string;
 type MarkdownStoreNodeKind =
@@ -85,7 +85,7 @@ export type AstStoreMeasurement = {
 export type CorefMentionStoreInput = {
   readonly confidence?: number | undefined;
   readonly provenance?: string | undefined;
-  readonly span: ProseAstV1Span;
+  readonly span: Span;
 };
 
 export type CorefClusterStoreInput = readonly CorefMentionStoreInput[];
@@ -100,7 +100,7 @@ type NodeEntry = readonly [AstStoreNodeId, AstStoreNode];
 type BuildResult = {
   readonly entries: readonly NodeEntry[];
   readonly nodeId: AstStoreNodeId;
-  readonly span: ProseAstV1Span | null;
+  readonly span: Span | null;
   readonly state: BuildState;
 };
 
@@ -419,7 +419,7 @@ function buildPtbNode(input: {
   const childBuild = input.tree.children.reduce<{
     readonly children: readonly AstStoreNodeId[];
     readonly entries: readonly NodeEntry[];
-    readonly spans: readonly ProseAstV1Span[];
+    readonly spans: readonly Span[];
     readonly state: BuildState;
   }>(
     (current, child) => {
@@ -624,7 +624,7 @@ function phraseAttrs(input: {
   readonly kind: PhraseNodeKind;
   readonly role: string | null;
   readonly source: RawLinguisticsSentenceSourceInput;
-  readonly span: ProseAstV1Span | null;
+  readonly span: Span | null;
 }): DataRecord {
   return {
     cat: input.cat,
@@ -711,7 +711,7 @@ function tokenAttrs(input: {
 
 function inlineMarkAttrs(input: {
   readonly source: RawLinguisticsSentenceSourceInput;
-  readonly span: ProseAstV1Span;
+  readonly span: Span;
 }): DataRecord {
   const marks = dataArray(input.source.inlineMarks).filter((mark) =>
     overlaps(recordSpan(recordValue(mark)["span"]), input.span),
@@ -899,7 +899,7 @@ function corefNodeRank(node: AstStoreNode): number {
         : 3;
 }
 
-function recordSpan(value: DataValue | undefined): ProseAstV1Span | null {
+function recordSpan(value: DataValue | undefined): Span | null {
   return isDataRecord(value) &&
     typeof value["start"] === "number" &&
     typeof value["end"] === "number"
@@ -910,11 +910,11 @@ function recordSpan(value: DataValue | undefined): ProseAstV1Span | null {
     : null;
 }
 
-function sameSpan(left: ProseAstV1Span | null, right: ProseAstV1Span): boolean {
+function sameSpan(left: Span | null, right: Span): boolean {
   return left !== null && left.start === right.start && left.end === right.end;
 }
 
-function overlaps(left: ProseAstV1Span | null, right: ProseAstV1Span): boolean {
+function overlaps(left: Span | null, right: Span): boolean {
   return left !== null && left.start < right.end && right.start < left.end;
 }
 
@@ -966,18 +966,18 @@ function stringAttr(attrs: DataRecord, key: string): string | null {
   return typeof value === "string" ? value : null;
 }
 
-function spanValue(span: ProseAstV1Span): DataRecord {
+function spanValue(span: Span): DataRecord {
   return {
     end: span.end,
     start: span.start,
   };
 }
 
-function spanListItem(span: ProseAstV1Span | null): readonly ProseAstV1Span[] {
+function spanListItem(span: Span | null): readonly Span[] {
   return span === null ? [] : [span];
 }
 
-function nodeSpan(spans: readonly ProseAstV1Span[]): ProseAstV1Span | null {
+function nodeSpan(spans: readonly Span[]): Span | null {
   return spans.length === 0
     ? null
     : {
@@ -1017,8 +1017,8 @@ function fallbackSentenceSource(input: {
 
 function sourceSpan(input: {
   readonly source: RawLinguisticsSentenceSourceInput;
-  readonly span: ProseAstV1Span;
-}): ProseAstV1Span {
+  readonly span: Span;
+}): Span {
   const { sourceRanges } = input.source;
 
   if (sourceRanges === undefined) {
@@ -1043,7 +1043,7 @@ function sourceSpan(input: {
 
 function textForSpan(input: {
   readonly source: RawLinguisticsSentenceSourceInput;
-  readonly span: ProseAstV1Span;
+  readonly span: Span;
 }): string {
   if (input.source.span === null) {
     return "";

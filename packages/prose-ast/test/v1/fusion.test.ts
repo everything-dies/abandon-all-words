@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { v1 } from "@aaw/prose-ast";
-import type { ProseAstV1Node } from "@aaw/prose-ast/v1/index";
+import type { Node } from "@aaw/prose-ast/v1/index";
 
 void test("fuses PTB constituency and UD token attributes into prose-ast/v1", () => {
   const document = v1.fromRawLinguisticsDocument({
@@ -433,7 +433,7 @@ function token(
   };
 }
 
-function firstSentence(root: ProseAstV1Node): ProseAstV1Node {
+function firstSentence(root: Node): Node {
   const sentence = root.edges[0]?.node;
 
   if (sentence === undefined) {
@@ -443,17 +443,14 @@ function firstSentence(root: ProseAstV1Node): ProseAstV1Node {
   return sentence;
 }
 
-function nodesAtLevel(root: ProseAstV1Node, level: string): readonly ProseAstV1Node[] {
+function nodesAtLevel(root: Node, level: string): readonly Node[] {
   return [
     ...(root.attrs["level"] === level ? [root] : []),
     ...root.edges.flatMap((edge) => nodesAtLevel(edge.node, level)),
   ];
 }
 
-function nodesAtAnyLevel(
-  root: ProseAstV1Node,
-  levels: readonly string[],
-): readonly ProseAstV1Node[] {
+function nodesAtAnyLevel(root: Node, levels: readonly string[]): readonly Node[] {
   return [
     ...(typeof root.attrs["level"] === "string" && levels.includes(root.attrs["level"])
       ? [root]

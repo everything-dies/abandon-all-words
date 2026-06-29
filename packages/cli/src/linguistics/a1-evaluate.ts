@@ -1,11 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 
-import {
-  fromRawLinguisticsDocument,
-  type ProseAstV1Node,
-  type ProseAstV1Span,
-} from "@aaw/prose-ast/v1/index";
+import { fromRawLinguisticsDocument, type Node, type Span } from "@aaw/prose-ast/v1/index";
 
 import { stableJson } from "./json.js";
 import {
@@ -173,12 +169,12 @@ type GoldFileSpec = {
 };
 
 type GoldSet = GoldFileSpec & {
-  readonly sentences: readonly ProseAstV1Node[];
+  readonly sentences: readonly Node[];
 };
 
 type GoldRecord = {
   readonly index: number;
-  readonly sentence: ProseAstV1Node;
+  readonly sentence: Node;
   readonly tier: string;
 };
 
@@ -199,13 +195,13 @@ type ConstituencyObservation = {
 };
 
 type EngineToken = {
-  readonly node: ProseAstV1Node | undefined;
+  readonly node: Node | undefined;
   readonly ordinal: number;
   readonly token: RawLinguisticsToken;
 };
 
 type GoldToken = {
-  readonly node: ProseAstV1Node;
+  readonly node: Node;
   readonly ordinal: number;
 };
 
@@ -353,12 +349,12 @@ function readGoldSet(input: {
   }));
 }
 
-function goldSentences(value: unknown): readonly ProseAstV1Node[] {
+function goldSentences(value: unknown): readonly Node[] {
   if (!isRecord(value) || !Array.isArray(value["sentences"])) {
     throw new Error("A1 gold file must contain a sentences array.");
   }
 
-  return value["sentences"] as readonly ProseAstV1Node[];
+  return value["sentences"] as readonly Node[];
 }
 
 function jobFor(record: NormalizedGoldRecord): RawLinguisticsDocumentJob {
@@ -552,7 +548,7 @@ function emptyTokenModeOutcome(): A1TokenModeOutcome {
 function dependencyObservation(input: {
   readonly engine: EngineToken;
   readonly engineTokens: readonly EngineToken[];
-  readonly gold: ProseAstV1Node;
+  readonly gold: Node;
   readonly goldTokens: readonly GoldToken[];
 }): DependencyObservation {
   const engineDeprel = normalizedDeprel(input.engine.token.deprel);
@@ -589,7 +585,7 @@ function dependencyObservation(input: {
 function tokenModeOutcomes(input: {
   readonly engine: EngineToken;
   readonly engineTokens: readonly EngineToken[];
-  readonly gold: ProseAstV1Node;
+  readonly gold: Node;
   readonly goldTokens: readonly GoldToken[];
 }): A1TokenModeOutcomes {
   const base = {
@@ -619,7 +615,7 @@ function tokenModeOutcomes(input: {
 function tokenModeOutcome(input: {
   readonly engine: EngineToken;
   readonly engineHead: string | null;
-  readonly gold: ProseAstV1Node;
+  readonly gold: Node;
   readonly goldHead: string | null;
   readonly goldMorph: Readonly<Record<string, string>>;
   readonly mode: A1ModeKey;
@@ -636,7 +632,7 @@ function tokenModeOutcome(input: {
 function attributeMatches(input: {
   readonly engine: EngineToken;
   readonly engineHead: string | null;
-  readonly gold: ProseAstV1Node;
+  readonly gold: Node;
   readonly goldHead: string | null;
   readonly goldMorph: Readonly<Record<string, string>>;
   readonly mode: A1ModeKey;
@@ -696,7 +692,7 @@ function engineHeadUpos(input: {
 }
 
 function goldHeadUpos(input: {
-  readonly gold: ProseAstV1Node;
+  readonly gold: Node;
   readonly goldTokens: readonly GoldToken[];
 }): string {
   const head = headAttr(input.gold);
@@ -810,8 +806,8 @@ function sumCounts(evaluated: readonly EvaluatedSentence[]): A1Counts {
 }
 
 function constituencyObservationsFor(input: {
-  readonly enginePhrases: readonly ProseAstV1Node[];
-  readonly goldPhrases: readonly ProseAstV1Node[];
+  readonly enginePhrases: readonly Node[];
+  readonly goldPhrases: readonly Node[];
 }): readonly ConstituencyObservation[] {
   const goldBySpan = phrasesBySpan(input.goldPhrases);
 
@@ -846,8 +842,8 @@ function constituencyObservationsFor(input: {
 }
 
 function constituencyConfusionReport(input: {
-  readonly enginePhrases: readonly ProseAstV1Node[];
-  readonly goldPhrases: readonly ProseAstV1Node[];
+  readonly enginePhrases: readonly Node[];
+  readonly goldPhrases: readonly Node[];
   readonly observations: readonly ConstituencyObservation[];
   readonly structuralGoldSpansWithoutEngine?: number | undefined;
   readonly totalGoldPhraseNodes?: number | undefined;
@@ -1238,18 +1234,18 @@ function accuracy(counts: A1Counts): number {
   });
 }
 
-function tokenNodes(node: ProseAstV1Node): readonly ProseAstV1Node[] {
+function tokenNodes(node: Node): readonly Node[] {
   return [
     ...(node.attrs["level"] === "token" || legacyKind(node, "Token") ? [node] : []),
     ...edgesFor(node).flatMap((edge) => tokenNodes(edge.node)),
   ];
 }
 
-function redactedPlaceholderToken(node: ProseAstV1Node): boolean {
+function redactedPlaceholderToken(node: Node): boolean {
   return /^_+$/u.test(node.text);
 }
 
-function phraseNodes(node: ProseAstV1Node): readonly ProseAstV1Node[] {
+function phraseNodes(node: Node): readonly Node[] {
   return [
     ...(node.attrs["level"] === "phrase" ||
     node.attrs["level"] === "clause" ||
@@ -1260,11 +1256,11 @@ function phraseNodes(node: ProseAstV1Node): readonly ProseAstV1Node[] {
   ];
 }
 
-function legacyKind(node: ProseAstV1Node, kind: string): boolean {
+function legacyKind(node: Node, kind: string): boolean {
   return node.kind === kind;
 }
 
-function phrasesBySpan(nodes: readonly ProseAstV1Node[]): Record<string, readonly string[]> {
+function phrasesBySpan(nodes: readonly Node[]): Record<string, readonly string[]> {
   return nodes.reduce<Record<string, readonly string[]>>(
     (sum, node) => ({
       ...sum,
@@ -1275,33 +1271,33 @@ function phrasesBySpan(nodes: readonly ProseAstV1Node[]): Record<string, readonl
 }
 
 function missingSpanCount(input: {
-  readonly candidates: readonly ProseAstV1Node[];
-  readonly reference: readonly ProseAstV1Node[];
+  readonly candidates: readonly Node[];
+  readonly reference: readonly Node[];
 }): number {
   const referenceSpans = new Set(input.reference.map((node) => spanKey(node.span)));
 
   return input.candidates.filter((node) => !referenceSpans.has(spanKey(node.span))).length;
 }
 
-function spanKey(span: ProseAstV1Span | null): string {
+function spanKey(span: Span | null): string {
   return span === null ? "null" : `${String(span.start)}:${String(span.end)}`;
 }
 
-function catAttr(node: ProseAstV1Node): string {
+function catAttr(node: Node): string {
   const cat = stringAttr(node, "cat") ?? "missing";
   const func = stringAttr(node, "func");
 
   return func === null ? cat : `${cat}-${func}`;
 }
 
-function catCandidates(node: ProseAstV1Node): readonly string[] {
+function catCandidates(node: Node): readonly string[] {
   const cat = stringAttr(node, "cat") ?? "missing";
   const effective = catAttr(node);
 
   return effective === cat ? [cat] : [effective, cat];
 }
 
-function diagnosticCodes(node: ProseAstV1Node): readonly string[] {
+function diagnosticCodes(node: Node): readonly string[] {
   return Array.from(
     new Set([
       ...diagnosticsFor(node).map((diagnostic) => diagnostic.code),
@@ -1310,11 +1306,11 @@ function diagnosticCodes(node: ProseAstV1Node): readonly string[] {
   ).sort((left, right) => left.localeCompare(right));
 }
 
-function edgesFor(node: ProseAstV1Node): readonly ProseAstV1Node["edges"][number][] {
+function edgesFor(node: Node): readonly Node["edges"][number][] {
   return node.edges ?? [];
 }
 
-function diagnosticsFor(node: ProseAstV1Node): ProseAstV1Node["diagnostics"] {
+function diagnosticsFor(node: Node): Node["diagnostics"] {
   return node.diagnostics ?? [];
 }
 
@@ -1330,15 +1326,15 @@ function sanitizeId(value: string): string {
   return value.replace(/[^A-Za-z0-9._-]+/gu, "_");
 }
 
-function flaggedNode(node: ProseAstV1Node | undefined): boolean {
+function flaggedNode(node: Node | undefined): boolean {
   return node === undefined || (node.confidence < 1 && node.diagnostics.length > 0);
 }
 
-function requireSpan(node: ProseAstV1Node): ProseAstV1Span {
+function requireSpan(node: Node): Span {
   return node.span ?? { start: 0, end: 0 };
 }
 
-function overlaps(left: ProseAstV1Span, right: ProseAstV1Span): boolean {
+function overlaps(left: Span, right: Span): boolean {
   return left.start < right.end && right.start < left.end;
 }
 
@@ -1346,19 +1342,19 @@ function normalizedDeprel(value: string): string {
   return value === "ROOT" ? "root" : value;
 }
 
-function stringAttr(node: ProseAstV1Node, key: string): string | null {
+function stringAttr(node: Node, key: string): string | null {
   const value = node.attrs[key];
 
   return typeof value === "string" ? value : null;
 }
 
-function headAttr(node: ProseAstV1Node): string | null {
+function headAttr(node: Node): string | null {
   const value = node.attrs["head"];
 
   return typeof value === "string" || value === null ? value : null;
 }
 
-function recordAttr(node: ProseAstV1Node, key: string): Readonly<Record<string, string>> {
+function recordAttr(node: Node, key: string): Readonly<Record<string, string>> {
   const value = node.attrs[key];
 
   return isStringRecord(value) ? value : {};

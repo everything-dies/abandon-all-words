@@ -10,7 +10,7 @@ import type {
   AstStoreNode,
   AstStoreNodeId,
   HydratedAstStoreNode,
-  ProseAstV1Node,
+  Node,
   RawLinguisticsDocumentInput,
   RawLinguisticsSentenceSourceInput,
   RawTokenInput,
@@ -433,7 +433,7 @@ function rawDocumentFromMarkdown(input: {
 
 function sourceFromMarkdownSentence(input: {
   readonly index: number;
-  readonly node: ProseAstV1Node;
+  readonly node: Node;
   readonly path: string;
 }): RawLinguisticsSentenceSourceInput {
   return {

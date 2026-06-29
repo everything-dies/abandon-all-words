@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 
-import type { ProseAstV1Node } from "@aaw/prose-ast/v1/index";
+import type { Node } from "@aaw/prose-ast/v1/index";
 
 import {
   analyzeWithErgAce,
@@ -47,7 +47,7 @@ export type A2SentenceReport = A2Counts & {
   readonly engineActual: DeepGrammarVerdict;
   readonly expected: DeepGrammarVerdict;
   readonly id: string;
-  readonly node: ProseAstV1Node;
+  readonly node: Node;
   readonly text: string;
 };
 

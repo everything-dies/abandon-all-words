@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { sortBy } from "ramda";
 
 import { main } from "@aaw/cli";
-import type { ProseAstV1Document, ProseAstV1Node } from "@aaw/prose-ast/v1/index";
+import type { Document, Node } from "@aaw/prose-ast/v1/index";
 
 void test("prose-ast parse writes stub prose-ast/v1 JSON for markdown specs", async () => {
   const fixture = fileURLToPath(new URL("../../fixtures/a0", import.meta.url));
@@ -22,7 +22,7 @@ void test("prose-ast parse writes stub prose-ast/v1 JSON for markdown specs", as
       stdout,
     });
     const output = await readFile(join(outDir, "spec.prose-ast.json"), "utf8");
-    const ast = JSON.parse(output) as ProseAstV1Document;
+    const ast = JSON.parse(output) as Document;
 
     assert.equal(code, 0);
     assert.equal(stderr.value(), "");
@@ -981,7 +981,7 @@ async function writeTinyA1Gold(dir: string): Promise<void> {
   );
 }
 
-function tinyGoldSentence(tier: string): ProseAstV1Node {
+function tinyGoldSentence(tier: string): Node {
   return {
     id: `n-${tier}`,
     kind: "Sentence",
@@ -1057,7 +1057,7 @@ function tinyGoldToken(input: {
   readonly span: { readonly end: number; readonly start: number };
   readonly tag: string;
   readonly text: string;
-}): ProseAstV1Node {
+}): Node {
   return {
     id: input.id,
     kind: "Other",

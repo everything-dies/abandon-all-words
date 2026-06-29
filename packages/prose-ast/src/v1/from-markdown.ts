@@ -5,16 +5,16 @@ import type { SemanticNode, SourcePoint } from "@aaw/markdown/tree/types";
 
 import {
   schemaVersion,
-  type ProseAstV1Document,
-  type ProseAstV1Edge,
-  type ProseAstV1Node,
-  type ProseAstV1Span,
-  type ProseAstV1StatementMeta,
+  type Document,
+  type Edge,
+  type Node,
+  type Span,
+  type StatementMeta,
 } from "./types.js";
 
 const fullConfidence = 1;
 
-export function fromMarkdownDocument(document: SourceDocument): ProseAstV1Document {
+export function fromMarkdownDocument(document: SourceDocument): Document {
   const semanticTree = sectionize({ document });
   const statements = statementNodes(semanticTree.root);
   const statementIndex = new Map(statements.map((statement, index) => [statement.id, index]));
@@ -55,7 +55,7 @@ function sentenceNode(input: {
   readonly index: number;
   readonly root: SemanticNode;
   readonly statement: SemanticNode;
-}): ProseAstV1Node {
+}): Node {
   const span = spanFromAnchor(input.statement.anchor);
   const sourceRanges = sourceRangesFor({
     source: input.document.content,
@@ -84,7 +84,7 @@ function statementAttrs(input: {
   readonly index: number;
   readonly root: SemanticNode;
   readonly statement: SemanticNode;
-}): ProseAstV1StatementMeta {
+}): StatementMeta {
   const links = linkFacts({ root: input.root, statement: input.statement });
 
   return {
@@ -312,9 +312,9 @@ function stringValue(value: DataValue | undefined): string {
 
 function sourceRangesFor(input: {
   readonly source: string;
-  readonly sourceSpan: ProseAstV1Span | null;
+  readonly sourceSpan: Span | null;
   readonly statement: SemanticNode;
-}): readonly ProseAstV1Span[] | undefined {
+}): readonly Span[] | undefined {
   const { textMap } = input.statement;
 
   if (input.sourceSpan === null || textMap === undefined) {
@@ -341,14 +341,14 @@ function sourceOffsets(points: readonly SourcePoint[]): readonly number[] {
   return points.flatMap((point) => (point.offset === undefined ? [] : [point.offset]));
 }
 
-function spanFromAnchor(anchor: SourceAnchor): ProseAstV1Span | null {
+function spanFromAnchor(anchor: SourceAnchor): Span | null {
   const start = anchor.start.offset;
   const end = anchor.end.offset;
 
   return start === undefined || end === undefined ? null : { start, end };
 }
 
-function spanRecord(span: ProseAstV1Span | null): DataRecord | null {
+function spanRecord(span: Span | null): DataRecord | null {
   return span === null
     ? null
     : {
@@ -368,6 +368,6 @@ function isStatementNode(node: SemanticNode): boolean {
   return node.kind === "statement" || (node.kind === "tableCell" && node.meta?.["header"] !== true);
 }
 
-function edge(rel: "sentence", node: ProseAstV1Node): ProseAstV1Edge {
+function edge(rel: "sentence", node: Node): Edge {
   return { rel, node };
 }

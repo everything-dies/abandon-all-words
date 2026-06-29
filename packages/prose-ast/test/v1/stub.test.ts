@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { v1 } from "@aaw/prose-ast";
-import type { ProseAstV1Node } from "@aaw/prose-ast/v1/index";
+import type { Node } from "@aaw/prose-ast/v1/index";
 
 void test("emits prose-ast/v1 Document -> Sentence stubs through the Markdown seam", () => {
   const content = [
@@ -59,7 +59,7 @@ void test("emits prose-ast/v1 Document -> Sentence stubs through the Markdown se
   });
 });
 
-function sentenceByText(root: ProseAstV1Node, text: string): ProseAstV1Node {
+function sentenceByText(root: Node, text: string): Node {
   const node = root.edges.map((item) => item.node).find((item) => item.text === text);
 
   if (node === undefined) {
@@ -69,9 +69,7 @@ function sentenceByText(root: ProseAstV1Node, text: string): ProseAstV1Node {
   return node;
 }
 
-function markdownNodes(
-  root: ProseAstV1Node,
-): readonly { readonly attrs: Record<string, unknown> }[] {
+function markdownNodes(root: Node): readonly { readonly attrs: Record<string, unknown> }[] {
   const nodes = root.attrs["markdownNodes"];
 
   return Array.isArray(nodes)
@@ -91,7 +89,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function assertMarkdownMapped(input: {
   readonly content: string;
-  readonly node: ProseAstV1Node;
+  readonly node: Node;
   readonly sourceEnclosure: string;
 }): void {
   const span = requireSpan(input.node);
@@ -102,17 +100,14 @@ function assertMarkdownMapped(input: {
   assert.equal(renderedFromRanges(input.content, input.node.sourceRanges), input.node.text);
 }
 
-function assertSourceLiteral(input: {
-  readonly content: string;
-  readonly node: ProseAstV1Node;
-}): void {
+function assertSourceLiteral(input: { readonly content: string; readonly node: Node }): void {
   const span = requireSpan(input.node);
 
   assert.equal(input.node.sourceRanges, undefined);
   assert.equal(input.content.slice(span.start, span.end), input.node.text);
 }
 
-function requireSpan(node: ProseAstV1Node): { readonly start: number; readonly end: number } {
+function requireSpan(node: Node): { readonly start: number; readonly end: number } {
   if (node.span === null) {
     assert.fail(`Expected ${node.kind} "${node.text}" to have a source span.`);
   }

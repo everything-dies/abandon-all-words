@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 
-import type { ProseAstV1Span } from "@aaw/prose-ast/v1/index";
+import type { Span } from "@aaw/prose-ast/v1/index";
 
 import type {
   RawLinguisticsDiagnostic,
@@ -65,13 +65,13 @@ export type SpecNormalizerReport = {
 };
 
 type TextPart = {
-  readonly span: ProseAstV1Span;
+  readonly span: Span;
   readonly text: string;
 };
 
 type TokenAlignment = {
   readonly diagnostic: RawLinguisticsDiagnostic | undefined;
-  readonly span: ProseAstV1Span;
+  readonly span: Span;
 };
 
 type AlignmentState = {
