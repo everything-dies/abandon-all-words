@@ -179,7 +179,7 @@ async function previousDpsReport() {
     throw new Error("AAW_VOLUME_REUSE_DPS=1 requires an existing volume-validation.json");
   }
 
-  return JSON.parse(await readFile(outFile, "utf8")).dps;
+  return dpsWithDerivedLexicalAmbiguity(JSON.parse(await readFile(outFile, "utf8")).dps);
 }
 
 async function timedRawRun(input) {
@@ -1262,8 +1262,6 @@ function imperativeProbe(input) {
   const engineMoodNonVerb = engineMoodImperatives.filter(
     (probe) => !["AUX", "VERB"].includes(probe.token.pos),
   );
-  const lexicalAmbiguityTerms = new Set(["Import", "Open", "Press", "Select"]);
-  const lexicalAmbiguity = nonVerb.filter((probe) => lexicalAmbiguityTerms.has(probe.token.text));
 
   return {
     engineMoodImperatives: {
@@ -1275,13 +1273,7 @@ function imperativeProbe(input) {
       ),
     },
     goldKnown: input.goldKnown,
-    lexicalAmbiguity: {
-      leadingNonVerbTokens: lexicalAmbiguity.length,
-      topTokens: topCounts(
-        lexicalAmbiguity.map((probe) => `${probe.token.text}\t${probe.token.pos}`),
-      ),
-      trackedTerms: [...lexicalAmbiguityTerms].sort(),
-    },
+    lexicalAmbiguity: derivedLexicalAmbiguity(input.goldKnown),
     unfilteredContext: {
       leadingAlphabeticTokens: probes.length,
       nonVerbLeadingTokens: nonVerb.length,
@@ -1290,6 +1282,27 @@ function imperativeProbe(input) {
         nonVerb.map((probe) => `${probe.token.text}\t${probe.token.pos}`),
       ),
     },
+  };
+}
+
+function dpsWithDerivedLexicalAmbiguity(dps) {
+  return {
+    ...dps,
+    imperativeProbe: {
+      ...dps.imperativeProbe,
+      lexicalAmbiguity: derivedLexicalAmbiguity(dps.imperativeProbe.goldKnown),
+    },
+  };
+}
+
+function derivedLexicalAmbiguity(goldKnown) {
+  return {
+    leadingNonVerbTokens: goldKnown.leadingVerbMisTags,
+    rate: goldKnown.leadingVerbMisTagRate,
+    sampleSize: goldKnown.leadingGoldVerbTokens,
+    source:
+      "Derived from the gold-known leading VERB/AUX tokens whose engine leading token POS was not VERB/AUX.",
+    topTokens: goldKnown.topMisTaggedLeadingVerbs,
   };
 }
 

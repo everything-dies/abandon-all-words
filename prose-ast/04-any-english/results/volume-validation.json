@@ -210,34 +210,91 @@
         ]
       },
       "lexicalAmbiguity": {
-        "leadingNonVerbTokens": 829,
+        "leadingNonVerbTokens": 18,
+        "rate": 0.15517241379310345,
+        "sampleSize": 116,
+        "source": "Derived from the gold-known leading VERB/AUX tokens whose engine leading token POS was not VERB/AUX.",
         "topTokens": [
           {
-            "count": 693,
-            "key": "Open\tADJ",
-            "share": 0.8359469240048251
+            "count": 2,
+            "key": "Cover\tVERB\tNOUN",
+            "share": 0.1111111111111111
           },
           {
-            "count": 128,
-            "key": "Press\tNOUN",
-            "share": 0.15440289505428226
+            "count": 2,
+            "key": "Plant\tVERB\tNOUN",
+            "share": 0.1111111111111111
           },
           {
-            "count": 4,
-            "key": "Import\tNOUN",
-            "share": 0.0048250904704463205
+            "count": 1,
+            "key": "Balance\tVERB\tNOUN",
+            "share": 0.05555555555555555
           },
           {
-            "count": 4,
-            "key": "Open\tNOUN",
-            "share": 0.0048250904704463205
+            "count": 1,
+            "key": "Dance\tVERB\tNOUN",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Email\tVERB\tNOUN",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Experiment\tVERB\tNOUN",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Mark\tVERB\tPROPN",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Pinch\tVERB\tNOUN",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Press\tVERB\tNOUN",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Purchase\tVERB\tNOUN",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Re-evaluate\tVERB\tADP",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Rinse\tVERB\tNOUN",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Separate\tVERB\tADJ",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Surprise\tVERB\tNOUN",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Transplant\tVERB\tNOUN",
+            "share": 0.05555555555555555
+          },
+          {
+            "count": 1,
+            "key": "Zap\tVERB\tNOUN",
+            "share": 0.05555555555555555
           }
-        ],
-        "trackedTerms": [
-          "Import",
-          "Open",
-          "Press",
-          "Select"
         ]
       },
       "unfilteredContext": {
@@ -2670,9 +2727,9 @@
     "sourceRecords": 15248,
     "throughput": {
       "concurrency": 10,
-      "docsPerSecond": 10.535246178577689,
-      "elapsedMs": 194395,
-      "sentencesPerSecond": 10.535246178577689
+      "docsPerSecond": 11.349455676150365,
+      "elapsedMs": 180449,
+      "sentencesPerSecond": 11.349455676150365
     },
     "tool": {
       "backend": "stanza-benepar",
