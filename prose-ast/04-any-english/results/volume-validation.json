@@ -466,6 +466,22 @@
         "buckets": {
           "alignment": {
             "count": 33,
+            "mechanism": {
+              "topEngineTokenPos": [
+                {
+                  "count": 33,
+                  "key": "\t",
+                  "share": 1
+                }
+              ],
+              "topGoldTokenPos": [
+                {
+                  "count": 33,
+                  "key": "\t",
+                  "share": 1
+                }
+              ]
+            },
             "share": 0.0036776997659645604,
             "topPairs": [
               {
@@ -959,133 +975,339 @@
       "deprel": {
         "buckets": {
           "alignment": {
-            "count": 928,
-            "share": 0.15986218776916453,
+            "count": 216,
+            "mechanism": {
+              "topEngineTokenPos": [
+                {
+                  "count": 6,
+                  "key": "!!!\tPUNCT",
+                  "share": 0.027777777777777776
+                },
+                {
+                  "count": 6,
+                  "key": "#\tSYM",
+                  "share": 0.027777777777777776
+                },
+                {
+                  "count": 6,
+                  "key": "R&R\tPROPN",
+                  "share": 0.027777777777777776
+                },
+                {
+                  "count": 4,
+                  "key": "...”\tPUNCT",
+                  "share": 0.018518518518518517
+                },
+                {
+                  "count": 4,
+                  "key": "°C\tNOUN",
+                  "share": 0.018518518518518517
+                },
+                {
+                  "count": 4,
+                  "key": "cross\tNOUN",
+                  "share": 0.018518518518518517
+                },
+                {
+                  "count": 4,
+                  "key": "Q1\tNOUN",
+                  "share": 0.018518518518518517
+                },
+                {
+                  "count": 4,
+                  "key": "Q3\tNOUN",
+                  "share": 0.018518518518518517
+                },
+                {
+                  "count": 3,
+                  "key": "[…]\tPUNCT",
+                  "share": 0.013888888888888888
+                },
+                {
+                  "count": 3,
+                  "key": "[...]\tSYM",
+                  "share": 0.013888888888888888
+                },
+                {
+                  "count": 3,
+                  "key": "1,2\tNUM",
+                  "share": 0.013888888888888888
+                },
+                {
+                  "count": 3,
+                  "key": "1:1\tNUM",
+                  "share": 0.013888888888888888
+                },
+                {
+                  "count": 3,
+                  "key": "136–137\tNUM",
+                  "share": 0.013888888888888888
+                },
+                {
+                  "count": 3,
+                  "key": "15,1946\tNUM",
+                  "share": 0.013888888888888888
+                },
+                {
+                  "count": 3,
+                  "key": "27,28\tNUM",
+                  "share": 0.013888888888888888
+                },
+                {
+                  "count": 3,
+                  "key": "29,30\tNUM",
+                  "share": 0.013888888888888888
+                },
+                {
+                  "count": 3,
+                  "key": "46°C\tNUM",
+                  "share": 0.013888888888888888
+                },
+                {
+                  "count": 3,
+                  "key": "5–6\tNUM",
+                  "share": 0.013888888888888888
+                },
+                {
+                  "count": 3,
+                  "key": "75°F\tNUM",
+                  "share": 0.013888888888888888
+                },
+                {
+                  "count": 3,
+                  "key": "8–10\tNUM",
+                  "share": 0.013888888888888888
+                }
+              ],
+              "topGoldTokenPos": [
+                {
+                  "count": 10,
+                  "key": "-\tPUNCT",
+                  "share": 0.046296296296296294
+                },
+                {
+                  "count": 9,
+                  "key": "—\tPUNCT",
+                  "share": 0.041666666666666664
+                },
+                {
+                  "count": 7,
+                  "key": "!\tPUNCT",
+                  "share": 0.032407407407407406
+                },
+                {
+                  "count": 6,
+                  "key": "°\tNOUN",
+                  "share": 0.027777777777777776
+                },
+                {
+                  "count": 5,
+                  "key": "1\tNUM",
+                  "share": 0.023148148148148147
+                },
+                {
+                  "count": 5,
+                  "key": "Q\tPROPN",
+                  "share": 0.023148148148148147
+                },
+                {
+                  "count": 4,
+                  "key": ",\tPUNCT",
+                  "share": 0.018518518518518517
+                },
+                {
+                  "count": 4,
+                  "key": "...\tPUNCT",
+                  "share": 0.018518518518518517
+                },
+                {
+                  "count": 4,
+                  "key": "3\tNUM",
+                  "share": 0.018518518518518517
+                },
+                {
+                  "count": 4,
+                  "key": "R\tPROPN",
+                  "share": 0.018518518518518517
+                },
+                {
+                  "count": 3,
+                  "key": "[\tPUNCT",
+                  "share": 0.013888888888888888
+                },
+                {
+                  "count": 3,
+                  "key": "&\tCCONJ",
+                  "share": 0.013888888888888888
+                },
+                {
+                  "count": 3,
+                  "key": "C\tPROPN",
+                  "share": 0.013888888888888888
+                },
+                {
+                  "count": 3,
+                  "key": "F\tPROPN",
+                  "share": 0.013888888888888888
+                },
+                {
+                  "count": 2,
+                  "key": "–\tPUNCT",
+                  "share": 0.009259259259259259
+                },
+                {
+                  "count": 2,
+                  "key": "–\tSYM",
+                  "share": 0.009259259259259259
+                },
+                {
+                  "count": 2,
+                  "key": "'\tPUNCT",
+                  "share": 0.009259259259259259
+                },
+                {
+                  "count": 2,
+                  "key": "”\tPUNCT",
+                  "share": 0.009259259259259259
+                },
+                {
+                  "count": 2,
+                  "key": ")\tPUNCT",
+                  "share": 0.009259259259259259
+                },
+                {
+                  "count": 2,
+                  "key": "]\tPUNCT",
+                  "share": 0.009259259259259259
+                }
+              ]
+            },
+            "share": 0.06422836752899197,
             "topPairs": [
-              {
-                "count": 259,
-                "engine": "punct",
-                "gold": "punct",
-                "share": 0.2790948275862069
-              },
-              {
-                "count": 59,
-                "engine": "root",
-                "gold": "punct",
-                "share": 0.06357758620689655
-              },
-              {
-                "count": 55,
-                "engine": "punct",
-                "gold": "advmod",
-                "share": 0.059267241379310345
-              },
-              {
-                "count": 40,
-                "engine": "punct",
-                "gold": "obl",
-                "share": 0.04310344827586207
-              },
-              {
-                "count": 33,
-                "engine": "punct",
-                "gold": "aux",
-                "share": 0.03556034482758621
-              },
-              {
-                "count": 30,
-                "engine": "punct",
-                "gold": "conj",
-                "share": 0.032327586206896554
-              },
-              {
-                "count": 26,
-                "engine": "punct",
-                "gold": "nsubj",
-                "share": 0.028017241379310345
-              },
-              {
-                "count": 24,
-                "engine": "punct",
-                "gold": "obj",
-                "share": 0.02586206896551724
-              },
               {
                 "count": 20,
                 "engine": "punct",
-                "gold": "nmod",
-                "share": 0.021551724137931036
-              },
-              {
-                "count": 18,
-                "engine": "punct",
-                "gold": "cop",
-                "share": 0.01939655172413793
-              },
-              {
-                "count": 17,
-                "engine": "root",
-                "gold": "root",
-                "share": 0.018318965517241378
-              },
-              {
-                "count": 13,
-                "engine": "punct",
-                "gold": "compound",
-                "share": 0.014008620689655173
-              },
-              {
-                "count": 12,
-                "engine": "root",
-                "gold": "flat",
-                "share": 0.01293103448275862
-              },
-              {
-                "count": 11,
-                "engine": "punct",
-                "gold": "advcl",
-                "share": 0.011853448275862068
-              },
-              {
-                "count": 9,
-                "engine": "punct",
-                "gold": "root",
-                "share": 0.009698275862068966
+                "gold": "punct",
+                "share": 0.09259259259259259
               },
               {
                 "count": 8,
                 "engine": "compound",
                 "gold": "compound",
-                "share": 0.008620689655172414
+                "share": 0.037037037037037035
               },
               {
-                "count": 8,
-                "engine": "punct",
-                "gold": "discourse",
-                "share": 0.008620689655172414
+                "count": 5,
+                "engine": "appos",
+                "gold": "appos",
+                "share": 0.023148148148148147
               },
               {
-                "count": 8,
-                "engine": "punct",
-                "gold": "xcomp",
-                "share": 0.008620689655172414
+                "count": 5,
+                "engine": "nummod",
+                "gold": "nmod",
+                "share": 0.023148148148148147
               },
               {
-                "count": 7,
-                "engine": "punct",
-                "gold": "amod",
-                "share": 0.007543103448275862
-              },
-              {
-                "count": 7,
-                "engine": "root",
+                "count": 5,
+                "engine": "obl",
                 "gold": "obl",
-                "share": 0.007543103448275862
+                "share": 0.023148148148148147
+              },
+              {
+                "count": 5,
+                "engine": "case",
+                "gold": "punct",
+                "share": 0.023148148148148147
+              },
+              {
+                "count": 4,
+                "engine": "appos",
+                "gold": "nmod:unmarked",
+                "share": 0.018518518518518517
+              },
+              {
+                "count": 4,
+                "engine": "appos",
+                "gold": "parataxis",
+                "share": 0.018518518518518517
+              },
+              {
+                "count": 3,
+                "engine": "obl:unmarked",
+                "gold": "amod",
+                "share": 0.013888888888888888
+              },
+              {
+                "count": 3,
+                "engine": "nummod",
+                "gold": "case",
+                "share": 0.013888888888888888
+              },
+              {
+                "count": 3,
+                "engine": "amod",
+                "gold": "compound",
+                "share": 0.013888888888888888
+              },
+              {
+                "count": 3,
+                "engine": "conj",
+                "gold": "compound",
+                "share": 0.013888888888888888
+              },
+              {
+                "count": 3,
+                "engine": "appos",
+                "gold": "conj",
+                "share": 0.013888888888888888
+              },
+              {
+                "count": 3,
+                "engine": "compound",
+                "gold": "conj",
+                "share": 0.013888888888888888
+              },
+              {
+                "count": 3,
+                "engine": "conj",
+                "gold": "conj",
+                "share": 0.013888888888888888
+              },
+              {
+                "count": 3,
+                "engine": "appos",
+                "gold": "flat",
+                "share": 0.013888888888888888
+              },
+              {
+                "count": 3,
+                "engine": "compound",
+                "gold": "list",
+                "share": 0.013888888888888888
+              },
+              {
+                "count": 3,
+                "engine": "nsubj",
+                "gold": "nsubj",
+                "share": 0.013888888888888888
+              },
+              {
+                "count": 3,
+                "engine": "appos",
+                "gold": "nummod",
+                "share": 0.013888888888888888
+              },
+              {
+                "count": 3,
+                "engine": "compound",
+                "gold": "obl",
+                "share": 0.013888888888888888
               }
             ],
             "topReasons": [
               {
-                "count": 928,
+                "count": 216,
                 "key": "token-offset-overlap-not-one-to-one",
                 "share": 1
               }
@@ -1093,7 +1315,7 @@
           },
           "convention": {
             "count": 339,
-            "share": 0.05839793281653747,
+            "share": 0.1008028545941124,
             "topPairs": [
               {
                 "count": 178,
@@ -1129,480 +1351,267 @@
             ]
           },
           "segmentation": {
-            "count": 1682,
+            "count": 17,
             "mechanism": {
               "rule": "same-offset deprel mismatch where either gold or engine base relation is punct",
               "topEngineTokenPos": [
                 {
-                  "count": 344,
-                  "key": "____\tPUNCT",
-                  "share": 0.20451843043995244
-                },
-                {
-                  "count": 337,
-                  "key": "___\tPUNCT",
-                  "share": 0.20035671819262782
-                },
-                {
-                  "count": 334,
-                  "key": "__\tPUNCT",
-                  "share": 0.1985731272294887
-                },
-                {
-                  "count": 178,
-                  "key": "_____\tPUNCT",
-                  "share": 0.10582639714625446
-                },
-                {
-                  "count": 118,
-                  "key": "______\tPUNCT",
-                  "share": 0.07015457788347206
-                },
-                {
-                  "count": 99,
-                  "key": "_______\tPUNCT",
-                  "share": 0.058858501783590964
-                },
-                {
-                  "count": 91,
-                  "key": "_\tPUNCT",
-                  "share": 0.054102259215219974
-                },
-                {
-                  "count": 64,
-                  "key": "________\tPUNCT",
-                  "share": 0.03804994054696789
-                },
-                {
-                  "count": 43,
-                  "key": "_________\tPUNCT",
-                  "share": 0.025564803804994055
-                },
-                {
-                  "count": 31,
-                  "key": "__________\tPUNCT",
-                  "share": 0.018430439952437573
-                },
-                {
-                  "count": 12,
-                  "key": "___________\tPUNCT",
-                  "share": 0.007134363852556481
-                },
-                {
-                  "count": 7,
-                  "key": "____________\tPUNCT",
-                  "share": 0.004161712247324614
-                },
-                {
                   "count": 6,
                   "key": "–\tPUNCT",
-                  "share": 0.0035671819262782403
+                  "share": 0.35294117647058826
                 },
                 {
                   "count": 6,
                   "key": "/\tSYM",
-                  "share": 0.0035671819262782403
-                },
-                {
-                  "count": 2,
-                  "key": "_____________\tPUNCT",
-                  "share": 0.0011890606420927466
-                },
-                {
-                  "count": 2,
-                  "key": "______________\tPUNCT",
-                  "share": 0.0011890606420927466
+                  "share": 0.35294117647058826
                 },
                 {
                   "count": 2,
                   "key": "’\tPUNCT",
-                  "share": 0.0011890606420927466
+                  "share": 0.11764705882352941
                 },
                 {
                   "count": 1,
-                  "key": "_\tSYM",
-                  "share": 0.0005945303210463733
+                  "key": "-\tSYM",
+                  "share": 0.058823529411764705
                 },
                 {
                   "count": 1,
-                  "key": "_______________\tPUNCT",
-                  "share": 0.0005945303210463733
+                  "key": "=\tPUNCT",
+                  "share": 0.058823529411764705
                 },
                 {
                   "count": 1,
-                  "key": "_______________________\tPUNCT",
-                  "share": 0.0005945303210463733
+                  "key": "✉\tPUNCT",
+                  "share": 0.058823529411764705
                 }
               ],
               "topGoldTokenPos": [
                 {
-                  "count": 119,
-                  "key": "__\tADP",
-                  "share": 0.07074910820451843
+                  "count": 6,
+                  "key": "–\tSYM",
+                  "share": 0.35294117647058826
                 },
                 {
-                  "count": 90,
-                  "key": "___\tDET",
-                  "share": 0.0535077288941736
+                  "count": 5,
+                  "key": "/\tPUNCT",
+                  "share": 0.29411764705882354
                 },
                 {
-                  "count": 75,
-                  "key": "____\tVERB",
-                  "share": 0.044589774078478
+                  "count": 2,
+                  "key": "’\tPART",
+                  "share": 0.11764705882352941
                 },
                 {
-                  "count": 67,
-                  "key": "___\tCCONJ",
-                  "share": 0.03983353151010702
+                  "count": 1,
+                  "key": "-\tPUNCT",
+                  "share": 0.058823529411764705
                 },
                 {
-                  "count": 60,
-                  "key": "____\tNOUN",
-                  "share": 0.0356718192627824
+                  "count": 1,
+                  "key": "/\tSYM",
+                  "share": 0.058823529411764705
                 },
                 {
-                  "count": 55,
-                  "key": "____\tADV",
-                  "share": 0.032699167657550536
+                  "count": 1,
+                  "key": "=\tSYM",
+                  "share": 0.058823529411764705
                 },
                 {
-                  "count": 54,
-                  "key": "__\tPRON",
-                  "share": 0.03210463733650416
-                },
-                {
-                  "count": 49,
-                  "key": "__\tPART",
-                  "share": 0.029131985731272295
-                },
-                {
-                  "count": 48,
-                  "key": "___\tPRON",
-                  "share": 0.028537455410225922
-                },
-                {
-                  "count": 45,
-                  "key": "__\tAUX",
-                  "share": 0.0267538644470868
-                },
-                {
-                  "count": 44,
-                  "key": "______\tNOUN",
-                  "share": 0.026159334126040427
-                },
-                {
-                  "count": 43,
-                  "key": "_\tPRON",
-                  "share": 0.025564803804994055
-                },
-                {
-                  "count": 43,
-                  "key": "_____\tNOUN",
-                  "share": 0.025564803804994055
-                },
-                {
-                  "count": 42,
-                  "key": "____\tPRON",
-                  "share": 0.02497027348394768
-                },
-                {
-                  "count": 40,
-                  "key": "_\tDET",
-                  "share": 0.023781212841854936
-                },
-                {
-                  "count": 37,
-                  "key": "_____\tVERB",
-                  "share": 0.021997621878715814
-                },
-                {
-                  "count": 37,
-                  "key": "______\tVERB",
-                  "share": 0.021997621878715814
-                },
-                {
-                  "count": 34,
-                  "key": "___\tAUX",
-                  "share": 0.020214030915576695
-                },
-                {
-                  "count": 32,
-                  "key": "_______\tVERB",
-                  "share": 0.019024970273483946
-                },
-                {
-                  "count": 31,
-                  "key": "___\tVERB",
-                  "share": 0.018430439952437573
+                  "count": 1,
+                  "key": "✉\tSYM",
+                  "share": 0.058823529411764705
                 }
               ]
             },
-            "share": 0.28975021533161066,
+            "share": 0.005055010407374368,
             "topPairs": [
               {
-                "count": 195,
-                "engine": "punct",
-                "gold": "nsubj",
-                "share": 0.1159334126040428
-              },
-              {
-                "count": 173,
+                "count": 8,
                 "engine": "punct",
                 "gold": "case",
-                "share": 0.1028537455410226
+                "share": 0.47058823529411764
               },
               {
-                "count": 168,
-                "engine": "punct",
-                "gold": "det",
-                "share": 0.09988109393579073
+                "count": 4,
+                "engine": "cc",
+                "gold": "punct",
+                "share": 0.23529411764705882
               },
               {
-                "count": 138,
-                "engine": "punct",
-                "gold": "advmod",
-                "share": 0.08204518430439953
-              },
-              {
-                "count": 105,
-                "engine": "punct",
-                "gold": "mark",
-                "share": 0.0624256837098692
-              },
-              {
-                "count": 87,
-                "engine": "punct",
-                "gold": "root",
-                "share": 0.05172413793103448
-              },
-              {
-                "count": 79,
+                "count": 1,
                 "engine": "punct",
                 "gold": "cc",
-                "share": 0.0469678953626635
+                "share": 0.058823529411764705
               },
               {
-                "count": 79,
+                "count": 1,
                 "engine": "punct",
-                "gold": "obj",
-                "share": 0.0469678953626635
+                "gold": "nsubj",
+                "share": 0.058823529411764705
               },
               {
-                "count": 77,
-                "engine": "punct",
-                "gold": "nmod",
-                "share": 0.045778834720570746
+                "count": 1,
+                "engine": "case",
+                "gold": "punct",
+                "share": 0.058823529411764705
               },
               {
-                "count": 66,
-                "engine": "punct",
-                "gold": "amod",
-                "share": 0.039239001189060645
+                "count": 1,
+                "engine": "fixed",
+                "gold": "punct",
+                "share": 0.058823529411764705
               },
               {
-                "count": 65,
+                "count": 1,
                 "engine": "punct",
-                "gold": "obl",
-                "share": 0.03864447086801427
-              },
-              {
-                "count": 64,
-                "engine": "punct",
-                "gold": "aux",
-                "share": 0.03804994054696789
-              },
-              {
-                "count": 61,
-                "engine": "punct",
-                "gold": "conj",
-                "share": 0.03626634958382877
-              },
-              {
-                "count": 50,
-                "engine": "punct",
-                "gold": "advcl",
-                "share": 0.029726516052318668
-              },
-              {
-                "count": 46,
-                "engine": "punct",
-                "gold": "cop",
-                "share": 0.027348394768133173
-              },
-              {
-                "count": 45,
-                "engine": "punct",
-                "gold": "acl",
-                "share": 0.0267538644470868
-              },
-              {
-                "count": 43,
-                "engine": "punct",
-                "gold": "compound",
-                "share": 0.025564803804994055
-              },
-              {
-                "count": 33,
-                "engine": "punct",
-                "gold": "ccomp",
-                "share": 0.019619500594530322
-              },
-              {
-                "count": 32,
-                "engine": "punct",
-                "gold": "xcomp",
-                "share": 0.019024970273483946
-              },
-              {
-                "count": 13,
-                "engine": "punct",
-                "gold": "nummod",
-                "share": 0.0077288941736028535
+                "gold": "root",
+                "share": 0.058823529411764705
               }
             ],
             "topReasons": [
               {
-                "count": 1682,
+                "count": 17,
                 "key": "same-token-offsets-punct-relation-boundary",
                 "share": 1
               }
             ]
           },
           "substance": {
-            "count": 2856,
-            "share": 0.49198966408268735,
+            "count": 2791,
+            "share": 0.8299137674695213,
             "topPairs": [
               {
                 "count": 78,
                 "engine": "advcl",
                 "gold": "acl",
-                "share": 0.0273109243697479
+                "share": 0.027946972411322105
               },
               {
                 "count": 60,
                 "engine": "nummod",
                 "gold": "nmod",
-                "share": 0.02100840336134454
+                "share": 0.02149767108563239
               },
               {
                 "count": 58,
                 "engine": "compound",
                 "gold": "amod",
-                "share": 0.02030812324929972
+                "share": 0.020781082049444642
               },
               {
                 "count": 57,
                 "engine": "amod",
                 "gold": "compound",
-                "share": 0.01995798319327731
+                "share": 0.02042278753135077
               },
               {
                 "count": 57,
                 "engine": "appos",
                 "gold": "parataxis",
-                "share": 0.01995798319327731
+                "share": 0.02042278753135077
               },
               {
                 "count": 52,
                 "engine": "nsubj",
                 "gold": "nsubj",
-                "share": 0.018207282913165267
+                "share": 0.018631314940881404
               },
               {
                 "count": 45,
                 "engine": "compound",
                 "gold": "nmod",
-                "share": 0.015756302521008403
+                "share": 0.016123253314224293
               },
               {
                 "count": 42,
                 "engine": "obl",
                 "gold": "compound",
-                "share": 0.014705882352941176
+                "share": 0.015048369759942674
               },
               {
                 "count": 42,
                 "engine": "appos",
                 "gold": "nmod",
-                "share": 0.014705882352941176
+                "share": 0.015048369759942674
               },
               {
                 "count": 37,
                 "engine": "nummod",
                 "gold": "flat",
-                "share": 0.012955182072829132
-              },
-              {
-                "count": 35,
-                "engine": "root",
-                "gold": "nsubj",
-                "share": 0.012254901960784314
+                "share": 0.013256897169473307
               },
               {
                 "count": 34,
                 "engine": "appos",
                 "gold": "conj",
-                "share": 0.011904761904761904
+                "share": 0.012182013615191688
               },
               {
                 "count": 33,
                 "engine": "case",
                 "gold": "mark",
-                "share": 0.011554621848739496
+                "share": 0.011823719097097814
               },
               {
                 "count": 32,
                 "engine": "discourse",
                 "gold": "parataxis",
-                "share": 0.011204481792717087
+                "share": 0.01146542457900394
               },
               {
                 "count": 30,
                 "engine": "ccomp",
                 "gold": "acl",
-                "share": 0.01050420168067227
+                "share": 0.010748835542816195
               },
               {
                 "count": 30,
                 "engine": "advmod",
                 "gold": "discourse",
-                "share": 0.01050420168067227
+                "share": 0.010748835542816195
               },
               {
                 "count": 28,
                 "engine": "acl",
                 "gold": "advcl",
-                "share": 0.00980392156862745
+                "share": 0.01003224650662845
               },
               {
                 "count": 27,
                 "engine": "advmod",
                 "gold": "compound",
-                "share": 0.009453781512605041
+                "share": 0.009673951988534575
               },
               {
                 "count": 26,
                 "engine": "advcl",
                 "gold": "xcomp",
-                "share": 0.009103641456582634
+                "share": 0.009315657470440702
               },
               {
                 "count": 25,
                 "engine": "nummod",
                 "gold": "compound",
-                "share": 0.008753501400560224
+                "share": 0.00895736295234683
+              },
+              {
+                "count": 24,
+                "engine": "cop",
+                "gold": "aux",
+                "share": 0.008599068434252956
               }
             ],
             "topReasons": [
               {
-                "count": 2856,
+                "count": 2791,
                 "key": "same-token-offsets-different-relation",
                 "share": 1
               }
             ]
           }
         },
-        "total": 5805
+        "total": 3363
       },
       "principles": {
         "alignment": "Any token/span mismatch caused by non-1:1 character-offset overlap is alignment.",
@@ -1638,47 +1647,48 @@
     "excludedGoldSentenceIds": 950,
     "metrics": {
       "allAttributeExact": {
-        "accuracy": 0.7376480499529213,
+        "accuracy": 0.7857161709203199,
         "matched": 29770,
-        "total": 40358
+        "total": 37889
       },
       "attributes": {
         "deprel": {
-          "accuracy": 0.8561623469944001,
-          "matched": 34553,
-          "total": 40358
+          "accuracy": 0.911240729499327,
+          "matched": 34526,
+          "total": 37889
         },
         "head": {
-          "accuracy": 0.8399573814361465,
-          "matched": 33899,
-          "total": 40358
+          "accuracy": 0.8847158805985906,
+          "matched": 33521,
+          "total": 37889
         },
         "lemma": {
-          "accuracy": 0.9132513999702662,
-          "matched": 36857,
-          "total": 40358
+          "accuracy": 0.9700968618860355,
+          "matched": 36756,
+          "total": 37889
         },
         "morph": {
-          "accuracy": 0.8771742901035731,
-          "matched": 35401,
-          "total": 40358
+          "accuracy": 0.9230647417456254,
+          "matched": 34974,
+          "total": 37889
         },
         "tag": {
-          "accuracy": 0.90034193964022,
+          "accuracy": 0.9590118504051308,
           "matched": 36336,
-          "total": 40358
+          "total": 37889
         },
         "upos": {
-          "accuracy": 0.9078497447841816,
-          "matched": 36639,
-          "total": 40358
+          "accuracy": 0.9667185726728074,
+          "matched": 36628,
+          "total": 37889
         }
       },
       "constituency": {
         "exact": 26699,
         "total": 31476
       },
-      "tokens": 40358
+      "ignoredGoldTokens": 2469,
+      "tokens": 37889
     },
     "sample": {
       "genres": {
@@ -1705,9 +1715,9 @@
     "sourceRecords": 15248,
     "throughput": {
       "concurrency": 10,
-      "docsPerSecond": 8.92574574762216,
-      "elapsedMs": 229449,
-      "sentencesPerSecond": 8.92574574762216
+      "docsPerSecond": 10.602640637763843,
+      "elapsedMs": 193159,
+      "sentencesPerSecond": 10.602640637763843
     },
     "tool": {
       "backend": "stanza-benepar",

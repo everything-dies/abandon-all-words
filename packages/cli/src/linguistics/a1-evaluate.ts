@@ -53,6 +53,7 @@ export type A1Counts = {
   readonly flaggedPhraseNodes: number;
   readonly flaggedTokenMisses: number;
   readonly goldTokens: number;
+  readonly ignoredGoldTokens: number;
   readonly matchedTokens: number;
   readonly modes: A1ModeReports;
   readonly phraseNodes: number;
@@ -400,20 +401,22 @@ function evaluateOutput(input: {
     ordinal,
     token,
   }));
-  const goldTokens = tokenNodes(input.record.sentence).map((node, ordinal) => ({
+  const allGoldTokens = tokenNodes(input.record.sentence).map((node, ordinal) => ({
     node,
     ordinal,
   }));
-  const goldOutcomes = goldTokens.map((gold) =>
+  const measurableGoldTokens = allGoldTokens.filter((gold) => !redactedPlaceholderToken(gold.node));
+  const goldOutcomes = measurableGoldTokens.map((gold) =>
     goldTokenOutcome({
       engineTokens,
       gold,
-      goldTokens,
+      goldTokens: allGoldTokens,
     }),
   );
   const extraEngineOutcomes = engineTokens
     .filter(
-      (engine) => !goldTokens.some((gold) => overlaps(engine.token.span, requireSpan(gold.node))),
+      (engine) =>
+        !allGoldTokens.some((gold) => overlaps(engine.token.span, requireSpan(gold.node))),
     )
     .map(extraEngineOutcome);
   const phrases = phraseNodes(sentenceNode);
@@ -441,7 +444,8 @@ function evaluateOutput(input: {
       goldOutcomes.filter((outcome) => outcome.flagged).length,
       extraEngineOutcomes.filter((outcome) => outcome.flagged).length,
     ]),
-    goldTokens: goldTokens.length,
+    goldTokens: measurableGoldTokens.length,
+    ignoredGoldTokens: allGoldTokens.length - measurableGoldTokens.length,
     matchedTokens: modes.strict.matchedTokens,
     modes,
     phraseNodes: phrases.length,
@@ -769,6 +773,7 @@ function sumCounts(evaluated: readonly EvaluatedSentence[]): A1Counts {
         flaggedPhraseNodes: sum.flaggedPhraseNodes + report.flaggedPhraseNodes,
         flaggedTokenMisses: sum.flaggedTokenMisses + report.flaggedTokenMisses,
         goldTokens: sum.goldTokens + report.goldTokens,
+        ignoredGoldTokens: sum.ignoredGoldTokens + report.ignoredGoldTokens,
         matchedTokens: sum.matchedTokens + report.matchedTokens,
         modes: sumModes([sum.modes, report.modes]),
         phraseNodes: sum.phraseNodes + report.phraseNodes,
@@ -781,6 +786,7 @@ function sumCounts(evaluated: readonly EvaluatedSentence[]): A1Counts {
         flaggedPhraseNodes: 0,
         flaggedTokenMisses: 0,
         goldTokens: 0,
+        ignoredGoldTokens: 0,
         matchedTokens: 0,
         modes: emptyModeReports(),
         phraseNodes: 0,
@@ -1237,6 +1243,10 @@ function tokenNodes(node: ProseAstV1Node): readonly ProseAstV1Node[] {
     ...(node.attrs["level"] === "token" || legacyKind(node, "Token") ? [node] : []),
     ...edgesFor(node).flatMap((edge) => tokenNodes(edge.node)),
   ];
+}
+
+function redactedPlaceholderToken(node: ProseAstV1Node): boolean {
+  return /^_+$/u.test(node.text);
 }
 
 function phraseNodes(node: ProseAstV1Node): readonly ProseAstV1Node[] {

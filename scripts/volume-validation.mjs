@@ -21,6 +21,7 @@ const concurrency = Number.parseInt(
   10,
 );
 const queueLimit = Number.parseInt(process.env.AAW_VOLUME_QUEUE_LIMIT ?? "4096", 10);
+const reuseDps = process.env.AAW_VOLUME_REUSE_DPS === "1";
 const dpsRoots = [
   ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs",
   ".refs/dps-ui-specs-from-user-manual-v0.1/src",
@@ -82,29 +83,7 @@ async function main() {
     heldOut,
     second: gumSecond,
   });
-  const imperativeGold = await a1ImperativeGold();
-  const imperativeGoldFirst = await timedRawRun({
-    jobs: imperativeGold.records.map(goldSentenceJob),
-    label: "a1-imperative-first",
-  });
-  const imperativeGoldSecond = await timedRawRun({
-    jobs: imperativeGold.records.map(goldSentenceJob),
-    label: "a1-imperative-second",
-  });
-  const dpsFiles = await dpsMarkdownFiles();
-  const dpsJobs = await Promise.all(dpsFiles.map(dpsJob));
-  const dpsFirst = await timedRawRun({ jobs: dpsJobs, label: "dps-first" });
-  const dpsSecond = await timedRawRun({ jobs: dpsJobs, label: "dps-second" });
-  const dps = evaluateDps({
-    files: dpsFiles,
-    first: dpsFirst,
-    imperativeGold: evaluateGoldKnownImperatives({
-      first: imperativeGoldFirst,
-      records: imperativeGold.records,
-      second: imperativeGoldSecond,
-    }),
-    second: dpsSecond,
-  });
+  const dps = reuseDps ? await previousDpsReport() : await evaluateDpsFresh();
   const report = {
     schemaVersion: "aaw/volume-validation/v0",
     source: {
@@ -136,6 +115,41 @@ async function main() {
   await mkdir(dirname(outFile), { recursive: true });
   await writeFile(outFile, stableJson(report));
   process.stdout.write(`${stableJson(summary(report))}\n`);
+}
+
+async function evaluateDpsFresh() {
+  const imperativeGold = await a1ImperativeGold();
+  const imperativeGoldFirst = await timedRawRun({
+    jobs: imperativeGold.records.map(goldSentenceJob),
+    label: "a1-imperative-first",
+  });
+  const imperativeGoldSecond = await timedRawRun({
+    jobs: imperativeGold.records.map(goldSentenceJob),
+    label: "a1-imperative-second",
+  });
+  const dpsFiles = await dpsMarkdownFiles();
+  const dpsJobs = await Promise.all(dpsFiles.map(dpsJob));
+  const dpsFirst = await timedRawRun({ jobs: dpsJobs, label: "dps-first" });
+  const dpsSecond = await timedRawRun({ jobs: dpsJobs, label: "dps-second" });
+
+  return evaluateDps({
+    files: dpsFiles,
+    first: dpsFirst,
+    imperativeGold: evaluateGoldKnownImperatives({
+      first: imperativeGoldFirst,
+      records: imperativeGold.records,
+      second: imperativeGoldSecond,
+    }),
+    second: dpsSecond,
+  });
+}
+
+async function previousDpsReport() {
+  if (!existsSync(outFile)) {
+    throw new Error("AAW_VOLUME_REUSE_DPS=1 requires an existing volume-validation.json");
+  }
+
+  return JSON.parse(await readFile(outFile, "utf8")).dps;
 }
 
 async function timedRawRun(input) {
@@ -608,12 +622,13 @@ function evaluateGumSentence(input) {
     ordinal,
     token,
   }));
-  const goldTokens = tokenNodes(input.gold).map((node, ordinal) => ({ node, ordinal }));
-  const tokenOutcomes = goldTokens.map((gold) =>
+  const allGoldTokens = tokenNodes(input.gold).map((node, ordinal) => ({ node, ordinal }));
+  const measurableGoldTokens = allGoldTokens.filter((gold) => !redactedPlaceholderToken(gold.node));
+  const tokenOutcomes = measurableGoldTokens.map((gold) =>
     tokenOutcome({
       engineTokens,
       gold,
-      goldTokens,
+      goldTokens: allGoldTokens,
     }),
   );
   const enginePhrases = phraseNodes(engineSentence);
@@ -628,9 +643,10 @@ function evaluateGumSentence(input) {
       enginePhrases,
       engineTokens,
       goldPhrases,
-      goldTokens,
+      goldTokens: allGoldTokens,
     }),
     deprelMismatches: tokenOutcomes.flatMap((outcome) => outcome.deprelMismatch),
+    ignoredGoldTokens: allGoldTokens.length - measurableGoldTokens.length,
     tokenOutcomes,
   };
 }
@@ -652,7 +668,11 @@ function tokenOutcome(input) {
         mismatch({
           bucket: "alignment",
           engine: engine?.token.deprel ?? "missing",
+          enginePos: engine?.token.pos ?? "missing",
+          engineText: engine?.token.text ?? "missing",
           gold: stringAttr(input.gold.node, "deprel") ?? "missing",
+          goldPos: stringAttr(input.gold.node, "pos") ?? "missing",
+          goldText: input.gold.node.text,
           reason: "token-offset-overlap-not-one-to-one",
         }),
       ],
@@ -798,6 +818,7 @@ function structuralReason(input) {
 
 function tokenMetricTotals(evaluated) {
   const outcomes = evaluated.flatMap((item) => item.tokenOutcomes);
+  const ignoredGoldTokens = evaluated.reduce((sum, item) => sum + item.ignoredGoldTokens, 0);
   const constituency = evaluated
     .map((item) => item.constituency)
     .reduce(
@@ -829,6 +850,7 @@ function tokenMetricTotals(evaluated) {
       total: outcomes.length,
     },
     constituency,
+    ignoredGoldTokens,
     tokens: outcomes.length,
   };
 }
@@ -845,6 +867,7 @@ function decompositionReport(items) {
       {
         count: rows.length,
         share: ratio(rows.length, total),
+        ...(bucket === "alignment" ? { mechanism: tokenMechanism(rows) } : {}),
         ...(bucket === "segmentation" ? { mechanism: segmentationMechanism(rows) } : {}),
         topPairs: topPairs(rows),
         topReasons: topReasons(rows),
@@ -876,7 +899,15 @@ function bucketOrder(bucket) {
 function segmentationMechanism(rows) {
   return {
     rule: "same-offset deprel mismatch where either gold or engine base relation is punct",
-    topEngineTokenPos: topCounts(rows.map((item) => `${item.engineText ?? ""}\t${item.enginePos ?? ""}`)),
+    ...tokenMechanism(rows),
+  };
+}
+
+function tokenMechanism(rows) {
+  return {
+    topEngineTokenPos: topCounts(
+      rows.map((item) => `${item.engineText ?? ""}\t${item.enginePos ?? ""}`),
+    ),
     topGoldTokenPos: topCounts(rows.map((item) => `${item.goldText ?? ""}\t${item.goldPos ?? ""}`)),
   };
 }
@@ -1116,6 +1147,10 @@ function tokenNodes(node) {
     ...(node.attrs?.level === "token" || node.kind === "Token" ? [node] : []),
     ...(node.edges ?? []).flatMap((edge) => tokenNodes(edge.node)),
   ];
+}
+
+function redactedPlaceholderToken(node) {
+  return /^_+$/u.test(node.text);
 }
 
 function phraseNodes(node) {
