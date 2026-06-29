@@ -28,5 +28,9 @@ build.** Nothing here is imported by the live parser pipeline (`packages/core`, 
 - `scripts/` — DPS-only helper scripts that depended on the archived `.lab`/`aaw` cluster.
 - `playwright.e2i.config.ts` — retired E2I Playwright config for the archived `aaw` runner.
 - `tsconfig.lab.json` — retired TypeScript config that only compiled `.lab`.
+- `prose-ast/spec-register-gold/` — a DPS-*specific* spec-register accuracy gold (+ design + sampler).
+  Dropped on principle (2026-06-29): building a DPS-specific gold treats DPS as a target — the agnostic
+  path is to measure the general **imperative register** (which `gold/a1-imperative.json`, GUM how-to,
+  already covers) and fix any weakness generally, never with a verb list. Kept for inspiration.
 
 The active build no longer references these paths.
