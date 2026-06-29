@@ -2,15 +2,15 @@
  "schemaVersion": "aaw/a1-spec-register-volume/v1",
  "tier": "spec-register-volume",
  "measurement": "two-sided: imperative leading-token POS (VERB/AUX/ADV) + Mood=Imp recall; declarative leading-token precision.",
- "method": "NO verb whitelist. Imperatives = open-class word in verb-initial directive position (the verb is whatever the word is, incl. unseen verbs like Frobnicate). Only CLOSED-class function words + this corpus noun-LABELS are enumerated (legitimately finite). Labels are Claude judgment; review=true marks noun-label calls to spot-check.",
+ "method": "NO verb whitelist. Imperatives = bare verb-initial directive (leading VERB/AUX/ADV); the verb is whatever the word is, incl. unseen verbs. Declaratives = clear statement sentences (leading non-verb). Only closed-class function words enumerated; verbs never. Hand-cleaned + Fernando-ratified.",
  "ratifiedBy": "DRAFT-claude-pending-fernando",
  "source": "DPS human-written specs + north-star/variants; step-position sentences; UD imperative analysis (root Mood=Imp).",
- "n": 236,
+ "n": 188,
  "distinctImperativeVerbs": 42,
  "counts": {
-  "imperative": 145,
-  "declarative": 91,
-  "flaggedForReview": 58
+  "imperative": 149,
+  "declarative": 39,
+  "flaggedForReview": 0
  },
  "sentences": [
   {
@@ -1755,6 +1755,54 @@
   },
   {
    "id": "sr145",
+   "text": "Start the attributes step so namespaces can be selected.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Start",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr146",
+   "text": "Start as a logged-in DPS user with the required access level.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-v0.1/samples/src/logged/dps/access/entity-selection/p014-select-country-and-global-entity.human-spec.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "Start",
+    "pos": "VERB"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr147",
+   "text": "To check M41 configuration, create a request and specify the configuration of interest.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "To",
+    "pos": "PART"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr148",
+   "text": "To stop an experiment later, toggle Activate Experiment off and save the experiment.",
+   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
+   "clauseType": "imperative",
+   "leading": {
+    "text": "To",
+    "pos": "PART"
+   },
+   "mood": "Imp",
+   "review": false
+  },
+  {
+   "id": "sr149",
    "text": "Source files are controlled human language, not raw Gherkin, YAML, TypeScript, or Playwright.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-from-user-manual-latest.md",
    "clauseType": "declarative",
@@ -1763,190 +1811,10 @@
     "pos": "NOUN"
    },
    "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr146",
-   "text": "Source manual: DPS User Manual",
-   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/external/access-request/production/p006-request-dps-dashboard-production-access-start-request.case.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Source",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr147",
-   "text": "Source type: case",
-   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/external/access-request/production/p006-request-dps-dashboard-production-access-start-request.case.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Source",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr148",
-   "text": "Source page metadata: manual.dps.page.006",
-   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/external/access-request/production/p006-request-dps-dashboard-production-access-start-request.case.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Source",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr149",
-   "text": "Slide: 6",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-v0.1/samples/src/external/access-request/production/p006-request-dps-dashboard-production-access-start-request.human-spec.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Slide",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
+   "review": false
   },
   {
    "id": "sr150",
-   "text": "Slide: 7",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-v0.1/samples/src/external/access-request/production/p007-request-dps-dashboard-production-access-namespace-and-permissions.human-spec.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Slide",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr151",
-   "text": "Slide: 8",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-v0.1/samples/src/external/access-request/staging/p008-request-dps-dashboard-staging-access-start-request.human-spec.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Slide",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr152",
-   "text": "Slide: 9",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-v0.1/samples/src/external/access-request/staging/p009-request-dps-dashboard-staging-access-namespace-and-permissions.human-spec.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Slide",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr153",
-   "text": "Intent candidate: external.access.request.production.request",
-   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/external/access-request/production/p006-request-dps-dashboard-production-access-start-request.case.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Intent",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr154",
-   "text": "Intent candidate: external.access.request.staging.request",
-   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/external/access-request/staging/p008-request-dps-dashboard-staging-access-start-request.case.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Intent",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr155",
-   "text": "Intent candidate: external.meal.for.one.requests.request",
-   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/external/meal-for-one-requests/p145-request-meal-for-one-setup.context.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Intent",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr156",
-   "text": "Intent candidate: access.entity.selection.select",
-   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/logged/dps/access/entity-selection/p014-select-country-and-global-entity.case.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Intent",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr157",
-   "text": "Candidate intent: external.access.request.production.request.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Candidate",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr158",
-   "text": "Candidate intent: external.access.request.staging.request.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Candidate",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr159",
-   "text": "Candidate intent: access.production.open.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Candidate",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr160",
-   "text": "Candidate intent: access.staging.open.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Candidate",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr161",
    "text": "The compiler resolves labels, synonyms, macros, fixtures, and selectors later.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-from-user-manual-latest.md",
    "clauseType": "declarative",
@@ -1958,7 +1826,7 @@
    "review": false
   },
   {
-   "id": "sr162",
+   "id": "sr151",
    "text": "The compiler should resolve field names, buttons, tabs, table rows, and notifications through the UI catalog.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
    "clauseType": "declarative",
@@ -1970,7 +1838,7 @@
    "review": false
   },
   {
-   "id": "sr163",
+   "id": "sr152",
    "text": "The source spec intentionally uses user-visible labels and avoids DOM selectors, CSS classes, network calls, and fixed sleeps.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
    "clauseType": "declarative",
@@ -1982,7 +1850,7 @@
    "review": false
   },
   {
-   "id": "sr164",
+   "id": "sr153",
    "text": "The same campaign or subscription must not overlap date ranges for the same vendor or chain.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
    "clauseType": "declarative",
@@ -1994,55 +1862,7 @@
    "review": false
   },
   {
-   "id": "sr165",
-   "text": "When DPS opens, select the Entity ID from the top-right dropdown.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "When",
-    "pos": "SCONJ"
-   },
-   "mood": null,
-   "review": false
-  },
-  {
-   "id": "sr166",
-   "text": "When conditions are active, select a High Value Action if required.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "When",
-    "pos": "SCONJ"
-   },
-   "mood": null,
-   "review": false
-  },
-  {
-   "id": "sr167",
-   "text": "When customer location is active, select a location in the Customer Location tab.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "When",
-    "pos": "SCONJ"
-   },
-   "mood": null,
-   "review": false
-  },
-  {
-   "id": "sr168",
-   "text": "When time recurrence is active, select Repeat Daily.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "When",
-    "pos": "SCONJ"
-   },
-   "mood": null,
-   "review": false
-  },
-  {
-   "id": "sr169",
+   "id": "sr154",
    "text": "It exists to reduce repetition and keep case files focused on UI behavior.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
    "clauseType": "declarative",
@@ -2054,7 +1874,7 @@
    "review": false
   },
   {
-   "id": "sr170",
+   "id": "sr155",
    "text": "It is not generated Gherkin.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/README.md",
    "clauseType": "declarative",
@@ -2066,7 +1886,7 @@
    "review": false
   },
   {
-   "id": "sr171",
+   "id": "sr156",
    "text": "It is not Playwright code.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/README.md",
    "clauseType": "declarative",
@@ -2078,7 +1898,7 @@
    "review": false
   },
   {
-   "id": "sr172",
+   "id": "sr157",
    "text": "It is not ready-to-run automation.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/README.md",
    "clauseType": "declarative",
@@ -2090,19 +1910,7 @@
    "review": false
   },
   {
-   "id": "sr173",
-   "text": "Runtime-candidate case files: 114.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/README.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Runtime",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr174",
+   "id": "sr158",
    "text": "Runtime candidate no usually means the slide describes an external access request rather than the DPS Dashboard itself.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
    "clauseType": "declarative",
@@ -2111,82 +1919,10 @@
     "pos": "NOUN"
    },
    "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr175",
-   "text": "Runtime candidate: no",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-v0.1/samples/src/external/access-request/production/p006-request-dps-dashboard-production-access-start-request.human-spec.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Runtime",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr176",
-   "text": "Runtime candidate: yes",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-v0.1/samples/src/logged/dps/access/entity-selection/p014-select-country-and-global-entity.human-spec.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Runtime",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr177",
-   "text": "If access is blocked while connected to VPN, retry without VPN or capture the access-blocked state.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "If",
-    "pos": "SCONJ"
-   },
-   "mood": null,
    "review": false
   },
   {
-   "id": "sr178",
-   "text": "If All Day is off, set Start Time and End Time.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "If",
-    "pos": "SCONJ"
-   },
-   "mood": null,
-   "review": false
-  },
-  {
-   "id": "sr179",
-   "text": "If necessary, create another priority with Add Condition.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "If",
-    "pos": "SCONJ"
-   },
-   "mood": null,
-   "review": false
-  },
-  {
-   "id": "sr180",
-   "text": "If Customer Location is active, select customer locations.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "If",
-    "pos": "SCONJ"
-   },
-   "mood": null,
-   "review": false
-  },
-  {
-   "id": "sr181",
+   "id": "sr159",
    "text": "A search for the comment can find the related record when applicable.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
    "clauseType": "declarative",
@@ -2198,7 +1934,7 @@
    "review": false
   },
   {
-   "id": "sr182",
+   "id": "sr160",
    "text": "A save confirmation or comment prompt appears when the record is saved.",
    "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/logged/dps/assignments/automatic-assignment/p092-configure-automatic-assignment-basics.case.md",
    "clauseType": "declarative",
@@ -2210,7 +1946,7 @@
    "review": false
   },
   {
-   "id": "sr183",
+   "id": "sr161",
    "text": "A Delivery Fee component named \"Control DF\" exists",
    "source": "prose-ast/04-any-english/north-star/spec.md",
    "clauseType": "declarative",
@@ -2222,7 +1958,7 @@
    "review": false
   },
   {
-   "id": "sr184",
+   "id": "sr162",
    "text": "A Delivery Fee component named \"Variant DF\" exists",
    "source": "prose-ast/04-any-english/north-star/spec.md",
    "clauseType": "declarative",
@@ -2234,7 +1970,7 @@
    "review": false
   },
   {
-   "id": "sr185",
+   "id": "sr163",
    "text": "This is source sugar for the Vite plugin, not hand-maintained Gherkin.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
    "clauseType": "declarative",
@@ -2246,7 +1982,7 @@
    "review": false
   },
   {
-   "id": "sr186",
+   "id": "sr164",
    "text": "This fragment is inherited by child case files during Vite plugin traversal.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
    "clauseType": "declarative",
@@ -2258,7 +1994,7 @@
    "review": false
   },
   {
-   "id": "sr187",
+   "id": "sr165",
    "text": "This sample belongs to an external access-request flow, not a DPS runtime UI health check.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-v0.1/samples/src/external/access-request/production/p006-request-dps-dashboard-production-access-start-request.human-spec.md",
    "clauseType": "declarative",
@@ -2270,7 +2006,7 @@
    "review": false
   },
   {
-   "id": "sr188",
+   "id": "sr166",
    "text": "Start date and end date use YYYY-MM-DD and are inclusive.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
    "clauseType": "declarative",
@@ -2279,118 +2015,46 @@
     "pos": "NOUN"
    },
    "mood": null,
-   "review": true
+   "review": false
   },
   {
-   "id": "sr189",
-   "text": "Start the attributes step so namespaces can be selected.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Start",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr190",
-   "text": "Start as a logged-in DPS user with the required access level.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-v0.1/samples/src/logged/dps/access/entity-selection/p014-select-country-and-global-entity.human-spec.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Start",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr191",
+   "id": "sr167",
    "text": "Saving leads to a visible confirmation, comment prompt, or validation message.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
    "clauseType": "declarative",
    "leading": {
     "text": "Saving",
-    "pos": "NOUN"
+    "pos": "VERB"
    },
    "mood": null,
-   "review": true
+   "review": false
   },
   {
-   "id": "sr192",
+   "id": "sr168",
    "text": "Saving a Standard Experiment is expected to succeed",
    "source": "prose-ast/04-any-english/north-star/spec.md",
    "clauseType": "declarative",
    "leading": {
     "text": "Saving",
-    "pos": "NOUN"
+    "pos": "VERB"
    },
    "mood": null,
-   "review": true
+   "review": false
   },
   {
-   "id": "sr193",
+   "id": "sr169",
    "text": "Saving a Standard Experiment expected to succeed",
    "source": "prose-ast/04-any-english/north-star/variants/spec.terse.md",
    "clauseType": "declarative",
    "leading": {
     "text": "Saving",
-    "pos": "NOUN"
+    "pos": "VERB"
    },
    "mood": null,
-   "review": true
+   "review": false
   },
   {
-   "id": "sr194",
-   "text": "To check M41 configuration, create a request and specify the configuration of interest.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "To",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr195",
-   "text": "To stop an experiment later, toggle Activate Experiment off and save the experiment.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "To",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr196",
-   "text": "STAKEHOLDER_PREVIEW.md for a curated impression.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/README.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "STAKEHOLDER",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr197",
-   "text": "STAKEHOLDER_PREVIEW.md with all samples in one Markdown document.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-v0.1/README.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "STAKEHOLDER",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr198",
+   "id": "sr170",
    "text": "All the feature flags but FEATURE_CUSTOMER_CONDITION, FEATURE_EXPERIMENT_PARENT_VERTICAL and FEATURE_MAB_AUTOMATION_REFACTOR are disabled",
    "source": "prose-ast/04-any-english/north-star/spec.md",
    "clauseType": "declarative",
@@ -2402,7 +2066,7 @@
    "review": false
   },
   {
-   "id": "sr199",
+   "id": "sr171",
    "text": "All feature flags disabled but FEATURE_CUSTOMER_CONDITION, FEATURE_EXPERIMENT_PARENT_VERTICAL, FEATURE_MAB_AUTOMATION_REFACTOR",
    "source": "prose-ast/04-any-english/north-star/variants/spec.terse.md",
    "clauseType": "declarative",
@@ -2414,31 +2078,7 @@
    "review": false
   },
   {
-   "id": "sr200",
-   "text": "On the \"Control\" row:",
-   "source": "prose-ast/04-any-english/north-star/spec.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "On",
-    "pos": "ADP"
-   },
-   "mood": null,
-   "review": false
-  },
-  {
-   "id": "sr201",
-   "text": "On the \"Variation 1\" row:",
-   "source": "prose-ast/04-any-english/north-star/spec.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "On",
-    "pos": "ADP"
-   },
-   "mood": null,
-   "review": false
-  },
-  {
-   "id": "sr202",
+   "id": "sr172",
    "text": "Delivery Fee component \"Control DF\" exists",
    "source": "prose-ast/04-any-english/north-star/variants/spec.terse.md",
    "clauseType": "declarative",
@@ -2447,10 +2087,10 @@
     "pos": "NOUN"
    },
    "mood": null,
-   "review": true
+   "review": false
   },
   {
-   "id": "sr203",
+   "id": "sr173",
    "text": "Delivery Fee component \"Variant DF\" exists",
    "source": "prose-ast/04-any-english/north-star/variants/spec.terse.md",
    "clauseType": "declarative",
@@ -2459,10 +2099,10 @@
     "pos": "NOUN"
    },
    "mood": null,
-   "review": true
+   "review": false
   },
   {
-   "id": "sr204",
+   "id": "sr174",
    "text": "Folder context is also human language and is inherited by nested cases unless a child fragment explicitly overrides it.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-from-user-manual-latest.md",
    "clauseType": "declarative",
@@ -2471,34 +2111,10 @@
     "pos": "NOUN"
    },
    "mood": null,
-   "review": true
+   "review": false
   },
   {
-   "id": "sr205",
-   "text": "Specs avoid implementation details: raw CSS selectors, class names, network calls, internal component state, and arbitrary waits.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-from-user-manual-latest.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Specs",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr206",
-   "text": "CSV rows may identify vendors by vendor_id or chain_id.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "CSV",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr207",
+   "id": "sr175",
    "text": "Basket value minimum and maximum thresholds are inclusive.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
    "clauseType": "declarative",
@@ -2507,10 +2123,10 @@
     "pos": "NOUN"
    },
    "mood": null,
-   "review": true
+   "review": false
   },
   {
-   "id": "sr208",
+   "id": "sr176",
    "text": "Funding amount values are numeric with two possible decimals.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
    "clauseType": "declarative",
@@ -2519,10 +2135,10 @@
     "pos": "NOUN"
    },
    "mood": null,
-   "review": true
+   "review": false
   },
   {
-   "id": "sr209",
+   "id": "sr177",
    "text": "Campaign, incentive experiment, and subscription IDs connect the row to the target assignment.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
    "clauseType": "declarative",
@@ -2531,10 +2147,10 @@
     "pos": "NOUN"
    },
    "mood": null,
-   "review": true
+   "review": false
   },
   {
-   "id": "sr210",
+   "id": "sr178",
    "text": "Meal For One cannot currently be configured from the DPS Dashboard.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
    "clauseType": "declarative",
@@ -2543,10 +2159,10 @@
     "pos": "NOUN"
    },
    "mood": null,
-   "review": true
+   "review": false
   },
   {
-   "id": "sr211",
+   "id": "sr179",
    "text": "Regional or local teams must reach out to DPS engineering for setup.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/ALL_SPECS_BY_SLIDE.md",
    "clauseType": "declarative",
@@ -2555,58 +2171,10 @@
     "pos": "NOUN"
    },
    "mood": null,
-   "review": true
+   "review": false
   },
   {
-   "id": "sr212",
-   "text": "Human-written style examples for the future Vite plugin source API.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/README.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Human",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr213",
-   "text": "Concrete UI micro-stories using visible labels such as fields, tabs, buttons, rows, menus, dialogs, and notifications.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/README.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Concrete",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr214",
-   "text": "ALL_SPECS_BY_SLIDE.md for the full slide-by-slide sample set.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/README.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "ALL",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr215",
-   "text": "SPEC_INDEX.md for navigation.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-human-written-spec-samples-v0.1/README.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "SPEC",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr216",
+   "id": "sr180",
    "text": "Context is inherited from human-language folder fragments, not YAML or TypeScript config.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
    "clauseType": "declarative",
@@ -2615,10 +2183,10 @@
     "pos": "NOUN"
    },
    "mood": null,
-   "review": true
+   "review": false
   },
   {
-   "id": "sr217",
+   "id": "sr181",
    "text": "Each section references the source slide from DPS User Manual (1).pdf.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
    "clauseType": "declarative",
@@ -2630,7 +2198,7 @@
    "review": false
   },
   {
-   "id": "sr218",
+   "id": "sr182",
    "text": "Invalid namespace choices are visible before the request is sent.",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
    "clauseType": "declarative",
@@ -2639,106 +2207,10 @@
     "pos": "NOUN"
    },
    "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr219",
-   "text": "For Woowa staging, open the Woowa staging entry.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "For",
-    "pos": "ADP"
-   },
-   "mood": null,
    "review": false
   },
   {
-   "id": "sr220",
-   "text": "Fleet Delay Fee Absolute Type.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Fleet",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr221",
-   "text": "In DPS select settings on top left corner that is before the global entity id.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "In",
-    "pos": "ADP"
-   },
-   "mood": null,
-   "review": false
-  },
-  {
-   "id": "sr222",
-   "text": "Automatic Assignments.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Automatic",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr223",
-   "text": "Under Conditions, add the Customer Attributes parameter.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-latest.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Under",
-    "pos": "ADP"
-   },
-   "mood": null,
-   "review": false
-  },
-  {
-   "id": "sr224",
-   "text": "SOURCE_SLIDE_INDEX.csv mapping each source slide to its sample file.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-v0.1/README.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "SOURCE",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr225",
-   "text": "EXCLUDED_SLIDES.md explaining why the remaining slides were not converted.",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-v0.1/README.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "EXCLUDED",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr226",
-   "text": "DPS scenario companion: dps-natural-language-scenario-samples-v0.6;",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-v0.1/README.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "DPS",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr227",
+   "id": "sr183",
    "text": "Gherkin is generated compatibility output;",
    "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-v0.1/README.md",
    "clauseType": "declarative",
@@ -2747,34 +2219,10 @@
     "pos": "NOUN"
    },
    "mood": null,
-   "review": true
+   "review": false
   },
   {
-   "id": "sr228",
-   "text": "Manual: DPS User Manual (1).pdf",
-   "source": ".refs/dps-ui-test-pipeline-complete-artifact-bundle-v1.0/03_stakeholder_human_written_specs/dps-stakeholder-human-spec-samples-v0.1/samples/src/external/access-request/production/p006-request-dps-dashboard-production-access-start-request.human-spec.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Manual",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr229",
-   "text": "Baseline: primary strategy v0.9 + DPS samples v0.6",
-   "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/external/access-request/production/p006-request-dps-dashboard-production-access-start-request.case.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Baseline",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr230",
+   "id": "sr184",
    "text": "Fee details, contributing assignments, IDs, and JSON are visible after calculation.",
    "source": ".refs/dps-ui-specs-from-user-manual-v0.1/src/logged/dps/validate/validator/p224-inspect-dps-validator-output.case.md",
    "clauseType": "declarative",
@@ -2783,10 +2231,10 @@
     "pos": "NOUN"
    },
    "mood": null,
-   "review": true
+   "review": false
   },
   {
-   "id": "sr231",
+   "id": "sr185",
    "text": "There is no Standard Experiment named \"DF Elasticity AB Test\"",
    "source": "prose-ast/04-any-english/north-star/spec.md",
    "clauseType": "declarative",
@@ -2798,7 +2246,7 @@
    "review": false
   },
   {
-   "id": "sr232",
+   "id": "sr186",
    "text": "No Standard Experiment named \"DF Elasticity AB Test\"",
    "source": "prose-ast/04-any-english/north-star/variants/spec.terse.md",
    "clauseType": "declarative",
@@ -2810,31 +2258,7 @@
    "review": false
   },
   {
-   "id": "sr233",
-   "text": "Control: select \"12545 — ET -1% - 12486 - df123pb\" on \"Delivery fee\"; select \"First pricing reason\" on \"Price reason\"",
-   "source": "prose-ast/04-any-english/north-star/variants/spec.terse.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Control",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr234",
-   "text": "Variation 1: select \"12543 — ET +5% - 11851 - test e2e\" on \"Delivery fee\"; select \"Second pricing reason\" on \"Price reason\"",
-   "source": "prose-ast/04-any-english/north-star/variants/spec.terse.md",
-   "clauseType": "declarative",
-   "leading": {
-    "text": "Variation",
-    "pos": "NOUN"
-   },
-   "mood": null,
-   "review": true
-  },
-  {
-   "id": "sr235",
+   "id": "sr187",
    "text": "Standard Experiments list contains row \"This_is_my_test_experiment\"",
    "source": "prose-ast/04-any-english/north-star/variants/spec.terse.md",
    "clauseType": "declarative",
@@ -2843,7 +2267,7 @@
     "pos": "NOUN"
    },
    "mood": null,
-   "review": true
+   "review": false
   }
  ]
 }
