@@ -5,9 +5,7 @@ import test from "node:test";
 import { tree, type SemanticNode, type SemanticTree } from "@aaw/markdown";
 
 void test("sectionizes a journey spec into explicit section containment", async () => {
-  const artifact = await sectionized(
-    ".lab/dps/specs/price-schemes/components/delivery-fee/create-flat.spec.md",
-  );
+  const artifact = await sectionized("packages/markdown/test/fixtures/dps/create-flat.spec.md");
   const root = requireNode(artifact.root.children[0], "Expected a document section.");
   const visibleWorkflow = section({ root, text: "Visible workflow" });
   const visibleChildren = visibleWorkflow.children.map((child) => child.kind);
@@ -53,7 +51,7 @@ void test("sectionizes a journey spec into explicit section containment", async 
 
 void test("sectionizes a matrix spec without flattening table row scope", async () => {
   const artifact = await sectionized(
-    ".lab/dps/specs/assignments/experiments/partial-experiment-fallback.spec.md",
+    "packages/markdown/test/fixtures/dps/partial-experiment-fallback.spec.md",
   );
   const root = requireNode(artifact.root.children[0], "Expected a document section.");
   const businessRule = section({ root, text: "Business rule" });

@@ -55,7 +55,7 @@ void test("fails loud for unsupported Slice-2 assertion forms", () => {
 
 async function sliceGold(): Promise<SliceGold> {
   return JSON.parse(
-    await readFile("prose-ast/03-build-contract/gold/slice-2.json", "utf8"),
+    await readFile("packages/prose-ast/test/fixtures/slice-2.json", "utf8"),
   ) as SliceGold;
 }
 

@@ -28,10 +28,10 @@ export default tseslint.config(
   ...tseslint.configs.strictTypeChecked,
   ...tseslint.configs.stylisticTypeChecked,
   {
-    files: ["packages/**/*.ts", ".lab/**/*.ts"],
+    files: ["packages/**/*.ts"],
     languageOptions: {
       parserOptions: {
-        project: ["./packages/*/tsconfig.json", "./tsconfig.lab.json"],
+        project: ["./packages/*/tsconfig.json"],
         tsconfigRootDir: import.meta.dirname,
       },
     },

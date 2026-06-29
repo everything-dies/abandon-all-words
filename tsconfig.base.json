@@ -21,8 +21,6 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "paths": {
-      "@aaw/aaw": ["packages/aaw/src/index.ts"],
-      "@aaw/aaw/*": ["packages/aaw/src/*.ts"],
       "@aaw/cli": ["packages/cli/src/index.ts"],
       "@aaw/cli/*": ["packages/cli/src/*.ts"],
       "@aaw/core": ["packages/core/src/index.ts"],

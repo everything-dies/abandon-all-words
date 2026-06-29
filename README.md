@@ -31,13 +31,13 @@ CLI smoke examples:
 
 ```shell
 npm run build
-node dist/src/cli.js surface --specs .lab/dps/specs/assignments/experiments
-node dist/src/cli.js project --config .lab/dps/.aaw/e2i.json
-node dist/src/cli.js advise --spec .lab/dps/specs/price-schemes/components/delivery-fee/create-flat.spec.md --config .lab/dps/.aaw/e2i.json
+node packages/cli/dist/src/index.js parse .refs/dps-ui-specs-from-user-manual-v0.1/src --out /tmp/aaw-parse
+node packages/cli/dist/src/index.js linguistics .refs/dps-ui-specs-from-user-manual-v0.1/src --out /tmp/aaw-linguistics
+node packages/cli/dist/src/index.js evaluate-a1 prose-ast/04-any-english/gold --out /tmp/aaw-a1-evaluation.json
 ```
 
-`advise` defaults to the deterministic `mock` provider. Real local advisory uses
-`--provider ollama`; remote advisory uses `--provider openai` and requires an explicit API key.
+`parse` emits `prose-ast/v1` JSON, `linguistics` emits raw tool JSON, and `evaluate-a1` compares the
+current Stanza+benepar fusion against the ratified A1 gold.
 
 ## Tooling
 

@@ -1,18 +1,29 @@
 # archive/
 
-Superseded and historical material, **kept for reference/inspiration — not part of the active build.**
-Nothing here is imported by the live parser pipeline (`packages/core`, `cli`, `markdown`, `prose-ast`) or
-the validation harness. Everything was moved via `git mv`, so history is preserved (`git log --follow`).
+Superseded and historical material, **kept for reference/inspiration — not part of the active
+build.** Nothing here is imported by the live parser pipeline (`packages/core`, `cli`, `markdown`,
+`prose-ast`) or the validation harness. Everything was moved via `git mv`, so history is preserved
+(`git log --follow`).
 
-## Contents (Phase A)
+## Contents
 
 - `refs/abandon-all-words/` — a self-copy snapshot of the repo. Pure noise; referenced nowhere.
 - `feedback/` — dated async-review **session logs**. The live git-mailbox channel stays at
   `.feedback/channel/`.
-- `prose-ast/02-foundations/` — pre-pivot foundations design, superseded by `prose-ast/04-any-english/`.
+- `prose-ast/02-foundations/` — pre-pivot foundations design, superseded by
+  `prose-ast/04-any-english/`.
+- `packages/aaw/` — legacy deterministic human-spec interpreter package, including its old tests and
+  compiled artifacts. Superseded by the active `packages/{core,markdown,prose-ast,cli}` stack.
+- `lab/` — archived `.lab` DPS fixtures, evaluation labels, visitor/binding experiments, and
+  prose-ast spikes. This is no longer part of lint/build/test.
+- `prose-ast/01-current-state/` — early prose-ast notes superseded by the live A1/A2 work under
+  `prose-ast/04-any-english/`.
+- `prose-ast/prototype/` — throwaway parser experiments and scoring scripts superseded by the active
+  `packages/prose-ast` implementation and A1 validation harness.
+- `prose-ast/03-build-contract/` — non-gold build-contract design docs. The live gold fixtures were
+  promoted to `packages/prose-ast/test/fixtures/`.
+- `scripts/` — DPS-only helper scripts that depended on the archived `.lab`/`aaw` cluster.
+- `playwright.e2i.config.ts` — retired E2I Playwright config for the archived `aaw` runner.
+- `tsconfig.lab.json` — retired TypeScript config that only compiled `.lab`.
 
-## Pending (Phase B — coordinated de-wire, Codex)
-
-The parked **`aaw` interpretation/Playwright layer** + **`.lab` spikes** + `prose-ast/01-current-state` +
-`prose-ast/prototype` will land here once they're unwired from the build toolchain (workspace dep, tsconfig
-references, eslint/playwright globs, scripts). See the channel GO for that phase.
+The active build no longer references these paths.

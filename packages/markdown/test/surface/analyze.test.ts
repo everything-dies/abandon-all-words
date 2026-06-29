@@ -5,7 +5,7 @@ import test from "node:test";
 import { surface } from "@aaw/markdown";
 
 void test("analyzes sectioned product rules and decision tables with source anchors", async () => {
-  const path = ".lab/dps/specs/assignments/experiments/partial-experiment-fallback.spec.md";
+  const path = "packages/markdown/test/fixtures/dps/partial-experiment-fallback.spec.md";
   const content = await readFile(path, "utf8");
   const artifact = surface.parse({ path, content });
 

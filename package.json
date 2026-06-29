@@ -6,24 +6,20 @@
   "type": "module",
   "packageManager": "pnpm@10.12.1",
   "scripts": {
-    "build": "pnpm -r build && tsc -p tsconfig.lab.json",
+    "build": "pnpm -r build",
     "channel:inbox": "node scripts/channel.mjs inbox",
     "channel:mark-read": "node scripts/channel.mjs mark-read",
     "channel:watch": "node scripts/channel.mjs watch",
     "check": "pnpm run build && pnpm run lint && pnpm test && pnpm run format:check",
-    "eval:dps": "pnpm run build && node dist/.lab/dps/bindings/boundary-vertical.js",
-    "eval:dps:dependencies": "pnpm run build && node scripts/evaluate-dps-dependencies.mjs",
-    "format": "prettier --write \"*.md\" \"*.json\" \"*.js\" \"*.ts\" \"*.yml\" \"*.yaml\" \"docs/**/*.md\" \"packages/**/*.{md,json,jsonc,yml,yaml,js,mjs,cjs,ts}\" \".idea/**/*.md\" \".lab/**/*.{md,json,jsonc,yml,yaml,mjs,ts}\" \".vscode/**/*.{json,jsonc}\"",
-    "format:check": "prettier --check \"*.md\" \"*.json\" \"*.js\" \"*.ts\" \"*.yml\" \"*.yaml\" \"docs/**/*.md\" \"packages/**/*.{md,json,jsonc,yml,yaml,js,mjs,cjs,ts}\" \".idea/**/*.md\" \".lab/**/*.{md,json,jsonc,yml,yaml,mjs,ts}\" \".vscode/**/*.{json,jsonc}\"",
-    "lint": "eslint \"packages/**/*.ts\" \".lab/**/*.ts\"",
-    "test": "pnpm -r test",
-    "test:e2i": "AAW_CONFIG=.lab/dps/.aaw/e2i.json playwright test --config=playwright.e2i.config.ts"
+    "format": "prettier --write \"*.md\" \"*.json\" \"*.js\" \"*.ts\" \"*.yml\" \"*.yaml\" \"docs/**/*.md\" \"packages/**/*.{md,json,jsonc,yml,yaml,js,mjs,cjs,ts}\" \".idea/**/*.md\" \".vscode/**/*.{json,jsonc}\"",
+    "format:check": "prettier --check \"*.md\" \"*.json\" \"*.js\" \"*.ts\" \"*.yml\" \"*.yaml\" \"docs/**/*.md\" \"packages/**/*.{md,json,jsonc,yml,yaml,js,mjs,cjs,ts}\" \".idea/**/*.md\" \".vscode/**/*.{json,jsonc}\"",
+    "lint": "eslint \"packages/**/*.ts\"",
+    "test": "pnpm -r test"
   },
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "^4.7.2",
     "@eslint/compat": "^2.1.0",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.61.0",
     "@total-typescript/ts-reset": "^0.6.1",
     "@types/mdast": "^4.0.4",
     "@types/node": "^26.0.0",
@@ -38,7 +34,6 @@
     "typescript-eslint": "^8.61.1"
   },
   "dependencies": {
-    "@aaw/aaw": "workspace:*",
     "msw": "^2.14.6",
     "remark-gfm": "^4.0.1",
     "remark-parse": "^11.0.0",
