@@ -6,8 +6,17 @@ import { mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { performance } from "node:perf_hooks";
 
-import { fromRawLinguisticsDocument, fromRawLinguisticsStore, nodeKinds } from "../packages/prose-ast/dist/src/v1/index.js";
-import { phraseKind, phraseLevel, roleFromDeprel, tokenKind } from "../packages/prose-ast/dist/src/v1/kinds.js";
+import {
+  fromRawLinguisticsDocument,
+  fromRawLinguisticsStore,
+  nodeKinds,
+} from "../packages/prose-ast/dist/src/v1/index.js";
+import {
+  phraseKind,
+  phraseLevel,
+  roleFromDeprel,
+  tokenKind,
+} from "../packages/prose-ast/dist/src/v1/kinds.js";
 import { runRawLinguisticsPool } from "../packages/cli/dist/src/linguistics/pool.js";
 import { defaultRawLinguisticsTool } from "../packages/cli/dist/src/linguistics/tool.js";
 
@@ -36,8 +45,8 @@ const unescapePtb = new Map([
   ["-RCB-", "}"],
   ["-LSB-", "["],
   ["-RSB-", "]"],
-  ["``", "\""],
-  ["''", "\""],
+  ["``", '"'],
+  ["''", '"'],
 ]);
 
 const deprelConventionFamilies = [
@@ -48,8 +57,29 @@ const deprelConventionFamilies = [
   },
   {
     name: "nominal-oblique-analysis",
-    rationale: "UD nominal dependents headed through adposition/case alternate between nmod and obl.",
+    rationale:
+      "UD nominal dependents headed through adposition/case alternate between nmod and obl.",
     members: ["nmod", "obl"],
+  },
+];
+const borderlineDeprelConventionFamilies = [
+  {
+    members: ["acl", "advcl"],
+    name: "clausal-modifier-attachment",
+    rationale:
+      "UD relative/adverbial clause boundaries are a known annotation-choice edge; keep as substance, but report separately from pure attachment error.",
+  },
+  {
+    members: ["amod", "compound"],
+    name: "nominal-modifier-analysis",
+    rationale:
+      "UD compound versus adjectival modifier is lexicalized and annotation-sensitive; keep conservative buckets, but report as borderline convention.",
+  },
+  {
+    members: ["flat", "nummod"],
+    name: "flat-numeric-expression-analysis",
+    rationale:
+      "Names, measurements, and numeric expressions can alternate between flat and numeric modifier analyses across treebanks/tools.",
   },
 ];
 
@@ -516,7 +546,10 @@ function evenSample(records, target) {
 
   return items.length <= target
     ? items
-    : Array.from({ length: target }, (_, index) => items[Math.floor((index * items.length) / target)]).filter(Boolean);
+    : Array.from(
+        { length: target },
+        (_, index) => items[Math.floor((index * items.length) / target)],
+      ).filter(Boolean);
 }
 
 function gumJob(record) {
@@ -575,8 +608,16 @@ function evaluateGum(input) {
     }),
   );
   const tokenMetrics = tokenMetricTotals(evaluated);
+  const dirtyTokenMetrics = tokenMetricTotals(evaluated, {
+    ignoredGoldTokens: () => 0,
+    outcomes: (item) => item.allTokenOutcomes,
+  });
   const deprel = decompositionReport(evaluated.flatMap((item) => item.deprelMismatches));
-  const constituency = decompositionReport(evaluated.flatMap((item) => item.constituencyMismatches));
+  const dirtyDeprelRows = evaluated.flatMap((item) => item.allDeprelMismatches);
+  const dirtyDeprel = decompositionReport(dirtyDeprelRows);
+  const constituency = decompositionReport(
+    evaluated.flatMap((item) => item.constituencyMismatches),
+  );
 
   return {
     sample: input.heldOut.sample,
@@ -591,14 +632,36 @@ function evaluateGum(input) {
     decomposition: {
       deprel,
       constituency,
+      deprelBorderlineConventions: borderlineConventionReport(
+        evaluated.flatMap((item) => item.deprelMismatches),
+      ),
       principles: {
-        alignment: "Any token/span mismatch caused by non-1:1 character-offset overlap is alignment.",
-        bracketing: "Constituency span/structure disagreements with token-boundary-aligned spans and no PTB-only scheme marker are bracketing.",
-        constituencyConvention: "Same span and same PTB base category with differing function tag is convention.",
-        constituencyScheme: "PTB-only NML/NX/PRN nodes and missing function-tagged phrase nodes are scheme.",
+        alignment:
+          "Any token/span mismatch caused by non-1:1 character-offset overlap is alignment.",
+        borderlineDeprelConventionFamilies,
+        bracketing:
+          "Constituency span/structure disagreements with token-boundary-aligned spans and no PTB-only scheme marker are bracketing.",
+        constituencyConvention:
+          "Same span and same PTB base category with differing function tag is convention.",
+        constituencyScheme:
+          "PTB-only NML/NX/PRN nodes and missing function-tagged phrase nodes are scheme.",
         deprelConventionFamilies,
-        segmentation: "Same-offset deprel mismatches where either base relation is punct are segmentation, not grammatical attachment substance.",
+        segmentation:
+          "Same-offset deprel mismatches where either base relation is punct are segmentation, not grammatical attachment substance.",
       },
+    },
+    placeholderExclusion: {
+      after: {
+        deprelBuckets: bucketCounts(deprel),
+        metrics: tokenMetrics,
+      },
+      alignmentSplit: alignmentSplitReport(dirtyDeprelRows),
+      before: {
+        deprelBuckets: bucketCounts(dirtyDeprel),
+        metrics: dirtyTokenMetrics,
+      },
+      ignoredGoldTokens: tokenMetrics.ignoredGoldTokens,
+      rule: "Gold tokens whose text matches /^_+$/ are GUM redaction/anonymization placeholders; they remain available for overlap/head mapping but are excluded from measurable token metrics.",
     },
     determinism: {
       byteIdentical: input.first.hash === input.second.hash,
@@ -624,6 +687,13 @@ function evaluateGumSentence(input) {
   }));
   const allGoldTokens = tokenNodes(input.gold).map((node, ordinal) => ({ node, ordinal }));
   const measurableGoldTokens = allGoldTokens.filter((gold) => !redactedPlaceholderToken(gold.node));
+  const allTokenOutcomes = allGoldTokens.map((gold) =>
+    tokenOutcome({
+      engineTokens,
+      gold,
+      goldTokens: allGoldTokens,
+    }),
+  );
   const tokenOutcomes = measurableGoldTokens.map((gold) =>
     tokenOutcome({
       engineTokens,
@@ -645,6 +715,8 @@ function evaluateGumSentence(input) {
       goldPhrases,
       goldTokens: allGoldTokens,
     }),
+    allDeprelMismatches: allTokenOutcomes.flatMap((outcome) => outcome.deprelMismatch),
+    allTokenOutcomes,
     deprelMismatches: tokenOutcomes.flatMap((outcome) => outcome.deprelMismatch),
     ignoredGoldTokens: allGoldTokens.length - measurableGoldTokens.length,
     tokenOutcomes,
@@ -721,14 +793,33 @@ function tokenOutcome(input) {
 
 function constituencyCounts(input) {
   const goldBySpan = phrasesBySpan(input.goldPhrases);
+  const engineBySpan = phraseCandidatesBySpan(input.enginePhrases);
   const exact = input.enginePhrases.filter((engine) => {
     const cats = goldBySpan.get(spanKey(engine.span)) ?? [];
 
     return catCandidates(engine).some((cat) => cats.includes(cat));
   }).length;
+  const goldExact = input.goldPhrases.filter((gold) => {
+    const cats = engineBySpan.get(spanKey(gold.span)) ?? [];
+
+    return cats.includes(catAttr(gold));
+  }).length;
+  const precision = ratio(exact, input.enginePhrases.length);
+  const recall = ratio(goldExact, input.goldPhrases.length);
+  const f1 = precision + recall === 0 ? 0 : (2 * precision * recall) / (precision + recall);
 
   return {
     exact,
+    parseval: {
+      engineBrackets: input.enginePhrases.length,
+      errorRate: 1 - f1,
+      f1,
+      goldBrackets: input.goldPhrases.length,
+      matchedEngineBrackets: exact,
+      matchedGoldBrackets: goldExact,
+      precision,
+      recall,
+    },
     total: input.enginePhrases.length,
   };
 }
@@ -816,18 +907,45 @@ function structuralReason(input) {
   return "phrase-span-present-in-one-tree-only";
 }
 
-function tokenMetricTotals(evaluated) {
-  const outcomes = evaluated.flatMap((item) => item.tokenOutcomes);
-  const ignoredGoldTokens = evaluated.reduce((sum, item) => sum + item.ignoredGoldTokens, 0);
+function tokenMetricTotals(evaluated, options = {}) {
+  const outcomesFor = options.outcomes ?? ((item) => item.tokenOutcomes);
+  const ignoredGoldTokensFor = options.ignoredGoldTokens ?? ((item) => item.ignoredGoldTokens);
+  const outcomes = evaluated.flatMap((item) => outcomesFor(item));
+  const ignoredGoldTokens = evaluated.reduce((sum, item) => sum + ignoredGoldTokensFor(item), 0);
   const constituency = evaluated
     .map((item) => item.constituency)
     .reduce(
       (sum, item) => ({
         exact: sum.exact + item.exact,
+        parseval: {
+          engineBrackets: sum.parseval.engineBrackets + item.parseval.engineBrackets,
+          goldBrackets: sum.parseval.goldBrackets + item.parseval.goldBrackets,
+          matchedEngineBrackets:
+            sum.parseval.matchedEngineBrackets + item.parseval.matchedEngineBrackets,
+          matchedGoldBrackets: sum.parseval.matchedGoldBrackets + item.parseval.matchedGoldBrackets,
+        },
         total: sum.total + item.total,
       }),
-      { exact: 0, total: 0 },
+      {
+        exact: 0,
+        parseval: {
+          engineBrackets: 0,
+          goldBrackets: 0,
+          matchedEngineBrackets: 0,
+          matchedGoldBrackets: 0,
+        },
+        total: 0,
+      },
     );
+  const precision = ratio(
+    constituency.parseval.matchedEngineBrackets,
+    constituency.parseval.engineBrackets,
+  );
+  const recall = ratio(
+    constituency.parseval.matchedGoldBrackets,
+    constituency.parseval.goldBrackets,
+  );
+  const f1 = precision + recall === 0 ? 0 : (2 * precision * recall) / (precision + recall);
 
   return {
     attributes: Object.fromEntries(
@@ -850,6 +968,13 @@ function tokenMetricTotals(evaluated) {
       total: outcomes.length,
     },
     constituency,
+    constituencyParseval: {
+      ...constituency.parseval,
+      errorRate: 1 - f1,
+      f1,
+      precision,
+      recall,
+    },
     ignoredGoldTokens,
     tokens: outcomes.length,
   };
@@ -857,8 +982,9 @@ function tokenMetricTotals(evaluated) {
 
 function decompositionReport(items) {
   const total = items.length;
-  const buckets = [...new Set(items.map((item) => item.bucket))]
-    .sort((left, right) => bucketOrder(left) - bucketOrder(right) || left.localeCompare(right));
+  const buckets = [...new Set(items.map((item) => item.bucket))].sort(
+    (left, right) => bucketOrder(left) - bucketOrder(right) || left.localeCompare(right),
+  );
   const byBucket = buckets.map((bucket) => {
     const rows = items.filter((item) => item.bucket === bucket);
 
@@ -886,14 +1012,16 @@ function mismatch(input) {
 }
 
 function bucketOrder(bucket) {
-  return {
-    alignment: 1,
-    convention: 0,
-    bracketing: 4,
-    scheme: 3,
-    segmentation: 2,
-    substance: 5,
-  }[bucket] ?? 99;
+  return (
+    {
+      alignment: 1,
+      convention: 0,
+      bracketing: 4,
+      scheme: 3,
+      segmentation: 2,
+      substance: 5,
+    }[bucket] ?? 99
+  );
 }
 
 function segmentationMechanism(rows) {
@@ -909,6 +1037,74 @@ function tokenMechanism(rows) {
       rows.map((item) => `${item.engineText ?? ""}\t${item.enginePos ?? ""}`),
     ),
     topGoldTokenPos: topCounts(rows.map((item) => `${item.goldText ?? ""}\t${item.goldPos ?? ""}`)),
+  };
+}
+
+function bucketCounts(report) {
+  return Object.fromEntries(
+    Object.entries(report.buckets).map(([bucket, item]) => [bucket, item.count]),
+  );
+}
+
+function alignmentSplitReport(rows) {
+  const alignment = rows.filter((row) => row.bucket === "alignment");
+  const redactedPlaceholder = alignment.filter(redactedPlaceholderMismatch);
+  const genuineBoundary = alignment.filter((row) => !redactedPlaceholderMismatch(row));
+
+  return {
+    beforePlaceholderExclusion: alignment.length,
+    genuineBoundary: {
+      count: genuineBoundary.length,
+      mechanism: tokenMechanism(genuineBoundary),
+      share: ratio(genuineBoundary.length, alignment.length),
+      topPairs: topPairs(genuineBoundary),
+    },
+    redactedPlaceholder: {
+      count: redactedPlaceholder.length,
+      mechanism: tokenMechanism(redactedPlaceholder),
+      share: ratio(redactedPlaceholder.length, alignment.length),
+      topPairs: topPairs(redactedPlaceholder),
+    },
+  };
+}
+
+function redactedPlaceholderMismatch(row) {
+  return redactedPlaceholderText(row.engineText) || redactedPlaceholderText(row.goldText);
+}
+
+function borderlineConventionReport(rows) {
+  const substance = rows.filter((row) => row.bucket === "substance");
+  const families = borderlineDeprelConventionFamilies.map((family) => {
+    const matches = substance.filter((row) => {
+      const engine = baseDeprel(normalizedDeprel(row.engine));
+      const gold = baseDeprel(normalizedDeprel(row.gold));
+
+      return family.members.includes(engine) && family.members.includes(gold);
+    });
+
+    return {
+      count: matches.length,
+      members: family.members,
+      name: family.name,
+      rationale: family.rationale,
+      shareOfSubstance: ratio(matches.length, substance.length),
+      topPairs: topPairs(matches),
+    };
+  });
+  const count = families.reduce((sum, family) => sum + family.count, 0);
+
+  return {
+    adjustedPureSubstanceUpperBound: {
+      count: substance.length - count,
+      shareOfAllDeprelMismatches: ratio(substance.length - count, rows.length),
+      shareOfSubstance: ratio(substance.length - count, substance.length),
+    },
+    count,
+    families,
+    note: "Conservative reporting only: these rows remain in substance, but are known UD annotation-choice edges rather than a pure-error core.",
+    shareOfAllDeprelMismatches: ratio(count, rows.length),
+    shareOfSubstance: ratio(count, substance.length),
+    substanceCount: substance.length,
   };
 }
 
@@ -1150,7 +1346,11 @@ function tokenNodes(node) {
 }
 
 function redactedPlaceholderToken(node) {
-  return /^_+$/u.test(node.text);
+  return redactedPlaceholderText(node.text);
+}
+
+function redactedPlaceholderText(value) {
+  return typeof value === "string" && /^_+$/u.test(value);
 }
 
 function phraseNodes(node) {
@@ -1167,6 +1367,14 @@ function phrasesBySpan(nodes) {
     const key = spanKey(node.span);
 
     return new Map([...sum, [key, [...(sum.get(key) ?? []), catAttr(node)]]]);
+  }, new Map());
+}
+
+function phraseCandidatesBySpan(nodes) {
+  return nodes.reduce((sum, node) => {
+    const key = spanKey(node.span);
+
+    return new Map([...sum, [key, [...(sum.get(key) ?? []), ...catCandidates(node)]]]);
   }, new Map());
 }
 
@@ -1372,10 +1580,8 @@ function summary(report) {
   return {
     dps: {
       docs: report.dps.corpus.documents,
-      imperativeGoldKnownMisTagRate:
-        report.dps.imperativeProbe.goldKnown.leadingVerbMisTagRate,
-      imperativeMoodNonVerbRate:
-        report.dps.imperativeProbe.engineMoodImperatives.nonVerbRate,
+      imperativeGoldKnownMisTagRate: report.dps.imperativeProbe.goldKnown.leadingVerbMisTagRate,
+      imperativeMoodNonVerbRate: report.dps.imperativeProbe.engineMoodImperatives.nonVerbRate,
       kindFallbacks: report.dps.kindCoverage.fallbackKinds,
       sentences: report.dps.corpus.sentences,
     },
