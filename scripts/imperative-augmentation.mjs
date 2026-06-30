@@ -21,14 +21,17 @@ const outDir = join(repoRoot, "prose-ast/04-any-english/augmentation");
 const resultsDir = join(repoRoot, "prose-ast/04-any-english/results");
 const batchFile = join(outDir, "imperative-initial-batch.conllu");
 const reportFile = join(resultsDir, "imperative-augmentation-step1.json");
-const targetBatchSize = Number.parseInt(process.env.AAW_AUGMENT_BATCH_SIZE ?? "750", 10);
-const validationSampleSize = Number.parseInt(process.env.AAW_AUGMENT_VALIDATION_SAMPLE ?? "50", 10);
+const targetBatchSize = Number.parseInt(process.env.AAW_AUGMENT_BATCH_SIZE ?? "1000", 10);
+const validationSampleSize = Number.parseInt(
+  process.env.AAW_AUGMENT_VALIDATION_SAMPLE ?? "100",
+  10,
+);
 const seed = process.env.AAW_AUGMENT_SEED ?? "aaw-imperative-augmentation-step1-v0";
 const llmJudgeModel = process.env.AAW_AUGMENT_JUDGE_MODEL ?? "llama3.1:8b";
 const llmJudgeBatchSize = Number.parseInt(process.env.AAW_AUGMENT_JUDGE_BATCH_SIZE ?? "50", 10);
-const syntheticTarget = Number.parseInt(process.env.AAW_AUGMENT_SYNTHETIC_TARGET ?? "1080", 10);
+const syntheticTarget = Number.parseInt(process.env.AAW_AUGMENT_SYNTHETIC_TARGET ?? "4400", 10);
 const syntheticBatchSize = Number.parseInt(
-  process.env.AAW_AUGMENT_SYNTHETIC_BATCH_SIZE ?? "60",
+  process.env.AAW_AUGMENT_SYNTHETIC_BATCH_SIZE ?? "40",
   10,
 );
 const skipLlmJudge = process.env.AAW_AUGMENT_SKIP_LLM === "1";
@@ -97,6 +100,141 @@ const syntheticThemes = [
   "navigation and map tasks",
   "photography and filming tasks",
 ];
+const syntheticFrames = [
+  "complex-object",
+  "pp",
+  "particle",
+  "conjunction",
+  "conditional",
+  "fronted-before",
+];
+const determiners = new Set(["a", "an", "the", "your"]);
+const syntheticPrepositions = new Set([
+  "about",
+  "above",
+  "according",
+  "across",
+  "after",
+  "against",
+  "along",
+  "among",
+  "around",
+  "as",
+  "at",
+  "before",
+  "behind",
+  "below",
+  "beneath",
+  "beside",
+  "besides",
+  "between",
+  "beyond",
+  "by",
+  "despite",
+  "during",
+  "except",
+  "for",
+  "from",
+  "in",
+  "inside",
+  "into",
+  "like",
+  "near",
+  "of",
+  "off",
+  "on",
+  "onto",
+  "outside",
+  "over",
+  "past",
+  "since",
+  "through",
+  "throughout",
+  "to",
+  "toward",
+  "towards",
+  "under",
+  "underneath",
+  "until",
+  "up",
+  "upon",
+  "via",
+  "with",
+  "within",
+  "without",
+]);
+const syntheticParticles = new Set([
+  "up",
+  "off",
+  "on",
+  "out",
+  "in",
+  "down",
+  "back",
+  "away",
+  "over",
+]);
+const unsupportedObjectWords = new Set([
+  "after",
+  "again",
+  "although",
+  "and",
+  "as",
+  "because",
+  "before",
+  "but",
+  "during",
+  "for",
+  "if",
+  "of",
+  "online",
+  "or",
+  "than",
+  "then",
+  "until",
+  "when",
+  "whether",
+  "while",
+  ...syntheticPrepositions,
+  ...syntheticParticles,
+]);
+const unsupportedConditionalWords = new Set([
+  "am",
+  "are",
+  "be",
+  "been",
+  "being",
+  "does",
+  "has",
+  "have",
+  "he",
+  "her",
+  "him",
+  "is",
+  "it",
+  "me",
+  "not",
+  "she",
+  "them",
+  "they",
+  "us",
+  "we",
+  "you",
+]);
+const unsupportedNominalWords = new Set([
+  ...unsupportedObjectWords,
+  ...unsupportedConditionalWords,
+  "always",
+  "never",
+  "now",
+  "one",
+  "ones",
+  "please",
+  "soon",
+  "today",
+  "tomorrow",
+  "yesterday",
+]);
 
 async function main() {
   const heldOut = await readHeldOut();
@@ -109,9 +247,6 @@ async function main() {
     parsedSources,
     verbNet,
   });
-  const transformedCandidates = transformed.flatMap((row) =>
-    row.result.accepted === true ? [row.result.candidate] : [],
-  );
   const transformedRejections = transformed.flatMap((row) =>
     row.result.accepted === true
       ? []
@@ -129,7 +264,7 @@ async function main() {
         heldOut,
         nounAmbiguousLemmas,
       });
-  const candidates = [...transformedCandidates, ...synthesized.candidates];
+  const candidates = synthesized.candidates;
 
   const judged = skipLlmJudge
     ? candidates.map(assumeKeptByJudge)
@@ -160,6 +295,7 @@ async function main() {
     },
     collisionCheck: collisionReport({ heldOut, rejectionTotals, selected }),
     discipline: {
+      corpusTransformSelected: false,
       deterministic: true,
       fixedSeed: seed,
       linguisticValidationGate: skipLlmJudge ? "skipped-by-env" : "ollama-llm-judge",
@@ -205,10 +341,13 @@ async function main() {
     })),
     synthesis: {
       batchSize: syntheticBatchSize,
+      frames: syntheticFrames,
+      frameStrategy: "cycle one required supported frame per LLM generation batch",
       model: skipLlmJudge ? "skipped" : llmJudgeModel,
       target: syntheticTarget,
       themes: syntheticThemes,
     },
+    structuralDiversity: structuralDiversityReport(selected),
     validation,
     verbNet: {
       agentiveLemmas: verbNet.lemmas.size,
@@ -745,6 +884,7 @@ async function synthesizeCandidates(input) {
       const generated = await generateSyntheticBatch({
         batchIndex: index,
         count: syntheticBatchSize,
+        frame: syntheticFrames[index % syntheticFrames.length],
         theme: syntheticThemes[index % syntheticThemes.length],
       });
 
@@ -829,19 +969,28 @@ async function generateSyntheticBatch(input) {
 function syntheticPrompt(input) {
   return `Generate ${String(input.count)} clean English imperative training examples.
 Batch ${String(input.batchIndex + 1)} focus: ${input.theme}.
+Required frame for every item in this batch: ${input.frame}.
 
 Return JSON only:
-{"items":[{"text":"Open the account.","verb":"open"}]}
+{"items":[{"frame":"pp","text":"Cover the pot with a lid."}]}
 
 Rules:
 - Each sentence must be a natural second-person imperative command with omitted subject "you".
-- Each sentence must be exactly one clause and end with a period.
+- The main command must be imperative and end with a period.
 - Prefer leading verbs that can also be common nouns in another context, but do not repeat a verb more than twice.
 - Use verbs and object nouns that fit the batch focus; avoid repeating generic examples like "Close the window" or "Submit the form".
-- Avoid dates, years, names, brands, URLs, historical facts, reflexives, pronouns, particles, prepositions, adverbs, numbers, and modal auxiliaries.
-- Use exactly this surface pattern: "<Verb> <determiner> <singular common noun>."
-- Determiner must be one of: the, a, an, your.
-- Do not use modifiers, compounds, phrasal verbs, multiword verbs, or object phrases longer than two words.
+- Every item must be unique within the batch and must not copy any sentence shown in this prompt.
+- Avoid dates, years, names, brands, URLs, historical facts, reflexives, object pronouns, numbers, and modal auxiliaries.
+- Use ONLY the required frame shape for this batch:
+  1. complex-object: "<Verb> <determiner> <modifier> <noun>." Example only, do not copy: "Archive the customer receipt folder."
+  2. pp: "<Verb> <determiner> <noun> <preposition> <determiner> <noun>." Example only, do not copy: "Place the invoice in the review queue."
+  3. particle: "<Verb> <particle> <determiner> <noun>." Example only, do not copy: "Set up the backup profile."
+  4. conjunction: "<Verb> <determiner> <noun> and <verb> <determiner> <noun>." Example only, do not copy: "Open the menu and choose the account tab."
+  5. conditional: "<Verb> <determiner> <noun> if <determiner> <noun> <present-tense verb>." Example only, do not copy: "Save the draft if the warning appears."
+  6. fronted-before: "Before <verb-ing>, <verb> <determiner> <noun phrase>." Example only, do not copy: "Before exporting, review the summary page."
+- Keep object noun phrases short but not always one word; examples: "account settings panel", "delivery fee field", "status menu".
+- Determiners must be one of: the, a, an, your.
+- Do not use contractions, pronouns, multiword proper names, quoted strings, parentheticals, semicolons, colons, slashes, or digits.
 - Do not explain.`;
 }
 
@@ -865,13 +1014,14 @@ function syntheticCandidate(input) {
     return rejected("synthetic-invalid-text");
   }
 
-  const tokens = syntheticTokens(text);
+  const analysis = syntheticAnalysis(text);
 
-  if (tokens.length === 0) {
+  if (analysis === null) {
     return rejected("synthetic-unlabelable");
   }
 
-  const leadingLemma = normalizedLemma(tokens[0].lemma);
+  const root = rootToken(analysis.tokens);
+  const leadingLemma = normalizedLemma(root?.lemma ?? "");
 
   return {
     accepted: true,
@@ -884,11 +1034,11 @@ function syntheticCandidate(input) {
         sourceSentId: `synth-${String(input.index + 1).padStart(4, "0")}`,
         sourceText: text,
         text,
-        tokens,
+        tokens: analysis.tokens,
       }),
       id: `synthetic-llm:synth-${String(input.index + 1).padStart(4, "0")}`,
       leading: {
-        form: tokens[0]?.form ?? "",
+        form: root?.form ?? "",
         heldOutLeadingCollision: input.heldOut.leading.has(leadingLemma),
         lemma: leadingLemma,
         nounAmbiguous: input.nounAmbiguousLemmas.has(leadingLemma),
@@ -902,9 +1052,10 @@ function syntheticCandidate(input) {
         sentId: `synth-${String(input.index + 1).padStart(4, "0")}`,
         text,
       },
+      structure: analysis.structure,
       text,
-      tokens,
-      validation: validationSignals(tokens),
+      tokens: analysis.tokens,
+      validation: validationSignals(analysis.tokens),
     },
     normalized,
   };
@@ -916,132 +1067,532 @@ function normalizeSyntheticText(value) {
   return /[.!?]$/u.test(trimmed) ? trimmed : `${trimmed}.`;
 }
 
-function syntheticTokens(text) {
-  const words = text.match(/[\p{L}][\p{L}'-]*|[.]/gu) ?? [];
+function syntheticAnalysis(text) {
+  const words = text.match(/[\p{L}][\p{L}'-]*|[,.]/gu) ?? [];
 
   if (
-    words.length !== 4 ||
+    words.length < 4 ||
     words.at(-1) !== "." ||
-    words.slice(0, -1).some((word) => !/^[\p{L}][\p{L}'-]*$/u.test(word))
+    words.some((word) => word.includes("'")) ||
+    words.slice(0, -1).some((word) => !/^(?:[\p{L}][\p{L}'-]*|,)$/u.test(word))
   ) {
-    return [];
+    return null;
   }
 
-  const root = words[0];
-  const determiner = words[1].toLowerCase();
-  const objectHeadIndex = 2;
-  const objectHeadId = objectHeadIndex + 1;
+  const parsers = [
+    frontedBeforeAnalysis,
+    conjunctionAnalysis,
+    conditionalAnalysis,
+    particleAnalysis,
+    ppAnalysis,
+    complexObjectAnalysis,
+  ];
 
-  if (!["the", "a", "an", "your"].includes(determiner)) {
-    return [];
+  return (
+    parsers
+      .map((parse) => parse(words))
+      .find((analysis) => analysis !== null && isStructurallyValidImperative(analysis.tokens)) ??
+    null
+  );
+}
+
+function complexObjectAnalysis(words) {
+  const lexical = words.slice(0, -1);
+
+  if (lexical.slice(1).some((word) => unsupportedComplexObjectWord(word))) {
+    return null;
   }
 
-  return words.map((word, index) => {
-    const id = index + 1;
-
-    if (index === 0) {
-      return {
-        deps: "0:root",
-        deprel: "root",
-        feats: {
-          Mood: "Imp",
-          Person: "2",
-          VerbForm: "Fin",
-        },
-        form: capitalize(normalizedLemma(root)),
-        head: 0,
-        id,
-        lemma: normalizedLemma(root),
-        misc: "_",
-        upos: "VERB",
-        xpos: "VB",
-      };
-    }
-
-    if (word === ".") {
-      return {
-        deps: "1:punct",
-        deprel: "punct",
-        feats: {},
-        form: ".",
-        head: 1,
-        id,
-        lemma: ".",
-        misc: "_",
-        upos: "PUNCT",
-        xpos: ".",
-      };
-    }
-
-    const lower = word.toLowerCase();
-
-    if (index === objectHeadIndex) {
-      return {
-        deps: "1:obj",
-        deprel: "obj",
-        feats: {
-          Number: "Sing",
-        },
-        form: lower,
-        head: 1,
-        id,
-        lemma: lower,
-        misc: "_",
-        upos: "NOUN",
-        xpos: "NN",
-      };
-    }
-
-    if (index === 1 && lower !== "your") {
-      return {
-        deps: `${objectHeadId}:det`,
-        deprel: "det",
-        feats: {
-          Definite: lower === "the" ? "Def" : "Ind",
-          PronType: "Art",
-        },
-        form: lower,
-        head: objectHeadId,
-        id,
-        lemma: lower,
-        misc: "_",
-        upos: "DET",
-        xpos: "DT",
-      };
-    }
-
-    if (index === 1 && lower === "your") {
-      return {
-        deps: `${objectHeadId}:nmod:poss`,
-        deprel: "nmod:poss",
-        feats: {
-          Person: "2",
-          Poss: "Yes",
-          PronType: "Prs",
-        },
-        form: lower,
-        head: objectHeadId,
-        id,
-        lemma: lower,
-        misc: "_",
-        upos: "PRON",
-        xpos: "PRP$",
-      };
-    }
-
-    return {
-      deps: "1:dep",
-      deprel: "dep",
-      feats: {},
-      form: lower,
-      head: 1,
-      id,
-      lemma: lower,
-      misc: "_",
-      upos: "X",
-      xpos: "XX",
-    };
+  const root = imperativeVerbToken({ id: 1, word: lexical[0] });
+  const object = nounPhraseTokens({
+    deprel: "obj",
+    head: root.id,
+    startId: 2,
+    words: lexical.slice(1),
   });
+
+  return object === null
+    ? null
+    : analysis({
+        frame: object.tokens.length > 2 ? "complex-object" : "simple-object",
+        tokens: [
+          root,
+          ...object.tokens,
+          punctuationToken({ form: ".", head: root.id, id: words.length }),
+        ],
+      });
+}
+
+function unsupportedComplexObjectWord(word) {
+  const lower = word.toLowerCase();
+
+  return lower.includes("'") || unsupportedObjectWords.has(lower);
+}
+
+function ppAnalysis(words) {
+  const lexical = words.slice(0, -1);
+  const prepIndex = lexical.findIndex(
+    (word, index) => index > 2 && syntheticPrepositions.has(word.toLowerCase()),
+  );
+
+  if (prepIndex < 0) {
+    return null;
+  }
+
+  const root = imperativeVerbToken({ id: 1, word: lexical[0] });
+  const object = nounPhraseTokens({
+    deprel: "obj",
+    head: root.id,
+    startId: 2,
+    words: lexical.slice(1, prepIndex),
+  });
+  const prepId = prepIndex + 1;
+  const oblique = nounPhraseTokens({
+    deprel: "obl",
+    head: root.id,
+    startId: prepId + 1,
+    words: lexical.slice(prepIndex + 1),
+  });
+
+  if (object === null || oblique === null) {
+    return null;
+  }
+
+  return analysis({
+    frame: "pp",
+    tokens: [
+      root,
+      ...object.tokens,
+      functionWordToken({
+        deprel: "case",
+        form: lexical[prepIndex],
+        head: oblique.headId,
+        id: prepId,
+        lemma: lexical[prepIndex].toLowerCase(),
+        upos: "ADP",
+        xpos: "IN",
+      }),
+      ...oblique.tokens,
+      punctuationToken({ form: ".", head: root.id, id: words.length }),
+    ],
+  });
+}
+
+function particleAnalysis(words) {
+  const lexical = words.slice(0, -1);
+  const particle = lexical[1]?.toLowerCase() ?? "";
+
+  if (!syntheticParticles.has(particle)) {
+    return null;
+  }
+
+  const root = imperativeVerbToken({ id: 1, word: lexical[0] });
+  const object = nounPhraseTokens({
+    deprel: "obj",
+    head: root.id,
+    startId: 3,
+    words: lexical.slice(2),
+  });
+
+  return object === null
+    ? null
+    : analysis({
+        frame: "particle",
+        tokens: [
+          root,
+          functionWordToken({
+            deprel: "compound:prt",
+            form: lexical[1],
+            head: root.id,
+            id: 2,
+            lemma: particle,
+            upos: "ADP",
+            xpos: "RP",
+          }),
+          ...object.tokens,
+          punctuationToken({ form: ".", head: root.id, id: words.length }),
+        ],
+      });
+}
+
+function conjunctionAnalysis(words) {
+  const lexical = words.slice(0, -1);
+  const andIndex = lexical.findIndex((word) => word.toLowerCase() === "and");
+
+  if (andIndex < 3 || andIndex + 3 > lexical.length) {
+    return null;
+  }
+
+  const root = imperativeVerbToken({ id: 1, word: lexical[0] });
+  const firstObject = nounPhraseTokens({
+    deprel: "obj",
+    head: root.id,
+    startId: 2,
+    words: lexical.slice(1, andIndex),
+  });
+  const secondVerbId = andIndex + 2;
+  const secondVerb = verbToken({
+    deprel: "conj",
+    head: root.id,
+    id: secondVerbId,
+    word: lexical[andIndex + 1],
+  });
+  const secondObject = nounPhraseTokens({
+    deprel: "obj",
+    head: secondVerb.id,
+    startId: secondVerbId + 1,
+    words: lexical.slice(andIndex + 2),
+  });
+
+  return firstObject === null || secondObject === null
+    ? null
+    : analysis({
+        frame: "conjunction",
+        tokens: [
+          root,
+          ...firstObject.tokens,
+          functionWordToken({
+            deprel: "cc",
+            form: lexical[andIndex],
+            head: secondVerb.id,
+            id: andIndex + 1,
+            lemma: "and",
+            upos: "CCONJ",
+            xpos: "CC",
+          }),
+          secondVerb,
+          ...secondObject.tokens,
+          punctuationToken({ form: ".", head: root.id, id: words.length }),
+        ],
+      });
+}
+
+function conditionalAnalysis(words) {
+  const lexical = words.slice(0, -1);
+  const ifIndex = lexical.findIndex((word) => word.toLowerCase() === "if");
+
+  if (ifIndex < 3 || ifIndex + 4 > lexical.length) {
+    return null;
+  }
+
+  const root = imperativeVerbToken({ id: 1, word: lexical[0] });
+  const subjectWords = lexical.slice(ifIndex + 1, -1);
+  const subordinateVerb = lexical.at(-1) ?? "";
+
+  if (
+    unsupportedConditionalWord(subordinateVerb) ||
+    !isThirdPersonPresentVerb(subordinateVerb) ||
+    subjectWords.slice(1).some(unsupportedConditionalWord)
+  ) {
+    return null;
+  }
+
+  const object = nounPhraseTokens({
+    deprel: "obj",
+    head: root.id,
+    startId: 2,
+    words: lexical.slice(1, ifIndex),
+  });
+  const subordinateVerbId = lexical.length;
+  const subject = nounPhraseTokens({
+    deprel: "nsubj",
+    head: subordinateVerbId,
+    startId: ifIndex + 2,
+    words: subjectWords,
+  });
+
+  return object === null || subject === null
+    ? null
+    : analysis({
+        frame: "conditional",
+        tokens: [
+          root,
+          ...object.tokens,
+          functionWordToken({
+            deprel: "mark",
+            form: lexical[ifIndex],
+            head: subordinateVerbId,
+            id: ifIndex + 1,
+            lemma: "if",
+            upos: "SCONJ",
+            xpos: "IN",
+          }),
+          ...subject.tokens,
+          finiteVerbToken({
+            deprel: "advcl",
+            head: root.id,
+            id: subordinateVerbId,
+            word: subordinateVerb,
+          }),
+          punctuationToken({ form: ".", head: root.id, id: words.length }),
+        ],
+      });
+}
+
+function unsupportedConditionalWord(word) {
+  return unsupportedConditionalWords.has(word.toLowerCase());
+}
+
+function unsupportedNominalWord(word) {
+  const lower = word.toLowerCase();
+
+  return unsupportedNominalWords.has(lower) || lower.endsWith("ly");
+}
+
+function isThirdPersonPresentVerb(word) {
+  const lower = normalizedLemma(word);
+
+  return lower.length > 3 && lower.endsWith("s") && !unsupportedConditionalWord(lower);
+}
+
+function frontedBeforeAnalysis(words) {
+  if (
+    words[0]?.toLowerCase() !== "before" ||
+    words[2] !== "," ||
+    words.length < 7 ||
+    words.at(-1) !== "."
+  ) {
+    return null;
+  }
+
+  const rootId = 4;
+  const root = imperativeVerbToken({ id: rootId, word: words[3] });
+  const object = nounPhraseTokens({
+    deprel: "obj",
+    head: root.id,
+    startId: 5,
+    words: words.slice(4, -1),
+  });
+
+  return object === null
+    ? null
+    : analysis({
+        frame: "fronted-before",
+        tokens: [
+          functionWordToken({
+            deprel: "mark",
+            form: words[0],
+            head: 2,
+            id: 1,
+            lemma: "before",
+            upos: "SCONJ",
+            xpos: "IN",
+          }),
+          gerundToken({
+            deprel: "advcl",
+            head: root.id,
+            id: 2,
+            misc: "SpaceAfter=No",
+            word: words[1],
+          }),
+          punctuationToken({ form: ",", head: root.id, id: 3 }),
+          root,
+          ...object.tokens,
+          punctuationToken({ form: ".", head: root.id, id: words.length }),
+        ],
+      });
+}
+
+function analysis(input) {
+  return {
+    structure: {
+      frame: input.frame,
+      tokenCount: input.tokens.length,
+    },
+    tokens: input.tokens,
+  };
+}
+
+function nounPhraseTokens(input) {
+  const [determiner, ...nominals] = input.words;
+
+  if (
+    determiner === undefined ||
+    !determiners.has(determiner.toLowerCase()) ||
+    nominals.length === 0 ||
+    nominals.some((word) => !/^[\p{L}][\p{L}'-]*$/u.test(word)) ||
+    nominals.some(unsupportedNominalWord)
+  ) {
+    return null;
+  }
+
+  const headId = input.startId + input.words.length - 1;
+  const determinerToken =
+    determiner.toLowerCase() === "your"
+      ? functionWordToken({
+          deprel: "nmod:poss",
+          form: determiner,
+          head: headId,
+          id: input.startId,
+          lemma: determiner.toLowerCase(),
+          upos: "PRON",
+          xpos: "PRP$",
+          feats: {
+            Person: "2",
+            Poss: "Yes",
+            PronType: "Prs",
+          },
+        })
+      : functionWordToken({
+          deprel: "det",
+          form: determiner,
+          head: headId,
+          id: input.startId,
+          lemma: determiner.toLowerCase(),
+          upos: "DET",
+          xpos: "DT",
+          feats: {
+            Definite: determiner.toLowerCase() === "the" ? "Def" : "Ind",
+            PronType: "Art",
+          },
+        });
+  const modifierTokens = nominals.slice(0, -1).map((word, index) =>
+    nounToken({
+      deprel: "compound",
+      head: headId,
+      id: input.startId + index + 1,
+      word,
+    }),
+  );
+  const [headWord] = nominals.slice(-1);
+
+  return {
+    headId,
+    tokens: [
+      determinerToken,
+      ...modifierTokens,
+      nounToken({
+        deprel: input.deprel,
+        head: input.head,
+        id: headId,
+        word: headWord ?? "",
+      }),
+    ],
+  };
+}
+
+function imperativeVerbToken(input) {
+  return {
+    ...verbToken({
+      deprel: "root",
+      form: input.word,
+      head: 0,
+      id: input.id,
+      word: input.word,
+    }),
+    feats: {
+      Mood: "Imp",
+      Person: "2",
+      VerbForm: "Fin",
+    },
+  };
+}
+
+function verbToken(input) {
+  return {
+    deps: input.head === 0 ? "0:root" : `${String(input.head)}:${input.deprel}`,
+    deprel: input.deprel,
+    feats: {
+      VerbForm: "Fin",
+    },
+    form: input.form ?? input.word,
+    head: input.head,
+    id: input.id,
+    lemma: normalizedLemma(input.word),
+    misc: "_",
+    upos: "VERB",
+    xpos: "VB",
+  };
+}
+
+function finiteVerbToken(input) {
+  const lemma = lemmatizePresentVerb(input.word);
+
+  return {
+    deps: `${String(input.head)}:${input.deprel}`,
+    deprel: input.deprel,
+    feats: {
+      Mood: "Ind",
+      Number: "Sing",
+      Person: "3",
+      Tense: "Pres",
+      VerbForm: "Fin",
+    },
+    form: input.word.toLowerCase(),
+    head: input.head,
+    id: input.id,
+    lemma,
+    misc: "_",
+    upos: "VERB",
+    xpos: "VBZ",
+  };
+}
+
+function gerundToken(input) {
+  return {
+    deps: `${String(input.head)}:${input.deprel}`,
+    deprel: input.deprel,
+    feats: {
+      VerbForm: "Ger",
+    },
+    form: input.word.toLowerCase(),
+    head: input.head,
+    id: input.id,
+    lemma: lemmatizeGerund(input.word),
+    misc: input.misc ?? "_",
+    upos: "VERB",
+    xpos: "VBG",
+  };
+}
+
+function nounToken(input) {
+  const lower = normalizedLemma(input.word);
+  const number = nounNumber(lower);
+
+  return {
+    deps: `${String(input.head)}:${input.deprel}`,
+    deprel: input.deprel,
+    feats: {
+      Number: number,
+    },
+    form: lower,
+    head: input.head,
+    id: input.id,
+    lemma: number === "Plur" ? singularizeNoun(lower) : lower,
+    misc: "_",
+    upos: "NOUN",
+    xpos: number === "Plur" ? "NNS" : "NN",
+  };
+}
+
+function functionWordToken(input) {
+  return {
+    deps: `${String(input.head)}:${input.deprel}`,
+    deprel: input.deprel,
+    feats: input.feats ?? {},
+    form: input.form.toLowerCase(),
+    head: input.head,
+    id: input.id,
+    lemma: input.lemma,
+    misc: "_",
+    upos: input.upos,
+    xpos: input.xpos,
+  };
+}
+
+function punctuationToken(input) {
+  return {
+    deps: `${String(input.head)}:punct`,
+    deprel: "punct",
+    feats: {},
+    form: input.form,
+    head: input.head,
+    id: input.id,
+    lemma: input.form,
+    misc: input.misc ?? "_",
+    upos: "PUNCT",
+    xpos: input.form,
+  };
 }
 
 function selectBatch(candidates) {
@@ -1120,7 +1671,9 @@ Return JSON only:
 
 Criteria:
 - Accept ordinary second-person English imperatives with omitted subject "you" (for example, "Call me today.").
+- Accept imperatives with prepositional phrases, particles, conjoined actions, fronted before-adjuncts, and conditional if-clauses when the main command is natural.
 - Accept normal object pronouns such as "me", "us", "him", "her", or "them" when the command is natural.
+- Conditional clauses may have their own explicit non-imperative subject, as in "Save the file if the prompt appears."
 - Reject subject-stripped past narratives, biography/news facts, past dates/years, and historical events.
 - Reject third-person/reflexive leakage such as "herself", "himself", or commands that only make sense for the removed subject.
 - Reject non-agentive or non-commandable event predicates.
@@ -1190,6 +1743,26 @@ function judgeReport(input) {
   };
 }
 
+function structuralDiversityReport(candidates) {
+  const tokenLengths = candidates.map((candidate) => candidate.tokens.length);
+  const longerThanThree = candidates.filter((candidate) => candidate.tokens.length > 4);
+
+  return {
+    frameDistribution: topCounts(candidates.map(frameForCandidate)),
+    maxTokens: Math.max(...tokenLengths),
+    minTokens: Math.min(...tokenLengths),
+    nonTrivial: {
+      count: longerThanThree.length,
+      rate: ratio(longerThanThree.length, candidates.length),
+    },
+    tokenLengthDistribution: topCounts(tokenLengths.map(String)),
+  };
+}
+
+function frameForCandidate(candidate) {
+  return candidate.structure?.frame ?? "corpus-transform";
+}
+
 function selectValidationSample(candidates) {
   return [...candidates]
     .sort((left, right) =>
@@ -1207,6 +1780,10 @@ function validationReport(sample) {
     leading: candidate.leading.form,
     judge: candidate.judge,
     sourceText: candidate.source.text,
+    structure: candidate.structure ?? {
+      frame: "corpus-transform",
+      tokenCount: candidate.tokens.length,
+    },
     text: candidate.text,
     transformedRoot: candidate.validation.root,
     validImperativeShape: candidate.validation.validImperativeShape,
@@ -1225,7 +1802,7 @@ function validationReport(sample) {
 }
 
 function validationSignals(tokens) {
-  const root = tokens.find((token) => token.head === 0);
+  const root = rootToken(tokens);
 
   return {
     labelCorrect:
@@ -1234,7 +1811,7 @@ function validationSignals(tokens) {
       root.feats.Mood === "Imp" &&
       root.feats.Person === "2" &&
       root.feats.VerbForm === "Fin" &&
-      tokens.every((token) => baseRel(token.deprel) !== "nsubj"),
+      noSubjectDependentOfRoot(tokens, root.id),
     root:
       root === undefined
         ? null
@@ -1252,18 +1829,25 @@ function validationSignals(tokens) {
 }
 
 function isStructurallyValidImperative(tokens) {
-  const root = tokens.find((token) => token.head === 0);
+  const root = rootToken(tokens);
 
   return (
     root !== undefined &&
-    root.id === 1 &&
     root.upos === "VERB" &&
     root.feats.Mood === "Imp" &&
     root.feats.Person === "2" &&
     root.feats.VerbForm === "Fin" &&
     tokens.every((token) => token.head === 0 || tokens.some((item) => item.id === token.head)) &&
-    tokens.every((token) => baseRel(token.deprel) !== "nsubj")
+    noSubjectDependentOfRoot(tokens, root.id)
   );
+}
+
+function rootToken(tokens) {
+  return tokens.find((token) => token.head === 0);
+}
+
+function noSubjectDependentOfRoot(tokens, rootId) {
+  return tokens.every((token) => token.head !== rootId || baseRel(token.deprel) !== "nsubj");
 }
 
 function collisionReport(input) {
@@ -1297,6 +1881,7 @@ function summary(report) {
     },
     nounAmbiguity: report.nounAmbiguity,
     sourceCounts: report.sourceCounts,
+    structuralDiversity: report.structuralDiversity,
     validation: {
       failures: report.validation.failures,
       passed: report.validation.passed,
@@ -1417,6 +2002,61 @@ function baseRel(value) {
 
 function normalizedLemma(value) {
   return value.toLowerCase().replace(/_/gu, "").trim();
+}
+
+function lemmatizePresentVerb(value) {
+  const lower = normalizedLemma(value);
+
+  if (lower.endsWith("ies") && lower.length > 4) {
+    return `${lower.slice(0, -3)}y`;
+  }
+
+  if (lower === "does") {
+    return "do";
+  }
+
+  if (lower === "goes") {
+    return "go";
+  }
+
+  if (lower.endsWith("es") && lower.length > 3) {
+    return lower.slice(0, -2);
+  }
+
+  return lower.endsWith("s") && lower.length > 3 ? lower.slice(0, -1) : lower;
+}
+
+function lemmatizeGerund(value) {
+  const lower = normalizedLemma(value);
+
+  if (!lower.endsWith("ing") || lower.length <= 4) {
+    return lower;
+  }
+
+  const stem = lower.slice(0, -3);
+  const withoutDouble = /([bcdfghjklmnpqrstvwxyz])\1$/u.test(stem) ? stem.slice(0, -1) : stem;
+
+  return withoutDouble.endsWith("s") || withoutDouble.endsWith("v")
+    ? `${withoutDouble}e`
+    : withoutDouble;
+}
+
+function nounNumber(lower) {
+  return lower.length > 3 && lower.endsWith("s") && !lower.endsWith("ss") && !lower.endsWith("us")
+    ? "Plur"
+    : "Sing";
+}
+
+function singularizeNoun(lower) {
+  if (lower.endsWith("ies") && lower.length > 4) {
+    return `${lower.slice(0, -3)}y`;
+  }
+
+  if (lower.endsWith("ses") || lower.endsWith("xes") || lower.endsWith("zes")) {
+    return lower.slice(0, -2);
+  }
+
+  return lower.endsWith("s") ? lower.slice(0, -1) : lower;
 }
 
 function weightedScore(input) {
