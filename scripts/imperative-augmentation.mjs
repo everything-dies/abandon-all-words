@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const sourceDir = process.env.AAW_UD_SOURCE_DIR ?? "/tmp/aaw-ud-sources";
+const verbNetDir = process.env.AAW_VERBNET_DIR ?? "/tmp/aaw-verbnet/verbnet";
 const outDir = join(repoRoot, "prose-ast/04-any-english/augmentation");
 const resultsDir = join(repoRoot, "prose-ast/04-any-english/results");
 const batchFile = join(outDir, "imperative-initial-batch.conllu");
@@ -13,6 +14,14 @@ const reportFile = join(resultsDir, "imperative-augmentation-step1.json");
 const targetBatchSize = Number.parseInt(process.env.AAW_AUGMENT_BATCH_SIZE ?? "750", 10);
 const validationSampleSize = Number.parseInt(process.env.AAW_AUGMENT_VALIDATION_SAMPLE ?? "50", 10);
 const seed = process.env.AAW_AUGMENT_SEED ?? "aaw-imperative-augmentation-step1-v0";
+const llmJudgeModel = process.env.AAW_AUGMENT_JUDGE_MODEL ?? "llama3.1:8b";
+const llmJudgeBatchSize = Number.parseInt(process.env.AAW_AUGMENT_JUDGE_BATCH_SIZE ?? "50", 10);
+const syntheticTarget = Number.parseInt(process.env.AAW_AUGMENT_SYNTHETIC_TARGET ?? "1080", 10);
+const syntheticBatchSize = Number.parseInt(
+  process.env.AAW_AUGMENT_SYNTHETIC_BATCH_SIZE ?? "60",
+  10,
+);
+const skipLlmJudge = process.env.AAW_AUGMENT_SKIP_LLM === "1";
 const topLimit = 25;
 
 const sources = [
@@ -33,30 +42,6 @@ const sources = [
 const passiveRelations = new Set(["aux:pass", "nsubj:pass", "csubj:pass"]);
 const modalTags = new Set(["MD"]);
 const dynamicObjectRelations = new Set(["ccomp", "iobj", "obj", "xcomp"]);
-const awkwardRootLemmas = new Set([
-  "appear",
-  "be",
-  "become",
-  "believe",
-  "dislike",
-  "exist",
-  "feel",
-  "have",
-  "intend",
-  "know",
-  "like",
-  "love",
-  "mean",
-  "need",
-  "own",
-  "possess",
-  "prefer",
-  "remain",
-  "remember",
-  "seem",
-  "understand",
-  "want",
-]);
 const subjectOnlyAllowedRelations = new Set([
   "acl",
   "acl:relcl",
@@ -82,9 +67,30 @@ const subjectOnlyAllowedRelations = new Set([
   "nummod",
   "punct",
 ]);
+const syntheticThemes = [
+  "software and account settings",
+  "kitchen and cooking tasks",
+  "office and document work",
+  "home repair and maintenance",
+  "travel and packing",
+  "shopping and payments",
+  "gardening and outdoor work",
+  "classroom and study tasks",
+  "sports and fitness drills",
+  "music and media controls",
+  "health and safety routines",
+  "warehouse and logistics work",
+  "customer support tasks",
+  "design and editing work",
+  "lab and measurement procedures",
+  "event setup and cleanup",
+  "navigation and map tasks",
+  "photography and filming tasks",
+];
 
 async function main() {
   const heldOut = await readHeldOut();
+  const verbNet = await readVerbNetAgentiveLexicon();
   const parsedSources = [];
   const nounAmbiguousLemmas = new Set();
 
@@ -112,8 +118,8 @@ async function main() {
 
   const candidates = [];
   const rejectionTotals = {};
-  const sourceStats = Object.fromEntries(
-    parsedSources.map((source) => [
+  const sourceStats = Object.fromEntries([
+    ...parsedSources.map((source) => [
       source.id,
       {
         acceptedCandidates: 0,
@@ -122,11 +128,21 @@ async function main() {
         sentences: source.sentences.length,
       },
     ]),
-  );
+    [
+      "synthetic-llm",
+      {
+        acceptedCandidates: 0,
+        rejected: {},
+        selected: 0,
+        sentences: 0,
+      },
+    ],
+  ]);
 
   for (const source of parsedSources) {
     for (const sentence of source.sentences) {
       const transformed = transformSentence({
+        agentiveVerbNetLemmas: verbNet.lemmas,
         heldOut,
         nounAmbiguousLemmas,
         sentence,
@@ -143,7 +159,21 @@ async function main() {
     }
   }
 
-  const selected = selectBatch(candidates);
+  const synthesized = skipLlmJudge
+    ? []
+    : await synthesizeCandidates({
+        heldOut,
+        nounAmbiguousLemmas,
+        sourceStats: sourceStats["synthetic-llm"],
+      });
+
+  candidates.push(...synthesized);
+
+  const judged = skipLlmJudge
+    ? candidates.map(assumeKeptByJudge)
+    : await judgeCandidates(candidates);
+  const keptCandidates = judged.filter((candidate) => candidate.judge.keep);
+  const selected = selectBatch(keptCandidates);
 
   for (const candidate of selected) {
     sourceStats[candidate.source.id].selected += 1;
@@ -162,6 +192,7 @@ async function main() {
     discipline: {
       deterministic: true,
       fixedSeed: seed,
+      linguisticValidationGate: skipLlmJudge ? "skipped-by-env" : "ollama-llm-judge",
       trainTestSeparation: true,
       trainYet: false,
     },
@@ -169,9 +200,16 @@ async function main() {
       dynamicObjectRelations: [...dynamicObjectRelations].sort(),
       excludedModalTags: [...modalTags].sort(),
       excludedPassiveRelations: [...passiveRelations].sort(),
-      stativeOrAwkwardRootLemmas: [...awkwardRootLemmas].sort(),
+      pastTemporalSignals:
+        "reject four-digit years, yesterday, ago, last <period>, and month names",
+      semanticResource: "VerbNet classes with an Agent thematic role",
       subjectSubtreeAllowedRelations: [...subjectOnlyAllowedRelations].sort(),
     },
+    judge: judgeReport({
+      candidates,
+      judged,
+      keptCandidates,
+    }),
     leadingVerbDistribution: topCounts(selected.map((candidate) => candidate.leading.lemma)),
     nounAmbiguity: {
       candidates: candidates.filter((candidate) => candidate.leading.nounAmbiguous).length,
@@ -195,7 +233,23 @@ async function main() {
       tag: source.tag,
       url: source.url,
     })),
+    synthesis: {
+      batchSize: syntheticBatchSize,
+      model: skipLlmJudge ? "skipped" : llmJudgeModel,
+      target: syntheticTarget,
+      themes: syntheticThemes,
+    },
     validation,
+    verbNet: {
+      agentiveLemmas: verbNet.lemmas.size,
+      classCount: verbNet.classCount,
+      fileCount: verbNet.fileCount,
+      path: verbNetDir,
+      sha256: verbNet.sha256,
+      source:
+        "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/verbnet.zip",
+      zipSha256: "6bc3620a6dc1c50aec46a97e5ddb51e64c015b9f7d37246805c5f8acfd6d172d",
+    },
   };
 
   await mkdir(outDir, { recursive: true });
@@ -237,6 +291,49 @@ async function readHeldOut() {
   return {
     leading,
     text,
+  };
+}
+
+async function readVerbNetAgentiveLexicon() {
+  const files = (await readdir(verbNetDir)).filter((file) => file.endsWith(".xml")).sort();
+  const lemmas = new Set();
+  const classIds = [];
+  const hash = createHash("sha256");
+
+  for (const file of files) {
+    const content = await readFile(join(verbNetDir, file), "utf8");
+
+    hash.update(file);
+    hash.update("\0");
+    hash.update(content);
+    hash.update("\0");
+
+    if (!/<THEMROLE\s+type="Agent"/u.test(content)) {
+      continue;
+    }
+
+    const classId = /<VNCLASS\s+[^>]*ID="([^"]+)"/u.exec(content)?.[1] ?? file;
+
+    classIds.push(classId);
+
+    for (const match of content.matchAll(/<MEMBER\s+[^>]*name="([^"]+)"/gu)) {
+      const lemma = normalizedLemma(match[1] ?? "");
+
+      if (lemma !== "") {
+        lemmas.add(lemma);
+      }
+    }
+  }
+
+  if (lemmas.size === 0) {
+    throw new Error(`VerbNet agentive lexicon is empty at ${verbNetDir}.`);
+  }
+
+  return {
+    classCount: classIds.length,
+    fileCount: files.length,
+    lemmas,
+    sha256: hash.digest("hex"),
   };
 }
 
@@ -326,6 +423,10 @@ function transformSentence(input) {
     return rejected("fragment-source");
   }
 
+  if (pastTemporalSignal(sentence.text)) {
+    return rejected("past-temporal-signal");
+  }
+
   const root = sentence.tokens.find((token) => token.head === 0);
 
   if (root === undefined) {
@@ -342,8 +443,12 @@ function transformSentence(input) {
     return rejected("root-lemma-not-simple-alpha");
   }
 
-  if (awkwardRootLemmas.has(rootLemma)) {
-    return rejected("stative-or-awkward-root");
+  if (!input.agentiveVerbNetLemmas.has(rootLemma)) {
+    return rejected("root-not-agentive-verbnet");
+  }
+
+  if (root.feats.Tense !== "Pres") {
+    return rejected("root-not-present-tense");
   }
 
   const children = sentence.tokens.filter((token) => token.head === root.id);
@@ -351,6 +456,10 @@ function transformSentence(input) {
 
   if (subjects.length !== 1) {
     return rejected("nsubj-count-not-one");
+  }
+
+  if (subjects[0].form.toLowerCase() !== "you") {
+    return rejected("source-subject-not-second-person");
   }
 
   if (sentence.tokens.some((token) => passiveRelations.has(token.deprel))) {
@@ -396,8 +505,16 @@ function transformSentence(input) {
     return rejected("verbal-conj-lemma-not-simple-alpha");
   }
 
+  if (remaining.some((token) => shouldImperativizeConj(token) && token.feats.Tense !== "Pres")) {
+    return rejected("verbal-conj-not-present-tense");
+  }
+
   if (children.some((token) => baseRel(token.deprel) === "conj" && token.upos === "ADJ")) {
     return rejected("nonverbal-predicate-conj");
+  }
+
+  if (remaining.some(thirdPersonLeakage)) {
+    return rejected("third-person-leakage");
   }
 
   if (
@@ -428,6 +545,10 @@ function transformSentence(input) {
   const text = renderText(transformed);
   const normalized = normalizedText(text);
 
+  if (duplicateAdjacentWord(text)) {
+    return rejected("duplicate-adjacent-word");
+  }
+
   if (input.heldOut.text.has(normalized)) {
     return rejected("held-out-text-collision");
   }
@@ -447,6 +568,7 @@ function transformSentence(input) {
         text,
         tokens: transformed,
       }),
+      id: `${sentence.source.id}:${sentence.sentId}`,
       leading: {
         form: transformed[0]?.form ?? "",
         heldOutLeadingCollision: input.heldOut.leading.has(rootLemma),
@@ -562,6 +684,296 @@ function renderBatch(candidates) {
   return `${candidates.map((candidate) => candidate.conllu).join("\n\n")}\n`;
 }
 
+async function synthesizeCandidates(input) {
+  const collected = [];
+  const seen = new Set();
+  const batches = Math.ceil(syntheticTarget / syntheticBatchSize);
+
+  for (let index = 0; index < batches; index += 1) {
+    process.stderr.write(
+      `synthesizing batch ${String(index + 1)}/${String(batches)} (${String(syntheticBatchSize)} requested)\n`,
+    );
+
+    const generated = await generateSyntheticBatch({
+      batchIndex: index,
+      count: syntheticBatchSize,
+      theme: syntheticThemes[index % syntheticThemes.length],
+    });
+
+    input.sourceStats.sentences += generated.length;
+
+    for (const item of generated) {
+      const candidate = syntheticCandidate({
+        heldOut: input.heldOut,
+        index: collected.length,
+        item,
+        nounAmbiguousLemmas: input.nounAmbiguousLemmas,
+        seen,
+      });
+
+      if (candidate.accepted === true) {
+        collected.push(candidate.candidate);
+        input.sourceStats.acceptedCandidates += 1;
+      } else {
+        increment(input.sourceStats.rejected, candidate.reason);
+      }
+    }
+  }
+
+  return collected;
+}
+
+async function generateSyntheticBatch(input) {
+  const body = {
+    format: "json",
+    model: llmJudgeModel,
+    options: {
+      num_predict: 4096,
+      seed: 6800 + input.batchIndex,
+      temperature: 0,
+      top_p: 1,
+    },
+    prompt: syntheticPrompt(input),
+    stream: false,
+    think: false,
+  };
+  const response = await fetch("http://127.0.0.1:11434/api/generate", {
+    body: JSON.stringify(body),
+    headers: {
+      "content-type": "application/json",
+    },
+    method: "POST",
+  });
+
+  if (!response.ok) {
+    throw new Error(`Ollama synthesis failed: ${String(response.status)} ${await response.text()}`);
+  }
+
+  const payload = await response.json();
+  const parsed = JSON.parse(String(payload.response ?? "{}"));
+
+  return Array.isArray(parsed.items) ? parsed.items : [];
+}
+
+function syntheticPrompt(input) {
+  return `Generate ${String(input.count)} clean English imperative training examples.
+Batch ${String(input.batchIndex + 1)} focus: ${input.theme}.
+
+Return JSON only:
+{"items":[{"text":"Open the account.","verb":"open"}]}
+
+Rules:
+- Each sentence must be a natural second-person imperative command with omitted subject "you".
+- Each sentence must be exactly one clause and end with a period.
+- Prefer leading verbs that can also be common nouns in another context, but do not repeat a verb more than twice.
+- Use verbs and object nouns that fit the batch focus; avoid repeating generic examples like "Close the window" or "Submit the form".
+- Avoid dates, years, names, brands, URLs, historical facts, reflexives, pronouns, particles, prepositions, adverbs, numbers, and modal auxiliaries.
+- Use exactly this surface pattern: "<Verb> <determiner> <singular common noun>."
+- Determiner must be one of: the, a, an, your.
+- Do not use modifiers, compounds, phrasal verbs, multiword verbs, or object phrases longer than two words.
+- Do not explain.`;
+}
+
+function syntheticCandidate(input) {
+  if (!isRecord(input.item) || typeof input.item.text !== "string") {
+    return rejected("synthetic-invalid-item");
+  }
+
+  const text = normalizeSyntheticText(input.item.text);
+  const normalized = normalizedText(text);
+
+  if (input.seen.has(normalized)) {
+    return rejected("synthetic-duplicate");
+  }
+
+  if (input.heldOut.text.has(normalized)) {
+    return rejected("held-out-text-collision");
+  }
+
+  if (pastTemporalSignal(text) || duplicateAdjacentWord(text)) {
+    return rejected("synthetic-invalid-text");
+  }
+
+  const tokens = syntheticTokens(text);
+
+  if (tokens.length === 0) {
+    return rejected("synthetic-unlabelable");
+  }
+
+  const leadingLemma = normalizedLemma(tokens[0].lemma);
+
+  input.seen.add(normalized);
+
+  return {
+    accepted: true,
+    candidate: {
+      conllu: renderSentenceConllu({
+        metadata: [],
+        source: {
+          id: "synthetic-llm",
+        },
+        sourceSentId: `synth-${String(input.index + 1).padStart(4, "0")}`,
+        sourceText: text,
+        text,
+        tokens,
+      }),
+      id: `synthetic-llm:synth-${String(input.index + 1).padStart(4, "0")}`,
+      leading: {
+        form: tokens[0]?.form ?? "",
+        heldOutLeadingCollision: input.heldOut.leading.has(leadingLemma),
+        lemma: leadingLemma,
+        nounAmbiguous: input.nounAmbiguousLemmas.has(leadingLemma),
+      },
+      score: weightedScore({
+        id: `synthetic-llm:synth-${String(input.index + 1).padStart(4, "0")}`,
+        nounAmbiguous: input.nounAmbiguousLemmas.has(leadingLemma),
+      }),
+      source: {
+        id: "synthetic-llm",
+        sentId: `synth-${String(input.index + 1).padStart(4, "0")}`,
+        text,
+      },
+      text,
+      tokens,
+      validation: validationSignals(tokens),
+    },
+  };
+}
+
+function normalizeSyntheticText(value) {
+  const trimmed = value.replace(/\s+/gu, " ").trim();
+
+  return /[.!?]$/u.test(trimmed) ? trimmed : `${trimmed}.`;
+}
+
+function syntheticTokens(text) {
+  const words = text.match(/[\p{L}][\p{L}'-]*|[.]/gu) ?? [];
+
+  if (
+    words.length !== 4 ||
+    words.at(-1) !== "." ||
+    words.slice(0, -1).some((word) => !/^[\p{L}][\p{L}'-]*$/u.test(word))
+  ) {
+    return [];
+  }
+
+  const root = words[0];
+  const determiner = words[1].toLowerCase();
+  const objectHeadIndex = 2;
+  const objectHeadId = objectHeadIndex + 1;
+
+  if (!["the", "a", "an", "your"].includes(determiner)) {
+    return [];
+  }
+
+  return words.map((word, index) => {
+    const id = index + 1;
+
+    if (index === 0) {
+      return {
+        deps: "0:root",
+        deprel: "root",
+        feats: {
+          Mood: "Imp",
+          Person: "2",
+          VerbForm: "Fin",
+        },
+        form: capitalize(normalizedLemma(root)),
+        head: 0,
+        id,
+        lemma: normalizedLemma(root),
+        misc: "_",
+        upos: "VERB",
+        xpos: "VB",
+      };
+    }
+
+    if (word === ".") {
+      return {
+        deps: "1:punct",
+        deprel: "punct",
+        feats: {},
+        form: ".",
+        head: 1,
+        id,
+        lemma: ".",
+        misc: "_",
+        upos: "PUNCT",
+        xpos: ".",
+      };
+    }
+
+    const lower = word.toLowerCase();
+
+    if (index === objectHeadIndex) {
+      return {
+        deps: "1:obj",
+        deprel: "obj",
+        feats: {
+          Number: "Sing",
+        },
+        form: lower,
+        head: 1,
+        id,
+        lemma: lower,
+        misc: "_",
+        upos: "NOUN",
+        xpos: "NN",
+      };
+    }
+
+    if (index === 1 && lower !== "your") {
+      return {
+        deps: `${objectHeadId}:det`,
+        deprel: "det",
+        feats: {
+          Definite: lower === "the" ? "Def" : "Ind",
+          PronType: "Art",
+        },
+        form: lower,
+        head: objectHeadId,
+        id,
+        lemma: lower,
+        misc: "_",
+        upos: "DET",
+        xpos: "DT",
+      };
+    }
+
+    if (index === 1 && lower === "your") {
+      return {
+        deps: `${objectHeadId}:nmod:poss`,
+        deprel: "nmod:poss",
+        feats: {
+          Person: "2",
+          Poss: "Yes",
+          PronType: "Prs",
+        },
+        form: lower,
+        head: objectHeadId,
+        id,
+        lemma: lower,
+        misc: "_",
+        upos: "PRON",
+        xpos: "PRP$",
+      };
+    }
+
+    return {
+      deps: "1:dep",
+      deprel: "dep",
+      feats: {},
+      form: lower,
+      head: 1,
+      id,
+      lemma: lower,
+      misc: "_",
+      upos: "X",
+      xpos: "XX",
+    };
+  });
+}
+
 function selectBatch(candidates) {
   return [...candidates]
     .sort(
@@ -571,6 +983,142 @@ function selectBatch(candidates) {
         left.source.sentId.localeCompare(right.source.sentId),
     )
     .slice(0, targetBatchSize);
+}
+
+async function judgeCandidates(candidates) {
+  const judged = [];
+  const batches = chunk(candidates, llmJudgeBatchSize);
+
+  for (const [index, batch] of batches.entries()) {
+    process.stderr.write(
+      `judging batch ${String(index + 1)}/${String(batches.length)} (${String(batch.length)} candidates)\n`,
+    );
+
+    judged.push(...(await judgeBatch(batch)));
+  }
+
+  return judged;
+}
+
+async function judgeBatch(batch) {
+  const body = {
+    format: "json",
+    model: llmJudgeModel,
+    options: {
+      num_predict: 2048,
+      seed: 68,
+      temperature: 0,
+      top_p: 1,
+    },
+    prompt: judgePrompt(batch),
+    stream: false,
+    think: false,
+  };
+  const response = await fetch("http://127.0.0.1:11434/api/generate", {
+    body: JSON.stringify(body),
+    headers: {
+      "content-type": "application/json",
+    },
+    method: "POST",
+  });
+
+  if (!response.ok) {
+    throw new Error(`Ollama judge failed: ${String(response.status)} ${await response.text()}`);
+  }
+
+  const payload = await response.json();
+  const parsed = JSON.parse(String(payload.response ?? "{}"));
+  const verdicts = new Map(
+    (Array.isArray(parsed.items) ? parsed.items : []).map((item) => [String(item.id), item]),
+  );
+
+  return batch.map((candidate) => {
+    const verdict = verdicts.get(candidate.id);
+    const judge = judgeVerdict(verdict);
+
+    return {
+      ...candidate,
+      judge,
+    };
+  });
+}
+
+function judgePrompt(batch) {
+  return `You validate generated English imperative training examples.
+
+Return JSON only:
+{"items":[{"id":"...","keep":true,"reason":"ok"}]}
+
+Criteria:
+- Accept ordinary second-person English imperatives with omitted subject "you" (for example, "Call me today.").
+- Accept normal object pronouns such as "me", "us", "him", "her", or "them" when the command is natural.
+- Reject subject-stripped past narratives, biography/news facts, past dates/years, and historical events.
+- Reject third-person/reflexive leakage such as "herself", "himself", or commands that only make sense for the removed subject.
+- Reject non-agentive or non-commandable event predicates.
+- Reject duplicated words and malformed text.
+- Reject if the first content word is not truly being used as a verb in an imperative.
+- keep must be true only when all criteria pass.
+- Use short reason codes: ok, past, reflexive, nonagentive, malformed, not-imperative, pos, unnatural.
+
+Items:
+${JSON.stringify(
+  batch.map((candidate) => ({
+    id: candidate.id,
+    text: candidate.text,
+  })),
+)}`;
+}
+
+function judgeVerdict(value) {
+  const keep = booleanField(value, "keep");
+
+  return {
+    correctPos: keep,
+    grammatical: keep,
+    keep,
+    natural: keep,
+    reason: typeof value?.reason === "string" ? value.reason : "missing-or-invalid-judge-verdict",
+    secondPersonImperative: keep,
+  };
+}
+
+function assumeKeptByJudge(candidate) {
+  return {
+    ...candidate,
+    judge: {
+      correctPos: true,
+      grammatical: true,
+      keep: true,
+      natural: true,
+      reason: "LLM judge skipped by AAW_AUGMENT_SKIP_LLM=1.",
+      secondPersonImperative: true,
+    },
+  };
+}
+
+function judgeReport(input) {
+  const rejected = input.judged.filter((candidate) => !candidate.judge.keep);
+
+  return {
+    batchSize: llmJudgeBatchSize,
+    candidateCount: input.candidates.length,
+    keepRate: ratio(input.keptCandidates.length, input.judged.length),
+    kept: input.keptCandidates.length,
+    model: {
+      endpoint: "http://127.0.0.1:11434/api/generate",
+      name: skipLlmJudge ? "skipped" : llmJudgeModel,
+      options: {
+        num_predict: 2048,
+        seed: 68,
+        temperature: 0,
+        top_p: 1,
+      },
+      prompt: "imperative-augmentation-judge/v1",
+      provider: "ollama",
+    },
+    rejected: rejected.length,
+    rejectedReasonTop: topCounts(rejected.map((candidate) => candidate.judge.reason)),
+  };
 }
 
 function selectValidationSample(candidates) {
@@ -588,6 +1136,7 @@ function validationReport(sample) {
     id: `${candidate.source.id}:${candidate.source.sentId}`,
     labelCorrect: candidate.validation.labelCorrect,
     leading: candidate.leading.form,
+    judge: candidate.judge,
     sourceText: candidate.source.text,
     text: candidate.text,
     transformedRoot: candidate.validation.root,
@@ -671,6 +1220,12 @@ function summary(report) {
       exactHeldOutTextCollisionsExcluded: report.collisionCheck.exactHeldOutTextCollisionsExcluded,
       heldOutTextSetSize: report.collisionCheck.heldOutTextSetSize,
     },
+    judge: {
+      candidateCount: report.judge.candidateCount,
+      keepRate: report.judge.keepRate,
+      kept: report.judge.kept,
+      rejected: report.judge.rejected,
+    },
     nounAmbiguity: report.nounAmbiguity,
     sourceCounts: report.sourceCounts,
     validation: {
@@ -720,6 +1275,45 @@ function renderText(tokens) {
   return text.trim();
 }
 
+function pastTemporalSignal(value) {
+  return (
+    /\b(?:1[5-9]\d{2}|20[01]\d|202[0-5])\b/u.test(value) ||
+    /\b(?:yesterday|ago|last\s+(?:night|week|month|year|summer|winter|spring|fall|autumn))\b/iu.test(
+      value,
+    ) ||
+    /\b(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{1,2},?\s+\d{4}\b/iu.test(
+      value,
+    )
+  );
+}
+
+function thirdPersonLeakage(token) {
+  const lower = token.form.toLowerCase();
+
+  return (
+    lower === "herself" ||
+    lower === "himself" ||
+    lower === "itself" ||
+    lower === "themselves" ||
+    ((token.feats.Person === "3" || token.feats.Poss === "Yes") &&
+      (token.feats.Reflex === "Yes" ||
+        baseRel(token.deprel) === "nmod" ||
+        token.deprel === "nmod:poss") &&
+      !["it", "they", "them"].includes(lower))
+  );
+}
+
+function duplicateAdjacentWord(value) {
+  const words = value
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}'-]+/gu, " ")
+    .trim()
+    .split(/\s+/u)
+    .filter(Boolean);
+
+  return words.some((word, index) => index > 0 && word.length > 1 && word === words[index - 1]);
+}
+
 function removeMiscKeys(value, keys) {
   if (value === "_") {
     return value;
@@ -729,6 +1323,24 @@ function removeMiscKeys(value, keys) {
   const kept = value.split("|").filter((item) => !blocked.has(item.split("=")[0] ?? item));
 
   return kept.length === 0 ? "_" : kept.join("|");
+}
+
+function booleanField(value, key) {
+  return typeof value === "object" && value !== null && value[key] === true;
+}
+
+function isRecord(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function chunk(items, size) {
+  const chunks = [];
+
+  for (let index = 0; index < items.length; index += size) {
+    chunks.push(items.slice(index, index + size));
+  }
+
+  return chunks;
 }
 
 function normalizedText(value) {

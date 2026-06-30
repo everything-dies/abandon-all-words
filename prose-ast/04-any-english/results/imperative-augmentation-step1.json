@@ -1,139 +1,139 @@
 {
   "batch": {
     "file": "prose-ast/04-any-english/augmentation/imperative-initial-batch.conllu",
-    "selected": 510,
+    "selected": 406,
     "target": 750
   },
   "collisionCheck": {
     "exactHeldOutTextCollisionsExcluded": 0,
     "heldOutLeadingVerbsStillAllowed": {
-      "count": 147,
+      "count": 130,
       "note": "Leading-verb overlap is reported but not excluded; train/test separation excludes exact generated sentence collisions.",
       "top": [
         {
-          "count": 18,
-          "rate": 0.12244897959183673,
-          "value": "take"
-        },
-        {
-          "count": 17,
-          "rate": 0.11564625850340136,
-          "value": "make"
+          "count": 16,
+          "rate": 0.12307692307692308,
+          "value": "check"
         },
         {
           "count": 15,
-          "rate": 0.10204081632653061,
-          "value": "get"
-        },
-        {
-          "count": 14,
-          "rate": 0.09523809523809523,
-          "value": "do"
-        },
-        {
-          "count": 12,
-          "rate": 0.08163265306122448,
+          "rate": 0.11538461538461539,
           "value": "use"
         },
         {
-          "count": 11,
-          "rate": 0.07482993197278912,
-          "value": "give"
+          "count": 9,
+          "rate": 0.06923076923076923,
+          "value": "make"
         },
         {
           "count": 7,
-          "rate": 0.047619047619047616,
-          "value": "put"
+          "rate": 0.05384615384615385,
+          "value": "take"
+        },
+        {
+          "count": 6,
+          "rate": 0.046153846153846156,
+          "value": "label"
         },
         {
           "count": 5,
-          "rate": 0.034013605442176874,
-          "value": "keep"
+          "rate": 0.038461538461538464,
+          "value": "do"
+        },
+        {
+          "count": 5,
+          "rate": 0.038461538461538464,
+          "value": "follow"
+        },
+        {
+          "count": 5,
+          "rate": 0.038461538461538464,
+          "value": "save"
         },
         {
           "count": 4,
-          "rate": 0.027210884353741496,
-          "value": "see"
+          "rate": 0.03076923076923077,
+          "value": "choose"
         },
         {
           "count": 4,
-          "rate": 0.027210884353741496,
-          "value": "try"
+          "rate": 0.03076923076923077,
+          "value": "get"
         },
         {
           "count": 3,
-          "rate": 0.02040816326530612,
-          "value": "add"
+          "rate": 0.023076923076923078,
+          "value": "merge"
+        },
+        {
+          "count": 3,
+          "rate": 0.023076923076923078,
+          "value": "prepare"
         },
         {
           "count": 2,
-          "rate": 0.013605442176870748,
-          "value": "cover"
-        },
-        {
-          "count": 2,
-          "rate": 0.013605442176870748,
+          "rate": 0.015384615384615385,
           "value": "create"
         },
         {
           "count": 2,
-          "rate": 0.013605442176870748,
-          "value": "follow"
+          "rate": 0.015384615384615385,
+          "value": "cut"
         },
         {
           "count": 2,
-          "rate": 0.013605442176870748,
-          "value": "hold"
+          "rate": 0.015384615384615385,
+          "value": "mark"
         },
         {
           "count": 2,
-          "rate": 0.013605442176870748,
-          "value": "learn"
+          "rate": 0.015384615384615385,
+          "value": "pack"
         },
         {
           "count": 2,
-          "rate": 0.013605442176870748,
-          "value": "pay"
+          "rate": 0.015384615384615385,
+          "value": "paint"
         },
         {
           "count": 2,
-          "rate": 0.013605442176870748,
-          "value": "purchase"
+          "rate": 0.015384615384615385,
+          "value": "plant"
         },
         {
           "count": 2,
-          "rate": 0.013605442176870748,
-          "value": "teach"
+          "rate": 0.015384615384615385,
+          "value": "review"
         },
         {
           "count": 2,
-          "rate": 0.013605442176870748,
-          "value": "visit"
+          "rate": 0.015384615384615385,
+          "value": "throw"
+        },
+        {
+          "count": 2,
+          "rate": 0.015384615384615385,
+          "value": "wash"
+        },
+        {
+          "count": 2,
+          "rate": 0.015384615384615385,
+          "value": "write"
         },
         {
           "count": 1,
-          "rate": 0.006802721088435374,
-          "value": "check"
+          "rate": 0.007692307692307693,
+          "value": "add"
         },
         {
           "count": 1,
-          "rate": 0.006802721088435374,
-          "value": "choose"
+          "rate": 0.007692307692307693,
+          "value": "address"
         },
         {
           "count": 1,
-          "rate": 0.006802721088435374,
-          "value": "combine"
-        },
-        {
-          "count": 1,
-          "rate": 0.006802721088435374,
-          "value": "email"
-        },
-        {
-          "count": 1,
-          "rate": 0.006802721088435374,
-          "value": "expect"
+          "rate": 0.007692307692307693,
+          "value": "bake"
         }
       ]
     },
@@ -142,6 +142,7 @@
   "discipline": {
     "deterministic": true,
     "fixedSeed": "aaw-imperative-augmentation-step1-v0",
+    "linguisticValidationGate": "ollama-llm-judge",
     "trainTestSeparation": true,
     "trainYet": false
   },
@@ -149,30 +150,8 @@
     "dynamicObjectRelations": ["ccomp", "iobj", "obj", "xcomp"],
     "excludedModalTags": ["MD"],
     "excludedPassiveRelations": ["aux:pass", "csubj:pass", "nsubj:pass"],
-    "stativeOrAwkwardRootLemmas": [
-      "appear",
-      "be",
-      "become",
-      "believe",
-      "dislike",
-      "exist",
-      "feel",
-      "have",
-      "intend",
-      "know",
-      "like",
-      "love",
-      "mean",
-      "need",
-      "own",
-      "possess",
-      "prefer",
-      "remain",
-      "remember",
-      "seem",
-      "understand",
-      "want"
-    ],
+    "pastTemporalSignals": "reject four-digit years, yesterday, ago, last <period>, and month names",
+    "semanticResource": "VerbNet classes with an Agent thematic role",
     "subjectSubtreeAllowedRelations": [
       "acl",
       "acl:relcl",
@@ -199,188 +178,244 @@
       "punct"
     ]
   },
+  "judge": {
+    "batchSize": 50,
+    "candidateCount": 493,
+    "keepRate": 0.8235294117647058,
+    "kept": 406,
+    "model": {
+      "endpoint": "http://127.0.0.1:11434/api/generate",
+      "name": "llama3.1:8b",
+      "options": {
+        "num_predict": 2048,
+        "seed": 68,
+        "temperature": 0,
+        "top_p": 1
+      },
+      "prompt": "imperative-augmentation-judge/v1",
+      "provider": "ollama"
+    },
+    "rejected": 87,
+    "rejectedReasonTop": [
+      {
+        "count": 37,
+        "rate": 0.42528735632183906,
+        "value": "nonagentive"
+      },
+      {
+        "count": 27,
+        "rate": 0.3103448275862069,
+        "value": "reflexive"
+      },
+      {
+        "count": 21,
+        "rate": 0.2413793103448276,
+        "value": "past"
+      },
+      {
+        "count": 2,
+        "rate": 0.022988505747126436,
+        "value": "not-imperative"
+      }
+    ]
+  },
   "leadingVerbDistribution": [
     {
-      "count": 18,
-      "rate": 0.03529411764705882,
-      "value": "take"
-    },
-    {
-      "count": 17,
-      "rate": 0.03333333333333333,
-      "value": "make"
+      "count": 16,
+      "rate": 0.03940886699507389,
+      "value": "check"
     },
     {
       "count": 15,
-      "rate": 0.029411764705882353,
-      "value": "get"
-    },
-    {
-      "count": 14,
-      "rate": 0.027450980392156862,
-      "value": "do"
-    },
-    {
-      "count": 13,
-      "rate": 0.025490196078431372,
-      "value": "include"
-    },
-    {
-      "count": 12,
-      "rate": 0.023529411764705882,
+      "rate": 0.03694581280788178,
       "value": "use"
     },
     {
-      "count": 11,
-      "rate": 0.021568627450980392,
-      "value": "give"
-    },
-    {
-      "count": 8,
-      "rate": 0.01568627450980392,
-      "value": "offer"
-    },
-    {
-      "count": 8,
-      "rate": 0.01568627450980392,
-      "value": "provide"
-    },
-    {
-      "count": 8,
-      "rate": 0.01568627450980392,
-      "value": "show"
+      "count": 9,
+      "rate": 0.022167487684729065,
+      "value": "make"
     },
     {
       "count": 7,
-      "rate": 0.013725490196078431,
-      "value": "bring"
+      "rate": 0.017241379310344827,
+      "value": "take"
     },
     {
       "count": 7,
-      "rate": 0.013725490196078431,
-      "value": "call"
-    },
-    {
-      "count": 7,
-      "rate": 0.013725490196078431,
-      "value": "put"
+      "rate": 0.017241379310344827,
+      "value": "update"
     },
     {
       "count": 6,
-      "rate": 0.011764705882352941,
+      "rate": 0.014778325123152709,
+      "value": "clean"
+    },
+    {
+      "count": 6,
+      "rate": 0.014778325123152709,
+      "value": "label"
+    },
+    {
+      "count": 5,
+      "rate": 0.012315270935960592,
+      "value": "do"
+    },
+    {
+      "count": 5,
+      "rate": 0.012315270935960592,
       "value": "find"
     },
     {
-      "count": 6,
-      "rate": 0.011764705882352941,
-      "value": "interview"
-    },
-    {
-      "count": 6,
-      "rate": 0.011764705882352941,
-      "value": "send"
+      "count": 5,
+      "rate": 0.012315270935960592,
+      "value": "follow"
     },
     {
       "count": 5,
-      "rate": 0.00980392156862745,
-      "value": "ask"
+      "rate": 0.012315270935960592,
+      "value": "measure"
     },
     {
       "count": 5,
-      "rate": 0.00980392156862745,
-      "value": "begin"
+      "rate": 0.012315270935960592,
+      "value": "save"
     },
     {
       "count": 5,
-      "rate": 0.00980392156862745,
-      "value": "keep"
-    },
-    {
-      "count": 5,
-      "rate": 0.00980392156862745,
-      "value": "play"
-    },
-    {
-      "count": 5,
-      "rate": 0.00980392156862745,
-      "value": "receive"
-    },
-    {
-      "count": 5,
-      "rate": 0.00980392156862745,
-      "value": "win"
+      "rate": 0.012315270935960592,
+      "value": "verify"
     },
     {
       "count": 4,
-      "rate": 0.00784313725490196,
-      "value": "join"
+      "rate": 0.009852216748768473,
+      "value": "choose"
     },
     {
       "count": 4,
-      "rate": 0.00784313725490196,
-      "value": "leave"
+      "rate": 0.009852216748768473,
+      "value": "delete"
     },
     {
       "count": 4,
-      "rate": 0.00784313725490196,
-      "value": "say"
+      "rate": 0.009852216748768473,
+      "value": "draw"
+    },
+    {
+      "count": 4,
+      "rate": 0.009852216748768473,
+      "value": "fix"
+    },
+    {
+      "count": 4,
+      "rate": 0.009852216748768473,
+      "value": "get"
+    },
+    {
+      "count": 4,
+      "rate": 0.009852216748768473,
+      "value": "mix"
+    },
+    {
+      "count": 4,
+      "rate": 0.009852216748768473,
+      "value": "organize"
+    },
+    {
+      "count": 4,
+      "rate": 0.009852216748768473,
+      "value": "test"
+    },
+    {
+      "count": 3,
+      "rate": 0.007389162561576354,
+      "value": "calibrate"
+    },
+    {
+      "count": 3,
+      "rate": 0.007389162561576354,
+      "value": "cancel"
+    },
+    {
+      "count": 3,
+      "rate": 0.007389162561576354,
+      "value": "clear"
+    },
+    {
+      "count": 3,
+      "rate": 0.007389162561576354,
+      "value": "count"
     }
   ],
   "nounAmbiguity": {
-    "candidates": 286,
-    "selected": 286,
-    "selectedRate": 0.5607843137254902
+    "candidates": 295,
+    "selected": 235,
+    "selectedRate": 0.5788177339901478
   },
   "output": {
-    "conlluSentences": 510,
+    "conlluSentences": 406,
     "format": "CoNLL-U",
     "rootFeats": "Mood=Imp|Person=2|VerbForm=Fin"
   },
   "schemaVersion": "aaw/imperative-augmentation-step1/v0",
   "sourceCounts": {
     "ewt-train": {
-      "acceptedCandidates": 224,
+      "acceptedCandidates": 3,
       "rejected": {
-        "complex-subject-subtree": 115,
         "fragment-source": 99,
-        "invalid-transform": 183,
+        "invalid-transform": 3,
         "length-out-of-range": 1752,
-        "modal": 774,
-        "no-object": 602,
+        "modal": 7,
+        "no-object": 7,
         "non-integer-token": 2220,
-        "nonverbal-predicate-conj": 13,
-        "nsubj-count-not-one": 872,
-        "passive": 647,
+        "nsubj-count-not-one": 110,
+        "passive": 4,
+        "past-temporal-signal": 443,
         "question-source": 667,
-        "root-not-leading-after-subject-drop": 557,
-        "root-not-verb": 2748,
-        "stative-or-awkward-root": 1022,
-        "verbal-conj-with-own-subject": 49
+        "root-not-agentive-verbnet": 1659,
+        "root-not-leading-after-subject-drop": 10,
+        "root-not-present-tense": 2220,
+        "root-not-verb": 2549,
+        "source-subject-not-second-person": 783,
+        "third-person-leakage": 5,
+        "verbal-conj-not-present-tense": 1,
+        "verbal-conj-with-own-subject": 2
       },
-      "selected": 224,
+      "selected": 0,
       "sentences": 12544
     },
     "gum-train": {
-      "acceptedCandidates": 286,
+      "acceptedCandidates": 3,
       "rejected": {
-        "complex-subject-subtree": 116,
+        "complex-subject-subtree": 1,
         "fragment-source": 132,
-        "invalid-transform": 116,
+        "invalid-transform": 1,
         "length-out-of-range": 1216,
-        "modal": 489,
-        "no-object": 652,
+        "modal": 4,
+        "no-object": 6,
         "non-integer-token": 2489,
-        "nonverbal-predicate-conj": 5,
-        "nsubj-count-not-one": 628,
-        "passive": 618,
+        "nsubj-count-not-one": 69,
+        "passive": 1,
+        "past-temporal-signal": 406,
         "question-source": 460,
-        "root-not-leading-after-subject-drop": 575,
-        "root-not-verb": 1782,
-        "stative-or-awkward-root": 622,
-        "verbal-conj-with-own-subject": 38
+        "root-not-agentive-verbnet": 1115,
+        "root-not-leading-after-subject-drop": 16,
+        "root-not-present-tense": 1917,
+        "root-not-verb": 1645,
+        "source-subject-not-second-person": 741,
+        "third-person-leakage": 1,
+        "verbal-conj-not-present-tense": 1
       },
-      "selected": 286,
+      "selected": 1,
       "sentences": 10224
+    },
+    "synthetic-llm": {
+      "acceptedCandidates": 487,
+      "rejected": {
+        "synthetic-duplicate": 34,
+        "synthetic-unlabelable": 218
+      },
+      "selected": 405,
+      "sentences": 739
     }
   },
   "sources": [
@@ -401,6 +436,31 @@
       "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_English-EWT/r2.16/en_ewt-ud-train.conllu"
     }
   ],
+  "synthesis": {
+    "batchSize": 60,
+    "model": "llama3.1:8b",
+    "target": 1080,
+    "themes": [
+      "software and account settings",
+      "kitchen and cooking tasks",
+      "office and document work",
+      "home repair and maintenance",
+      "travel and packing",
+      "shopping and payments",
+      "gardening and outdoor work",
+      "classroom and study tasks",
+      "sports and fitness drills",
+      "music and media controls",
+      "health and safety routines",
+      "warehouse and logistics work",
+      "customer support tasks",
+      "design and editing work",
+      "lab and measurement procedures",
+      "event setup and cleanup",
+      "navigation and map tasks",
+      "photography and filming tasks"
+    ]
+  },
   "validation": {
     "failed": [],
     "failures": 0,
@@ -408,11 +468,19 @@
     "passed": 50,
     "sample": [
       {
-        "id": "ewt-train:weblog-blogspot.com_rigorousintuition_20060511134300_ENG_20060511_134300-0126",
+        "id": "synthetic-llm:synth-0395",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
         "labelCorrect": true,
-        "leading": "Cite",
-        "sourceText": "SPLOID.com cited you on the topic of that priest conviction: http://www.sploid.com/news/2006/05/evil_priest_gui.php",
-        "text": "Cite you on the topic of that priest conviction: http://www.sploid.com/news/2006/05/evil_priest_gui.php",
+        "leading": "Determine",
+        "sourceText": "Determine the concentration.",
+        "text": "Determine the concentration.",
         "transformedRoot": {
           "deprel": "root",
           "feats": {
@@ -420,20 +488,28 @@
             "Person": "2",
             "VerbForm": "Fin"
           },
-          "form": "Cite",
+          "form": "Determine",
           "id": 1,
-          "lemma": "cite",
+          "lemma": "determine",
           "upos": "VERB",
           "xpos": "VB"
         },
         "validImperativeShape": true
       },
       {
-        "id": "ewt-train:reviews-047184-0004",
+        "id": "synthetic-llm:synth-0269",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
         "labelCorrect": true,
-        "leading": "Cover",
-        "sourceText": "The classes cover all age and skill ranges, with BALLROOM, LATIN, SEQUENCE, STREET, DISCO, LINE DANCING, BALLET, TAP & JAZZ.",
-        "text": "Cover all age and skill ranges, with BALLROOM, LATIN, SEQUENCE, STREET, DISCO, LINE DANCING, BALLET, TAP & JAZZ.",
+        "leading": "Save",
+        "sourceText": "Save the settings.",
+        "text": "Save the settings.",
         "transformedRoot": {
           "deprel": "root",
           "feats": {
@@ -441,20 +517,28 @@
             "Person": "2",
             "VerbForm": "Fin"
           },
-          "form": "Cover",
+          "form": "Save",
           "id": 1,
-          "lemma": "cover",
+          "lemma": "save",
           "upos": "VERB",
           "xpos": "VB"
         },
         "validImperativeShape": true
       },
       {
-        "id": "gum-train:GUM_vlog_hiking-57",
+        "id": "synthetic-llm:synth-0007",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
         "labelCorrect": true,
-        "leading": "Get",
-        "sourceText": "We got beers at Pizza Hut in Montana!",
-        "text": "Get beers at Pizza Hut in Montana!",
+        "leading": "Backup",
+        "sourceText": "Backup your data.",
+        "text": "Backup your data.",
         "transformedRoot": {
           "deprel": "root",
           "feats": {
@@ -462,20 +546,28 @@
             "Person": "2",
             "VerbForm": "Fin"
           },
-          "form": "Get",
+          "form": "Backup",
           "id": 1,
-          "lemma": "get",
+          "lemma": "backup",
           "upos": "VERB",
           "xpos": "VB"
         },
         "validImperativeShape": true
       },
       {
-        "id": "ewt-train:answers-20111031103114AA61BW3_ans-0012",
+        "id": "synthetic-llm:synth-0012",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
         "labelCorrect": true,
-        "leading": "List",
-        "sourceText": "It lists places all over the city and suburbs.",
-        "text": "List places all over the city and suburbs.",
+        "leading": "Lock",
+        "sourceText": "Lock the account.",
+        "text": "Lock the account.",
         "transformedRoot": {
           "deprel": "root",
           "feats": {
@@ -483,20 +575,28 @@
             "Person": "2",
             "VerbForm": "Fin"
           },
-          "form": "List",
+          "form": "Lock",
           "id": 1,
-          "lemma": "list",
+          "lemma": "lock",
           "upos": "VERB",
           "xpos": "VB"
         },
         "validImperativeShape": true
       },
       {
-        "id": "ewt-train:email-enronsent08_02-0052",
+        "id": "synthetic-llm:synth-0294",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
         "labelCorrect": true,
-        "leading": "Call",
-        "sourceText": "Paul called me today.",
-        "text": "Call me today.",
+        "leading": "Monitor",
+        "sourceText": "Monitor the temperature.",
+        "text": "Monitor the temperature.",
         "transformedRoot": {
           "deprel": "root",
           "feats": {
@@ -504,20 +604,28 @@
             "Person": "2",
             "VerbForm": "Fin"
           },
-          "form": "Call",
+          "form": "Monitor",
           "id": 1,
-          "lemma": "call",
+          "lemma": "monitor",
           "upos": "VERB",
           "xpos": "VB"
         },
         "validImperativeShape": true
       },
       {
-        "id": "ewt-train:weblog-blogspot.com_dakbangla_20050311135387_ENG_20050311_135387-0015",
+        "id": "synthetic-llm:synth-0267",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
         "labelCorrect": true,
-        "leading": "Include",
-        "sourceText": "Photographs from a seized computer disc included the controls and the locks on the door between the passengers and pilot.",
-        "text": "Include the controls and the locks on the door between the passengers and pilot.",
+        "leading": "Sync",
+        "sourceText": "Sync the clocks.",
+        "text": "Sync the clocks.",
         "transformedRoot": {
           "deprel": "root",
           "feats": {
@@ -525,20 +633,28 @@
             "Person": "2",
             "VerbForm": "Fin"
           },
-          "form": "Include",
+          "form": "Sync",
           "id": 1,
-          "lemma": "include",
+          "lemma": "sync",
           "upos": "VERB",
           "xpos": "VB"
         },
         "validImperativeShape": true
       },
       {
-        "id": "gum-train:GUM_news_election-25",
+        "id": "synthetic-llm:synth-0064",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
         "labelCorrect": true,
-        "leading": "Lose",
-        "sourceText": "Pan-democrat veteran Cyd Ho from the Labour Party lost her seat in this constituency.",
-        "text": "Lose her seat in this constituency.",
+        "leading": "Pack",
+        "sourceText": "Pack the lunch.",
+        "text": "Pack the lunch.",
         "transformedRoot": {
           "deprel": "root",
           "feats": {
@@ -546,20 +662,28 @@
             "Person": "2",
             "VerbForm": "Fin"
           },
-          "form": "Lose",
+          "form": "Pack",
           "id": 1,
-          "lemma": "lose",
+          "lemma": "pack",
           "upos": "VERB",
           "xpos": "VB"
         },
         "validImperativeShape": true
       },
       {
-        "id": "gum-train:GUM_textbook_history-21",
+        "id": "synthetic-llm:synth-0102",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
         "labelCorrect": true,
-        "leading": "Show",
-        "sourceText": "This map shows the extent of the major civilizations of the Western Hemisphere.",
-        "text": "Show the extent of the major civilizations of the Western Hemisphere.",
+        "leading": "Standardize",
+        "sourceText": "Standardize the format.",
+        "text": "Standardize the format.",
         "transformedRoot": {
           "deprel": "root",
           "feats": {
@@ -567,545 +691,28 @@
             "Person": "2",
             "VerbForm": "Fin"
           },
-          "form": "Show",
+          "form": "Standardize",
           "id": 1,
-          "lemma": "show",
+          "lemma": "standardize",
           "upos": "VERB",
           "xpos": "VB"
         },
         "validImperativeShape": true
       },
       {
-        "id": "ewt-train:answers-20111108103211AA4XhnU_ans-0008",
-        "labelCorrect": true,
-        "leading": "Add",
-        "sourceText": "You add the water and put water conditioner into the water.",
-        "text": "Add the water and put water conditioner into the water.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Add",
-          "id": 1,
-          "lemma": "add",
-          "upos": "VERB",
-          "xpos": "VB"
+        "id": "synthetic-llm:synth-0422",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
         },
-        "validImperativeShape": true
-      },
-      {
-        "id": "ewt-train:reviews-303922-0003",
-        "labelCorrect": true,
-        "leading": "Keep",
-        "sourceText": "The team at Bradley Chevron kept my car running for well past its expected death!",
-        "text": "Keep my car running for well past its expected death!",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Keep",
-          "id": 1,
-          "lemma": "keep",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "gum-train:GUM_fiction_frankenstein-71",
-        "labelCorrect": true,
-        "leading": "Check",
-        "sourceText": "Mom checks her watch.",
-        "text": "Check her watch.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Check",
-          "id": 1,
-          "lemma": "check",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "ewt-train:newsgroup-groups.google.com_alt.animals.badgers_172dcd8baf26948f_ENG_20040823_121900-0012",
-        "labelCorrect": true,
-        "leading": "Do",
-        "sourceText": "Very few parents do this.",
-        "text": "Do this.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Do",
-          "id": 1,
-          "lemma": "do",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "ewt-train:reviews-121556-0005",
-        "labelCorrect": true,
-        "leading": "Get",
-        "sourceText": "I got highlights, haircut, and a blowdry.",
-        "text": "Get highlights, haircut, and a blowdry.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Get",
-          "id": 1,
-          "lemma": "get",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "gum-train:GUM_speech_floyd-59",
-        "labelCorrect": true,
-        "leading": "Thank",
-        "sourceText": "I thank Karen Bass again, Madam Chair.",
-        "text": "Thank Karen Bass again, Madam Chair.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Thank",
-          "id": 1,
-          "lemma": "thank",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "gum-train:GUM_academic_games-5",
-        "labelCorrect": true,
-        "leading": "Involve",
-        "sourceText": "Cognitive games involve a number of different games working aspects of human cognition, while proposing the intersection between the sets of concepts, fun and cognition, for the improvement of cognitive functions.",
-        "text": "Involve a number of different games working aspects of human cognition, while proposing the intersection between the sets of concepts, fun and cognition, for the improvement of cognitive functions.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Involve",
-          "id": 1,
-          "lemma": "involve",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "ewt-train:answers-20111106144630AAadR8l_ans-0017",
-        "labelCorrect": true,
-        "leading": "Use",
-        "sourceText": "No one uses 3 burst.",
-        "text": "Use 3 burst.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Use",
-          "id": 1,
-          "lemma": "use",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "ewt-train:weblog-juancole.com_juancole_20040823064025_ENG_20040823_064025-0012",
-        "labelCorrect": true,
-        "leading": "Do",
-        "sourceText": "Bush did no such thing.",
-        "text": "Do no such thing.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Do",
-          "id": 1,
-          "lemma": "do",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "ewt-train:reviews-319816-0003",
-        "labelCorrect": true,
-        "leading": "Bring",
-        "sourceText": "I brought my car in on a Sunday to replace a shredded tire.",
-        "text": "Bring my car in on a Sunday to replace a shredded tire.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Bring",
-          "id": 1,
-          "lemma": "bring",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "ewt-train:weblog-juancole.com_juancole_20040708181175_ENG_20040708_181175-0011",
-        "labelCorrect": true,
-        "leading": "Ask",
-        "sourceText": "Hiller asked Bush to name the leaders of Chechnya, Taiwan, India and Pakistan.",
-        "text": "Ask Bush to name the leaders of Chechnya, Taiwan, India and Pakistan.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Ask",
-          "id": 1,
-          "lemma": "ask",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "ewt-train:reviews-341397-0002",
-        "labelCorrect": true,
-        "leading": "Fix",
-        "sourceText": "they fixed my garage doors in literally less than an hour.",
-        "text": "Fix my garage doors in literally less than an hour.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Fix",
-          "id": 1,
-          "lemma": "fix",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "ewt-train:answers-20111108092643AAXe4lD_ans-0009",
-        "labelCorrect": true,
-        "leading": "End",
-        "sourceText": "I ended up getting a pair of zebra finches for christmas.",
-        "text": "End up getting a pair of zebra finches for christmas.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "End",
-          "id": 1,
-          "lemma": "end",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "ewt-train:reviews-095040-0006",
-        "labelCorrect": true,
-        "leading": "Appreciate",
-        "sourceText": "We appreciated her patience, knowledge and kindness!",
-        "text": "Appreciate her patience, knowledge and kindness!",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Appreciate",
-          "id": 1,
-          "lemma": "appreciate",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "ewt-train:reviews-135800-0007",
-        "labelCorrect": true,
-        "leading": "Bring",
-        "sourceText": "I brought it back with 9000 miles.",
-        "text": "Bring it back with 9000 miles.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Bring",
-          "id": 1,
-          "lemma": "bring",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "gum-train:GUM_fiction_frankenstein-88",
-        "labelCorrect": true,
-        "leading": "Wave",
-        "sourceText": "I wave good-bye.",
-        "text": "Wave good-bye.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Wave",
-          "id": 1,
-          "lemma": "wave",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "ewt-train:newsgroup-groups.google.com_alt.animals_0e65f540816d780c_ENG_20041116_124800-0056",
-        "labelCorrect": true,
-        "leading": "Try",
-        "sourceText": "The Pew researchers tried to transcend the economic argument.",
-        "text": "Try to transcend the economic argument.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Try",
-          "id": 1,
-          "lemma": "try",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "gum-train:GUM_news_election-50",
-        "labelCorrect": true,
-        "leading": "Elect",
-        "sourceText": "The election elects 70 members of the Legislative Council.",
-        "text": "Elect 70 members of the Legislative Council.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Elect",
-          "id": 1,
-          "lemma": "elect",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "ewt-train:answers-20111108051456AAQJaXR_ans-0017",
-        "labelCorrect": true,
-        "leading": "Melt",
-        "sourceText": "I melt brass and cast it http://www.mikegigi.com/castgobl.htm",
-        "text": "Melt brass and cast it http://www.mikegigi.com/castgobl.htm",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Melt",
-          "id": 1,
-          "lemma": "melt",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "ewt-train:reviews-135800-0006",
-        "labelCorrect": true,
-        "leading": "Tell",
-        "sourceText": "They told me to bring it back after 5000 miles.",
-        "text": "Tell me to bring it back after 5000 miles.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Tell",
-          "id": 1,
-          "lemma": "tell",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "gum-train:GUM_news_korea-1",
-        "labelCorrect": true,
-        "leading": "Put",
-        "sourceText": "North Korea puts military in 'quasi-state of war'",
-        "text": "Put military in 'quasi-state of war'",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Put",
-          "id": 1,
-          "lemma": "put",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "gum-train:GUM_essay_ghost-15",
-        "labelCorrect": true,
-        "leading": "Provide",
-        "sourceText": "This technological augmentation provides her and others with super-human abilities.",
-        "text": "Provide her and others with super-human abilities.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Provide",
-          "id": 1,
-          "lemma": "provide",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "ewt-train:answers-20111108102428AAMzXRG_ans-0015",
-        "labelCorrect": true,
-        "leading": "Learn",
-        "sourceText": "Mine learned to \"go to the bathroom\" only in their cages and loved to ride on my shoulder or hang out in my hoodie pouch.",
-        "text": "Learn to \"go to the bathroom\" only in their cages and love to ride on my shoulder or hang out in my hoodie pouch.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Learn",
-          "id": 1,
-          "lemma": "learn",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "ewt-train:newsgroup-groups.google.com_IndiaNewsWindow_1405662573fa84ed_ENG_20050831_110400-0047",
-        "labelCorrect": true,
-        "leading": "Hit",
-        "sourceText": "The price of crude oil on the international market hit a record $70.85 a barrel due to the vulnerability of oil and gas fields in the Gulf of Mexico.",
-        "text": "Hit a record $70.85 a barrel due to the vulnerability of oil and gas fields in the Gulf of Mexico.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Hit",
-          "id": 1,
-          "lemma": "hit",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "gum-train:GUM_interview_dungeon-16",
-        "labelCorrect": true,
-        "leading": "Hire",
-        "sourceText": "We hire educated, nice people.",
-        "text": "Hire educated, nice people.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Hire",
-          "id": 1,
-          "lemma": "hire",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "gum-train:GUM_conversation_erasmus-39",
         "labelCorrect": true,
         "leading": "Measure",
-        "sourceText": "God alone measures guilt.",
-        "text": "Measure guilt.",
+        "sourceText": "Measure the speed.",
+        "text": "Measure the speed.",
         "transformedRoot": {
           "deprel": "root",
           "feats": {
@@ -1122,242 +729,19 @@
         "validImperativeShape": true
       },
       {
-        "id": "ewt-train:email-enronsent10_01-0089",
-        "labelCorrect": true,
-        "leading": "Forward",
-        "sourceText": "She forwarded the Sommer letter to Stan and discussed it with him.",
-        "text": "Forward the Sommer letter to Stan and discuss it with him.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Forward",
-          "id": 1,
-          "lemma": "forward",
-          "upos": "VERB",
-          "xpos": "VB"
+        "id": "synthetic-llm:synth-0444",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
         },
-        "validImperativeShape": true
-      },
-      {
-        "id": "ewt-train:weblog-blogspot.com_rigorousintuition_20060511134300_ENG_20060511_134300-0155",
-        "labelCorrect": true,
-        "leading": "Detect",
-        "sourceText": "I detect the hissing lisp of the lying serpent in this article.",
-        "text": "Detect the hissing lisp of the lying serpent in this article.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Detect",
-          "id": 1,
-          "lemma": "detect",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "gum-train:GUM_conversation_blacksmithing-96",
-        "labelCorrect": true,
-        "leading": "Pick",
-        "sourceText": "We pick out a size.",
-        "text": "Pick out a size.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Pick",
-          "id": 1,
-          "lemma": "pick",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "gum-train:GUM_interview_mcguire-40",
-        "labelCorrect": true,
-        "leading": "Make",
-        "sourceText": "CC makes things more complex.",
-        "text": "Make things more complex.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Make",
-          "id": 1,
-          "lemma": "make",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "gum-train:GUM_academic_thrones-24",
-        "labelCorrect": true,
-        "leading": "Provide",
-        "sourceText": "A comparison of categories and sub-categories between both groups provides preliminary findings to support an emergent model, or models, of the “transmedia fan”.",
-        "text": "Provide preliminary findings to support an emergent model, or models, of the “transmedia fan”.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Provide",
-          "id": 1,
-          "lemma": "provide",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "gum-train:GUM_bio_holt-55",
-        "labelCorrect": true,
-        "leading": "Start",
-        "sourceText": "Holt started the 2013 season with the Triple-A Pawtucket Red Sox.",
-        "text": "Start the 2013 season with the Triple-A Pawtucket Red Sox.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Start",
-          "id": 1,
-          "lemma": "start",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "ewt-train:answers-20111108104206AAygiaE_ans-0002",
-        "labelCorrect": true,
-        "leading": "Visit",
-        "sourceText": "Some friends of mine visited Dartmouth in Devon whilst on holiday last summer.",
-        "text": "Visit Dartmouth in Devon whilst on holiday last summer.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Visit",
-          "id": 1,
-          "lemma": "visit",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "gum-train:GUM_textbook_alamo-3",
-        "labelCorrect": true,
-        "leading": "Bring",
-        "sourceText": "They brought American traditions and expectations with them (including, for many, the right to own slaves).",
-        "text": "Bring American traditions and expectations with them (including, for many, the right to own slaves).",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Bring",
-          "id": 1,
-          "lemma": "bring",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "ewt-train:newsgroup-groups.google.com_humanities.lit.authors.shakespeare_0018a7697318f71f_ENG_20031006_163200-0010",
-        "labelCorrect": true,
-        "leading": "Meet",
-        "sourceText": "Petrarch meets LAURA: April 6, 1327 Monday",
-        "text": "Meet LAURA: April 6, 1327 Monday",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Meet",
-          "id": 1,
-          "lemma": "meet",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "ewt-train:weblog-blogspot.com_alaindewitt_20060924104100_ENG_20060924_104100-0135",
-        "labelCorrect": true,
-        "leading": "Provide",
-        "sourceText": "They provide an emotional infrastructure for atrocities.",
-        "text": "Provide an emotional infrastructure for atrocities.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Provide",
-          "id": 1,
-          "lemma": "provide",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "ewt-train:email-enronsent07_01-0033",
-        "labelCorrect": true,
-        "leading": "Refuse",
-        "sourceText": "Winter refused comment, referring all questions to the public relations office.",
-        "text": "Refuse comment, referring all questions to the public relations office.",
-        "transformedRoot": {
-          "deprel": "root",
-          "feats": {
-            "Mood": "Imp",
-            "Person": "2",
-            "VerbForm": "Fin"
-          },
-          "form": "Refuse",
-          "id": 1,
-          "lemma": "refuse",
-          "upos": "VERB",
-          "xpos": "VB"
-        },
-        "validImperativeShape": true
-      },
-      {
-        "id": "ewt-train:weblog-blogspot.com_dakbangla_20050311135387_ENG_20050311_135387-0095",
         "labelCorrect": true,
         "leading": "Use",
-        "sourceText": "Sufaat used his company called Green Laboratory Medicine to buy items useful to Al Qaeda.",
-        "text": "Use his company called Green Laboratory Medicine to buy items useful to Al Qaeda.",
+        "sourceText": "Use a compass.",
+        "text": "Use a compass.",
         "transformedRoot": {
           "deprel": "root",
           "feats": {
@@ -1374,11 +758,19 @@
         "validImperativeShape": true
       },
       {
-        "id": "ewt-train:newsgroup-groups.google.com_FOOLED_7554c5ce34a5a49e_ENG_20051012_144800-0018",
+        "id": "synthetic-llm:synth-0268",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
         "labelCorrect": true,
-        "leading": "Follow",
-        "sourceText": "The successful launch from the Jiuquan Satellite Launch Center in northwest China follows the solo flight of Yang Liwei in October 2003.",
-        "text": "Follow the solo flight of Yang Liwei in October 2003.",
+        "leading": "Load",
+        "sourceText": "Load the playlist.",
+        "text": "Load the playlist.",
         "transformedRoot": {
           "deprel": "root",
           "feats": {
@@ -1386,20 +778,28 @@
             "Person": "2",
             "VerbForm": "Fin"
           },
-          "form": "Follow",
+          "form": "Load",
           "id": 1,
-          "lemma": "follow",
+          "lemma": "load",
           "upos": "VERB",
           "xpos": "VB"
         },
         "validImperativeShape": true
       },
       {
-        "id": "gum-train:GUM_speech_humanitarian-44",
+        "id": "synthetic-llm:synth-0067",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
         "labelCorrect": true,
-        "leading": "Honour",
-        "sourceText": "I honour their service and their sacrifice.",
-        "text": "Honour their service and their sacrifice.",
+        "leading": "Read",
+        "sourceText": "Read the recipe.",
+        "text": "Read the recipe.",
         "transformedRoot": {
           "deprel": "root",
           "feats": {
@@ -1407,20 +807,28 @@
             "Person": "2",
             "VerbForm": "Fin"
           },
-          "form": "Honour",
+          "form": "Read",
           "id": 1,
-          "lemma": "honour",
+          "lemma": "read",
           "upos": "VERB",
           "xpos": "VB"
         },
         "validImperativeShape": true
       },
       {
-        "id": "gum-train:GUM_conversation_family-103",
+        "id": "synthetic-llm:synth-0175",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
         "labelCorrect": true,
-        "leading": "Get",
-        "sourceText": "I get it, yeah.",
-        "text": "Get it, yeah.",
+        "leading": "Spray",
+        "sourceText": "Spray the weeds.",
+        "text": "Spray the weeds.",
         "transformedRoot": {
           "deprel": "root",
           "feats": {
@@ -1428,20 +836,28 @@
             "Person": "2",
             "VerbForm": "Fin"
           },
-          "form": "Get",
+          "form": "Spray",
           "id": 1,
-          "lemma": "get",
+          "lemma": "spray",
           "upos": "VERB",
           "xpos": "VB"
         },
         "validImperativeShape": true
       },
       {
-        "id": "gum-train:GUM_whow_quidditch-16",
+        "id": "synthetic-llm:synth-0410",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
         "labelCorrect": true,
-        "leading": "Try",
-        "sourceText": "Chasers try to score by throwing the quaffle into one of the three goal hoops.",
-        "text": "Try to score by throwing the quaffle into one of the three goal hoops.",
+        "leading": "Calculate",
+        "sourceText": "Calculate the area.",
+        "text": "Calculate the area.",
         "transformedRoot": {
           "deprel": "root",
           "feats": {
@@ -1449,9 +865,1053 @@
             "Person": "2",
             "VerbForm": "Fin"
           },
-          "form": "Try",
+          "form": "Calculate",
           "id": 1,
-          "lemma": "try",
+          "lemma": "calculate",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0428",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Prepare",
+        "sourceText": "Prepare the buffet.",
+        "text": "Prepare the buffet.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Prepare",
+          "id": 1,
+          "lemma": "prepare",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0423",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Use",
+        "sourceText": "Use a stopwatch.",
+        "text": "Use a stopwatch.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Use",
+          "id": 1,
+          "lemma": "use",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0204",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Check",
+        "sourceText": "Check the answers.",
+        "text": "Check the answers.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Check",
+          "id": 1,
+          "lemma": "check",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0377",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Schedule",
+        "sourceText": "Schedule the meeting.",
+        "text": "Schedule the meeting.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Schedule",
+          "id": 1,
+          "lemma": "schedule",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0159",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Cancel",
+        "sourceText": "Cancel your order.",
+        "text": "Cancel your order.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Cancel",
+          "id": 1,
+          "lemma": "cancel",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0287",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Pack",
+        "sourceText": "Pack the boxes.",
+        "text": "Pack the boxes.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Pack",
+          "id": 1,
+          "lemma": "pack",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0372",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Review",
+        "sourceText": "Review the report.",
+        "text": "Review the report.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Review",
+          "id": 1,
+          "lemma": "review",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0017",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Copy",
+        "sourceText": "Copy your file.",
+        "text": "Copy your file.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Copy",
+          "id": 1,
+          "lemma": "copy",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0197",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Make",
+        "sourceText": "Make an outline.",
+        "text": "Make an outline.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Make",
+          "id": 1,
+          "lemma": "make",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0185",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Mow",
+        "sourceText": "Mow the edges.",
+        "text": "Mow the edges.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Mow",
+          "id": 1,
+          "lemma": "mow",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0438",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Mark",
+        "sourceText": "Mark the entrances.",
+        "text": "Mark the entrances.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Mark",
+          "id": 1,
+          "lemma": "mark",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0059",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Clean",
+        "sourceText": "Clean the oven.",
+        "text": "Clean the oven.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Clean",
+          "id": 1,
+          "lemma": "clean",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0455",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Find",
+        "sourceText": "Find the summit.",
+        "text": "Find the summit.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Find",
+          "id": 1,
+          "lemma": "find",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0152",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Use",
+        "sourceText": "Use a coupon.",
+        "text": "Use a coupon.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Use",
+          "id": 1,
+          "lemma": "use",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0348",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Finish",
+        "sourceText": "Finish the project.",
+        "text": "Finish the project.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Finish",
+          "id": 1,
+          "lemma": "finish",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0390",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Calibrate",
+        "sourceText": "Calibrate the instrument.",
+        "text": "Calibrate the instrument.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Calibrate",
+          "id": 1,
+          "lemma": "calibrate",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0181",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Install",
+        "sourceText": "Install a gate.",
+        "text": "Install a gate.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Install",
+          "id": 1,
+          "lemma": "install",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0016",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Rename",
+        "sourceText": "Rename the folder.",
+        "text": "Rename the folder.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Rename",
+          "id": 1,
+          "lemma": "rename",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0306",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Update",
+        "sourceText": "Update the manifest.",
+        "text": "Update the manifest.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Update",
+          "id": 1,
+          "lemma": "update",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0170",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Fertilize",
+        "sourceText": "Fertilize the soil.",
+        "text": "Fertilize the soil.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Fertilize",
+          "id": 1,
+          "lemma": "fertilize",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0322",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Update",
+        "sourceText": "Update the profile.",
+        "text": "Update the profile.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Update",
+          "id": 1,
+          "lemma": "update",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0091",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Reject",
+        "sourceText": "Reject the proposal.",
+        "text": "Reject the proposal.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Reject",
+          "id": 1,
+          "lemma": "reject",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0078",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Delete",
+        "sourceText": "Delete the email.",
+        "text": "Delete the email.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Delete",
+          "id": 1,
+          "lemma": "delete",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0122",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Seal",
+        "sourceText": "Seal the cracks.",
+        "text": "Seal the cracks.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Seal",
+          "id": 1,
+          "lemma": "seal",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0174",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Till",
+        "sourceText": "Till the land.",
+        "text": "Till the land.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Till",
+          "id": 1,
+          "lemma": "till",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0347",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Complete",
+        "sourceText": "Complete the task.",
+        "text": "Complete the task.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Complete",
+          "id": 1,
+          "lemma": "complete",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0261",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Add",
+        "sourceText": "Add the beat.",
+        "text": "Add the beat.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Add",
+          "id": 1,
+          "lemma": "add",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0074",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Dust",
+        "sourceText": "Dust the cabinets.",
+        "text": "Dust the cabinets.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Dust",
+          "id": 1,
+          "lemma": "dust",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0085",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Merge",
+        "sourceText": "Merge the documents.",
+        "text": "Merge the documents.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Merge",
+          "id": 1,
+          "lemma": "merge",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0421",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Determine",
+        "sourceText": "Determine the trend.",
+        "text": "Determine the trend.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Determine",
+          "id": 1,
+          "lemma": "determine",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0005",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Change",
+        "sourceText": "Change the settings.",
+        "text": "Change the settings.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Change",
+          "id": 1,
+          "lemma": "change",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0043",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Whisk",
+        "sourceText": "Whisk the eggs.",
+        "text": "Whisk the eggs.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Whisk",
+          "id": 1,
+          "lemma": "whisk",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0307",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Use",
+        "sourceText": "Use the equipment.",
+        "text": "Use the equipment.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Use",
+          "id": 1,
+          "lemma": "use",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0051",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Simmer",
+        "sourceText": "Simmer the soup.",
+        "text": "Simmer the soup.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Simmer",
+          "id": 1,
+          "lemma": "simmer",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0458",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Make",
+        "sourceText": "Make a turn.",
+        "text": "Make a turn.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Make",
+          "id": 1,
+          "lemma": "make",
+          "upos": "VERB",
+          "xpos": "VB"
+        },
+        "validImperativeShape": true
+      },
+      {
+        "id": "synthetic-llm:synth-0031",
+        "judge": {
+          "correctPos": true,
+          "grammatical": true,
+          "keep": true,
+          "natural": true,
+          "reason": "ok",
+          "secondPersonImperative": true
+        },
+        "labelCorrect": true,
+        "leading": "Delete",
+        "sourceText": "Delete the profile.",
+        "text": "Delete the profile.",
+        "transformedRoot": {
+          "deprel": "root",
+          "feats": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "form": "Delete",
+          "id": 1,
+          "lemma": "delete",
           "upos": "VERB",
           "xpos": "VB"
         },
@@ -1459,5 +1919,14 @@
       }
     ],
     "sampleSize": 50
+  },
+  "verbNet": {
+    "agentiveLemmas": 2992,
+    "classCount": 182,
+    "fileCount": 237,
+    "path": "/tmp/aaw-verbnet/verbnet",
+    "sha256": "bdee0f7aeefef9d872a018a9586072142b0486efaa20cf48dec7fbc336d259a9",
+    "source": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/verbnet.zip",
+    "zipSha256": "6bc3620a6dc1c50aec46a97e5ddb51e64c015b9f7d37246805c5f8acfd6d172d"
   }
 }

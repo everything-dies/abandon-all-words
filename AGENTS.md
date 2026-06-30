@@ -13,12 +13,9 @@ ceremony; prefer Effect's own modules (`pipe`/`flow`/`Array`/`Option`/…); **on
 (Ramda); **single-verb names, namespace-don't-prefix** (`ProseAst.Node`, not `ProseAstNode`); named
 exports. **Python:** `ruff` + `mypy --strict`; comprehensions over loops; `snake_case`.
 
-**This applies to _every_ source file — including `scripts/**/*.mjs`. There is no "it's just a
-script" exemption:** same FP discipline (map/filter/reduce/flatMap over loops, `const` not `let`),
-**reach for Ramda** instead of reinventing helpers (`ratio`/`isRecord`/`groupBy`/… belong in one
-shared place or come from Ramda), and the lint must cover them. Any code in this repo should read the
-same regardless of which module it lives in. New tooling **should be `.ts`** so it gets the full type
-checks too.
+**This applies to _every_ source file — including
+`scripts/**/\*.mjs`. There is no "it's just a script" exemption:** same FP discipline (map/filter/reduce/flatMap over loops, `const`not`let`), **reach for Ramda** instead of reinventing helpers (`ratio`/`isRecord`/`groupBy`/… belong in one shared place or come from Ramda), and the lint must cover them. Any code in this repo should read the same regardless of which module it lives in. New tooling **should be `.ts`\*\*
+so it gets the full type checks too.
 
 ## Architecture — composability & clear seams
 
