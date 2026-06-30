@@ -11,8 +11,8 @@
     "channel:mark-read": "node scripts/channel.mjs mark-read",
     "channel:watch": "node scripts/channel.mjs watch",
     "check": "pnpm run build && pnpm run lint && pnpm test && pnpm run format:check",
-    "format": "prettier --write \"*.md\" \"*.json\" \"*.js\" \"*.ts\" \"*.yml\" \"*.yaml\" \"docs/**/*.md\" \"packages/**/*.{md,json,jsonc,yml,yaml,js,mjs,cjs,ts}\" \".idea/**/*.md\" \".vscode/**/*.{json,jsonc}\"",
-    "format:check": "prettier --check \"*.md\" \"*.json\" \"*.js\" \"*.ts\" \"*.yml\" \"*.yaml\" \"docs/**/*.md\" \"packages/**/*.{md,json,jsonc,yml,yaml,js,mjs,cjs,ts}\" \".idea/**/*.md\" \".vscode/**/*.{json,jsonc}\"",
+    "format": "prettier --write \"*.md\" \"*.json\" \"*.js\" \"*.ts\" \"*.yml\" \"*.yaml\" \"docs/**/*.md\" \"scripts/**/*.mjs\" \"packages/**/*.{md,json,jsonc,yml,yaml,js,mjs,cjs,ts}\" \".idea/**/*.md\" \".vscode/**/*.{json,jsonc}\"",
+    "format:check": "prettier --check \"*.md\" \"*.json\" \"*.js\" \"*.ts\" \"*.yml\" \"*.yaml\" \"docs/**/*.md\" \"scripts/**/*.mjs\" \"packages/**/*.{md,json,jsonc,yml,yaml,js,mjs,cjs,ts}\" \".idea/**/*.md\" \".vscode/**/*.{json,jsonc}\"",
     "lint": "eslint \"packages/**/*.ts\" \"scripts/**/*.mjs\"",
     "test": "pnpm -r test"
   },
