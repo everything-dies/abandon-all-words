@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { availableParallelism } from "node:os";
@@ -8,6 +7,7 @@ import { fileURLToPath } from "node:url";
 
 import { runRawLinguisticsPool } from "../packages/cli/dist/src/linguistics/pool.js";
 import { defaultRawLinguisticsTool } from "../packages/cli/dist/src/linguistics/tool.js";
+import { isRecord, mapSequential, ratio, sha256, stableJson, topCounts } from "./lib/fp.mjs";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const goldDir = join(repoRoot, "prose-ast/04-any-english/gold");
@@ -45,17 +45,13 @@ async function main() {
   const gold = await readGold();
   const gumInternal = await readGumInternal();
   const jobs = gold.records.map(jobFor);
-  const reports = [];
-
-  for (const candidate of candidates) {
-    reports.push(
-      await evaluateCandidate({
-        candidate,
-        jobs,
-        records: gold.records,
-      }),
-    );
-  }
+  const reports = await mapSequential(candidates, (candidate) =>
+    evaluateCandidate({
+      candidate,
+      jobs,
+      records: gold.records,
+    }),
+  );
 
   const report = {
     schemaVersion: "aaw/imperative-ood-validation/v0",
@@ -292,10 +288,10 @@ function imperativeReport(observations) {
       ),
     },
     distributions: {
-      engineDeprelOnMistagged: topCounts(mistagged.map((item) => item.engine.deprel)),
-      enginePosOnMistagged: topCounts(mistagged.map((item) => item.engine.pos)),
-      leadingTextOnMistagged: topCounts(mistagged.map((item) => item.gold.text)),
-      sourceOnMistagged: topCounts(mistagged.map((item) => item.source)),
+      engineDeprelOnMistagged: topValues(mistagged.map((item) => item.engine.deprel)),
+      enginePosOnMistagged: topValues(mistagged.map((item) => item.engine.pos)),
+      leadingTextOnMistagged: topValues(mistagged.map((item) => item.gold.text)),
+      sourceOnMistagged: topValues(mistagged.map((item) => item.source)),
     },
     goldLeadingVerbCount: goldLeadingVerbs.length,
     leadingTextAlignment: countAndRate(
@@ -315,10 +311,10 @@ function controlReport(observations) {
 
   return {
     distributions: {
-      engineDeprelOnOverfire: topCounts(overfires.map((item) => item.engine.deprel)),
-      enginePosOnControls: topCounts(goldLeadingNonVerbs.map((item) => item.engine.pos)),
-      leadingTextOnOverfire: topCounts(overfires.map((item) => item.gold.text)),
-      sourceOnOverfire: topCounts(overfires.map((item) => item.source)),
+      engineDeprelOnOverfire: topValues(overfires.map((item) => item.engine.deprel)),
+      enginePosOnControls: topValues(goldLeadingNonVerbs.map((item) => item.engine.pos)),
+      leadingTextOnOverfire: topValues(overfires.map((item) => item.gold.text)),
+      sourceOnOverfire: topValues(overfires.map((item) => item.source)),
     },
     goldLeadingNonVerbCount: goldLeadingNonVerbs.length,
     leadingTextAlignment: countAndRate(
@@ -441,10 +437,6 @@ function numberValue(value) {
   return typeof value === "number" ? value : null;
 }
 
-function isRecord(value) {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
 function sanitizeId(value) {
   return value.replace(/[^A-Za-z0-9_.-]+/gu, "-");
 }
@@ -461,31 +453,8 @@ function countAndRate(count, denominator) {
   };
 }
 
-function ratio(numerator, denominator) {
-  return denominator === 0 ? 0 : numerator / denominator;
-}
-
-function topCounts(values) {
-  const counts = values.reduce((sum, value) => {
-    const key = String(value);
-
-    return {
-      ...sum,
-      [key]: (sum[key] ?? 0) + 1,
-    };
-  }, {});
-  const total = values.length;
-
-  return Object.entries(counts)
-    .sort(([leftKey, leftValue], [rightKey, rightValue]) =>
-      leftValue === rightValue ? leftKey.localeCompare(rightKey) : rightValue - leftValue,
-    )
-    .slice(0, topLimit)
-    .map(([value, count]) => ({
-      count,
-      rate: ratio(count, total),
-      value,
-    }));
+function topValues(values) {
+  return topCounts(values, topLimit);
 }
 
 function summary(report) {
@@ -493,30 +462,6 @@ function summary(report) {
     comparison: report.comparison.rows,
     read: report.read,
   };
-}
-
-function stableJson(value) {
-  return `${JSON.stringify(stable(value), null, 2)}\n`;
-}
-
-function stable(value) {
-  if (Array.isArray(value)) {
-    return value.map(stable);
-  }
-
-  if (value !== null && typeof value === "object") {
-    return Object.fromEntries(
-      Object.entries(value)
-        .sort(([left], [right]) => left.localeCompare(right))
-        .map(([key, item]) => [key, stable(item)]),
-    );
-  }
-
-  return value;
-}
-
-function sha256(value) {
-  return createHash("sha256").update(value).digest("hex");
 }
 
 await main();

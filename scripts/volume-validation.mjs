@@ -1,6 +1,5 @@
 #!/usr/bin/env node
 import { availableParallelism } from "node:os";
-import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
@@ -19,6 +18,14 @@ import {
 } from "../packages/prose-ast/dist/src/v1/kinds.js";
 import { runRawLinguisticsPool } from "../packages/cli/dist/src/linguistics/pool.js";
 import { defaultRawLinguisticsTool } from "../packages/cli/dist/src/linguistics/tool.js";
+import {
+  counts,
+  groupBy,
+  ratio,
+  sha256,
+  stableJson,
+  topCounts as sharedTopCounts,
+} from "./lib/fp.mjs";
 
 const repoRoot = resolve(new URL("..", import.meta.url).pathname);
 const volumeConfig = volumeConfigFromArgs(process.argv.slice(2));
@@ -104,59 +111,77 @@ const expectedStoreKinds = [
 ].sort();
 
 function volumeConfigFromArgs(argv) {
-  const corpusRoots = [...corpusRootsFromEnv()];
-  let corpusLabel = process.env.AAW_VOLUME_CORPUS_LABEL ?? "corpus";
+  const parsed = parseVolumeArgs({
+    argv,
+    corpusLabel: process.env.AAW_VOLUME_CORPUS_LABEL ?? "corpus",
+    corpusRoots: corpusRootsFromEnv(),
+    index: 0,
+  });
 
-  for (let index = 0; index < argv.length; index += 1) {
-    const arg = argv[index];
-
-    if (arg === "--corpus-root") {
-      const value = argv[index + 1];
-
-      if (value === undefined || value.startsWith("--")) {
-        throw new Error("--corpus-root requires a path value");
-      }
-
-      corpusRoots.push(value);
-      index += 1;
-      continue;
-    }
-
-    if (arg?.startsWith("--corpus-root=")) {
-      corpusRoots.push(arg.slice("--corpus-root=".length));
-      continue;
-    }
-
-    if (arg === "--corpus-label") {
-      const value = argv[index + 1];
-
-      if (value === undefined || value.startsWith("--")) {
-        throw new Error("--corpus-label requires a value");
-      }
-
-      corpusLabel = value;
-      index += 1;
-      continue;
-    }
-
-    if (arg?.startsWith("--corpus-label=")) {
-      corpusLabel = arg.slice("--corpus-label=".length);
-      continue;
-    }
-
-    throw new Error(`Unknown argument: ${String(arg)}`);
-  }
-
-  if (corpusRoots.length === 0) {
+  if (parsed.corpusRoots.length === 0) {
     throw new Error(
       "Provide at least one corpus root with --corpus-root <path> or AAW_VOLUME_CORPUS_ROOTS.",
     );
   }
 
   return {
-    corpusLabel,
-    corpusRoots: corpusRoots.map((path) => resolve(repoRoot, path)),
+    corpusLabel: parsed.corpusLabel,
+    corpusRoots: parsed.corpusRoots.map((path) => resolve(repoRoot, path)),
   };
+}
+
+function parseVolumeArgs(input) {
+  if (input.index >= input.argv.length) {
+    return {
+      corpusLabel: input.corpusLabel,
+      corpusRoots: input.corpusRoots,
+    };
+  }
+
+  const arg = input.argv[input.index];
+  const next = input.argv[input.index + 1];
+
+  if (arg === "--corpus-root") {
+    if (next === undefined || next.startsWith("--")) {
+      throw new Error("--corpus-root requires a path value");
+    }
+
+    return parseVolumeArgs({
+      ...input,
+      corpusRoots: [...input.corpusRoots, next],
+      index: input.index + 2,
+    });
+  }
+
+  if (arg?.startsWith("--corpus-root=")) {
+    return parseVolumeArgs({
+      ...input,
+      corpusRoots: [...input.corpusRoots, arg.slice("--corpus-root=".length)],
+      index: input.index + 1,
+    });
+  }
+
+  if (arg === "--corpus-label") {
+    if (next === undefined || next.startsWith("--")) {
+      throw new Error("--corpus-label requires a value");
+    }
+
+    return parseVolumeArgs({
+      ...input,
+      corpusLabel: next,
+      index: input.index + 2,
+    });
+  }
+
+  if (arg?.startsWith("--corpus-label=")) {
+    return parseVolumeArgs({
+      ...input,
+      corpusLabel: arg.slice("--corpus-label=".length),
+      index: input.index + 1,
+    });
+  }
+
+  throw new Error(`Unknown argument: ${String(arg)}`);
 }
 
 function corpusRootsFromEnv() {
@@ -304,7 +329,7 @@ async function heldOutGumSample() {
   const byGenre = groupBy(candidates, (record) => record.genre);
   const records = Object.entries(byGenre)
     .sort(([left], [right]) => left.localeCompare(right))
-    .flatMap(([_, recordsForGenre]) => evenSample(recordsForGenre, targetPerGenre));
+    .flatMap(([, recordsForGenre]) => evenSample(recordsForGenre, targetPerGenre));
 
   return {
     excludedGoldSentenceIds: excluded.size,
@@ -541,10 +566,9 @@ function leaves(tree) {
 }
 
 function gumSentenceEnvelope(input) {
-  const counter = { value: 0 };
-  const root = gumNode({
-    counter,
+  const { node: root } = gumNode({
     spans: input.spans,
+    tokenIndex: 0,
     tokens: input.sent.tokens,
     tree: input.tree,
   });
@@ -571,42 +595,59 @@ function gumNode(input) {
   const [label, ...children] = input.tree;
 
   if (children.length === 1 && typeof children[0] === "string") {
-    const tokenIndex = input.counter.value;
-    const cols = input.tokens[tokenIndex];
-    const span = input.spans[tokenIndex];
-    input.counter.value += 1;
-
-    return gumTokenNode({ cols, span });
+    return {
+      nextTokenIndex: input.tokenIndex + 1,
+      node: gumTokenNode({
+        cols: input.tokens[input.tokenIndex],
+        span: input.spans[input.tokenIndex],
+      }),
+    };
   }
 
-  const childNodes = children.flatMap((child) =>
-    Array.isArray(child)
-      ? [
-          gumNode({
-            ...input,
-            tree: child,
-          }),
-        ]
-      : [],
+  const parsed = children.reduce(
+    (state, child) => {
+      if (!Array.isArray(child)) {
+        return state;
+      }
+
+      const next = gumNode({
+        ...input,
+        tokenIndex: state.nextTokenIndex,
+        tree: child,
+      });
+
+      return {
+        nextTokenIndex: next.nextTokenIndex,
+        nodes: [...state.nodes, next.node],
+      };
+    },
+    {
+      nextTokenIndex: input.tokenIndex,
+      nodes: [],
+    },
   );
+  const childNodes = parsed.nodes;
   const spans = childNodes.flatMap((node) => (node.span === null ? [] : [node.span]));
   const kind = phraseKind(String(label));
 
   return {
-    attrs: {
-      cat: String(label),
-      level: phraseLevel(kind),
+    nextTokenIndex: parsed.nextTokenIndex,
+    node: {
+      attrs: {
+        cat: String(label),
+        level: phraseLevel(kind),
+      },
+      edges: childNodes.map((node) => ({ node, rel: "child" })),
+      kind,
+      provenance: "grammar",
+      span:
+        spans.length === 0
+          ? null
+          : {
+              end: Math.max(...spans.map((span) => span.end)),
+              start: Math.min(...spans.map((span) => span.start)),
+            },
     },
-    edges: childNodes.map((node) => ({ node, rel: "child" })),
-    kind,
-    provenance: "grammar",
-    span:
-      spans.length === 0
-        ? null
-        : {
-            end: Math.max(...spans.map((span) => span.end)),
-            start: Math.min(...spans.map((span) => span.start)),
-          },
   };
 }
 
@@ -697,7 +738,6 @@ function goldSentenceJob(record) {
 
 function evaluateGum(input) {
   const firstOutputs = input.first.outputs;
-  const secondOutputs = input.second.outputs;
   const evaluated = firstOutputs.map((output) =>
     evaluateGumSentence({
       gold: input.heldOut.records[output.index].sentence,
@@ -1242,7 +1282,7 @@ function deprelEquivalent(left, right) {
 async function corpusMarkdownFiles() {
   const nested = await Promise.all(corpusRoots.map((root) => markdownFiles(root)));
 
-  return nested.flat().sort((left, right) => left.filePath.localeCompare(right.filePath));
+  return nested.flat().toSorted((left, right) => left.filePath.localeCompare(right.filePath));
 }
 
 async function markdownFiles(root) {
@@ -1581,25 +1621,8 @@ function emptyAttributeBooleans() {
   };
 }
 
-function counts(items) {
-  return Object.fromEntries(
-    Object.entries(
-      items.reduce(
-        (sum, item) => ({
-          ...sum,
-          [item]: (sum[item] ?? 0) + 1,
-        }),
-        {},
-      ),
-    ).sort(([left], [right]) => left.localeCompare(right)),
-  );
-}
-
 function topCounts(items) {
-  return Object.entries(counts(items))
-    .map(([key, count]) => ({ count, key, share: ratio(count, items.length) }))
-    .sort((left, right) => right.count - left.count || left.key.localeCompare(right.key))
-    .slice(0, topLimit);
+  return sharedTopCounts(items, topLimit, "key", "share");
 }
 
 function topPairs(items) {
@@ -1617,21 +1640,6 @@ function topPairs(items) {
 
 function topReasons(items) {
   return topCounts(items.map((item) => item.reason));
-}
-
-function groupBy(items, keyFor) {
-  return items.reduce((sum, item) => {
-    const key = keyFor(item);
-
-    return {
-      ...sum,
-      [key]: [...(sum[key] ?? []), item],
-    };
-  }, {});
-}
-
-function ratio(numerator, denominator) {
-  return denominator === 0 ? 0 : numerator / denominator;
 }
 
 function throughput(input) {
@@ -1660,30 +1668,6 @@ function volumeRawTool() {
     ...base,
     command: configured ?? (existsSync(localVenv) ? localVenv : base.command),
   };
-}
-
-function stableJson(value) {
-  return `${JSON.stringify(stable(value), null, 2)}\n`;
-}
-
-function stable(value) {
-  if (Array.isArray(value)) {
-    return value.map(stable);
-  }
-
-  if (value !== null && typeof value === "object") {
-    return Object.fromEntries(
-      Object.entries(value)
-        .sort(([left], [right]) => left.localeCompare(right))
-        .map(([key, item]) => [key, stable(item)]),
-    );
-  }
-
-  return value;
-}
-
-function sha256(value) {
-  return createHash("sha256").update(value).digest("hex");
 }
 
 function summary(report) {

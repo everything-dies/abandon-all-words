@@ -1,8 +1,18 @@
 #!/usr/bin/env node
-import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+
+import {
+  chunk,
+  counts,
+  isRecord,
+  mapSequential,
+  ratio,
+  sha256,
+  stableJson,
+  topCounts as sharedTopCounts,
+} from "./lib/fp.mjs";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const sourceDir = process.env.AAW_UD_SOURCE_DIR ?? "/tmp/aaw-ud-sources";
@@ -91,93 +101,53 @@ const syntheticThemes = [
 async function main() {
   const heldOut = await readHeldOut();
   const verbNet = await readVerbNetAgentiveLexicon();
-  const parsedSources = [];
-  const nounAmbiguousLemmas = new Set();
-
-  for (const source of sources) {
-    const content = await readFile(source.path, "utf8");
-    const sentences = parseConllu(content, source);
-
-    parsedSources.push({
-      ...source,
-      content,
-      sentences,
-      sha256: sha256(content),
-    });
-
-    for (const sentence of sentences) {
-      for (const token of sentence.tokens) {
-        const lemma = normalizedLemma(token.lemma);
-
-        if (lemma !== "" && (token.upos === "NOUN" || token.upos === "PROPN")) {
-          nounAmbiguousLemmas.add(lemma);
-        }
-      }
-    }
-  }
-
-  const candidates = [];
-  const rejectionTotals = {};
-  const sourceStats = Object.fromEntries([
-    ...parsedSources.map((source) => [
-      source.id,
-      {
-        acceptedCandidates: 0,
-        rejected: {},
-        selected: 0,
-        sentences: source.sentences.length,
-      },
-    ]),
-    [
-      "synthetic-llm",
-      {
-        acceptedCandidates: 0,
-        rejected: {},
-        selected: 0,
-        sentences: 0,
-      },
-    ],
-  ]);
-
-  for (const source of parsedSources) {
-    for (const sentence of source.sentences) {
-      const transformed = transformSentence({
-        agentiveVerbNetLemmas: verbNet.lemmas,
-        heldOut,
-        nounAmbiguousLemmas,
-        sentence,
-        source,
-      });
-
-      if (transformed.accepted === true) {
-        candidates.push(transformed.candidate);
-        sourceStats[source.id].acceptedCandidates += 1;
-      } else {
-        increment(sourceStats[source.id].rejected, transformed.reason);
-        increment(rejectionTotals, transformed.reason);
-      }
-    }
-  }
+  const parsedSources = await Promise.all(sources.map(readSource));
+  const nounAmbiguousLemmas = nounAmbiguousLemmaSet(parsedSources);
+  const transformed = transformSources({
+    heldOut,
+    nounAmbiguousLemmas,
+    parsedSources,
+    verbNet,
+  });
+  const transformedCandidates = transformed.flatMap((row) =>
+    row.result.accepted === true ? [row.result.candidate] : [],
+  );
+  const transformedRejections = transformed.flatMap((row) =>
+    row.result.accepted === true
+      ? []
+      : [
+          {
+            reason: row.result.reason,
+            sourceId: row.source.id,
+          },
+        ],
+  );
 
   const synthesized = skipLlmJudge
-    ? []
+    ? emptySyntheticResult()
     : await synthesizeCandidates({
         heldOut,
         nounAmbiguousLemmas,
-        sourceStats: sourceStats["synthetic-llm"],
       });
-
-  candidates.push(...synthesized);
+  const candidates = [...transformedCandidates, ...synthesized.candidates];
 
   const judged = skipLlmJudge
     ? candidates.map(assumeKeptByJudge)
     : await judgeCandidates(candidates);
   const keptCandidates = judged.filter((candidate) => candidate.judge.keep);
   const selected = selectBatch(keptCandidates);
-
-  for (const candidate of selected) {
-    sourceStats[candidate.source.id].selected += 1;
-  }
+  const selectedBySource = counts(selected.map((candidate) => candidate.source.id));
+  const sourceStats = sourceStatsReport({
+    parsedSources,
+    selectedBySource,
+    synthesized,
+    transformed,
+    transformedRejections,
+  });
+  const rejectionTotals = counts([
+    ...transformedRejections.map((row) => row.reason),
+    ...synthesized.rejections.map((row) => row.reason),
+  ]);
 
   const validationSample = selectValidationSample(selected);
   const validation = validationReport(validationSample);
@@ -259,71 +229,146 @@ async function main() {
   process.stdout.write(`${stableJson(summary(report))}\n`);
 }
 
+async function readSource(source) {
+  const content = await readFile(source.path, "utf8");
+
+  return {
+    ...source,
+    content,
+    sentences: parseConllu(content, source),
+    sha256: sha256(content),
+  };
+}
+
+function nounAmbiguousLemmaSet(parsedSources) {
+  return new Set(
+    parsedSources.flatMap((source) =>
+      source.sentences.flatMap((sentence) =>
+        sentence.tokens.flatMap((token) => {
+          const lemma = normalizedLemma(token.lemma);
+
+          return lemma !== "" && (token.upos === "NOUN" || token.upos === "PROPN") ? [lemma] : [];
+        }),
+      ),
+    ),
+  );
+}
+
+function transformSources(input) {
+  return input.parsedSources.flatMap((source) =>
+    source.sentences.map((sentence) => ({
+      result: transformSentence({
+        agentiveVerbNetLemmas: input.verbNet.lemmas,
+        heldOut: input.heldOut,
+        nounAmbiguousLemmas: input.nounAmbiguousLemmas,
+        sentence,
+        source,
+      }),
+      source,
+    })),
+  );
+}
+
+function emptySyntheticResult() {
+  return {
+    candidates: [],
+    rejections: [],
+    sentences: 0,
+  };
+}
+
+function sourceStatsReport(input) {
+  const acceptedBySource = counts(
+    input.transformed.flatMap((row) => (row.result.accepted === true ? [row.source.id] : [])),
+  );
+  const rejectedBySource = input.transformedRejections.reduce(
+    (sum, row) => ({
+      ...sum,
+      [row.sourceId]: [...(sum[row.sourceId] ?? []), row.reason],
+    }),
+    {},
+  );
+
+  return Object.fromEntries([
+    ...input.parsedSources.map((source) => [
+      source.id,
+      {
+        acceptedCandidates: acceptedBySource[source.id] ?? 0,
+        rejected: counts(rejectedBySource[source.id] ?? []),
+        selected: input.selectedBySource[source.id] ?? 0,
+        sentences: source.sentences.length,
+      },
+    ]),
+    [
+      "synthetic-llm",
+      {
+        acceptedCandidates: input.synthesized.candidates.length,
+        rejected: counts(input.synthesized.rejections.map((row) => row.reason)),
+        selected: input.selectedBySource["synthetic-llm"] ?? 0,
+        sentences: input.synthesized.sentences,
+      },
+    ],
+  ]);
+}
+
 async function readHeldOut() {
   const files = [
     join(repoRoot, "prose-ast/04-any-english/gold/a1-imperative.json"),
     join(repoRoot, "prose-ast/04-any-english/gold/imperative-ood-validation.json"),
   ];
-  const text = new Set();
-  const leading = new Set();
+  const rows = (
+    await Promise.all(
+      files.map(async (file) => {
+        const parsed = JSON.parse(await readFile(file, "utf8"));
+        const sentences = Array.isArray(parsed.sentences) ? parsed.sentences : [];
 
-  for (const file of files) {
-    const parsed = JSON.parse(await readFile(file, "utf8"));
-    const sentences = Array.isArray(parsed.sentences) ? parsed.sentences : [];
+        return sentences.map((sentence) => {
+          const sentenceText = typeof sentence.text === "string" ? sentence.text : "";
+          const leadingText =
+            typeof sentence.leading?.text === "string"
+              ? sentence.leading.text
+              : firstWord(sentenceText);
 
-    for (const sentence of sentences) {
-      const sentenceText = typeof sentence.text === "string" ? sentence.text : "";
-      const leadingText =
-        typeof sentence.leading?.text === "string"
-          ? sentence.leading.text
-          : firstWord(sentenceText);
-
-      if (sentenceText !== "") {
-        text.add(normalizedText(sentenceText));
-      }
-
-      if (leadingText !== "") {
-        leading.add(leadingText.toLowerCase());
-      }
-    }
-  }
+          return {
+            leadingText,
+            sentenceText,
+          };
+        });
+      }),
+    )
+  ).flat();
 
   return {
-    leading,
-    text,
+    leading: new Set(
+      rows.flatMap((row) => (row.leadingText === "" ? [] : [row.leadingText.toLowerCase()])),
+    ),
+    text: new Set(
+      rows.flatMap((row) => (row.sentenceText === "" ? [] : [normalizedText(row.sentenceText)])),
+    ),
   };
 }
 
 async function readVerbNetAgentiveLexicon() {
   const files = (await readdir(verbNetDir)).filter((file) => file.endsWith(".xml")).sort();
-  const lemmas = new Set();
-  const classIds = [];
-  const hash = createHash("sha256");
+  const records = await Promise.all(
+    files.map(async (file) => ({
+      content: await readFile(join(verbNetDir, file), "utf8"),
+      file,
+    })),
+  );
+  const agentive = records.filter((record) => /<THEMROLE\s+type="Agent"/u.test(record.content));
+  const classIds = agentive.map(
+    (record) => /<VNCLASS\s+[^>]*ID="([^"]+)"/u.exec(record.content)?.[1] ?? record.file,
+  );
+  const lemmas = new Set(
+    agentive.flatMap((record) =>
+      [...record.content.matchAll(/<MEMBER\s+[^>]*name="([^"]+)"/gu)].flatMap((match) => {
+        const lemma = normalizedLemma(match[1] ?? "");
 
-  for (const file of files) {
-    const content = await readFile(join(verbNetDir, file), "utf8");
-
-    hash.update(file);
-    hash.update("\0");
-    hash.update(content);
-    hash.update("\0");
-
-    if (!/<THEMROLE\s+type="Agent"/u.test(content)) {
-      continue;
-    }
-
-    const classId = /<VNCLASS\s+[^>]*ID="([^"]+)"/u.exec(content)?.[1] ?? file;
-
-    classIds.push(classId);
-
-    for (const match of content.matchAll(/<MEMBER\s+[^>]*name="([^"]+)"/gu)) {
-      const lemma = normalizedLemma(match[1] ?? "");
-
-      if (lemma !== "") {
-        lemmas.add(lemma);
-      }
-    }
-  }
+        return lemma === "" ? [] : [lemma];
+      }),
+    ),
+  );
 
   if (lemmas.size === 0) {
     throw new Error(`VerbNet agentive lexicon is empty at ${verbNetDir}.`);
@@ -333,7 +378,7 @@ async function readVerbNetAgentiveLexicon() {
     classCount: classIds.length,
     fileCount: files.length,
     lemmas,
-    sha256: hash.digest("hex"),
+    sha256: sha256(records.flatMap((record) => [record.file, "\0", record.content, "\0"]).join("")),
   };
 }
 
@@ -351,56 +396,64 @@ function parseSentenceBlock(input) {
     return null;
   }
 
-  const metadata = [];
-  const tokens = [];
-  let sentId = "";
-  let text = "";
-  let hasNonIntegerToken = false;
-
-  for (const line of lines) {
-    if (line.startsWith("#")) {
-      metadata.push(line);
-
-      if (line.startsWith("# sent_id = ")) {
-        sentId = line.slice("# sent_id = ".length);
+  const parsed = lines.reduce(
+    (state, line) => {
+      if (line.startsWith("#")) {
+        return {
+          ...state,
+          metadata: [...state.metadata, line],
+          sentId: line.startsWith("# sent_id = ")
+            ? line.slice("# sent_id = ".length)
+            : state.sentId,
+          text: line.startsWith("# text = ") ? line.slice("# text = ".length) : state.text,
+        };
       }
 
-      if (line.startsWith("# text = ")) {
-        text = line.slice("# text = ".length);
+      const cols = line.split("\t");
+      const id = cols[0] ?? "";
+
+      if (!/^\d+$/u.test(id)) {
+        return {
+          ...state,
+          hasNonIntegerToken: true,
+        };
       }
 
-      continue;
-    }
-
-    const cols = line.split("\t");
-    const id = cols[0] ?? "";
-
-    if (!/^\d+$/u.test(id)) {
-      hasNonIntegerToken = true;
-      continue;
-    }
-
-    tokens.push({
-      deps: cols[8] ?? "_",
-      deprel: cols[7] ?? "_",
-      feats: parseFeats(cols[5] ?? "_"),
-      form: cols[1] ?? "_",
-      head: Number.parseInt(cols[6] ?? "0", 10),
-      id: Number.parseInt(id, 10),
-      lemma: cols[2] ?? "_",
-      misc: cols[9] ?? "_",
-      upos: cols[3] ?? "_",
-      xpos: cols[4] ?? "_",
-    });
-  }
+      return {
+        ...state,
+        tokens: [
+          ...state.tokens,
+          {
+            deps: cols[8] ?? "_",
+            deprel: cols[7] ?? "_",
+            feats: parseFeats(cols[5] ?? "_"),
+            form: cols[1] ?? "_",
+            head: Number.parseInt(cols[6] ?? "0", 10),
+            id: Number.parseInt(id, 10),
+            lemma: cols[2] ?? "_",
+            misc: cols[9] ?? "_",
+            upos: cols[3] ?? "_",
+            xpos: cols[4] ?? "_",
+          },
+        ],
+      };
+    },
+    {
+      hasNonIntegerToken: false,
+      metadata: [],
+      sentId: "",
+      text: "",
+      tokens: [],
+    },
+  );
 
   return {
-    hasNonIntegerToken,
-    metadata,
+    hasNonIntegerToken: parsed.hasNonIntegerToken,
+    metadata: parsed.metadata,
     source: input.source,
-    sentId,
-    text,
-    tokens,
+    sentId: parsed.sentId,
+    text: parsed.text,
+    tokens: parsed.tokens,
   };
 }
 
@@ -621,21 +674,16 @@ function isSimpleLemma(value) {
 }
 
 function subtreeIds(tokens, rootId) {
-  const ids = new Set([rootId]);
-  let changed = true;
+  return expandSubtreeIds(tokens, new Set([rootId]));
+}
 
-  while (changed) {
-    changed = false;
+function expandSubtreeIds(tokens, ids) {
+  const expanded = new Set([
+    ...ids,
+    ...tokens.flatMap((token) => (!ids.has(token.id) && ids.has(token.head) ? [token.id] : [])),
+  ]);
 
-    for (const token of tokens) {
-      if (!ids.has(token.id) && ids.has(token.head)) {
-        ids.add(token.id);
-        changed = true;
-      }
-    }
-  }
-
-  return ids;
+  return expanded.size === ids.size ? ids : expandSubtreeIds(tokens, expanded);
 }
 
 function reindexTokens(tokens) {
@@ -685,42 +733,65 @@ function renderBatch(candidates) {
 }
 
 async function synthesizeCandidates(input) {
-  const collected = [];
-  const seen = new Set();
   const batches = Math.ceil(syntheticTarget / syntheticBatchSize);
+  const result = await Array.from({ length: batches }, (_, index) => index).reduce(
+    async (previous, index) => {
+      const state = await previous;
 
-  for (let index = 0; index < batches; index += 1) {
-    process.stderr.write(
-      `synthesizing batch ${String(index + 1)}/${String(batches)} (${String(syntheticBatchSize)} requested)\n`,
-    );
+      process.stderr.write(
+        `synthesizing batch ${String(index + 1)}/${String(batches)} (${String(syntheticBatchSize)} requested)\n`,
+      );
 
-    const generated = await generateSyntheticBatch({
-      batchIndex: index,
-      count: syntheticBatchSize,
-      theme: syntheticThemes[index % syntheticThemes.length],
-    });
-
-    input.sourceStats.sentences += generated.length;
-
-    for (const item of generated) {
-      const candidate = syntheticCandidate({
-        heldOut: input.heldOut,
-        index: collected.length,
-        item,
-        nounAmbiguousLemmas: input.nounAmbiguousLemmas,
-        seen,
+      const generated = await generateSyntheticBatch({
+        batchIndex: index,
+        count: syntheticBatchSize,
+        theme: syntheticThemes[index % syntheticThemes.length],
       });
 
-      if (candidate.accepted === true) {
-        collected.push(candidate.candidate);
-        input.sourceStats.acceptedCandidates += 1;
-      } else {
-        increment(input.sourceStats.rejected, candidate.reason);
-      }
-    }
+      return generated.reduce(
+        (current, item) => syntheticStateAfterItem({ current, input, item }),
+        {
+          ...state,
+          sentences: state.sentences + generated.length,
+        },
+      );
+    },
+    Promise.resolve({
+      candidates: [],
+      rejections: [],
+      seen: new Set(),
+      sentences: 0,
+    }),
+  );
+
+  return {
+    candidates: result.candidates,
+    rejections: result.rejections,
+    sentences: result.sentences,
+  };
+}
+
+function syntheticStateAfterItem(input) {
+  const result = syntheticCandidate({
+    heldOut: input.input.heldOut,
+    index: input.current.candidates.length,
+    item: input.item,
+    nounAmbiguousLemmas: input.input.nounAmbiguousLemmas,
+    seen: input.current.seen,
+  });
+
+  if (result.accepted === true) {
+    return {
+      ...input.current,
+      candidates: [...input.current.candidates, result.candidate],
+      seen: new Set([...input.current.seen, result.normalized]),
+    };
   }
 
-  return collected;
+  return {
+    ...input.current,
+    rejections: [...input.current.rejections, { reason: result.reason }],
+  };
 }
 
 async function generateSyntheticBatch(input) {
@@ -802,8 +873,6 @@ function syntheticCandidate(input) {
 
   const leadingLemma = normalizedLemma(tokens[0].lemma);
 
-  input.seen.add(normalized);
-
   return {
     accepted: true,
     candidate: {
@@ -837,6 +906,7 @@ function syntheticCandidate(input) {
       tokens,
       validation: validationSignals(tokens),
     },
+    normalized,
   };
 }
 
@@ -986,18 +1056,17 @@ function selectBatch(candidates) {
 }
 
 async function judgeCandidates(candidates) {
-  const judged = [];
   const batches = chunk(candidates, llmJudgeBatchSize);
 
-  for (const [index, batch] of batches.entries()) {
+  const judged = await mapSequential(batches, async (batch, index) => {
     process.stderr.write(
       `judging batch ${String(index + 1)}/${String(batches.length)} (${String(batch.length)} candidates)\n`,
     );
 
-    judged.push(...(await judgeBatch(batch)));
-  }
+    return judgeBatch(batch);
+  });
 
-  return judged;
+  return judged.flat();
 }
 
 async function judgeBatch(batch) {
@@ -1256,23 +1325,19 @@ function renderFeats(feats) {
   return entries.length === 0
     ? "_"
     : entries
-        .sort(([left], [right]) => left.localeCompare(right))
+        .toSorted(([left], [right]) => left.localeCompare(right))
         .map(([key, value]) => `${key}=${value}`)
         .join("|");
 }
 
 function renderText(tokens) {
-  let text = "";
-
-  for (const token of tokens) {
-    text += token.form;
-
-    if (!String(token.misc).split("|").includes("SpaceAfter=No")) {
-      text += " ";
-    }
-  }
-
-  return text.trim();
+  return tokens
+    .reduce(
+      (text, token) =>
+        `${text}${token.form}${String(token.misc).split("|").includes("SpaceAfter=No") ? "" : " "}`,
+      "",
+    )
+    .trim();
 }
 
 function pastTemporalSignal(value) {
@@ -1326,21 +1391,7 @@ function removeMiscKeys(value, keys) {
 }
 
 function booleanField(value, key) {
-  return typeof value === "object" && value !== null && value[key] === true;
-}
-
-function isRecord(value) {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function chunk(items, size) {
-  const chunks = [];
-
-  for (let index = 0; index < items.length; index += size) {
-    chunks.push(items.slice(index, index + size));
-  }
-
-  return chunks;
+  return isRecord(value) && value[key] === true;
 }
 
 function normalizedText(value) {
@@ -1385,10 +1436,6 @@ function stableHash(value) {
   return sha256(value);
 }
 
-function sha256(value) {
-  return createHash("sha256").update(value).digest("hex");
-}
-
 function capitalize(value) {
   return value.slice(0, 1).toUpperCase() + value.slice(1);
 }
@@ -1397,55 +1444,8 @@ function sanitize(value) {
   return value.replace(/[^A-Za-z0-9_.-]+/gu, "-");
 }
 
-function increment(counts, key) {
-  counts[key] = (counts[key] ?? 0) + 1;
-}
-
 function topCounts(values) {
-  const counts = values.reduce((sum, value) => {
-    const key = String(value);
-
-    return {
-      ...sum,
-      [key]: (sum[key] ?? 0) + 1,
-    };
-  }, {});
-  const total = values.length;
-
-  return Object.entries(counts)
-    .sort(([leftKey, leftValue], [rightKey, rightValue]) =>
-      leftValue === rightValue ? leftKey.localeCompare(rightKey) : rightValue - leftValue,
-    )
-    .slice(0, topLimit)
-    .map(([value, count]) => ({
-      count,
-      rate: ratio(count, total),
-      value,
-    }));
-}
-
-function ratio(numerator, denominator) {
-  return denominator === 0 ? 0 : numerator / denominator;
-}
-
-function stableJson(value) {
-  return `${JSON.stringify(stable(value), null, 2)}\n`;
-}
-
-function stable(value) {
-  if (Array.isArray(value)) {
-    return value.map(stable);
-  }
-
-  if (value !== null && typeof value === "object") {
-    return Object.fromEntries(
-      Object.entries(value)
-        .sort(([left], [right]) => left.localeCompare(right))
-        .map(([key, item]) => [key, stable(item)]),
-    );
-  }
-
-  return value;
+  return sharedTopCounts(values, topLimit);
 }
 
 await main();

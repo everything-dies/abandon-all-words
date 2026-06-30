@@ -14,7 +14,7 @@ const options = parse(process.argv.slice(3));
 
 await run({ command, options }).catch((error) => {
   process.stderr.write(`${message(error)}\n`);
-  process.exitCode = 1;
+  process.exit(1);
 });
 
 async function run(input) {
@@ -243,7 +243,7 @@ function usage() {
       "  node scripts/channel.mjs watch [--to codex|claude|--all] [--interval seconds] [--notify] [--once] [--no-baseline]",
     ].join("\n"),
   );
-  process.exitCode = 1;
+  process.exit(1);
 }
 
 function message(error) {

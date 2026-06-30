@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { availableParallelism } from "node:os";
@@ -9,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { fromRawLinguisticsDocument } from "../packages/prose-ast/dist/src/v1/index.js";
 import { runRawLinguisticsPool } from "../packages/cli/dist/src/linguistics/pool.js";
 import { defaultRawLinguisticsTool } from "../packages/cli/dist/src/linguistics/tool.js";
+import { nodeList, ratio, sha256, stableJson, topCounts } from "./lib/fp.mjs";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const goldDir = join(repoRoot, "prose-ast/04-any-english/gold");
@@ -209,10 +209,6 @@ function leadingObservation(input) {
 }
 
 function tokenAstSignal(input) {
-  const parentByNode = new Map();
-  walk(input.engineSentence, null, (node, parent) => {
-    parentByNode.set(node, parent);
-  });
   const tokenNode = tokenNodes(input.engineSentence).find(
     (node) =>
       spansOverlap(node.span, input.token.span) &&
@@ -223,13 +219,7 @@ function tokenAstSignal(input) {
     return emptyAstSignal();
   }
 
-  const ancestors = [];
-  let parent = parentByNode.get(tokenNode);
-
-  while (parent !== null && parent !== undefined) {
-    ancestors.push(parent);
-    parent = parentByNode.get(parent);
-  }
+  const ancestors = pathToNode(input.engineSentence, tokenNode).slice(0, -1).reverse();
 
   const cats = ancestors.map((node) => stringAttr(node, "cat")).filter((cat) => cat !== null);
   const [immediateParentCat] = cats;
@@ -316,8 +306,8 @@ function recallReport(observations) {
       ),
     },
     distributions: {
-      enginePosOnMisTagged: topCounts(misTagged.map((observation) => observation.engine.pos)),
-      leadingTextOnMisTagged: topCounts(misTagged.map((observation) => observation.gold.text)),
+      enginePosOnMisTagged: topValues(misTagged.map((observation) => observation.engine.pos)),
+      leadingTextOnMisTagged: topValues(misTagged.map((observation) => observation.gold.text)),
     },
     observations: misTagged.map(compactObservation),
   };
@@ -368,9 +358,9 @@ function precisionReport(observations) {
       ),
     },
     distributions: {
-      enginePosOnFalsePositive: topCounts(rootNoNsubj.map((observation) => observation.engine.pos)),
-      goldPos: topCounts(goldNonVerbs.map((observation) => observation.gold.pos)),
-      leadingTextOnFalsePositive: topCounts(
+      enginePosOnFalsePositive: topValues(rootNoNsubj.map((observation) => observation.engine.pos)),
+      goldPos: topValues(goldNonVerbs.map((observation) => observation.gold.pos)),
+      leadingTextOnFalsePositive: topValues(
         rootNoNsubj.map((observation) => observation.gold.text),
       ),
     },
@@ -458,24 +448,20 @@ function goldTokenReport(token) {
   };
 }
 
-function tokenNodes(node, out = []) {
-  if (typeof node?.attrs?.pos === "string") {
-    out.push(node);
-  }
-
-  for (const item of node?.edges ?? []) {
-    tokenNodes(item.node, out);
-  }
-
-  return out;
+function tokenNodes(node) {
+  return nodeList(node, (item) => typeof item?.attrs?.pos === "string");
 }
 
-function walk(node, parent, visit) {
-  visit(node, parent);
-
-  for (const item of node?.edges ?? []) {
-    walk(item.node, node, visit);
+function pathToNode(node, target) {
+  if (node === target) {
+    return [node];
   }
+
+  const childPath = (node?.edges ?? [])
+    .map((edge) => pathToNode(edge.node, target))
+    .find((path) => path.length > 0);
+
+  return childPath === undefined ? [] : [node, ...childPath];
 }
 
 function overlappingGoldTokens(input) {
@@ -532,31 +518,8 @@ function countAndRate(count, denominator) {
   };
 }
 
-function ratio(numerator, denominator) {
-  return denominator === 0 ? 0 : numerator / denominator;
-}
-
-function topCounts(values) {
-  const counts = values.reduce((sum, value) => {
-    const key = String(value);
-
-    return {
-      ...sum,
-      [key]: (sum[key] ?? 0) + 1,
-    };
-  }, {});
-  const total = values.length;
-
-  return Object.entries(counts)
-    .sort(([leftKey, leftValue], [rightKey, rightValue]) =>
-      leftValue === rightValue ? leftKey.localeCompare(rightKey) : rightValue - leftValue,
-    )
-    .slice(0, topLimit)
-    .map(([value, count]) => ({
-      count,
-      rate: ratio(count, total),
-      value,
-    }));
+function topValues(values) {
+  return topCounts(values, topLimit);
 }
 
 function summary(report) {
@@ -579,30 +542,6 @@ function spikeRawTool() {
     ...base,
     command: configured ?? (existsSync(localVenv) ? localVenv : base.command),
   };
-}
-
-function stableJson(value) {
-  return `${JSON.stringify(stable(value), null, 2)}\n`;
-}
-
-function stable(value) {
-  if (Array.isArray(value)) {
-    return value.map(stable);
-  }
-
-  if (value !== null && typeof value === "object") {
-    return Object.fromEntries(
-      Object.entries(value)
-        .sort(([left], [right]) => left.localeCompare(right))
-        .map(([key, item]) => [key, stable(item)]),
-    );
-  }
-
-  return value;
-}
-
-function sha256(value) {
-  return createHash("sha256").update(value).digest("hex");
 }
 
 await main();

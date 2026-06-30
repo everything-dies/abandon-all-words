@@ -20,13 +20,22 @@ const restrictedSyntax = [
   },
 ];
 
+const scriptRestrictedSyntax = restrictedSyntax.filter(
+  (restriction) => restriction.selector !== "TSAnyKeyword",
+);
+
+const typedConfig = (config) => ({
+  ...config,
+  files: ["packages/**/*.ts"],
+});
+
 export default tseslint.config(
   {
     ignores: ["dist/**", "packages/**/dist/**", "node_modules/**", "tmp/**", ".refs/**"],
   },
   js.configs.recommended,
-  ...tseslint.configs.strictTypeChecked,
-  ...tseslint.configs.stylisticTypeChecked,
+  ...tseslint.configs.strictTypeChecked.map(typedConfig),
+  ...tseslint.configs.stylisticTypeChecked.map(typedConfig),
   {
     files: ["packages/**/*.ts"],
     languageOptions: {
@@ -55,6 +64,39 @@ export default tseslint.config(
       "@typescript-eslint/no-inferrable-types": "off",
       "@typescript-eslint/no-unnecessary-condition": "off",
       "no-restricted-syntax": ["error", ...restrictedSyntax],
+      "prefer-const": "error",
+    },
+  },
+  {
+    files: ["scripts/**/*.mjs"],
+    languageOptions: {
+      globals: {
+        fetch: "readonly",
+        process: "readonly",
+        setInterval: "readonly",
+      },
+      parser: tseslint.parser,
+      parserOptions: {
+        projectService: {
+          allowDefaultProject: ["scripts/*.mjs", "scripts/lib/*.mjs"],
+        },
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    plugins: {
+      functional,
+    },
+    rules: {
+      "functional/immutable-data": [
+        "error",
+        {
+          ignoreClasses: false,
+          ignoreImmediateMutation: true,
+          ignoreMapsAndSets: false,
+          ignoreNonConstDeclarations: false,
+        },
+      ],
+      "no-restricted-syntax": ["error", ...scriptRestrictedSyntax],
       "prefer-const": "error",
     },
   },

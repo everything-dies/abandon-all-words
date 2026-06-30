@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { availableParallelism } from "node:os";
@@ -8,6 +7,7 @@ import { fileURLToPath } from "node:url";
 
 import { runRawLinguisticsPool } from "../packages/cli/dist/src/linguistics/pool.js";
 import { defaultRawLinguisticsTool } from "../packages/cli/dist/src/linguistics/tool.js";
+import { mapSequential, nodeList, ratio, sha256, stableJson, topCounts } from "./lib/fp.mjs";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const goldDir = join(repoRoot, "prose-ast/04-any-english/gold");
@@ -51,18 +51,14 @@ async function main() {
   });
   const records = [...imperative.records, ...hybrid.records];
   const jobs = records.map(jobFor);
-  const reports = [];
-
-  for (const candidate of candidates) {
-    reports.push(
-      await evaluateCandidate({
-        candidate,
-        hybridRecords: hybrid.records,
-        imperativeRecords: imperative.records,
-        jobs,
-      }),
-    );
-  }
+  const reports = await mapSequential(candidates, (candidate) =>
+    evaluateCandidate({
+      candidate,
+      hybridRecords: hybrid.records,
+      imperativeRecords: imperative.records,
+      jobs,
+    }),
+  );
 
   const report = {
     schemaVersion: "aaw/imperative-model-bakeoff/v0",
@@ -290,9 +286,9 @@ function imperativeReport(input) {
       misTaggedLeadingVerbCascadedNonRoot: countAndRate(mistaggedNonRoot.length, mistagged.length),
     },
     distributions: {
-      engineDeprelOnMistagged: topCounts(mistagged.map((observation) => observation.engine.deprel)),
-      enginePosOnMistagged: topCounts(mistagged.map((observation) => observation.engine.pos)),
-      leadingTextOnMistagged: topCounts(mistagged.map((observation) => observation.gold.text)),
+      engineDeprelOnMistagged: topValues(mistagged.map((observation) => observation.engine.deprel)),
+      enginePosOnMistagged: topValues(mistagged.map((observation) => observation.engine.pos)),
+      leadingTextOnMistagged: topValues(mistagged.map((observation) => observation.gold.text)),
     },
     goldLeadingVerbCount: goldLeadingVerbs.length,
     leadingVerbMisTag: countAndRate(mistagged.length, goldLeadingVerbs.length),
@@ -467,16 +463,8 @@ function bakeoffRead(reports) {
   };
 }
 
-function tokenNodes(node, out = []) {
-  if (typeof node?.attrs?.pos === "string") {
-    out.push(node);
-  }
-
-  for (const item of node?.edges ?? []) {
-    tokenNodes(item.node, out);
-  }
-
-  return out;
+function tokenNodes(node) {
+  return nodeList(node, (item) => typeof item?.attrs?.pos === "string");
 }
 
 function redactedPlaceholderToken(node) {
@@ -569,31 +557,8 @@ function countAndRate(count, denominator) {
   };
 }
 
-function ratio(numerator, denominator) {
-  return denominator === 0 ? 0 : numerator / denominator;
-}
-
-function topCounts(values) {
-  const counts = values.reduce((sum, value) => {
-    const key = String(value);
-
-    return {
-      ...sum,
-      [key]: (sum[key] ?? 0) + 1,
-    };
-  }, {});
-  const total = values.length;
-
-  return Object.entries(counts)
-    .sort(([leftKey, leftValue], [rightKey, rightValue]) =>
-      leftValue === rightValue ? leftKey.localeCompare(rightKey) : rightValue - leftValue,
-    )
-    .slice(0, topLimit)
-    .map(([value, count]) => ({
-      count,
-      rate: ratio(count, total),
-      value,
-    }));
+function topValues(values) {
+  return topCounts(values, topLimit);
 }
 
 function summary(report) {
@@ -601,30 +566,6 @@ function summary(report) {
     comparison: report.comparison.rows,
     read: report.read,
   };
-}
-
-function stableJson(value) {
-  return `${JSON.stringify(stable(value), null, 2)}\n`;
-}
-
-function stable(value) {
-  if (Array.isArray(value)) {
-    return value.map(stable);
-  }
-
-  if (value !== null && typeof value === "object") {
-    return Object.fromEntries(
-      Object.entries(value)
-        .sort(([left], [right]) => left.localeCompare(right))
-        .map(([key, item]) => [key, stable(item)]),
-    );
-  }
-
-  return value;
-}
-
-function sha256(value) {
-  return createHash("sha256").update(value).digest("hex");
 }
 
 await main();
