@@ -56,6 +56,27 @@ validation + re-audit. This is a hypothesis to validate, not a settled result.
 - Re-measure `benepar + gate` OOD residual + over-fire on that canary; confirm 1/182 & 0.
 - **Top-tier 2–3-auditor re-audit** + Fernando's lock.
 
+## Written red-team pass (2026-07-01, before implementation)
+
+Tried to break the three rules against the data:
+
+- **Rule 1 verified recall-safe.** All 14 benepar OOD fixes have Stanza leading tags in
+  `{NOUN, PROPN, ADJ}` (PROPN: Bill/Jack/Mark; ADJ: Open/Prime/Cool/Total; NOUN:
+  Branch/Pipette/Torque/Time/Credit/Ferry). Restricting to those loses no recall; `Please` (INTJ) is
+  correctly excluded. _Residual edge:_ an imperative whose verb Stanza mistags as INTJ/ADV would be
+  missed — rare (not the noun-ambiguous target).
+- **Rule 3's "sole complement" qualifier is load-bearing and correct.** The OOD gold's `of`-phrases
+  (`Open the Ops Portal … of interest`, `Select the country of interest`) do **not** trigger rule 3
+  — the verb has a direct object and the `of`-PP is nested. _Residual edge:_ a phrasal-of imperative
+  with a noun-ambiguous verb mistagged as a noun (`Dispose of the waste` shape) would be wrongly
+  rejected — but the trigger (Stanza mistagging a non-noun-ambiguous verb) is rare. Flag for the
+  canary to measure.
+- **Rule 2 is conservative (root-only).** It rejects only when the finite verb is the actual root,
+  so it will **not** over-reject imperatives with subordinate finite verbs
+  (`Open the door before it closes` promotes). Safe.
+
+Net: no rule changed; two low-risk residual edges flagged for empirical measurement on the canary.
+
 ## Open questions / residual edges
 
 1. **`Open Price Schemes`** — the 1 residual benepar misses. Accept it, or add spaCy only as a
