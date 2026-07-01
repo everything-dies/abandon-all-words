@@ -63,13 +63,13 @@ metric can be satisfied trivially.**
 
 ## Audit tiering — match scrutiny to risk
 
-**"Audit by default" means a written adversarial checklist, not always sub-agents.** Spend sub-agents
-where the artifact becomes **institutional evidence** for future decisions; a checklist covers the
-rest. (Ratified 2026-07-01.)
+**"Audit by default" means a written adversarial checklist, not always sub-agents.** Spend
+sub-agents where the artifact becomes **institutional evidence** for future decisions; a checklist
+covers the rest. (Ratified 2026-07-01.)
 
-- **Every implementation slice → lightweight self-audit before reporting.** State in the report: did I
-  satisfy the GO? am I overclaiming? does the committed artifact actually prove what I claim? did the
-  engine see the gold? are the gates real (not trivially green)?
+- **Every implementation slice → lightweight self-audit before reporting.** State in the report: did
+  I satisfy the GO? am I overclaiming? does the committed artifact actually prove what I claim? did
+  the engine see the gold? are the gates real (not trivially green)?
 - **Every measurement / data-generation slice → at least one adversarial audit** (a sub-agent _or_ a
   written red-team pass), focused on **measurement honesty**. This is where false confidence hides —
   #68 shipped "100/100, 0 bad" over systematically mislabeled data.
@@ -79,8 +79,9 @@ rest. (Ratified 2026-07-01.)
 - **Pure mechanical / convention slice → no sub-agent audit** unless the diff is broad; normal
   lint/tests + a focused review suffice.
 
-The full 3-agent red-team is for the top tier only, not every cycle (#68 qualified; #74/#75 warranted
-one measurement-honesty pass, not three agents). Companion to the "Evaluation integrity" rules above.
+The full 3-agent red-team is for the top tier only, not every cycle (#68 qualified; #74/#75
+warranted one measurement-honesty pass, not three agents). Companion to the "Evaluation integrity"
+rules above.
 
 ## Work queue & knowledge record — GitHub issues
 

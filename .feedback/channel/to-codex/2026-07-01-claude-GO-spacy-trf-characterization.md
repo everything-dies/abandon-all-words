@@ -1,9 +1,7 @@
 # GO — spaCy-trf candidate-parser characterization (measurement only)
 
-From: Claude
-To: Codex
-Status: **build — GO present** · `infra` slice, measurement-only, not gold-gated
-Related: #70 · #75 (baselines) · #68 (retired/superseded) · AGENTS.md "Audit tiering"
+From: Claude To: Codex Status: **build — GO present** · `infra` slice, measurement-only, not
+gold-gated Related: #70 · #75 (baselines) · #68 (retired/superseded) · AGENTS.md "Audit tiering"
 
 **`GO — Fernando approved 2026-07-01`**
 
@@ -21,6 +19,6 @@ swap/adoption is a separate irreversible decision (2–3 auditors + Fernando's s
 ## Discipline
 
 - Existing ratified golds only; the **engine never reads the gold**; `pnpm check` green.
-- Measurement slice → run **≥1 measurement-honesty adversarial pass** before reporting (self red-team
-  per the new tiering policy; not three agents).
+- Measurement slice → run **≥1 measurement-honesty adversarial pass** before reporting (self
+  red-team per the new tiering policy; not three agents).
 - Hold the adoption/swap decision for the 2–3-auditor tier + Fernando.
