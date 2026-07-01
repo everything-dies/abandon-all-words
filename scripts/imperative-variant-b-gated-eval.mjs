@@ -7,6 +7,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { text as streamText } from "node:stream/consumers";
 import { fileURLToPath } from "node:url";
 
+import { fromRawLinguisticsDocument } from "../packages/prose-ast/dist/src/v1/index.js";
 import { runRawLinguisticsPool } from "../packages/cli/dist/src/linguistics/pool.js";
 import { defaultRawLinguisticsTool } from "../packages/cli/dist/src/linguistics/tool.js";
 import { groupBy, nodeList, ratio, sha256, stableJson, topCounts } from "./lib/fp.mjs";
@@ -210,6 +211,7 @@ async function readOodRecords() {
 
   return rows.map((row, index) => ({
     clauseType: stringValue(row.clauseType, `ood row ${String(index)} clauseType`),
+    goldSentence: null,
     goldImperative: row.clauseType === "imperative",
     goldLeading: {
       pos: stringValue(row.leading?.pos, `ood row ${String(index)} leading.pos`),
@@ -232,6 +234,7 @@ async function readSentenceGoldRecords(input) {
 
     return {
       clauseType: "gold-sentence",
+      goldSentence: sentence,
       goldImperative: stringAttr(sentence, "mood") === "imperative",
       goldLeading: {
         pos: stringAttr(leading, "pos") ?? "missing",
@@ -252,6 +255,7 @@ async function readSentenceGoldRecords(input) {
 async function readAdversarialDeclarativeRecords() {
   return adversarialDeclaratives.map((row, index) => ({
     clauseType: "adversarial-declarative",
+    goldSentence: null,
     goldImperative: false,
     goldLeading: {
       pos: "VERB",
@@ -366,7 +370,13 @@ function observation(input) {
   const rootChanged = !sameRoot(baselineRoot, overrideRoot);
   const featureOverfire =
     !input.record.goldImperative && promoted && overrideLeading.morph?.Mood === "Imp";
-  const treeOverfire = !input.record.goldImperative && rootChanged;
+  const treeOverfire =
+    !input.record.goldImperative &&
+    promoted &&
+    goldTreeMismatch({
+      output: input.override,
+      record: input.record,
+    });
 
   return {
     baselineLeading,
@@ -376,6 +386,7 @@ function observation(input) {
     fixed,
     goldImperative: input.record.goldImperative,
     goldLeading: input.record.goldLeading,
+    goldTreeAvailable: input.record.goldSentence !== null,
     id: input.record.id,
     overrideEvent,
     overrideLeading,
@@ -1071,6 +1082,49 @@ function sameRoot(left, right) {
   );
 }
 
+function goldTreeMismatch(input) {
+  return input.record.goldSentence === null
+    ? false
+    : phraseTreeSignature(engineSentenceNode(input.output)) !==
+        phraseTreeSignature(input.record.goldSentence);
+}
+
+function engineSentenceNode(output) {
+  const ast = fromRawLinguisticsDocument({
+    document: output,
+  });
+
+  return ast.root.edges[0]?.node ?? ast.root;
+}
+
+function phraseTreeSignature(node) {
+  return phraseNodes(node)
+    .map((phrase) => `${spanKey(phrase.span)}:${catAttr(phrase)}`)
+    .join("\n");
+}
+
+function phraseNodes(node) {
+  return [
+    ...(phraseNode(node) ? [node] : []),
+    ...(node.edges ?? []).flatMap((edge) => phraseNodes(edge.node)),
+  ];
+}
+
+function phraseNode(node) {
+  return node.attrs?.level === "phrase" || node.attrs?.level === "clause" || node.kind === "Phrase";
+}
+
+function spanKey(span) {
+  return span === null ? "null" : `${String(span.start)}:${String(span.end)}`;
+}
+
+function catAttr(node) {
+  const cat = stringAttr(node, "cat") ?? "missing";
+  const func = stringAttr(node, "func");
+
+  return func === null ? cat : `${cat}-${func}`;
+}
+
 function compactCase(observation) {
   return {
     baselineLeading: observation.baselineLeading,
@@ -1078,6 +1132,7 @@ function compactCase(observation) {
     featureOverfire: observation.featureOverfire,
     goldImperative: observation.goldImperative,
     goldLeading: observation.goldLeading,
+    goldTreeAvailable: observation.goldTreeAvailable,
     id: observation.id,
     overrideEvent: observation.overrideEvent,
     overrideLeading: observation.overrideLeading,

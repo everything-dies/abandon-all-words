@@ -5,8 +5,8 @@
       "spacyVariantB": "Requires en_core_web_trf POS-only inference in addition to Stanza+Benepar; previous runtime probe measured about 2.9 GB RSS."
     },
     "latency": {
-      "beneparPreterminalAverageElapsedMs": 108343,
-      "spacyVariantBAverageElapsedMs": 119884.5
+      "beneparPreterminalAverageElapsedMs": 105920.5,
+      "spacyVariantBAverageElapsedMs": 115823
     },
     "nonGumFeatureTreeOverfire": {
       "beneparPreterminal": {
@@ -758,6 +758,7 @@
               "pos": "VERB",
               "text": "Branch"
             },
+            "goldTreeAvailable": false,
             "id": "ood020",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -856,6 +857,7 @@
               "pos": "VERB",
               "text": "Bill"
             },
+            "goldTreeAvailable": false,
             "id": "ood037",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -954,6 +956,7 @@
               "pos": "VERB",
               "text": "Mark"
             },
+            "goldTreeAvailable": false,
             "id": "ood039",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -1052,6 +1055,7 @@
               "pos": "VERB",
               "text": "Pipette"
             },
+            "goldTreeAvailable": false,
             "id": "ood066",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -1150,6 +1154,7 @@
               "pos": "VERB",
               "text": "Jack"
             },
+            "goldTreeAvailable": false,
             "id": "ood074",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -1248,6 +1253,7 @@
               "pos": "VERB",
               "text": "Torque"
             },
+            "goldTreeAvailable": false,
             "id": "ood075",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -1346,6 +1352,7 @@
               "pos": "VERB",
               "text": "Prime"
             },
+            "goldTreeAvailable": false,
             "id": "ood079",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -1444,6 +1451,7 @@
               "pos": "VERB",
               "text": "Time"
             },
+            "goldTreeAvailable": false,
             "id": "ood094",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -1542,6 +1550,7 @@
               "pos": "VERB",
               "text": "Cool"
             },
+            "goldTreeAvailable": false,
             "id": "ood096",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -1640,6 +1649,7 @@
               "pos": "VERB",
               "text": "Total"
             },
+            "goldTreeAvailable": false,
             "id": "ood100",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -1738,6 +1748,7 @@
               "pos": "VERB",
               "text": "Credit"
             },
+            "goldTreeAvailable": false,
             "id": "ood103",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -1836,6 +1847,7 @@
               "pos": "VERB",
               "text": "Ferry"
             },
+            "goldTreeAvailable": false,
             "id": "ood109",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -1934,6 +1946,7 @@
               "pos": "VERB",
               "text": "Open"
             },
+            "goldTreeAvailable": false,
             "id": "ood147",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -2032,6 +2045,7 @@
               "pos": "VERB",
               "text": "Open"
             },
+            "goldTreeAvailable": false,
             "id": "ood155",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -2134,6 +2148,7 @@
                   "pos": "VERB",
                   "text": "Branch"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood020",
                 "overrideEvent": {
                   "beneparPreterminal": "VB",
@@ -2232,6 +2247,7 @@
                   "pos": "VERB",
                   "text": "Bill"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood037",
                 "overrideEvent": {
                   "beneparPreterminal": "VB",
@@ -2330,6 +2346,7 @@
                   "pos": "VERB",
                   "text": "Mark"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood039",
                 "overrideEvent": {
                   "beneparPreterminal": "VB",
@@ -2428,6 +2445,7 @@
                   "pos": "VERB",
                   "text": "Pipette"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood066",
                 "overrideEvent": {
                   "beneparPreterminal": "VB",
@@ -2526,6 +2544,7 @@
                   "pos": "VERB",
                   "text": "Jack"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood074",
                 "overrideEvent": {
                   "beneparPreterminal": "VB",
@@ -2624,6 +2643,7 @@
                   "pos": "VERB",
                   "text": "Torque"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood075",
                 "overrideEvent": {
                   "beneparPreterminal": "VB",
@@ -2722,6 +2742,7 @@
                   "pos": "VERB",
                   "text": "Prime"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood079",
                 "overrideEvent": {
                   "beneparPreterminal": "VB",
@@ -2820,6 +2841,7 @@
                   "pos": "VERB",
                   "text": "Time"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood094",
                 "overrideEvent": {
                   "beneparPreterminal": "VB",
@@ -2918,6 +2940,7 @@
                   "pos": "VERB",
                   "text": "Cool"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood096",
                 "overrideEvent": {
                   "beneparPreterminal": "VB",
@@ -3016,6 +3039,7 @@
                   "pos": "VERB",
                   "text": "Total"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood100",
                 "overrideEvent": {
                   "beneparPreterminal": "VB",
@@ -3114,6 +3138,7 @@
                   "pos": "VERB",
                   "text": "Credit"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood103",
                 "overrideEvent": {
                   "beneparPreterminal": "VB",
@@ -3212,6 +3237,7 @@
                   "pos": "VERB",
                   "text": "Ferry"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood109",
                 "overrideEvent": {
                   "beneparPreterminal": "VB",
@@ -3325,6 +3351,7 @@
                   "pos": "VERB",
                   "text": "Open"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood147",
                 "overrideEvent": {
                   "beneparPreterminal": "VB",
@@ -3423,6 +3450,7 @@
                   "pos": "VERB",
                   "text": "Open"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood155",
                 "overrideEvent": {
                   "beneparPreterminal": "VB",
@@ -3533,6 +3561,7 @@
                   "pos": "VERB",
                   "text": "Open"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood154",
                 "overrideEvent": {
                   "beneparPreterminal": "JJ",
@@ -3641,6 +3670,7 @@
               "pos": "VERB",
               "text": "Open"
             },
+            "goldTreeAvailable": false,
             "id": "ood154",
             "overrideEvent": {
               "beneparPreterminal": "JJ",
@@ -3821,6 +3851,7 @@
               "pos": "VERB",
               "text": "Branch"
             },
+            "goldTreeAvailable": false,
             "id": "ood020",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -3919,6 +3950,7 @@
               "pos": "VERB",
               "text": "Bill"
             },
+            "goldTreeAvailable": false,
             "id": "ood037",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -4017,6 +4049,7 @@
               "pos": "VERB",
               "text": "Mark"
             },
+            "goldTreeAvailable": false,
             "id": "ood039",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -4115,6 +4148,7 @@
               "pos": "VERB",
               "text": "Pipette"
             },
+            "goldTreeAvailable": false,
             "id": "ood066",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -4213,6 +4247,7 @@
               "pos": "VERB",
               "text": "Jack"
             },
+            "goldTreeAvailable": false,
             "id": "ood074",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -4311,6 +4346,7 @@
               "pos": "VERB",
               "text": "Torque"
             },
+            "goldTreeAvailable": false,
             "id": "ood075",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -4409,6 +4445,7 @@
               "pos": "VERB",
               "text": "Prime"
             },
+            "goldTreeAvailable": false,
             "id": "ood079",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -4507,6 +4544,7 @@
               "pos": "VERB",
               "text": "Time"
             },
+            "goldTreeAvailable": false,
             "id": "ood094",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -4605,6 +4643,7 @@
               "pos": "VERB",
               "text": "Cool"
             },
+            "goldTreeAvailable": false,
             "id": "ood096",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -4703,6 +4742,7 @@
               "pos": "VERB",
               "text": "Total"
             },
+            "goldTreeAvailable": false,
             "id": "ood100",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -4801,6 +4841,7 @@
               "pos": "VERB",
               "text": "Credit"
             },
+            "goldTreeAvailable": false,
             "id": "ood103",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -4899,6 +4940,7 @@
               "pos": "VERB",
               "text": "Ferry"
             },
+            "goldTreeAvailable": false,
             "id": "ood109",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -4997,6 +5039,7 @@
               "pos": "VERB",
               "text": "Open"
             },
+            "goldTreeAvailable": false,
             "id": "ood147",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -5095,6 +5138,7 @@
               "pos": "VERB",
               "text": "Open"
             },
+            "goldTreeAvailable": false,
             "id": "ood155",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -5193,6 +5237,7 @@
               "pos": "VERB",
               "text": "Open"
             },
+            "goldTreeAvailable": true,
             "id": "spec-imp-open-and-click",
             "overrideEvent": {
               "beneparPreterminal": "VB",
@@ -5614,6 +5659,7 @@
               "pos": "VERB",
               "text": "Branch"
             },
+            "goldTreeAvailable": false,
             "id": "ood020",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -5714,6 +5760,7 @@
               "pos": "VERB",
               "text": "Mark"
             },
+            "goldTreeAvailable": false,
             "id": "ood039",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -5814,6 +5861,7 @@
               "pos": "VERB",
               "text": "Pipette"
             },
+            "goldTreeAvailable": false,
             "id": "ood066",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -5914,6 +5962,7 @@
               "pos": "VERB",
               "text": "Torque"
             },
+            "goldTreeAvailable": false,
             "id": "ood075",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -6014,6 +6063,7 @@
               "pos": "VERB",
               "text": "Prime"
             },
+            "goldTreeAvailable": false,
             "id": "ood079",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -6114,6 +6164,7 @@
               "pos": "VERB",
               "text": "Time"
             },
+            "goldTreeAvailable": false,
             "id": "ood094",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -6214,6 +6265,7 @@
               "pos": "VERB",
               "text": "Cool"
             },
+            "goldTreeAvailable": false,
             "id": "ood096",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -6314,6 +6366,7 @@
               "pos": "VERB",
               "text": "Total"
             },
+            "goldTreeAvailable": false,
             "id": "ood100",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -6414,6 +6467,7 @@
               "pos": "VERB",
               "text": "Credit"
             },
+            "goldTreeAvailable": false,
             "id": "ood103",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -6514,6 +6568,7 @@
               "pos": "VERB",
               "text": "Ferry"
             },
+            "goldTreeAvailable": false,
             "id": "ood109",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -6614,6 +6669,7 @@
               "pos": "VERB",
               "text": "Open"
             },
+            "goldTreeAvailable": false,
             "id": "ood147",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -6714,6 +6770,7 @@
               "pos": "VERB",
               "text": "Open"
             },
+            "goldTreeAvailable": false,
             "id": "ood154",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -6818,6 +6875,7 @@
                   "pos": "VERB",
                   "text": "Branch"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood020",
                 "overrideEvent": {
                   "beneparPreterminal": "missing",
@@ -6918,6 +6976,7 @@
                   "pos": "VERB",
                   "text": "Mark"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood039",
                 "overrideEvent": {
                   "beneparPreterminal": "missing",
@@ -7018,6 +7077,7 @@
                   "pos": "VERB",
                   "text": "Pipette"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood066",
                 "overrideEvent": {
                   "beneparPreterminal": "missing",
@@ -7118,6 +7178,7 @@
                   "pos": "VERB",
                   "text": "Torque"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood075",
                 "overrideEvent": {
                   "beneparPreterminal": "missing",
@@ -7218,6 +7279,7 @@
                   "pos": "VERB",
                   "text": "Prime"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood079",
                 "overrideEvent": {
                   "beneparPreterminal": "missing",
@@ -7318,6 +7380,7 @@
                   "pos": "VERB",
                   "text": "Time"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood094",
                 "overrideEvent": {
                   "beneparPreterminal": "missing",
@@ -7418,6 +7481,7 @@
                   "pos": "VERB",
                   "text": "Cool"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood096",
                 "overrideEvent": {
                   "beneparPreterminal": "missing",
@@ -7518,6 +7582,7 @@
                   "pos": "VERB",
                   "text": "Total"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood100",
                 "overrideEvent": {
                   "beneparPreterminal": "missing",
@@ -7618,6 +7683,7 @@
                   "pos": "VERB",
                   "text": "Credit"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood103",
                 "overrideEvent": {
                   "beneparPreterminal": "missing",
@@ -7718,6 +7784,7 @@
                   "pos": "VERB",
                   "text": "Ferry"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood109",
                 "overrideEvent": {
                   "beneparPreterminal": "missing",
@@ -7830,6 +7897,7 @@
                   "pos": "VERB",
                   "text": "Bill"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood037",
                 "overrideEvent": {
                   "beneparPreterminal": "missing",
@@ -7924,6 +7992,7 @@
                   "pos": "VERB",
                   "text": "Jack"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood074",
                 "overrideEvent": {
                   "beneparPreterminal": "missing",
@@ -8022,6 +8091,7 @@
                   "pos": "VERB",
                   "text": "Open"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood147",
                 "overrideEvent": {
                   "beneparPreterminal": "missing",
@@ -8122,6 +8192,7 @@
                   "pos": "VERB",
                   "text": "Open"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood154",
                 "overrideEvent": {
                   "beneparPreterminal": "missing",
@@ -8234,6 +8305,7 @@
                   "pos": "VERB",
                   "text": "Open"
                 },
+                "goldTreeAvailable": false,
                 "id": "ood155",
                 "overrideEvent": {
                   "beneparPreterminal": "missing",
@@ -8342,6 +8414,7 @@
               "pos": "VERB",
               "text": "Bill"
             },
+            "goldTreeAvailable": false,
             "id": "ood037",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -8436,6 +8509,7 @@
               "pos": "VERB",
               "text": "Jack"
             },
+            "goldTreeAvailable": false,
             "id": "ood074",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -8530,6 +8604,7 @@
               "pos": "VERB",
               "text": "Open"
             },
+            "goldTreeAvailable": false,
             "id": "ood155",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -8700,6 +8775,7 @@
               "pos": "VERB",
               "text": "Branch"
             },
+            "goldTreeAvailable": false,
             "id": "ood020",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -8800,6 +8876,7 @@
               "pos": "VERB",
               "text": "Mark"
             },
+            "goldTreeAvailable": false,
             "id": "ood039",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -8900,6 +8977,7 @@
               "pos": "VERB",
               "text": "Pipette"
             },
+            "goldTreeAvailable": false,
             "id": "ood066",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -9000,6 +9078,7 @@
               "pos": "VERB",
               "text": "Torque"
             },
+            "goldTreeAvailable": false,
             "id": "ood075",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -9100,6 +9179,7 @@
               "pos": "VERB",
               "text": "Prime"
             },
+            "goldTreeAvailable": false,
             "id": "ood079",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -9200,6 +9280,7 @@
               "pos": "VERB",
               "text": "Time"
             },
+            "goldTreeAvailable": false,
             "id": "ood094",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -9300,6 +9381,7 @@
               "pos": "VERB",
               "text": "Cool"
             },
+            "goldTreeAvailable": false,
             "id": "ood096",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -9400,6 +9482,7 @@
               "pos": "VERB",
               "text": "Total"
             },
+            "goldTreeAvailable": false,
             "id": "ood100",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -9500,6 +9583,7 @@
               "pos": "VERB",
               "text": "Credit"
             },
+            "goldTreeAvailable": false,
             "id": "ood103",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -9600,6 +9684,7 @@
               "pos": "VERB",
               "text": "Ferry"
             },
+            "goldTreeAvailable": false,
             "id": "ood109",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -9700,6 +9785,7 @@
               "pos": "VERB",
               "text": "Open"
             },
+            "goldTreeAvailable": false,
             "id": "ood147",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -9800,6 +9886,7 @@
               "pos": "VERB",
               "text": "Open"
             },
+            "goldTreeAvailable": false,
             "id": "ood154",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -9900,6 +9987,7 @@
               "pos": "VERB",
               "text": "Open"
             },
+            "goldTreeAvailable": true,
             "id": "spec-imp-open-and-click",
             "overrideEvent": {
               "beneparPreterminal": "missing",
@@ -10032,10 +10120,10 @@
         "secondHash": "9a1990e3a7daf1be3ccc6683c8296ffcc5442ecbf6da57d02f90ceec3e72225c"
       },
       "latency": {
-        "averageElapsedMs": 98475.5,
-        "firstElapsedMs": 98186,
-        "secondElapsedMs": 98765,
-        "sentencesPerSecond": 10.428989951815426
+        "averageElapsedMs": 96599.5,
+        "firstElapsedMs": 95814,
+        "secondElapsedMs": 97385,
+        "sentencesPerSecond": 10.631525007893416
       },
       "tool": {
         "backend": "stanza-benepar",
@@ -10059,10 +10147,10 @@
         "secondHash": "4e5338c8afbb2d5974aaa009d733891018c9283499ad3ace38c725aa9b799f42"
       },
       "latency": {
-        "averageElapsedMs": 108343,
-        "firstElapsedMs": 109459,
-        "secondElapsedMs": 107227,
-        "sentencesPerSecond": 9.479154167781951
+        "averageElapsedMs": 105920.5,
+        "firstElapsedMs": 106059,
+        "secondElapsedMs": 105782,
+        "sentencesPerSecond": 9.695951208689536
       },
       "tool": {
         "backend": "stanza-benepar",
@@ -10091,10 +10179,10 @@
         "secondHash": "61987340bc389ed3ab08dd89455a28fd552a1fc7f3245e7ac9c703eb1aab92c5"
       },
       "latency": {
-        "averageElapsedMs": 119884.5,
-        "firstElapsedMs": 122755,
-        "secondElapsedMs": 117014,
-        "sentencesPerSecond": 8.566578665298684
+        "averageElapsedMs": 115823,
+        "firstElapsedMs": 114993,
+        "secondElapsedMs": 116653,
+        "sentencesPerSecond": 8.866978061352237
       },
       "tool": {
         "backend": "stanza-benepar",

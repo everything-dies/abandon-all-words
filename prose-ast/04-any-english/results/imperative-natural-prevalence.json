@@ -44,7 +44,7 @@
       },
       {
         "check": "default-off discipline",
-        "result": "pass: the script opts into --leading-pos-override spacy-variant-b for measurement only; no worker default or schema changes are made."
+        "result": "pass: the script opts into --leading-pos-override benepar-preterminal for measurement only; no worker default or schema changes are made."
       },
       {
         "check": "determinism",
@@ -73,14 +73,14 @@
         "rate": 0
       },
       "goldContradictedPromotionRate": {
-        "count": 0,
+        "count": 3,
         "denominator": 2880,
-        "rate": 0
+        "rate": 0.0010416666666666667
       },
       "promotionUpperBound": {
-        "count": 0,
+        "count": 3,
         "denominator": 2880,
-        "rate": 0
+        "rate": 0.0010416666666666667
       },
       "statement": "The true prevalence of useful guarded promotions is at most the promotion rate and at least the gold-confirmed imperative promotion rate in this sampled GUM train corpus; non-imperative promotions are candidate over-fire, not parser wins."
     },
@@ -88,51 +88,51 @@
       "bands": {
         "general": {
           "abstention": {
-            "count": 2688,
+            "count": 2685,
             "denominator": 2688,
-            "rate": 1
+            "rate": 0.9988839285714286
           },
           "abstentionAmongStanzaNonVerb": {
-            "count": 2579,
+            "count": 2576,
             "denominator": 2579,
-            "rate": 1
+            "rate": 0.9988367584335014
           },
           "abstentionReasons": [
             {
-              "count": 2554,
-              "rate": 0.9501488095238095,
-              "reason": "abstained-spacy-nonverb"
+              "count": 2565,
+              "rate": 0.9553072625698324,
+              "reason": "abstained-benepar-non-vb"
             },
             {
               "count": 109,
-              "rate": 0.04055059523809524,
+              "rate": 0.04059590316573557,
               "reason": "abstained-stanza-verb"
             },
             {
-              "count": 20,
-              "rate": 0.00744047619047619,
-              "reason": "abstained-span"
+              "count": 7,
+              "rate": 0.0026070763500931097,
+              "reason": "abstained-imperative-gate-original-upos-INTJ"
             },
             {
-              "count": 4,
-              "rate": 0.001488095238095238,
-              "reason": "abstained-spacy-verbform-Part"
+              "count": 2,
+              "rate": 0.0007448789571694599,
+              "reason": "abstained-imperative-gate-original-upos-AUX"
             },
             {
-              "count": 1,
-              "rate": 0.0003720238095238095,
-              "reason": "abstained-spacy-verbform-Fin"
+              "count": 2,
+              "rate": 0.0007448789571694599,
+              "reason": "abstained-imperative-gate-original-upos-SCONJ"
             }
           ],
           "featureOrTreeOverfire": {
-            "count": 0,
+            "count": 3,
             "denominator": 2688,
-            "rate": 0
+            "rate": 0.0011160714285714285
           },
           "featureOverfire": {
-            "count": 0,
+            "count": 3,
             "denominator": 2688,
-            "rate": 0
+            "rate": 0.0011160714285714285
           },
           "goldConfirmedImperativePromotions": {
             "count": 0,
@@ -140,20 +140,36 @@
             "rate": 0
           },
           "goldContradictedPromotions": {
-            "count": 0,
+            "count": 3,
             "denominator": 2688,
-            "rate": 0
+            "rate": 0.0011160714285714285
           },
-          "leadingLemmaDistribution": [],
+          "leadingLemmaDistribution": [
+            {
+              "count": 1,
+              "lemma": "extract",
+              "rate": 0.3333333333333333
+            },
+            {
+              "count": 1,
+              "lemma": "holt",
+              "rate": 0.3333333333333333
+            },
+            {
+              "count": 1,
+              "lemma": "respect",
+              "rate": 0.3333333333333333
+            }
+          ],
           "promotion": {
-            "count": 0,
+            "count": 3,
             "denominator": 2688,
-            "rate": 0
+            "rate": 0.0011160714285714285
           },
           "promotionAmongStanzaNonVerb": {
-            "count": 0,
+            "count": 3,
             "denominator": 2579,
-            "rate": 0
+            "rate": 0.0011632415664986429
           },
           "sentenceCount": 2688,
           "stanzaLeadingNonVerb": {
@@ -162,9 +178,9 @@
             "rate": 0.9594494047619048
           },
           "treeOverfire": {
-            "count": 0,
+            "count": 3,
             "denominator": 2688,
-            "rate": 0
+            "rate": 0.0011160714285714285
           }
         },
         "instructional": {
@@ -180,9 +196,9 @@
           },
           "abstentionReasons": [
             {
-              "count": 143,
-              "rate": 0.7447916666666666,
-              "reason": "abstained-spacy-nonverb"
+              "count": 142,
+              "rate": 0.7395833333333334,
+              "reason": "abstained-benepar-non-vb"
             },
             {
               "count": 47,
@@ -190,14 +206,9 @@
               "reason": "abstained-stanza-verb"
             },
             {
-              "count": 1,
-              "rate": 0.005208333333333333,
-              "reason": "abstained-competing-finite-root"
-            },
-            {
-              "count": 1,
-              "rate": 0.005208333333333333,
-              "reason": "abstained-span"
+              "count": 3,
+              "rate": 0.015625,
+              "reason": "abstained-imperative-gate-original-upos-AUX"
             }
           ],
           "featureOrTreeOverfire": {
@@ -244,7 +255,7 @@
           }
         }
       },
-      "concentrationRatio": null,
+      "concentrationRatio": 0,
       "instructionalGenres": [
         "whow"
       ],
@@ -252,56 +263,51 @@
     },
     "overall": {
       "abstention": {
-        "count": 2880,
+        "count": 2877,
         "denominator": 2880,
-        "rate": 1
+        "rate": 0.9989583333333333
       },
       "abstentionAmongStanzaNonVerb": {
-        "count": 2724,
+        "count": 2721,
         "denominator": 2724,
-        "rate": 1
+        "rate": 0.998898678414097
       },
       "abstentionReasons": [
         {
-          "count": 2697,
-          "rate": 0.9364583333333333,
-          "reason": "abstained-spacy-nonverb"
+          "count": 2707,
+          "rate": 0.9409106708376781,
+          "reason": "abstained-benepar-non-vb"
         },
         {
           "count": 156,
-          "rate": 0.05416666666666667,
+          "rate": 0.054223149113660066,
           "reason": "abstained-stanza-verb"
         },
         {
-          "count": 21,
-          "rate": 0.007291666666666667,
-          "reason": "abstained-span"
+          "count": 7,
+          "rate": 0.0024330900243309003,
+          "reason": "abstained-imperative-gate-original-upos-INTJ"
         },
         {
-          "count": 4,
-          "rate": 0.001388888888888889,
-          "reason": "abstained-spacy-verbform-Part"
+          "count": 5,
+          "rate": 0.001737921445950643,
+          "reason": "abstained-imperative-gate-original-upos-AUX"
         },
         {
-          "count": 1,
-          "rate": 0.00034722222222222224,
-          "reason": "abstained-competing-finite-root"
-        },
-        {
-          "count": 1,
-          "rate": 0.00034722222222222224,
-          "reason": "abstained-spacy-verbform-Fin"
+          "count": 2,
+          "rate": 0.0006951685783802572,
+          "reason": "abstained-imperative-gate-original-upos-SCONJ"
         }
       ],
       "featureOrTreeOverfire": {
-        "count": 0,
+        "count": 3,
         "denominator": 2880,
-        "rate": 0
+        "rate": 0.0010416666666666667
       },
       "featureOverfire": {
-        "count": 0,
+        "count": 3,
         "denominator": 2880,
-        "rate": 0
+        "rate": 0.0010416666666666667
       },
       "goldConfirmedImperativePromotions": {
         "count": 0,
@@ -309,20 +315,36 @@
         "rate": 0
       },
       "goldContradictedPromotions": {
-        "count": 0,
+        "count": 3,
         "denominator": 2880,
-        "rate": 0
+        "rate": 0.0010416666666666667
       },
-      "leadingLemmaDistribution": [],
+      "leadingLemmaDistribution": [
+        {
+          "count": 1,
+          "lemma": "extract",
+          "rate": 0.3333333333333333
+        },
+        {
+          "count": 1,
+          "lemma": "holt",
+          "rate": 0.3333333333333333
+        },
+        {
+          "count": 1,
+          "lemma": "respect",
+          "rate": 0.3333333333333333
+        }
+      ],
       "promotion": {
-        "count": 0,
+        "count": 3,
         "denominator": 2880,
-        "rate": 0
+        "rate": 0.0010416666666666667
       },
       "promotionAmongStanzaNonVerb": {
-        "count": 0,
+        "count": 3,
         "denominator": 2724,
-        "rate": 0
+        "rate": 0.0011013215859030838
       },
       "sentenceCount": 2880,
       "stanzaLeadingNonVerb": {
@@ -331,50 +353,268 @@
         "rate": 0.9458333333333333
       },
       "treeOverfire": {
-        "count": 0,
+        "count": 3,
         "denominator": 2880,
-        "rate": 0
+        "rate": 0.0010416666666666667
       }
     },
-    "overfireCases": [],
+    "overfireCases": [
+      {
+        "featureOverfire": true,
+        "genre": "academic",
+        "goldImperative": false,
+        "goldLeading": {
+          "deprel": "root",
+          "head": "0",
+          "id": 1,
+          "lemma": "Extract",
+          "morph": {
+            "Number": "Sing"
+          },
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Extract"
+        },
+        "goldRootMismatchAfter": true,
+        "id": "GUM_academic_huh-27",
+        "overrideEvent": {
+          "beneparPreterminal": "VB",
+          "competingFiniteRoot": false,
+          "id": "natural-prevalence/00091-GUM_academic_huh-27.txt#sentence-1",
+          "imperativeGateRejects": [],
+          "lemma": "extract",
+          "mode": "benepar-preterminal",
+          "promoted": true,
+          "reason": "promoted",
+          "spacyPos": "missing",
+          "spacyTag": "missing",
+          "spacyText": "",
+          "spacyVerbForm": [],
+          "stanzaPos": "PROPN",
+          "stanzaText": "Extract"
+        },
+        "overrideLeading": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "lemma": "extract",
+          "morph": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "pos": "VERB",
+          "span": {
+            "end": 7,
+            "start": 0
+          },
+          "tag": "VB",
+          "text": "Extract"
+        },
+        "stanzaLeading": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "lemma": "extract",
+          "morph": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "pos": "PROPN",
+          "span": {
+            "end": 7,
+            "start": 0
+          },
+          "tag": "VB",
+          "text": "Extract"
+        },
+        "sType": "frag",
+        "text": "Extract 3 Lao (Laos) [CONV_050815c_03.10]",
+        "treeOverfire": true
+      },
+      {
+        "featureOverfire": true,
+        "genre": "bio",
+        "goldImperative": false,
+        "goldLeading": {
+          "deprel": "root",
+          "head": "0",
+          "id": 1,
+          "lemma": "Holt",
+          "morph": {
+            "Number": "Sing"
+          },
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Holt"
+        },
+        "goldRootMismatchAfter": true,
+        "id": "GUM_bio_holt-2",
+        "overrideEvent": {
+          "beneparPreterminal": "VB",
+          "competingFiniteRoot": false,
+          "id": "natural-prevalence/00294-GUM_bio_holt-2.txt#sentence-1",
+          "imperativeGateRejects": [],
+          "lemma": "holt",
+          "mode": "benepar-preterminal",
+          "promoted": true,
+          "reason": "promoted",
+          "spacyPos": "missing",
+          "spacyTag": "missing",
+          "spacyText": "",
+          "spacyVerbForm": [],
+          "stanzaPos": "PROPN",
+          "stanzaText": "Holt"
+        },
+        "overrideLeading": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "lemma": "holt",
+          "morph": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "pos": "VERB",
+          "span": {
+            "end": 4,
+            "start": 0
+          },
+          "tag": "VB",
+          "text": "Holt"
+        },
+        "stanzaLeading": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "lemma": "holt",
+          "morph": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "pos": "PROPN",
+          "span": {
+            "end": 4,
+            "start": 0
+          },
+          "tag": "VB",
+          "text": "Holt"
+        },
+        "sType": "frag",
+        "text": "Holt with the Boston Red Sox",
+        "treeOverfire": true
+      },
+      {
+        "featureOverfire": true,
+        "genre": "voyage",
+        "goldImperative": false,
+        "goldLeading": {
+          "deprel": "root",
+          "head": "0",
+          "id": 1,
+          "lemma": "respect",
+          "morph": {
+            "Number": "Sing"
+          },
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Respect"
+        },
+        "goldRootMismatchAfter": true,
+        "id": "GUM_voyage_thailand-1",
+        "overrideEvent": {
+          "beneparPreterminal": "VB",
+          "competingFiniteRoot": false,
+          "id": "natural-prevalence/02644-GUM_voyage_thailand-1.txt#sentence-1",
+          "imperativeGateRejects": [],
+          "lemma": "respect",
+          "mode": "benepar-preterminal",
+          "promoted": true,
+          "reason": "promoted",
+          "spacyPos": "missing",
+          "spacyTag": "missing",
+          "spacyText": "",
+          "spacyVerbForm": [],
+          "stanzaPos": "NOUN",
+          "stanzaText": "Respect"
+        },
+        "overrideLeading": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "lemma": "respect",
+          "morph": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "pos": "VERB",
+          "span": {
+            "end": 7,
+            "start": 0
+          },
+          "tag": "VB",
+          "text": "Respect"
+        },
+        "stanzaLeading": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "lemma": "respect",
+          "morph": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "pos": "NOUN",
+          "span": {
+            "end": 7,
+            "start": 0
+          },
+          "tag": "VB",
+          "text": "Respect"
+        },
+        "sType": "frag",
+        "text": "Respect",
+        "treeOverfire": true
+      }
+    ],
     "perGenre": {
       "academic": {
         "abstention": {
-          "count": 192,
+          "count": 191,
           "denominator": 192,
-          "rate": 1
+          "rate": 0.9947916666666666
         },
         "abstentionAmongStanzaNonVerb": {
-          "count": 189,
+          "count": 188,
           "denominator": 189,
-          "rate": 1
+          "rate": 0.9947089947089947
         },
         "abstentionReasons": [
           {
-            "count": 181,
-            "rate": 0.9427083333333334,
-            "reason": "abstained-spacy-nonverb"
-          },
-          {
-            "count": 8,
-            "rate": 0.041666666666666664,
-            "reason": "abstained-span"
+            "count": 188,
+            "rate": 0.9842931937172775,
+            "reason": "abstained-benepar-non-vb"
           },
           {
             "count": 3,
-            "rate": 0.015625,
+            "rate": 0.015706806282722512,
             "reason": "abstained-stanza-verb"
           }
         ],
         "featureOrTreeOverfire": {
-          "count": 0,
+          "count": 1,
           "denominator": 192,
-          "rate": 0
+          "rate": 0.005208333333333333
         },
         "featureOverfire": {
-          "count": 0,
+          "count": 1,
           "denominator": 192,
-          "rate": 0
+          "rate": 0.005208333333333333
         },
         "goldConfirmedImperativePromotions": {
           "count": 0,
@@ -382,20 +622,26 @@
           "rate": 0
         },
         "goldContradictedPromotions": {
-          "count": 0,
+          "count": 1,
           "denominator": 192,
-          "rate": 0
+          "rate": 0.005208333333333333
         },
-        "leadingLemmaDistribution": [],
+        "leadingLemmaDistribution": [
+          {
+            "count": 1,
+            "lemma": "extract",
+            "rate": 1
+          }
+        ],
         "promotion": {
-          "count": 0,
+          "count": 1,
           "denominator": 192,
-          "rate": 0
+          "rate": 0.005208333333333333
         },
         "promotionAmongStanzaNonVerb": {
-          "count": 0,
+          "count": 1,
           "denominator": 189,
-          "rate": 0
+          "rate": 0.005291005291005291
         },
         "sentenceCount": 192,
         "stanzaLeadingNonVerb": {
@@ -404,53 +650,43 @@
           "rate": 0.984375
         },
         "treeOverfire": {
-          "count": 0,
+          "count": 1,
           "denominator": 192,
-          "rate": 0
+          "rate": 0.005208333333333333
         }
       },
       "bio": {
         "abstention": {
-          "count": 192,
+          "count": 191,
           "denominator": 192,
-          "rate": 1
+          "rate": 0.9947916666666666
         },
         "abstentionAmongStanzaNonVerb": {
-          "count": 187,
+          "count": 186,
           "denominator": 187,
-          "rate": 1
+          "rate": 0.9946524064171123
         },
         "abstentionReasons": [
           {
-            "count": 185,
-            "rate": 0.9635416666666666,
-            "reason": "abstained-spacy-nonverb"
+            "count": 186,
+            "rate": 0.9738219895287958,
+            "reason": "abstained-benepar-non-vb"
           },
           {
             "count": 5,
-            "rate": 0.026041666666666668,
+            "rate": 0.02617801047120419,
             "reason": "abstained-stanza-verb"
-          },
-          {
-            "count": 1,
-            "rate": 0.005208333333333333,
-            "reason": "abstained-spacy-verbform-Fin"
-          },
-          {
-            "count": 1,
-            "rate": 0.005208333333333333,
-            "reason": "abstained-span"
           }
         ],
         "featureOrTreeOverfire": {
-          "count": 0,
+          "count": 1,
           "denominator": 192,
-          "rate": 0
+          "rate": 0.005208333333333333
         },
         "featureOverfire": {
-          "count": 0,
+          "count": 1,
           "denominator": 192,
-          "rate": 0
+          "rate": 0.005208333333333333
         },
         "goldConfirmedImperativePromotions": {
           "count": 0,
@@ -458,20 +694,26 @@
           "rate": 0
         },
         "goldContradictedPromotions": {
-          "count": 0,
+          "count": 1,
           "denominator": 192,
-          "rate": 0
+          "rate": 0.005208333333333333
         },
-        "leadingLemmaDistribution": [],
+        "leadingLemmaDistribution": [
+          {
+            "count": 1,
+            "lemma": "holt",
+            "rate": 1
+          }
+        ],
         "promotion": {
-          "count": 0,
+          "count": 1,
           "denominator": 192,
-          "rate": 0
+          "rate": 0.005208333333333333
         },
         "promotionAmongStanzaNonVerb": {
-          "count": 0,
+          "count": 1,
           "denominator": 187,
-          "rate": 0
+          "rate": 0.0053475935828877
         },
         "sentenceCount": 192,
         "stanzaLeadingNonVerb": {
@@ -480,9 +722,9 @@
           "rate": 0.9739583333333334
         },
         "treeOverfire": {
-          "count": 0,
+          "count": 1,
           "denominator": 192,
-          "rate": 0
+          "rate": 0.005208333333333333
         }
       },
       "conversation": {
@@ -500,7 +742,7 @@
           {
             "count": 186,
             "rate": 0.96875,
-            "reason": "abstained-spacy-nonverb"
+            "reason": "abstained-benepar-non-vb"
           },
           {
             "count": 6,
@@ -564,14 +806,19 @@
         },
         "abstentionReasons": [
           {
-            "count": 188,
-            "rate": 0.9791666666666666,
-            "reason": "abstained-spacy-nonverb"
+            "count": 186,
+            "rate": 0.96875,
+            "reason": "abstained-benepar-non-vb"
           },
           {
             "count": 4,
             "rate": 0.020833333333333332,
             "reason": "abstained-stanza-verb"
+          },
+          {
+            "count": 2,
+            "rate": 0.010416666666666666,
+            "reason": "abstained-imperative-gate-original-upos-INTJ"
           }
         ],
         "featureOrTreeOverfire": {
@@ -630,24 +877,14 @@
         },
         "abstentionReasons": [
           {
-            "count": 170,
-            "rate": 0.8854166666666666,
-            "reason": "abstained-spacy-nonverb"
+            "count": 175,
+            "rate": 0.9114583333333334,
+            "reason": "abstained-benepar-non-vb"
           },
           {
             "count": 17,
             "rate": 0.08854166666666667,
             "reason": "abstained-stanza-verb"
-          },
-          {
-            "count": 4,
-            "rate": 0.020833333333333332,
-            "reason": "abstained-span"
-          },
-          {
-            "count": 1,
-            "rate": 0.005208333333333333,
-            "reason": "abstained-spacy-verbform-Part"
           }
         ],
         "featureOrTreeOverfire": {
@@ -706,14 +943,19 @@
         },
         "abstentionReasons": [
           {
-            "count": 188,
-            "rate": 0.9791666666666666,
-            "reason": "abstained-spacy-nonverb"
+            "count": 187,
+            "rate": 0.9739583333333334,
+            "reason": "abstained-benepar-non-vb"
           },
           {
             "count": 4,
             "rate": 0.020833333333333332,
             "reason": "abstained-stanza-verb"
+          },
+          {
+            "count": 1,
+            "rate": 0.005208333333333333,
+            "reason": "abstained-imperative-gate-original-upos-AUX"
           }
         ],
         "featureOrTreeOverfire": {
@@ -774,7 +1016,7 @@
           {
             "count": 181,
             "rate": 0.9427083333333334,
-            "reason": "abstained-spacy-nonverb"
+            "reason": "abstained-benepar-non-vb"
           },
           {
             "count": 10,
@@ -784,7 +1026,7 @@
           {
             "count": 1,
             "rate": 0.005208333333333333,
-            "reason": "abstained-span"
+            "reason": "abstained-imperative-gate-original-upos-SCONJ"
           }
         ],
         "featureOrTreeOverfire": {
@@ -843,9 +1085,9 @@
         },
         "abstentionReasons": [
           {
-            "count": 180,
-            "rate": 0.9375,
-            "reason": "abstained-spacy-nonverb"
+            "count": 179,
+            "rate": 0.9322916666666666,
+            "reason": "abstained-benepar-non-vb"
           },
           {
             "count": 10,
@@ -853,9 +1095,9 @@
             "reason": "abstained-stanza-verb"
           },
           {
-            "count": 2,
-            "rate": 0.010416666666666666,
-            "reason": "abstained-span"
+            "count": 3,
+            "rate": 0.015625,
+            "reason": "abstained-imperative-gate-original-upos-INTJ"
           }
         ],
         "featureOrTreeOverfire": {
@@ -914,19 +1156,14 @@
         },
         "abstentionReasons": [
           {
-            "count": 185,
-            "rate": 0.9635416666666666,
-            "reason": "abstained-spacy-nonverb"
+            "count": 186,
+            "rate": 0.96875,
+            "reason": "abstained-benepar-non-vb"
           },
           {
             "count": 6,
             "rate": 0.03125,
             "reason": "abstained-stanza-verb"
-          },
-          {
-            "count": 1,
-            "rate": 0.005208333333333333,
-            "reason": "abstained-span"
           }
         ],
         "featureOrTreeOverfire": {
@@ -987,12 +1224,12 @@
           {
             "count": 190,
             "rate": 0.9895833333333334,
-            "reason": "abstained-spacy-nonverb"
+            "reason": "abstained-benepar-non-vb"
           },
           {
             "count": 1,
             "rate": 0.005208333333333333,
-            "reason": "abstained-spacy-verbform-Part"
+            "reason": "abstained-imperative-gate-original-upos-SCONJ"
           },
           {
             "count": 1,
@@ -1056,19 +1293,14 @@
         },
         "abstentionReasons": [
           {
-            "count": 186,
-            "rate": 0.96875,
-            "reason": "abstained-spacy-nonverb"
+            "count": 187,
+            "rate": 0.9739583333333334,
+            "reason": "abstained-benepar-non-vb"
           },
           {
             "count": 5,
             "rate": 0.026041666666666668,
             "reason": "abstained-stanza-verb"
-          },
-          {
-            "count": 1,
-            "rate": 0.005208333333333333,
-            "reason": "abstained-spacy-verbform-Part"
           }
         ],
         "featureOrTreeOverfire": {
@@ -1127,19 +1359,14 @@
         },
         "abstentionReasons": [
           {
-            "count": 181,
-            "rate": 0.9427083333333334,
-            "reason": "abstained-spacy-nonverb"
+            "count": 182,
+            "rate": 0.9479166666666666,
+            "reason": "abstained-benepar-non-vb"
           },
           {
             "count": 10,
             "rate": 0.052083333333333336,
             "reason": "abstained-stanza-verb"
-          },
-          {
-            "count": 1,
-            "rate": 0.005208333333333333,
-            "reason": "abstained-spacy-verbform-Part"
           }
         ],
         "featureOrTreeOverfire": {
@@ -1198,9 +1425,9 @@
         },
         "abstentionReasons": [
           {
-            "count": 183,
-            "rate": 0.953125,
-            "reason": "abstained-spacy-nonverb"
+            "count": 182,
+            "rate": 0.9479166666666666,
+            "reason": "abstained-benepar-non-vb"
           },
           {
             "count": 8,
@@ -1208,9 +1435,9 @@
             "reason": "abstained-stanza-verb"
           },
           {
-            "count": 1,
-            "rate": 0.005208333333333333,
-            "reason": "abstained-span"
+            "count": 2,
+            "rate": 0.010416666666666666,
+            "reason": "abstained-imperative-gate-original-upos-INTJ"
           }
         ],
         "featureOrTreeOverfire": {
@@ -1258,41 +1485,41 @@
       },
       "voyage": {
         "abstention": {
-          "count": 192,
+          "count": 191,
           "denominator": 192,
-          "rate": 1
+          "rate": 0.9947916666666666
         },
         "abstentionAmongStanzaNonVerb": {
-          "count": 172,
+          "count": 171,
           "denominator": 172,
-          "rate": 1
+          "rate": 0.9941860465116279
         },
         "abstentionReasons": [
           {
             "count": 170,
-            "rate": 0.8854166666666666,
-            "reason": "abstained-spacy-nonverb"
+            "rate": 0.8900523560209425,
+            "reason": "abstained-benepar-non-vb"
           },
           {
             "count": 20,
-            "rate": 0.10416666666666667,
+            "rate": 0.10471204188481675,
             "reason": "abstained-stanza-verb"
           },
           {
-            "count": 2,
-            "rate": 0.010416666666666666,
-            "reason": "abstained-span"
+            "count": 1,
+            "rate": 0.005235602094240838,
+            "reason": "abstained-imperative-gate-original-upos-AUX"
           }
         ],
         "featureOrTreeOverfire": {
-          "count": 0,
+          "count": 1,
           "denominator": 192,
-          "rate": 0
+          "rate": 0.005208333333333333
         },
         "featureOverfire": {
-          "count": 0,
+          "count": 1,
           "denominator": 192,
-          "rate": 0
+          "rate": 0.005208333333333333
         },
         "goldConfirmedImperativePromotions": {
           "count": 0,
@@ -1300,20 +1527,26 @@
           "rate": 0
         },
         "goldContradictedPromotions": {
-          "count": 0,
+          "count": 1,
           "denominator": 192,
-          "rate": 0
+          "rate": 0.005208333333333333
         },
-        "leadingLemmaDistribution": [],
+        "leadingLemmaDistribution": [
+          {
+            "count": 1,
+            "lemma": "respect",
+            "rate": 1
+          }
+        ],
         "promotion": {
-          "count": 0,
+          "count": 1,
           "denominator": 192,
-          "rate": 0
+          "rate": 0.005208333333333333
         },
         "promotionAmongStanzaNonVerb": {
-          "count": 0,
+          "count": 1,
           "denominator": 172,
-          "rate": 0
+          "rate": 0.005813953488372093
         },
         "sentenceCount": 192,
         "stanzaLeadingNonVerb": {
@@ -1322,9 +1555,9 @@
           "rate": 0.8958333333333334
         },
         "treeOverfire": {
-          "count": 0,
+          "count": 1,
           "denominator": 192,
-          "rate": 0
+          "rate": 0.005208333333333333
         }
       },
       "whow": {
@@ -1340,9 +1573,9 @@
         },
         "abstentionReasons": [
           {
-            "count": 143,
-            "rate": 0.7447916666666666,
-            "reason": "abstained-spacy-nonverb"
+            "count": 142,
+            "rate": 0.7395833333333334,
+            "reason": "abstained-benepar-non-vb"
           },
           {
             "count": 47,
@@ -1350,14 +1583,9 @@
             "reason": "abstained-stanza-verb"
           },
           {
-            "count": 1,
-            "rate": 0.005208333333333333,
-            "reason": "abstained-competing-finite-root"
-          },
-          {
-            "count": 1,
-            "rate": 0.005208333333333333,
-            "reason": "abstained-span"
+            "count": 3,
+            "rate": 0.015625,
+            "reason": "abstained-imperative-gate-original-upos-AUX"
           }
         ],
         "featureOrTreeOverfire": {
@@ -1404,29 +1632,568 @@
         }
       }
     },
-    "promotedCandidates": [],
-    "rawCandidateSample": []
+    "promotedCandidates": [
+      {
+        "featureOverfire": true,
+        "genre": "academic",
+        "goldImperative": false,
+        "goldLeading": {
+          "deprel": "root",
+          "head": "0",
+          "id": 1,
+          "lemma": "Extract",
+          "morph": {
+            "Number": "Sing"
+          },
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Extract"
+        },
+        "goldRootMismatchAfter": true,
+        "id": "GUM_academic_huh-27",
+        "overrideEvent": {
+          "beneparPreterminal": "VB",
+          "competingFiniteRoot": false,
+          "id": "natural-prevalence/00091-GUM_academic_huh-27.txt#sentence-1",
+          "imperativeGateRejects": [],
+          "lemma": "extract",
+          "mode": "benepar-preterminal",
+          "promoted": true,
+          "reason": "promoted",
+          "spacyPos": "missing",
+          "spacyTag": "missing",
+          "spacyText": "",
+          "spacyVerbForm": [],
+          "stanzaPos": "PROPN",
+          "stanzaText": "Extract"
+        },
+        "overrideLeading": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "lemma": "extract",
+          "morph": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "pos": "VERB",
+          "span": {
+            "end": 7,
+            "start": 0
+          },
+          "tag": "VB",
+          "text": "Extract"
+        },
+        "stanzaLeading": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "lemma": "extract",
+          "morph": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "pos": "PROPN",
+          "span": {
+            "end": 7,
+            "start": 0
+          },
+          "tag": "VB",
+          "text": "Extract"
+        },
+        "sType": "frag",
+        "text": "Extract 3 Lao (Laos) [CONV_050815c_03.10]",
+        "treeOverfire": true
+      },
+      {
+        "featureOverfire": true,
+        "genre": "bio",
+        "goldImperative": false,
+        "goldLeading": {
+          "deprel": "root",
+          "head": "0",
+          "id": 1,
+          "lemma": "Holt",
+          "morph": {
+            "Number": "Sing"
+          },
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Holt"
+        },
+        "goldRootMismatchAfter": true,
+        "id": "GUM_bio_holt-2",
+        "overrideEvent": {
+          "beneparPreterminal": "VB",
+          "competingFiniteRoot": false,
+          "id": "natural-prevalence/00294-GUM_bio_holt-2.txt#sentence-1",
+          "imperativeGateRejects": [],
+          "lemma": "holt",
+          "mode": "benepar-preterminal",
+          "promoted": true,
+          "reason": "promoted",
+          "spacyPos": "missing",
+          "spacyTag": "missing",
+          "spacyText": "",
+          "spacyVerbForm": [],
+          "stanzaPos": "PROPN",
+          "stanzaText": "Holt"
+        },
+        "overrideLeading": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "lemma": "holt",
+          "morph": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "pos": "VERB",
+          "span": {
+            "end": 4,
+            "start": 0
+          },
+          "tag": "VB",
+          "text": "Holt"
+        },
+        "stanzaLeading": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "lemma": "holt",
+          "morph": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "pos": "PROPN",
+          "span": {
+            "end": 4,
+            "start": 0
+          },
+          "tag": "VB",
+          "text": "Holt"
+        },
+        "sType": "frag",
+        "text": "Holt with the Boston Red Sox",
+        "treeOverfire": true
+      },
+      {
+        "featureOverfire": true,
+        "genre": "voyage",
+        "goldImperative": false,
+        "goldLeading": {
+          "deprel": "root",
+          "head": "0",
+          "id": 1,
+          "lemma": "respect",
+          "morph": {
+            "Number": "Sing"
+          },
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Respect"
+        },
+        "goldRootMismatchAfter": true,
+        "id": "GUM_voyage_thailand-1",
+        "overrideEvent": {
+          "beneparPreterminal": "VB",
+          "competingFiniteRoot": false,
+          "id": "natural-prevalence/02644-GUM_voyage_thailand-1.txt#sentence-1",
+          "imperativeGateRejects": [],
+          "lemma": "respect",
+          "mode": "benepar-preterminal",
+          "promoted": true,
+          "reason": "promoted",
+          "spacyPos": "missing",
+          "spacyTag": "missing",
+          "spacyText": "",
+          "spacyVerbForm": [],
+          "stanzaPos": "NOUN",
+          "stanzaText": "Respect"
+        },
+        "overrideLeading": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "lemma": "respect",
+          "morph": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "pos": "VERB",
+          "span": {
+            "end": 7,
+            "start": 0
+          },
+          "tag": "VB",
+          "text": "Respect"
+        },
+        "stanzaLeading": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "lemma": "respect",
+          "morph": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "pos": "NOUN",
+          "span": {
+            "end": 7,
+            "start": 0
+          },
+          "tag": "VB",
+          "text": "Respect"
+        },
+        "sType": "frag",
+        "text": "Respect",
+        "treeOverfire": true
+      }
+    ],
+    "rawCandidateSample": [
+      {
+        "featureOverfire": true,
+        "genre": "academic",
+        "goldImperative": false,
+        "goldLeading": {
+          "deprel": "root",
+          "head": "0",
+          "id": 1,
+          "lemma": "Extract",
+          "morph": {
+            "Number": "Sing"
+          },
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Extract"
+        },
+        "goldRoot": {
+          "deprel": "root",
+          "head": "0",
+          "id": 1,
+          "lemma": "Extract",
+          "morph": {
+            "Number": "Sing"
+          },
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Extract"
+        },
+        "goldRootMismatchAfter": true,
+        "id": "GUM_academic_huh-27",
+        "overrideEvent": {
+          "beneparPreterminal": "VB",
+          "competingFiniteRoot": false,
+          "id": "natural-prevalence/00091-GUM_academic_huh-27.txt#sentence-1",
+          "imperativeGateRejects": [],
+          "lemma": "extract",
+          "mode": "benepar-preterminal",
+          "promoted": true,
+          "reason": "promoted",
+          "spacyPos": "missing",
+          "spacyTag": "missing",
+          "spacyText": "",
+          "spacyVerbForm": [],
+          "stanzaPos": "PROPN",
+          "stanzaText": "Extract"
+        },
+        "overrideLeading": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "lemma": "extract",
+          "morph": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "pos": "VERB",
+          "span": {
+            "end": 7,
+            "start": 0
+          },
+          "tag": "VB",
+          "text": "Extract"
+        },
+        "overrideRoot": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "lemma": "extract",
+          "morph": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "pos": "VERB",
+          "span": {
+            "end": 7,
+            "start": 0
+          },
+          "tag": "VB",
+          "text": "Extract"
+        },
+        "sourcePath": "../../../../private/tmp/aaw-ud-sources/en_gum-ud-train.conllu",
+        "stanzaLeading": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "lemma": "extract",
+          "morph": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "pos": "PROPN",
+          "span": {
+            "end": 7,
+            "start": 0
+          },
+          "tag": "VB",
+          "text": "Extract"
+        },
+        "sType": "frag",
+        "text": "Extract 3 Lao (Laos) [CONV_050815c_03.10]",
+        "treeOverfire": true
+      },
+      {
+        "featureOverfire": true,
+        "genre": "bio",
+        "goldImperative": false,
+        "goldLeading": {
+          "deprel": "root",
+          "head": "0",
+          "id": 1,
+          "lemma": "Holt",
+          "morph": {
+            "Number": "Sing"
+          },
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Holt"
+        },
+        "goldRoot": {
+          "deprel": "root",
+          "head": "0",
+          "id": 1,
+          "lemma": "Holt",
+          "morph": {
+            "Number": "Sing"
+          },
+          "pos": "PROPN",
+          "tag": "NNP",
+          "text": "Holt"
+        },
+        "goldRootMismatchAfter": true,
+        "id": "GUM_bio_holt-2",
+        "overrideEvent": {
+          "beneparPreterminal": "VB",
+          "competingFiniteRoot": false,
+          "id": "natural-prevalence/00294-GUM_bio_holt-2.txt#sentence-1",
+          "imperativeGateRejects": [],
+          "lemma": "holt",
+          "mode": "benepar-preterminal",
+          "promoted": true,
+          "reason": "promoted",
+          "spacyPos": "missing",
+          "spacyTag": "missing",
+          "spacyText": "",
+          "spacyVerbForm": [],
+          "stanzaPos": "PROPN",
+          "stanzaText": "Holt"
+        },
+        "overrideLeading": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "lemma": "holt",
+          "morph": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "pos": "VERB",
+          "span": {
+            "end": 4,
+            "start": 0
+          },
+          "tag": "VB",
+          "text": "Holt"
+        },
+        "overrideRoot": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "lemma": "holt",
+          "morph": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "pos": "VERB",
+          "span": {
+            "end": 4,
+            "start": 0
+          },
+          "tag": "VB",
+          "text": "Holt"
+        },
+        "sourcePath": "../../../../private/tmp/aaw-ud-sources/en_gum-ud-train.conllu",
+        "stanzaLeading": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "lemma": "holt",
+          "morph": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "pos": "PROPN",
+          "span": {
+            "end": 4,
+            "start": 0
+          },
+          "tag": "VB",
+          "text": "Holt"
+        },
+        "sType": "frag",
+        "text": "Holt with the Boston Red Sox",
+        "treeOverfire": true
+      },
+      {
+        "featureOverfire": true,
+        "genre": "voyage",
+        "goldImperative": false,
+        "goldLeading": {
+          "deprel": "root",
+          "head": "0",
+          "id": 1,
+          "lemma": "respect",
+          "morph": {
+            "Number": "Sing"
+          },
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Respect"
+        },
+        "goldRoot": {
+          "deprel": "root",
+          "head": "0",
+          "id": 1,
+          "lemma": "respect",
+          "morph": {
+            "Number": "Sing"
+          },
+          "pos": "NOUN",
+          "tag": "NN",
+          "text": "Respect"
+        },
+        "goldRootMismatchAfter": true,
+        "id": "GUM_voyage_thailand-1",
+        "overrideEvent": {
+          "beneparPreterminal": "VB",
+          "competingFiniteRoot": false,
+          "id": "natural-prevalence/02644-GUM_voyage_thailand-1.txt#sentence-1",
+          "imperativeGateRejects": [],
+          "lemma": "respect",
+          "mode": "benepar-preterminal",
+          "promoted": true,
+          "reason": "promoted",
+          "spacyPos": "missing",
+          "spacyTag": "missing",
+          "spacyText": "",
+          "spacyVerbForm": [],
+          "stanzaPos": "NOUN",
+          "stanzaText": "Respect"
+        },
+        "overrideLeading": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "lemma": "respect",
+          "morph": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "pos": "VERB",
+          "span": {
+            "end": 7,
+            "start": 0
+          },
+          "tag": "VB",
+          "text": "Respect"
+        },
+        "overrideRoot": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "lemma": "respect",
+          "morph": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "pos": "VERB",
+          "span": {
+            "end": 7,
+            "start": 0
+          },
+          "tag": "VB",
+          "text": "Respect"
+        },
+        "sourcePath": "../../../../private/tmp/aaw-ud-sources/en_gum-ud-train.conllu",
+        "stanzaLeading": {
+          "deprel": "root",
+          "head": null,
+          "index": 0,
+          "lemma": "respect",
+          "morph": {
+            "Mood": "Imp",
+            "Person": "2",
+            "VerbForm": "Fin"
+          },
+          "pos": "NOUN",
+          "span": {
+            "end": 7,
+            "start": 0
+          },
+          "tag": "VB",
+          "text": "Respect"
+        },
+        "sType": "frag",
+        "text": "Respect",
+        "treeOverfire": true
+      }
+    ]
   },
   "raw": {
     "override": {
-      "candidate": "stanza-combined-spacy-variant-b-guarded",
+      "candidate": "stanza-combined-benepar-preterminal-guarded",
       "determinism": {
         "byteIdenticalTwice": true,
-        "firstHash": "821bdc0d4b3e696cc18bfe086bb8992d70e280c0c2cdd2bc0ff6ad63c013506a",
-        "secondHash": "821bdc0d4b3e696cc18bfe086bb8992d70e280c0c2cdd2bc0ff6ad63c013506a"
+        "firstHash": "0028719fbb9efc3fa6fa8ae494157638d3ac4f6ccd1e27fbcda6503a0aa676be",
+        "secondHash": "0028719fbb9efc3fa6fa8ae494157638d3ac4f6ccd1e27fbcda6503a0aa676be"
       },
       "latency": {
-        "averageElapsedMs": 331027.5,
-        "firstElapsedMs": 330473,
-        "secondElapsedMs": 331582,
-        "sentencesPerSecond": 8.700183519496115
+        "averageElapsedMs": 315065.5,
+        "firstElapsedMs": 314719,
+        "secondElapsedMs": 315412,
+        "sentencesPerSecond": 9.140956404303232
       },
       "tool": {
         "backend": "stanza-benepar",
         "beneparModel": "benepar_en3",
         "leadingPosOverride": {
           "enabled": true,
-          "mode": "spacy-variant-b",
+          "mode": "benepar-preterminal",
           "spacyModel": "en_core_web_trf"
         },
         "stanzaModelDir": "/tmp/aaw-stanza-resources",
@@ -1447,9 +2214,9 @@
     "decision": "Report only; do not flip a parser default from this measurement.",
     "headline": {
       "featureOrTreeOverfire": {
-        "count": 0,
+        "count": 3,
         "denominator": 2880,
-        "rate": 0
+        "rate": 0.0010416666666666667
       },
       "goldConfirmedImperativePromotions": {
         "count": 0,
@@ -1457,23 +2224,24 @@
         "rate": 0
       },
       "goldContradictedPromotions": {
-        "count": 0,
+        "count": 3,
         "denominator": 2880,
-        "rate": 0
+        "rate": 0.0010416666666666667
       },
       "promotionUpperBound": {
-        "count": 0,
+        "count": 3,
         "denominator": 2880,
-        "rate": 0
+        "rate": 0.0010416666666666667
       }
     },
     "instructionalVsGeneral": {
-      "concentrationRatio": null,
+      "concentrationRatio": 0,
       "read": "Guarded promotions are not concentrated in instructional prose on this sample."
     }
   },
   "run": {
     "concurrency": 2,
+    "leadingPosOverride": "benepar-preterminal",
     "queueLimit": 4096,
     "samplePerGenre": 192
   },

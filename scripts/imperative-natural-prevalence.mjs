@@ -28,7 +28,7 @@ async function main() {
   const corpus = await readCorpus(config);
   const jobs = corpus.records.map(jobFor);
   const override = await measuredRawRun({
-    candidate: overrideCandidate(),
+    candidate: overrideCandidate(config),
     jobs,
   });
   const observations = corpus.records.map((record, index) =>
@@ -55,12 +55,15 @@ function configFromArgs(argv) {
     argv,
     corpusRoots: corpusRootsFromEnv(),
     index: 0,
+    leadingPosOverride:
+      process.env.AAW_NATURAL_PREVALENCE_LEADING_POS_OVERRIDE ?? "spacy-variant-b",
     samplePerGenre: Number.parseInt(process.env.AAW_NATURAL_PREVALENCE_PER_GENRE ?? "256", 10),
   });
 
   return {
     corpusRoots:
       parsed.corpusRoots.length === 0 ? [defaultCorpusRoot] : parsed.corpusRoots.map(resolveRoot),
+    leadingPosOverride: leadingPosOverride(parsed.leadingPosOverride),
     samplePerGenre: parsed.samplePerGenre,
   };
 }
@@ -69,6 +72,7 @@ function parseArgs(input) {
   if (input.index >= input.argv.length) {
     return {
       corpusRoots: input.corpusRoots,
+      leadingPosOverride: input.leadingPosOverride,
       samplePerGenre: input.samplePerGenre,
     };
   }
@@ -116,6 +120,26 @@ function parseArgs(input) {
     });
   }
 
+  if (arg === "--leading-pos-override") {
+    if (next === undefined || next.startsWith("--")) {
+      throw new Error("--leading-pos-override requires a value.");
+    }
+
+    return parseArgs({
+      ...input,
+      index: input.index + 2,
+      leadingPosOverride: leadingPosOverride(next),
+    });
+  }
+
+  if (arg?.startsWith("--leading-pos-override=")) {
+    return parseArgs({
+      ...input,
+      index: input.index + 1,
+      leadingPosOverride: leadingPosOverride(arg.slice("--leading-pos-override=".length)),
+    });
+  }
+
   throw new Error(`Unknown argument: ${String(arg)}`);
 }
 
@@ -144,9 +168,17 @@ function resolveRoot(path) {
   return path.startsWith("/") ? path : resolve(repoRoot, path);
 }
 
-function overrideCandidate() {
+function leadingPosOverride(value) {
+  if (value !== "benepar-preterminal" && value !== "spacy-variant-b") {
+    throw new Error("--leading-pos-override must be spacy-variant-b or benepar-preterminal.");
+  }
+
+  return value;
+}
+
+function overrideCandidate(config) {
   return {
-    label: "stanza-combined-spacy-variant-b-guarded",
+    label: `stanza-combined-${config.leadingPosOverride}-guarded`,
     toolArgs: [
       "--backend",
       "stanza-benepar",
@@ -159,7 +191,7 @@ function overrideCandidate() {
       "--spacy-model",
       "en_core_web_trf",
       "--leading-pos-override",
-      "spacy-variant-b",
+      config.leadingPosOverride,
     ],
   };
 }
@@ -489,6 +521,7 @@ function reportFor(input) {
     },
     run: {
       concurrency,
+      leadingPosOverride: input.config.leadingPosOverride,
       queueLimit,
       samplePerGenre: input.config.samplePerGenre,
     },
@@ -499,6 +532,7 @@ function reportFor(input) {
     },
     metrics: metricsFor(input.observations),
     measurementHonestyAudit: measurementHonestyAudit({
+      leadingPosOverride: input.config.leadingPosOverride,
       observations: input.observations,
       override: input.override,
     }),
@@ -615,8 +649,7 @@ function measurementHonestyAudit(input) {
       },
       {
         check: "default-off discipline",
-        result:
-          "pass: the script opts into --leading-pos-override spacy-variant-b for measurement only; no worker default or schema changes are made.",
+        result: `pass: the script opts into --leading-pos-override ${input.leadingPosOverride} for measurement only; no worker default or schema changes are made.`,
       },
       {
         check: "determinism",

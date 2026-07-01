@@ -783,6 +783,11 @@ def imperative_gate_rejects(
             *([] if not competing_finite_root else ["competing-finite-root"]),
             *(
                 []
+                if not has_copular_nonverbal_root(analysis=analysis)
+                else ["copular-nonverbal-root"]
+            ),
+            *(
+                []
                 if not has_nominal_of_pp_sole_complement(
                     analysis=analysis,
                     leading_word=leading_word,
@@ -790,6 +795,26 @@ def imperative_gate_rejects(
                 else ["nominal-of-pp-sole-complement"]
             ),
         ]
+    )
+
+
+nonverbal_predicate_upos = {"ADJ", "NOUN", "PRON", "PROPN"}
+
+
+def has_copular_nonverbal_root(analysis: StanzaAnalysis) -> bool:
+    roots = [word for word in analysis.words if is_root_word(word)]
+
+    return any(
+        str(getattr(root, "upos", "")) in nonverbal_predicate_upos
+        and has_cop_child(analysis=analysis, word=root)
+        for root in roots
+    )
+
+
+def has_cop_child(analysis: StanzaAnalysis, word: Any) -> bool:
+    return any(
+        deprel_base(child) == "cop"
+        for child in children_of(analysis=analysis, word=word)
     )
 
 

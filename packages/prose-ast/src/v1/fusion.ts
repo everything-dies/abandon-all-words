@@ -254,6 +254,23 @@ function phraseFromPtb(input: {
   const kind = phraseKind(input.tree.cat);
   const func = phraseFunction(functionInput);
   const role = phraseRole(functionInput);
+  const diagnostics = promotedImperativeContradictingNounPhrase({
+    endTokenIndex: childResult.state.tokenIndex,
+    sentence: input.state.sentence,
+    source: input.source,
+    span,
+    startTokenIndex: input.state.tokenIndex,
+    tree: input.tree,
+  })
+    ? [
+        diagnostic({
+          code: "constituency-promoted-imperative-np",
+          message:
+            "A promoted imperative leading token still has a full-sentence NP constituency label; phrase confidence is lowered until the constituency projection is reconciled.",
+          span: span ?? undefined,
+        }),
+      ]
+    : [];
 
   return {
     node: {
@@ -270,8 +287,8 @@ function phraseFromPtb(input: {
         ...(role === null ? {} : { role }),
       },
       edges: childResult.nodes.map((node) => edge("child", node)),
-      diagnostics: [],
-      confidence: fullConfidence,
+      diagnostics,
+      confidence: confidenceFor(diagnostics),
       provenance: "grammar",
     },
     state: childResult.state,
@@ -753,6 +770,40 @@ function textForSpan(input: {
 
 function confidenceFor(diagnostics: readonly Diagnostic[]): number {
   return diagnostics.length === 0 ? fullConfidence : flaggedConfidence;
+}
+
+function promotedImperativeContradictingNounPhrase(input: {
+  readonly endTokenIndex: number;
+  readonly sentence: RawLinguisticsSentenceInput;
+  readonly source: RawLinguisticsSentenceSourceInput;
+  readonly span: Span | null;
+  readonly startTokenIndex: number;
+  readonly tree: PtbTree;
+}): boolean {
+  return (
+    input.startTokenIndex === 0 &&
+    input.endTokenIndex === input.sentence.tokens.length &&
+    baseCategory(input.tree.cat) === "NP" &&
+    promotedLeadingToken(input.sentence) &&
+    sameSpan(input.span, input.source.span)
+  );
+}
+
+function promotedLeadingToken(sentence: RawLinguisticsSentenceInput): boolean {
+  const [leading] = sentence.tokens;
+
+  return (
+    sentence.diagnostics.some(leadingOverridePromotedDiagnostic) ||
+    (leading?.diagnostics ?? []).some(leadingOverridePromotedDiagnostic)
+  );
+}
+
+function leadingOverridePromotedDiagnostic(input: RawDiagnosticInput): boolean {
+  return input.code === "linguistics.leading_pos_override.promoted";
+}
+
+function sameSpan(left: Span | null, right: Span | null): boolean {
+  return left !== null && right !== null && left.start === right.start && left.end === right.end;
 }
 
 function diagnostic(input: {
