@@ -449,10 +449,13 @@ class SpacyVariantBLeadingPosOverride:
 @dataclass(frozen=True)
 class LeadingPosOverrideDecision:
     code: str
+    competing_finite_root: bool
     lemma: str
     promoted: bool
     reason: str
     span: Optional["FixturePart"]
+    spacy_tag: str
+    spacy_verb_form: Sequence[str]
     spacy_pos: str
     spacy_text: str
     stanza_pos: str
@@ -472,13 +475,16 @@ class LeadingPosOverrideDecision:
 
     def event(self, sentence: SentenceInput) -> JsonObject:
         return {
+            "competingFiniteRoot": self.competing_finite_root,
             "id": sentence.id,
             "lemma": self.lemma,
             "mode": "spacy-variant-b",
             "promoted": self.promoted,
             "reason": self.reason,
             "spacyPos": self.spacy_pos,
+            "spacyTag": self.spacy_tag,
             "spacyText": self.spacy_text,
+            "spacyVerbForm": list(self.spacy_verb_form),
             "stanzaPos": self.stanza_pos,
             "stanzaText": self.stanza_text,
         }
@@ -526,6 +532,7 @@ def apply_spacy_variant_b_decision(
     leading_span = analysis.word_spans[0] if analysis.word_spans else None
     spacy_token = first_exact_spacy_token(doc=doc, span=leading_span)
     decision = spacy_variant_b_decision(
+        analysis=analysis,
         leading_span=leading_span,
         leading_word=leading_word,
         spacy_token=spacy_token,
@@ -560,33 +567,99 @@ def first_exact_spacy_token(doc: Any, span: Optional["FixturePart"]) -> Optional
 
 
 def spacy_variant_b_decision(
+    analysis: StanzaAnalysis,
     leading_span: Optional["FixturePart"],
     leading_word: Optional[Any],
     spacy_token: Optional[Any],
 ) -> LeadingPosOverrideDecision:
     stanza_pos = "" if leading_word is None else str(getattr(leading_word, "upos", ""))
     spacy_pos = "" if spacy_token is None else str(spacy_token.pos_)
-    promoted = leading_word is not None and stanza_pos != "VERB" and spacy_pos == "VERB"
+    spacy_tag = "" if spacy_token is None else str(spacy_token.tag_)
+    spacy_verb_form = spacy_verb_forms(spacy_token)
+    imperative_consistent = spacy_imperative_consistent(spacy_token)
+    competing_finite_root = has_competing_finite_main_clause_root(analysis=analysis)
+    promoted = (
+        leading_word is not None
+        and stanza_pos != "VERB"
+        and spacy_pos == "VERB"
+        and imperative_consistent
+        and not competing_finite_root
+    )
     reason = (
         "promoted"
         if promoted
         else (
             "abstained-span"
             if spacy_token is None
-            else ("abstained-stanza-verb" if stanza_pos == "VERB" else "abstained-spacy-nonverb")
+            else (
+                "abstained-stanza-verb"
+                if stanza_pos == "VERB"
+                else (
+                    "abstained-spacy-nonverb"
+                    if spacy_pos != "VERB"
+                    else (
+                        f"abstained-spacy-verbform-{verb_form_label(spacy_verb_form)}"
+                        if not imperative_consistent
+                        else "abstained-competing-finite-root"
+                    )
+                )
+            )
         )
     )
 
     return LeadingPosOverrideDecision(
         code="promoted" if promoted else "abstained",
+        competing_finite_root=competing_finite_root,
         lemma=base_lemma(spacy_token=spacy_token, stanza_word=leading_word),
         promoted=promoted,
         reason=reason,
         span=leading_span,
         spacy_pos=spacy_pos or "missing",
+        spacy_tag=spacy_tag or "missing",
         spacy_text="" if spacy_token is None else str(spacy_token.text),
+        spacy_verb_form=spacy_verb_form,
         stanza_pos=stanza_pos or "missing",
         stanza_text="" if leading_word is None else str(leading_word.text),
+    )
+
+
+def spacy_verb_forms(spacy_token: Optional[Any]) -> list[str]:
+    if spacy_token is None:
+        return []
+
+    return [str(value) for value in spacy_token.morph.get("VerbForm")]
+
+
+def spacy_imperative_consistent(spacy_token: Optional[Any]) -> bool:
+    if spacy_token is None or str(spacy_token.pos_) != "VERB":
+        return False
+
+    verb_forms = set(spacy_verb_forms(spacy_token))
+    blocked_forms = {"Ger", "Part"}
+
+    return bool(
+        verb_forms.isdisjoint(blocked_forms)
+        and (str(spacy_token.tag_) == "VB" or "Inf" in verb_forms)
+    )
+
+
+def verb_form_label(verb_forms: Sequence[str]) -> str:
+    return "missing" if not verb_forms else "-".join(verb_forms)
+
+
+def has_competing_finite_main_clause_root(analysis: StanzaAnalysis) -> bool:
+    return any(
+        index > 0 and int(getattr(word, "head", -1) or -1) == 0 and is_finite_verbish(word)
+        for index, word in enumerate(analysis.words)
+    )
+
+
+def is_finite_verbish(word: Any) -> bool:
+    morph = stanza_morph(getattr(word, "feats", None))
+    upos = str(getattr(word, "upos", ""))
+
+    return upos in {"AUX", "VERB"} and (
+        morph.get("VerbForm") == "Fin" or "Tense" in morph
     )
 
 

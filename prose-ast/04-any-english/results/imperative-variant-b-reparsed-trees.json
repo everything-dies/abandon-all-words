@@ -144,13 +144,18 @@
             "parse": "(S (VP (VB Branch) (PP (IN off) (NP (NN main))) (PP (IN for) (NP (DT the) (NN fix)))) (. .))"
           },
           "event": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0021.txt#sentence-1",
             "lemma": "branch",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Branch",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "NOUN",
             "stanzaText": "Branch"
           },
@@ -412,13 +417,16 @@
             "parse": "(S (VP (VB Bill) (NP (DT the) (NN client)) (ADVP (RB monthly))) (. .))"
           },
           "event": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0038.txt#sentence-1",
             "lemma": "bill",
             "mode": "spacy-variant-b",
             "promoted": false,
             "reason": "abstained-spacy-nonverb",
             "spacyPos": "PROPN",
+            "spacyTag": "NNP",
             "spacyText": "Bill",
+            "spacyVerbForm": [],
             "stanzaPos": "PROPN",
             "stanzaText": "Bill"
           },
@@ -653,13 +661,18 @@
             "parse": "(S (VP (VB Mark) (NP (DT the) (NN invoice)) (SBAR (IN as) (S (VP (VBN paid))))) (. .))"
           },
           "event": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0040.txt#sentence-1",
             "lemma": "mark",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Mark",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "PROPN",
             "stanzaText": "Mark"
           },
@@ -941,13 +954,18 @@
             "parse": "(S (VP (VB Pipette) (NP (DT the) (NN sample)) (PP (IN into) (NP (DT each) (NN well)))) (. .))"
           },
           "event": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0067.txt#sentence-1",
             "lemma": "pipette",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Pipette",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "NOUN",
             "stanzaText": "Pipette"
           },
@@ -1261,13 +1279,16 @@
             "parse": "(S (VP (VB Jack) (NP (DT the) (NN car)) (PP (IN before) (S (VP (VBG removing) (NP (DT the) (NN wheel)))))) (. .))"
           },
           "event": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0075.txt#sentence-1",
             "lemma": "jack",
             "mode": "spacy-variant-b",
             "promoted": false,
             "reason": "abstained-spacy-nonverb",
             "spacyPos": "PROPN",
+            "spacyTag": "NNP",
             "spacyText": "Jack",
+            "spacyVerbForm": [],
             "stanzaPos": "PROPN",
             "stanzaText": "Jack"
           },
@@ -1550,13 +1571,18 @@
             "parse": "(S (VP (VB Torque) (NP (DT the) (NNS bolts)) (PP (IN to) (NP (NN spec)))) (. .))"
           },
           "event": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0076.txt#sentence-1",
             "lemma": "torque",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Torque",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "NOUN",
             "stanzaText": "Torque"
           },
@@ -1821,13 +1847,18 @@
             "parse": "(S (VP (VB Prime) (NP (DT the) (NN pump)) (PP (IN before) (S (VP (VBG starting))))) (. .))"
           },
           "event": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0080.txt#sentence-1",
             "lemma": "prime",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Prime",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "ADJ",
             "stanzaText": "Prime"
           },
@@ -2075,13 +2106,18 @@
             "parse": "(S (VP (VB Time) (NP (DT each) (NN interval)) (ADVP (RB precisely))) (. .))"
           },
           "event": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0095.txt#sentence-1",
             "lemma": "time",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Time",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "NOUN",
             "stanzaText": "Time"
           },
@@ -2326,13 +2362,18 @@
             "parse": "(S (VP (VB Cool) (ADVP (RB down)) (PP (IN after) (NP (DT the) (NN sprint)))) (. .))"
           },
           "event": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0097.txt#sentence-1",
             "lemma": "cool",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Cool",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "ADJ",
             "stanzaText": "Cool"
           },
@@ -2578,13 +2619,18 @@
             "parse": "(S (VP (VB Total) (NP (DT the) (NNS receipts)) (ADVP (RB nightly))) (. .))"
           },
           "event": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0101.txt#sentence-1",
             "lemma": "total",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Total",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "ADJ",
             "stanzaText": "Total"
           },
@@ -2818,13 +2864,18 @@
             "parse": "(S (VP (VB Credit) (NP (DT the) (NN account)) (NP (NN today))) (. .))"
           },
           "event": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0104.txt#sentence-1",
             "lemma": "credit",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Credit",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "NOUN",
             "stanzaText": "Credit"
           },
@@ -3058,13 +3109,18 @@
             "parse": "(S (VP (VB Ferry) (NP (DT the) (NNS supplies)) (ADVP (RP across))) (. .))"
           },
           "event": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0110.txt#sentence-1",
             "lemma": "ferry",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Ferry",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "NOUN",
             "stanzaText": "Ferry"
           },
@@ -3265,13 +3321,18 @@
             "parse": "(S (VP (VB Open) (NP (UH Validate))) (. .))"
           },
           "event": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0148.txt#sentence-1",
             "lemma": "open",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Open",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "ADJ",
             "stanzaText": "Open"
           },
@@ -3457,13 +3518,18 @@
             "parse": "(NP (NML (JJ Open) (NN Price)) (NNPS Schemes) (. .))"
           },
           "event": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0155.txt#sentence-1",
             "lemma": "open",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Open",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "ADJ",
             "stanzaText": "Open"
           },
@@ -3649,13 +3715,16 @@
             "parse": "(NP (VP (VB Open) (NP (NNS Components))) (. .))"
           },
           "event": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0156.txt#sentence-1",
             "lemma": "open",
             "mode": "spacy-variant-b",
             "promoted": false,
             "reason": "abstained-spacy-nonverb",
             "spacyPos": "ADJ",
+            "spacyTag": "JJ",
             "spacyText": "Open",
+            "spacyVerbForm": [],
             "stanzaPos": "ADJ",
             "stanzaText": "Open"
           },
@@ -3729,738 +3798,7 @@
         "tier": "imperative-ood"
       }
     ],
-    "promotedCanarySentences": [
-      {
-        "baseline": {
-          "constituency": {
-            "format": "ptb",
-            "parse": "(S (S (VP (VP (VBG Manufacturing) (NP (NP (NNS hundreds)) (PP (IN of) (NP (NP (NNS millions)) (PP (IN of) (NP (NNS doses))))))) (CC and) (VP (VBG getting) (S (NP (NNS people)) (VP (TO to) (VP (VB take) (NP (DT the) (NN vaccine)))))))) (VP (MD will) (VP (VP (VB be) (ADJP (JJR harder))) (CC and) (VP (VB take) (ADVP (RBR longer))))) (. .) ('' \"))"
-          },
-          "leading": {
-            "deprel": "compound",
-            "head": 1,
-            "index": 0,
-            "lemma": "manufacturing",
-            "morph": {
-              "Number": "Sing"
-            },
-            "pos": "NOUN",
-            "span": {
-              "end": 13,
-              "start": 0
-            },
-            "tag": "NN",
-            "text": "Manufacturing"
-          },
-          "tokens": [
-            {
-              "deprel": "compound",
-              "head": 1,
-              "index": 0,
-              "lemma": "manufacturing",
-              "morph": {
-                "Number": "Sing"
-              },
-              "pos": "NOUN",
-              "span": {
-                "end": 13,
-                "start": 0
-              },
-              "tag": "NN",
-              "text": "Manufacturing"
-            },
-            {
-              "deprel": "nsubj",
-              "head": 15,
-              "index": 1,
-              "lemma": "hundred",
-              "morph": {
-                "Number": "Plur"
-              },
-              "pos": "NOUN",
-              "span": {
-                "end": 22,
-                "start": 14
-              },
-              "tag": "NNS",
-              "text": "hundreds"
-            },
-            {
-              "deprel": "case",
-              "head": 3,
-              "index": 2,
-              "lemma": "of",
-              "morph": {},
-              "pos": "ADP",
-              "span": {
-                "end": 25,
-                "start": 23
-              },
-              "tag": "IN",
-              "text": "of"
-            },
-            {
-              "deprel": "nmod",
-              "head": 1,
-              "index": 3,
-              "lemma": "million",
-              "morph": {
-                "Number": "Plur"
-              },
-              "pos": "NOUN",
-              "span": {
-                "end": 34,
-                "start": 26
-              },
-              "tag": "NNS",
-              "text": "millions"
-            },
-            {
-              "deprel": "case",
-              "head": 5,
-              "index": 4,
-              "lemma": "of",
-              "morph": {},
-              "pos": "ADP",
-              "span": {
-                "end": 37,
-                "start": 35
-              },
-              "tag": "IN",
-              "text": "of"
-            },
-            {
-              "deprel": "nmod",
-              "head": 3,
-              "index": 5,
-              "lemma": "dose",
-              "morph": {
-                "Number": "Plur"
-              },
-              "pos": "NOUN",
-              "span": {
-                "end": 43,
-                "start": 38
-              },
-              "tag": "NNS",
-              "text": "doses"
-            },
-            {
-              "deprel": "cc",
-              "head": 7,
-              "index": 6,
-              "lemma": "and",
-              "morph": {},
-              "pos": "CCONJ",
-              "span": {
-                "end": 47,
-                "start": 44
-              },
-              "tag": "CC",
-              "text": "and"
-            },
-            {
-              "deprel": "acl",
-              "head": 1,
-              "index": 7,
-              "lemma": "get",
-              "morph": {
-                "VerbForm": "Ger"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 55,
-                "start": 48
-              },
-              "tag": "VBG",
-              "text": "getting"
-            },
-            {
-              "deprel": "obj",
-              "head": 7,
-              "index": 8,
-              "lemma": "person",
-              "morph": {
-                "Number": "Plur"
-              },
-              "pos": "NOUN",
-              "span": {
-                "end": 62,
-                "start": 56
-              },
-              "tag": "NNS",
-              "text": "people"
-            },
-            {
-              "deprel": "mark",
-              "head": 10,
-              "index": 9,
-              "lemma": "to",
-              "morph": {},
-              "pos": "PART",
-              "span": {
-                "end": 65,
-                "start": 63
-              },
-              "tag": "TO",
-              "text": "to"
-            },
-            {
-              "deprel": "xcomp",
-              "head": 7,
-              "index": 10,
-              "lemma": "take",
-              "morph": {
-                "VerbForm": "Inf"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 70,
-                "start": 66
-              },
-              "tag": "VB",
-              "text": "take"
-            },
-            {
-              "deprel": "det",
-              "head": 12,
-              "index": 11,
-              "lemma": "the",
-              "morph": {
-                "Definite": "Def",
-                "PronType": "Art"
-              },
-              "pos": "DET",
-              "span": {
-                "end": 74,
-                "start": 71
-              },
-              "tag": "DT",
-              "text": "the"
-            },
-            {
-              "deprel": "obj",
-              "head": 10,
-              "index": 12,
-              "lemma": "vaccine",
-              "morph": {
-                "Number": "Sing"
-              },
-              "pos": "NOUN",
-              "span": {
-                "end": 82,
-                "start": 75
-              },
-              "tag": "NN",
-              "text": "vaccine"
-            },
-            {
-              "deprel": "aux",
-              "head": 15,
-              "index": 13,
-              "lemma": "will",
-              "morph": {
-                "VerbForm": "Fin"
-              },
-              "pos": "AUX",
-              "span": {
-                "end": 87,
-                "start": 83
-              },
-              "tag": "MD",
-              "text": "will"
-            },
-            {
-              "deprel": "cop",
-              "head": 15,
-              "index": 14,
-              "lemma": "be",
-              "morph": {
-                "VerbForm": "Inf"
-              },
-              "pos": "AUX",
-              "span": {
-                "end": 90,
-                "start": 88
-              },
-              "tag": "VB",
-              "text": "be"
-            },
-            {
-              "deprel": "root",
-              "head": null,
-              "index": 15,
-              "lemma": "hard",
-              "morph": {
-                "Degree": "Cmp"
-              },
-              "pos": "ADJ",
-              "span": {
-                "end": 97,
-                "start": 91
-              },
-              "tag": "JJR",
-              "text": "harder"
-            },
-            {
-              "deprel": "cc",
-              "head": 17,
-              "index": 16,
-              "lemma": "and",
-              "morph": {},
-              "pos": "CCONJ",
-              "span": {
-                "end": 101,
-                "start": 98
-              },
-              "tag": "CC",
-              "text": "and"
-            },
-            {
-              "deprel": "conj",
-              "head": 15,
-              "index": 17,
-              "lemma": "take",
-              "morph": {
-                "VerbForm": "Inf"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 106,
-                "start": 102
-              },
-              "tag": "VB",
-              "text": "take"
-            },
-            {
-              "deprel": "advmod",
-              "head": 17,
-              "index": 18,
-              "lemma": "long",
-              "morph": {
-                "Degree": "Cmp"
-              },
-              "pos": "ADV",
-              "span": {
-                "end": 113,
-                "start": 107
-              },
-              "tag": "RBR",
-              "text": "longer"
-            },
-            {
-              "deprel": "punct",
-              "head": 15,
-              "index": 19,
-              "lemma": ".",
-              "morph": {},
-              "pos": "PUNCT",
-              "span": {
-                "end": 114,
-                "start": 113
-              },
-              "tag": ".",
-              "text": "."
-            },
-            {
-              "deprel": "punct",
-              "head": 15,
-              "index": 20,
-              "lemma": "\"",
-              "morph": {},
-              "pos": "PUNCT",
-              "span": {
-                "end": 115,
-                "start": 114
-              },
-              "tag": "''",
-              "text": "\""
-            }
-          ]
-        },
-        "goldLeading": {
-          "pos": "VERB",
-          "text": "Manufacturing"
-        },
-        "id": "GUM_podcast_pandemic-50",
-        "override": {
-          "constituency": {
-            "format": "ptb",
-            "parse": "(S (S (VP (VP (VBG Manufacturing) (NP (NP (NNS hundreds)) (PP (IN of) (NP (NP (NNS millions)) (PP (IN of) (NP (NNS doses))))))) (CC and) (VP (VBG getting) (S (NP (NNS people)) (VP (TO to) (VP (VB take) (NP (DT the) (NN vaccine)))))))) (VP (MD will) (VP (VP (VB be) (ADJP (JJR harder))) (CC and) (VP (VB take) (ADVP (RBR longer))))) (. .) ('' \"))"
-          },
-          "event": {
-            "id": "variant-b/0706.txt#sentence-1",
-            "lemma": "manufacture",
-            "mode": "spacy-variant-b",
-            "promoted": true,
-            "reason": "promoted",
-            "spacyPos": "VERB",
-            "spacyText": "Manufacturing",
-            "stanzaPos": "NOUN",
-            "stanzaText": "Manufacturing"
-          },
-          "leading": {
-            "deprel": "csubj",
-            "head": 15,
-            "index": 0,
-            "lemma": "manufacture",
-            "morph": {
-              "Mood": "Imp",
-              "Person": "2",
-              "VerbForm": "Fin"
-            },
-            "pos": "VERB",
-            "span": {
-              "end": 13,
-              "start": 0
-            },
-            "tag": "VB",
-            "text": "Manufacturing"
-          },
-          "tokens": [
-            {
-              "deprel": "csubj",
-              "diagnostics": [
-                {
-                  "code": "linguistics.leading_pos_override.promoted",
-                  "message": "Leading POS override promoted for variant-b/0706.txt#sentence-1.",
-                  "severity": "info",
-                  "span": {
-                    "end": 13,
-                    "start": 0
-                  }
-                }
-              ],
-              "head": 15,
-              "index": 0,
-              "lemma": "manufacture",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 13,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Manufacturing"
-            },
-            {
-              "deprel": "obj",
-              "head": 0,
-              "index": 1,
-              "lemma": "hundred",
-              "morph": {
-                "Number": "Plur"
-              },
-              "pos": "NOUN",
-              "span": {
-                "end": 22,
-                "start": 14
-              },
-              "tag": "NNS",
-              "text": "hundreds"
-            },
-            {
-              "deprel": "case",
-              "head": 3,
-              "index": 2,
-              "lemma": "of",
-              "morph": {},
-              "pos": "ADP",
-              "span": {
-                "end": 25,
-                "start": 23
-              },
-              "tag": "IN",
-              "text": "of"
-            },
-            {
-              "deprel": "nmod",
-              "head": 1,
-              "index": 3,
-              "lemma": "million",
-              "morph": {
-                "Number": "Plur"
-              },
-              "pos": "NOUN",
-              "span": {
-                "end": 34,
-                "start": 26
-              },
-              "tag": "NNS",
-              "text": "millions"
-            },
-            {
-              "deprel": "case",
-              "head": 5,
-              "index": 4,
-              "lemma": "of",
-              "morph": {},
-              "pos": "ADP",
-              "span": {
-                "end": 37,
-                "start": 35
-              },
-              "tag": "IN",
-              "text": "of"
-            },
-            {
-              "deprel": "nmod",
-              "head": 3,
-              "index": 5,
-              "lemma": "dose",
-              "morph": {
-                "Number": "Plur"
-              },
-              "pos": "NOUN",
-              "span": {
-                "end": 43,
-                "start": 38
-              },
-              "tag": "NNS",
-              "text": "doses"
-            },
-            {
-              "deprel": "cc",
-              "head": 15,
-              "index": 6,
-              "lemma": "and",
-              "morph": {},
-              "pos": "CCONJ",
-              "span": {
-                "end": 47,
-                "start": 44
-              },
-              "tag": "CC",
-              "text": "and"
-            },
-            {
-              "deprel": "csubj",
-              "head": 15,
-              "index": 7,
-              "lemma": "get",
-              "morph": {
-                "VerbForm": "Ger"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 55,
-                "start": 48
-              },
-              "tag": "VBG",
-              "text": "getting"
-            },
-            {
-              "deprel": "obj",
-              "head": 7,
-              "index": 8,
-              "lemma": "person",
-              "morph": {
-                "Number": "Plur"
-              },
-              "pos": "NOUN",
-              "span": {
-                "end": 62,
-                "start": 56
-              },
-              "tag": "NNS",
-              "text": "people"
-            },
-            {
-              "deprel": "mark",
-              "head": 10,
-              "index": 9,
-              "lemma": "to",
-              "morph": {},
-              "pos": "PART",
-              "span": {
-                "end": 65,
-                "start": 63
-              },
-              "tag": "TO",
-              "text": "to"
-            },
-            {
-              "deprel": "xcomp",
-              "head": 7,
-              "index": 10,
-              "lemma": "take",
-              "morph": {
-                "VerbForm": "Inf"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 70,
-                "start": 66
-              },
-              "tag": "VB",
-              "text": "take"
-            },
-            {
-              "deprel": "det",
-              "head": 12,
-              "index": 11,
-              "lemma": "the",
-              "morph": {
-                "Definite": "Def",
-                "PronType": "Art"
-              },
-              "pos": "DET",
-              "span": {
-                "end": 74,
-                "start": 71
-              },
-              "tag": "DT",
-              "text": "the"
-            },
-            {
-              "deprel": "obj",
-              "head": 10,
-              "index": 12,
-              "lemma": "vaccine",
-              "morph": {
-                "Number": "Sing"
-              },
-              "pos": "NOUN",
-              "span": {
-                "end": 82,
-                "start": 75
-              },
-              "tag": "NN",
-              "text": "vaccine"
-            },
-            {
-              "deprel": "aux",
-              "head": 15,
-              "index": 13,
-              "lemma": "will",
-              "morph": {
-                "VerbForm": "Fin"
-              },
-              "pos": "AUX",
-              "span": {
-                "end": 87,
-                "start": 83
-              },
-              "tag": "MD",
-              "text": "will"
-            },
-            {
-              "deprel": "cop",
-              "head": 15,
-              "index": 14,
-              "lemma": "be",
-              "morph": {
-                "VerbForm": "Inf"
-              },
-              "pos": "AUX",
-              "span": {
-                "end": 90,
-                "start": 88
-              },
-              "tag": "VB",
-              "text": "be"
-            },
-            {
-              "deprel": "root",
-              "head": null,
-              "index": 15,
-              "lemma": "hard",
-              "morph": {
-                "Degree": "Cmp"
-              },
-              "pos": "ADJ",
-              "span": {
-                "end": 97,
-                "start": 91
-              },
-              "tag": "JJR",
-              "text": "harder"
-            },
-            {
-              "deprel": "cc",
-              "head": 17,
-              "index": 16,
-              "lemma": "and",
-              "morph": {},
-              "pos": "CCONJ",
-              "span": {
-                "end": 101,
-                "start": 98
-              },
-              "tag": "CC",
-              "text": "and"
-            },
-            {
-              "deprel": "conj",
-              "head": 15,
-              "index": 17,
-              "lemma": "take",
-              "morph": {
-                "VerbForm": "Inf"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 106,
-                "start": 102
-              },
-              "tag": "VB",
-              "text": "take"
-            },
-            {
-              "deprel": "advmod",
-              "head": 17,
-              "index": 18,
-              "lemma": "long",
-              "morph": {
-                "Degree": "Cmp"
-              },
-              "pos": "ADV",
-              "span": {
-                "end": 113,
-                "start": 107
-              },
-              "tag": "RBR",
-              "text": "longer"
-            },
-            {
-              "deprel": "punct",
-              "head": 15,
-              "index": 19,
-              "lemma": ".",
-              "morph": {},
-              "pos": "PUNCT",
-              "span": {
-                "end": 114,
-                "start": 113
-              },
-              "tag": ".",
-              "text": "."
-            },
-            {
-              "deprel": "punct",
-              "head": 15,
-              "index": 20,
-              "lemma": "\"",
-              "morph": {},
-              "pos": "PUNCT",
-              "span": {
-                "end": 115,
-                "start": 114
-              },
-              "tag": "''",
-              "text": "\""
-            }
-          ]
-        },
-        "source": "podcast",
-        "text": "Manufacturing hundreds of millions of doses and getting people to take the vaccine will be harder and take longer.\"",
-        "tier": "gum-hybrid-canary"
-      }
-    ],
+    "promotedCanarySentences": [],
     "promotedNonGumSmokeSentences": [
       {
         "baseline": {
@@ -4591,13 +3929,18 @@
             "parse": "(S (VP (VP (VB Open) (NP (NNS Reports))) (CC and) (VP (VB click) (NP (VB Refresh)))) (. .))"
           },
           "event": {
+            "competingFiniteRoot": false,
             "id": "variant-b/1018.txt#sentence-1",
             "lemma": "open",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Open",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "ADJ",
             "stanzaText": "Open"
           },
@@ -4736,7 +4079,7 @@
   },
   "counts": {
     "oodBaselineResidualCases": 15,
-    "promotedCanarySentences": 1,
+    "promotedCanarySentences": 0,
     "promotedNonGumSmokeSentences": 1
   },
   "note": "Each case includes baseline and gated-override tokens plus PTB constituency so Claude can adjudicate whether POS promotion re-projects a correct tree.",

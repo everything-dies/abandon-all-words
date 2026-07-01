@@ -12,6 +12,7 @@
   "measurementHonestyAudit": {
     "canaryPresent": true,
     "deterministic": true,
+    "featureTreeCanaryPresent": true,
     "passed": true,
     "rawSignalsBeforeGoldScoring": true,
     "redTeamFindings": [
@@ -32,6 +33,10 @@
         "result": "pass: canary828 contains the 800 GUM hybrid sentences plus 28 OOD controls."
       },
       {
+        "check": "feature/tree over-fire metric",
+        "result": "pass: the canary now checks non-imperatives for Mood=Imp feature injection and root changes, not only POS over-fire on gold non-verbs."
+      },
+      {
         "check": "determinism",
         "result": "pass: gated override output is byte-identical x2."
       }
@@ -40,14 +45,14 @@
   "metrics": {
     "abstention": {
       "abstainedAmongStanzaNonVerb": {
-        "count": 793,
+        "count": 794,
         "denominator": 807,
-        "rate": 0.9826517967781908
+        "rate": 0.9838909541511772
       },
       "promotedAmongStanzaNonVerb": {
-        "count": 14,
+        "count": 13,
         "denominator": 807,
-        "rate": 0.01734820322180917
+        "rate": 0.0161090458488228
       },
       "spanAbstentionsAmongStanzaNonVerb": {
         "count": 48,
@@ -56,17 +61,55 @@
       }
     },
     "canary828": {
+      "featureOrTreeOverfire": {
+        "count": 0,
+        "denominator": 828,
+        "rate": 0
+      },
+      "featureOrTreeOverfireCases": [],
+      "featureOverfire": {
+        "count": 0,
+        "denominator": 828,
+        "rate": 0
+      },
+      "featureOverfireCases": [],
       "goldLeadingNonVerbCount": 778,
+      "goldNonImperativeCount": 828,
       "overfire": {
         "count": 0,
         "denominator": 778,
         "rate": 0
       },
       "overfireCases": [],
-      "sentenceCount": 828
+      "posOverfire": {
+        "count": 0,
+        "denominator": 778,
+        "rate": 0
+      },
+      "posOverfireCases": [],
+      "sentenceCount": 828,
+      "treeOverfire": {
+        "count": 0,
+        "denominator": 828,
+        "rate": 0
+      },
+      "treeOverfireCases": []
     },
     "nonGumOverfire": {
+      "featureOrTreeOverfire": {
+        "count": 0,
+        "denominator": 34,
+        "rate": 0
+      },
+      "featureOrTreeOverfireCases": [],
+      "featureOverfire": {
+        "count": 0,
+        "denominator": 34,
+        "rate": 0
+      },
+      "featureOverfireCases": [],
       "goldLeadingNonVerbCount": 35,
+      "goldNonImperativeCount": 34,
       "overfire": {
         "count": 0,
         "denominator": 35,
@@ -75,37 +118,124 @@
       "overfireCases": [],
       "perTier": {
         "non-gum-spec-smoke": {
+          "featureOrTreeOverfire": {
+            "count": 0,
+            "denominator": 0,
+            "rate": 0
+          },
+          "featureOrTreeOverfireCases": [],
+          "featureOverfire": {
+            "count": 0,
+            "denominator": 0,
+            "rate": 0
+          },
+          "featureOverfireCases": [],
           "goldLeadingNonVerbCount": 1,
+          "goldNonImperativeCount": 0,
           "overfire": {
             "count": 0,
             "denominator": 1,
             "rate": 0
           },
           "overfireCases": [],
-          "sentenceCount": 8
+          "posOverfire": {
+            "count": 0,
+            "denominator": 1,
+            "rate": 0
+          },
+          "posOverfireCases": [],
+          "sentenceCount": 8,
+          "treeOverfire": {
+            "count": 0,
+            "denominator": 0,
+            "rate": 0
+          },
+          "treeOverfireCases": []
         },
         "non-gum-ungrammatical-smoke": {
+          "featureOrTreeOverfire": {
+            "count": 0,
+            "denominator": 6,
+            "rate": 0
+          },
+          "featureOrTreeOverfireCases": [],
+          "featureOverfire": {
+            "count": 0,
+            "denominator": 6,
+            "rate": 0
+          },
+          "featureOverfireCases": [],
           "goldLeadingNonVerbCount": 6,
+          "goldNonImperativeCount": 6,
           "overfire": {
             "count": 0,
             "denominator": 6,
             "rate": 0
           },
           "overfireCases": [],
-          "sentenceCount": 6
+          "posOverfire": {
+            "count": 0,
+            "denominator": 6,
+            "rate": 0
+          },
+          "posOverfireCases": [],
+          "sentenceCount": 6,
+          "treeOverfire": {
+            "count": 0,
+            "denominator": 6,
+            "rate": 0
+          },
+          "treeOverfireCases": []
         },
         "ood-control": {
+          "featureOrTreeOverfire": {
+            "count": 0,
+            "denominator": 28,
+            "rate": 0
+          },
+          "featureOrTreeOverfireCases": [],
+          "featureOverfire": {
+            "count": 0,
+            "denominator": 28,
+            "rate": 0
+          },
+          "featureOverfireCases": [],
           "goldLeadingNonVerbCount": 28,
+          "goldNonImperativeCount": 28,
           "overfire": {
             "count": 0,
             "denominator": 28,
             "rate": 0
           },
           "overfireCases": [],
-          "sentenceCount": 28
+          "posOverfire": {
+            "count": 0,
+            "denominator": 28,
+            "rate": 0
+          },
+          "posOverfireCases": [],
+          "sentenceCount": 28,
+          "treeOverfire": {
+            "count": 0,
+            "denominator": 28,
+            "rate": 0
+          },
+          "treeOverfireCases": []
         }
       },
-      "sentenceCount": 42
+      "posOverfire": {
+        "count": 0,
+        "denominator": 35,
+        "rate": 0
+      },
+      "posOverfireCases": [],
+      "sentenceCount": 42,
+      "treeOverfire": {
+        "count": 0,
+        "denominator": 34,
+        "rate": 0
+      },
+      "treeOverfireCases": []
     },
     "ood": {
       "fixes": [
@@ -126,19 +256,42 @@
             "tag": "NN",
             "text": "Branch"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "branch",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 6,
+              "start": 0
+            },
+            "tag": "NN",
+            "text": "Branch"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Branch"
           },
           "id": "ood020",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0021.txt#sentence-1",
             "lemma": "branch",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Branch",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "NOUN",
             "stanzaText": "Branch"
           },
@@ -160,9 +313,29 @@
             "tag": "VB",
             "text": "Branch"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "branch",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 6,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Branch"
+          },
+          "rootChanged": true,
           "source": "authored-diverse",
           "text": "Branch off main for the fix.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -181,19 +354,42 @@
             "tag": "NNP",
             "text": "Mark"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "Mark",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "PROPN",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "NNP",
+            "text": "Mark"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Mark"
           },
           "id": "ood039",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0040.txt#sentence-1",
             "lemma": "mark",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Mark",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "PROPN",
             "stanzaText": "Mark"
           },
@@ -215,9 +411,29 @@
             "tag": "VB",
             "text": "Mark"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "mark",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Mark"
+          },
+          "rootChanged": true,
           "source": "authored-diverse",
           "text": "Mark the invoice as paid.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -236,19 +452,42 @@
             "tag": "NN",
             "text": "Pipette"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "pipette",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 7,
+              "start": 0
+            },
+            "tag": "NN",
+            "text": "Pipette"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Pipette"
           },
           "id": "ood066",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0067.txt#sentence-1",
             "lemma": "pipette",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Pipette",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "NOUN",
             "stanzaText": "Pipette"
           },
@@ -270,9 +509,29 @@
             "tag": "VB",
             "text": "Pipette"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "pipette",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 7,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Pipette"
+          },
+          "rootChanged": true,
           "source": "authored-diverse",
           "text": "Pipette the sample into each well.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -291,19 +550,42 @@
             "tag": "NN",
             "text": "Torque"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "torque",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 6,
+              "start": 0
+            },
+            "tag": "NN",
+            "text": "Torque"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Torque"
           },
           "id": "ood075",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0076.txt#sentence-1",
             "lemma": "torque",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Torque",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "NOUN",
             "stanzaText": "Torque"
           },
@@ -325,9 +607,29 @@
             "tag": "VB",
             "text": "Torque"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "torque",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 6,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Torque"
+          },
+          "rootChanged": true,
           "source": "authored-diverse",
           "text": "Torque the bolts to spec.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -346,19 +648,42 @@
             "tag": "JJ",
             "text": "Prime"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 2,
+            "lemma": "pump",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 14,
+              "start": 10
+            },
+            "tag": "NN",
+            "text": "pump"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Prime"
           },
           "id": "ood079",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0080.txt#sentence-1",
             "lemma": "prime",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Prime",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "ADJ",
             "stanzaText": "Prime"
           },
@@ -380,9 +705,29 @@
             "tag": "VB",
             "text": "Prime"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "prime",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 5,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Prime"
+          },
+          "rootChanged": true,
           "source": "authored-diverse",
           "text": "Prime the pump before starting.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -401,19 +746,42 @@
             "tag": "NN",
             "text": "Time"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "time",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "NN",
+            "text": "Time"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Time"
           },
           "id": "ood094",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0095.txt#sentence-1",
             "lemma": "time",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Time",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "NOUN",
             "stanzaText": "Time"
           },
@@ -435,9 +803,29 @@
             "tag": "VB",
             "text": "Time"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "time",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Time"
+          },
+          "rootChanged": true,
           "source": "authored-diverse",
           "text": "Time each interval precisely.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -456,19 +844,42 @@
             "tag": "JJ",
             "text": "Cool"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "cool",
+            "morph": {
+              "Degree": "Pos"
+            },
+            "pos": "ADJ",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "JJ",
+            "text": "Cool"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Cool"
           },
           "id": "ood096",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0097.txt#sentence-1",
             "lemma": "cool",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Cool",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "ADJ",
             "stanzaText": "Cool"
           },
@@ -490,9 +901,29 @@
             "tag": "VB",
             "text": "Cool"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "cool",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Cool"
+          },
+          "rootChanged": true,
           "source": "authored-diverse",
           "text": "Cool down after the sprint.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -511,19 +942,42 @@
             "tag": "JJ",
             "text": "Total"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 2,
+            "lemma": "receipt",
+            "morph": {
+              "Number": "Plur"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 18,
+              "start": 10
+            },
+            "tag": "NNS",
+            "text": "receipts"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Total"
           },
           "id": "ood100",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0101.txt#sentence-1",
             "lemma": "total",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Total",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "ADJ",
             "stanzaText": "Total"
           },
@@ -545,9 +999,29 @@
             "tag": "VB",
             "text": "Total"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "total",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 5,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Total"
+          },
+          "rootChanged": true,
           "source": "authored-diverse",
           "text": "Total the receipts nightly.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -566,19 +1040,42 @@
             "tag": "NN",
             "text": "Credit"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "credit",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 6,
+              "start": 0
+            },
+            "tag": "NN",
+            "text": "Credit"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Credit"
           },
           "id": "ood103",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0104.txt#sentence-1",
             "lemma": "credit",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Credit",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "NOUN",
             "stanzaText": "Credit"
           },
@@ -600,9 +1097,29 @@
             "tag": "VB",
             "text": "Credit"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "credit",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 6,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Credit"
+          },
+          "rootChanged": true,
           "source": "authored-diverse",
           "text": "Credit the account today.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -621,19 +1138,42 @@
             "tag": "NN",
             "text": "Ferry"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "ferry",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 5,
+              "start": 0
+            },
+            "tag": "NN",
+            "text": "Ferry"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Ferry"
           },
           "id": "ood109",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0110.txt#sentence-1",
             "lemma": "ferry",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Ferry",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "NOUN",
             "stanzaText": "Ferry"
           },
@@ -655,9 +1195,29 @@
             "tag": "VB",
             "text": "Ferry"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "ferry",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 5,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Ferry"
+          },
+          "rootChanged": true,
           "source": "authored-diverse",
           "text": "Ferry the supplies across.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -676,19 +1236,42 @@
             "tag": "JJ",
             "text": "Open"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 1,
+            "lemma": "validate",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 13,
+              "start": 5
+            },
+            "tag": "NN",
+            "text": "Validate"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Open"
           },
           "id": "ood147",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0148.txt#sentence-1",
             "lemma": "open",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Open",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "ADJ",
             "stanzaText": "Open"
           },
@@ -710,9 +1293,29 @@
             "tag": "VB",
             "text": "Open"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "open",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Open"
+          },
+          "rootChanged": true,
           "source": "dps-real",
           "text": "Open Validate.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -731,19 +1334,42 @@
             "tag": "JJ",
             "text": "Open"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 2,
+            "lemma": "scheme",
+            "morph": {
+              "Number": "Plur"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 18,
+              "start": 11
+            },
+            "tag": "NNS",
+            "text": "Schemes"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Open"
           },
           "id": "ood154",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0155.txt#sentence-1",
             "lemma": "open",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Open",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "ADJ",
             "stanzaText": "Open"
           },
@@ -765,9 +1391,29 @@
             "tag": "VB",
             "text": "Open"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "open",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Open"
+          },
+          "rootChanged": true,
           "source": "dps-real",
           "text": "Open Price Schemes.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         }
       ],
       "perSource": {
@@ -790,19 +1436,42 @@
                 "tag": "NN",
                 "text": "Branch"
               },
+              "baselineRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "branch",
+                "morph": {
+                  "Number": "Sing"
+                },
+                "pos": "NOUN",
+                "span": {
+                  "end": 6,
+                  "start": 0
+                },
+                "tag": "NN",
+                "text": "Branch"
+              },
+              "featureOverfire": false,
+              "goldImperative": true,
               "goldLeading": {
                 "pos": "VERB",
                 "text": "Branch"
               },
               "id": "ood020",
               "overrideEvent": {
+                "competingFiniteRoot": false,
                 "id": "variant-b/0021.txt#sentence-1",
                 "lemma": "branch",
                 "mode": "spacy-variant-b",
                 "promoted": true,
                 "reason": "promoted",
                 "spacyPos": "VERB",
+                "spacyTag": "VB",
                 "spacyText": "Branch",
+                "spacyVerbForm": [
+                  "Inf"
+                ],
                 "stanzaPos": "NOUN",
                 "stanzaText": "Branch"
               },
@@ -824,9 +1493,29 @@
                 "tag": "VB",
                 "text": "Branch"
               },
+              "overrideRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "branch",
+                "morph": {
+                  "Mood": "Imp",
+                  "Person": "2",
+                  "VerbForm": "Fin"
+                },
+                "pos": "VERB",
+                "span": {
+                  "end": 6,
+                  "start": 0
+                },
+                "tag": "VB",
+                "text": "Branch"
+              },
+              "rootChanged": true,
               "source": "authored-diverse",
               "text": "Branch off main for the fix.",
-              "tier": "imperative-ood"
+              "tier": "imperative-ood",
+              "treeOverfire": false
             },
             {
               "baselineLeading": {
@@ -845,19 +1534,42 @@
                 "tag": "NNP",
                 "text": "Mark"
               },
+              "baselineRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "Mark",
+                "morph": {
+                  "Number": "Sing"
+                },
+                "pos": "PROPN",
+                "span": {
+                  "end": 4,
+                  "start": 0
+                },
+                "tag": "NNP",
+                "text": "Mark"
+              },
+              "featureOverfire": false,
+              "goldImperative": true,
               "goldLeading": {
                 "pos": "VERB",
                 "text": "Mark"
               },
               "id": "ood039",
               "overrideEvent": {
+                "competingFiniteRoot": false,
                 "id": "variant-b/0040.txt#sentence-1",
                 "lemma": "mark",
                 "mode": "spacy-variant-b",
                 "promoted": true,
                 "reason": "promoted",
                 "spacyPos": "VERB",
+                "spacyTag": "VB",
                 "spacyText": "Mark",
+                "spacyVerbForm": [
+                  "Inf"
+                ],
                 "stanzaPos": "PROPN",
                 "stanzaText": "Mark"
               },
@@ -879,9 +1591,29 @@
                 "tag": "VB",
                 "text": "Mark"
               },
+              "overrideRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "mark",
+                "morph": {
+                  "Mood": "Imp",
+                  "Person": "2",
+                  "VerbForm": "Fin"
+                },
+                "pos": "VERB",
+                "span": {
+                  "end": 4,
+                  "start": 0
+                },
+                "tag": "VB",
+                "text": "Mark"
+              },
+              "rootChanged": true,
               "source": "authored-diverse",
               "text": "Mark the invoice as paid.",
-              "tier": "imperative-ood"
+              "tier": "imperative-ood",
+              "treeOverfire": false
             },
             {
               "baselineLeading": {
@@ -900,19 +1632,42 @@
                 "tag": "NN",
                 "text": "Pipette"
               },
+              "baselineRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "pipette",
+                "morph": {
+                  "Number": "Sing"
+                },
+                "pos": "NOUN",
+                "span": {
+                  "end": 7,
+                  "start": 0
+                },
+                "tag": "NN",
+                "text": "Pipette"
+              },
+              "featureOverfire": false,
+              "goldImperative": true,
               "goldLeading": {
                 "pos": "VERB",
                 "text": "Pipette"
               },
               "id": "ood066",
               "overrideEvent": {
+                "competingFiniteRoot": false,
                 "id": "variant-b/0067.txt#sentence-1",
                 "lemma": "pipette",
                 "mode": "spacy-variant-b",
                 "promoted": true,
                 "reason": "promoted",
                 "spacyPos": "VERB",
+                "spacyTag": "VB",
                 "spacyText": "Pipette",
+                "spacyVerbForm": [
+                  "Inf"
+                ],
                 "stanzaPos": "NOUN",
                 "stanzaText": "Pipette"
               },
@@ -934,9 +1689,29 @@
                 "tag": "VB",
                 "text": "Pipette"
               },
+              "overrideRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "pipette",
+                "morph": {
+                  "Mood": "Imp",
+                  "Person": "2",
+                  "VerbForm": "Fin"
+                },
+                "pos": "VERB",
+                "span": {
+                  "end": 7,
+                  "start": 0
+                },
+                "tag": "VB",
+                "text": "Pipette"
+              },
+              "rootChanged": true,
               "source": "authored-diverse",
               "text": "Pipette the sample into each well.",
-              "tier": "imperative-ood"
+              "tier": "imperative-ood",
+              "treeOverfire": false
             },
             {
               "baselineLeading": {
@@ -955,19 +1730,42 @@
                 "tag": "NN",
                 "text": "Torque"
               },
+              "baselineRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "torque",
+                "morph": {
+                  "Number": "Sing"
+                },
+                "pos": "NOUN",
+                "span": {
+                  "end": 6,
+                  "start": 0
+                },
+                "tag": "NN",
+                "text": "Torque"
+              },
+              "featureOverfire": false,
+              "goldImperative": true,
               "goldLeading": {
                 "pos": "VERB",
                 "text": "Torque"
               },
               "id": "ood075",
               "overrideEvent": {
+                "competingFiniteRoot": false,
                 "id": "variant-b/0076.txt#sentence-1",
                 "lemma": "torque",
                 "mode": "spacy-variant-b",
                 "promoted": true,
                 "reason": "promoted",
                 "spacyPos": "VERB",
+                "spacyTag": "VB",
                 "spacyText": "Torque",
+                "spacyVerbForm": [
+                  "Inf"
+                ],
                 "stanzaPos": "NOUN",
                 "stanzaText": "Torque"
               },
@@ -989,9 +1787,29 @@
                 "tag": "VB",
                 "text": "Torque"
               },
+              "overrideRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "torque",
+                "morph": {
+                  "Mood": "Imp",
+                  "Person": "2",
+                  "VerbForm": "Fin"
+                },
+                "pos": "VERB",
+                "span": {
+                  "end": 6,
+                  "start": 0
+                },
+                "tag": "VB",
+                "text": "Torque"
+              },
+              "rootChanged": true,
               "source": "authored-diverse",
               "text": "Torque the bolts to spec.",
-              "tier": "imperative-ood"
+              "tier": "imperative-ood",
+              "treeOverfire": false
             },
             {
               "baselineLeading": {
@@ -1010,19 +1828,42 @@
                 "tag": "JJ",
                 "text": "Prime"
               },
+              "baselineRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 2,
+                "lemma": "pump",
+                "morph": {
+                  "Number": "Sing"
+                },
+                "pos": "NOUN",
+                "span": {
+                  "end": 14,
+                  "start": 10
+                },
+                "tag": "NN",
+                "text": "pump"
+              },
+              "featureOverfire": false,
+              "goldImperative": true,
               "goldLeading": {
                 "pos": "VERB",
                 "text": "Prime"
               },
               "id": "ood079",
               "overrideEvent": {
+                "competingFiniteRoot": false,
                 "id": "variant-b/0080.txt#sentence-1",
                 "lemma": "prime",
                 "mode": "spacy-variant-b",
                 "promoted": true,
                 "reason": "promoted",
                 "spacyPos": "VERB",
+                "spacyTag": "VB",
                 "spacyText": "Prime",
+                "spacyVerbForm": [
+                  "Inf"
+                ],
                 "stanzaPos": "ADJ",
                 "stanzaText": "Prime"
               },
@@ -1044,9 +1885,29 @@
                 "tag": "VB",
                 "text": "Prime"
               },
+              "overrideRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "prime",
+                "morph": {
+                  "Mood": "Imp",
+                  "Person": "2",
+                  "VerbForm": "Fin"
+                },
+                "pos": "VERB",
+                "span": {
+                  "end": 5,
+                  "start": 0
+                },
+                "tag": "VB",
+                "text": "Prime"
+              },
+              "rootChanged": true,
               "source": "authored-diverse",
               "text": "Prime the pump before starting.",
-              "tier": "imperative-ood"
+              "tier": "imperative-ood",
+              "treeOverfire": false
             },
             {
               "baselineLeading": {
@@ -1065,19 +1926,42 @@
                 "tag": "NN",
                 "text": "Time"
               },
+              "baselineRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "time",
+                "morph": {
+                  "Number": "Sing"
+                },
+                "pos": "NOUN",
+                "span": {
+                  "end": 4,
+                  "start": 0
+                },
+                "tag": "NN",
+                "text": "Time"
+              },
+              "featureOverfire": false,
+              "goldImperative": true,
               "goldLeading": {
                 "pos": "VERB",
                 "text": "Time"
               },
               "id": "ood094",
               "overrideEvent": {
+                "competingFiniteRoot": false,
                 "id": "variant-b/0095.txt#sentence-1",
                 "lemma": "time",
                 "mode": "spacy-variant-b",
                 "promoted": true,
                 "reason": "promoted",
                 "spacyPos": "VERB",
+                "spacyTag": "VB",
                 "spacyText": "Time",
+                "spacyVerbForm": [
+                  "Inf"
+                ],
                 "stanzaPos": "NOUN",
                 "stanzaText": "Time"
               },
@@ -1099,9 +1983,29 @@
                 "tag": "VB",
                 "text": "Time"
               },
+              "overrideRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "time",
+                "morph": {
+                  "Mood": "Imp",
+                  "Person": "2",
+                  "VerbForm": "Fin"
+                },
+                "pos": "VERB",
+                "span": {
+                  "end": 4,
+                  "start": 0
+                },
+                "tag": "VB",
+                "text": "Time"
+              },
+              "rootChanged": true,
               "source": "authored-diverse",
               "text": "Time each interval precisely.",
-              "tier": "imperative-ood"
+              "tier": "imperative-ood",
+              "treeOverfire": false
             },
             {
               "baselineLeading": {
@@ -1120,19 +2024,42 @@
                 "tag": "JJ",
                 "text": "Cool"
               },
+              "baselineRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "cool",
+                "morph": {
+                  "Degree": "Pos"
+                },
+                "pos": "ADJ",
+                "span": {
+                  "end": 4,
+                  "start": 0
+                },
+                "tag": "JJ",
+                "text": "Cool"
+              },
+              "featureOverfire": false,
+              "goldImperative": true,
               "goldLeading": {
                 "pos": "VERB",
                 "text": "Cool"
               },
               "id": "ood096",
               "overrideEvent": {
+                "competingFiniteRoot": false,
                 "id": "variant-b/0097.txt#sentence-1",
                 "lemma": "cool",
                 "mode": "spacy-variant-b",
                 "promoted": true,
                 "reason": "promoted",
                 "spacyPos": "VERB",
+                "spacyTag": "VB",
                 "spacyText": "Cool",
+                "spacyVerbForm": [
+                  "Inf"
+                ],
                 "stanzaPos": "ADJ",
                 "stanzaText": "Cool"
               },
@@ -1154,9 +2081,29 @@
                 "tag": "VB",
                 "text": "Cool"
               },
+              "overrideRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "cool",
+                "morph": {
+                  "Mood": "Imp",
+                  "Person": "2",
+                  "VerbForm": "Fin"
+                },
+                "pos": "VERB",
+                "span": {
+                  "end": 4,
+                  "start": 0
+                },
+                "tag": "VB",
+                "text": "Cool"
+              },
+              "rootChanged": true,
               "source": "authored-diverse",
               "text": "Cool down after the sprint.",
-              "tier": "imperative-ood"
+              "tier": "imperative-ood",
+              "treeOverfire": false
             },
             {
               "baselineLeading": {
@@ -1175,19 +2122,42 @@
                 "tag": "JJ",
                 "text": "Total"
               },
+              "baselineRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 2,
+                "lemma": "receipt",
+                "morph": {
+                  "Number": "Plur"
+                },
+                "pos": "NOUN",
+                "span": {
+                  "end": 18,
+                  "start": 10
+                },
+                "tag": "NNS",
+                "text": "receipts"
+              },
+              "featureOverfire": false,
+              "goldImperative": true,
               "goldLeading": {
                 "pos": "VERB",
                 "text": "Total"
               },
               "id": "ood100",
               "overrideEvent": {
+                "competingFiniteRoot": false,
                 "id": "variant-b/0101.txt#sentence-1",
                 "lemma": "total",
                 "mode": "spacy-variant-b",
                 "promoted": true,
                 "reason": "promoted",
                 "spacyPos": "VERB",
+                "spacyTag": "VB",
                 "spacyText": "Total",
+                "spacyVerbForm": [
+                  "Inf"
+                ],
                 "stanzaPos": "ADJ",
                 "stanzaText": "Total"
               },
@@ -1209,9 +2179,29 @@
                 "tag": "VB",
                 "text": "Total"
               },
+              "overrideRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "total",
+                "morph": {
+                  "Mood": "Imp",
+                  "Person": "2",
+                  "VerbForm": "Fin"
+                },
+                "pos": "VERB",
+                "span": {
+                  "end": 5,
+                  "start": 0
+                },
+                "tag": "VB",
+                "text": "Total"
+              },
+              "rootChanged": true,
               "source": "authored-diverse",
               "text": "Total the receipts nightly.",
-              "tier": "imperative-ood"
+              "tier": "imperative-ood",
+              "treeOverfire": false
             },
             {
               "baselineLeading": {
@@ -1230,19 +2220,42 @@
                 "tag": "NN",
                 "text": "Credit"
               },
+              "baselineRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "credit",
+                "morph": {
+                  "Number": "Sing"
+                },
+                "pos": "NOUN",
+                "span": {
+                  "end": 6,
+                  "start": 0
+                },
+                "tag": "NN",
+                "text": "Credit"
+              },
+              "featureOverfire": false,
+              "goldImperative": true,
               "goldLeading": {
                 "pos": "VERB",
                 "text": "Credit"
               },
               "id": "ood103",
               "overrideEvent": {
+                "competingFiniteRoot": false,
                 "id": "variant-b/0104.txt#sentence-1",
                 "lemma": "credit",
                 "mode": "spacy-variant-b",
                 "promoted": true,
                 "reason": "promoted",
                 "spacyPos": "VERB",
+                "spacyTag": "VB",
                 "spacyText": "Credit",
+                "spacyVerbForm": [
+                  "Inf"
+                ],
                 "stanzaPos": "NOUN",
                 "stanzaText": "Credit"
               },
@@ -1264,9 +2277,29 @@
                 "tag": "VB",
                 "text": "Credit"
               },
+              "overrideRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "credit",
+                "morph": {
+                  "Mood": "Imp",
+                  "Person": "2",
+                  "VerbForm": "Fin"
+                },
+                "pos": "VERB",
+                "span": {
+                  "end": 6,
+                  "start": 0
+                },
+                "tag": "VB",
+                "text": "Credit"
+              },
+              "rootChanged": true,
               "source": "authored-diverse",
               "text": "Credit the account today.",
-              "tier": "imperative-ood"
+              "tier": "imperative-ood",
+              "treeOverfire": false
             },
             {
               "baselineLeading": {
@@ -1285,19 +2318,42 @@
                 "tag": "NN",
                 "text": "Ferry"
               },
+              "baselineRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "ferry",
+                "morph": {
+                  "Number": "Sing"
+                },
+                "pos": "NOUN",
+                "span": {
+                  "end": 5,
+                  "start": 0
+                },
+                "tag": "NN",
+                "text": "Ferry"
+              },
+              "featureOverfire": false,
+              "goldImperative": true,
               "goldLeading": {
                 "pos": "VERB",
                 "text": "Ferry"
               },
               "id": "ood109",
               "overrideEvent": {
+                "competingFiniteRoot": false,
                 "id": "variant-b/0110.txt#sentence-1",
                 "lemma": "ferry",
                 "mode": "spacy-variant-b",
                 "promoted": true,
                 "reason": "promoted",
                 "spacyPos": "VERB",
+                "spacyTag": "VB",
                 "spacyText": "Ferry",
+                "spacyVerbForm": [
+                  "Inf"
+                ],
                 "stanzaPos": "NOUN",
                 "stanzaText": "Ferry"
               },
@@ -1319,9 +2375,29 @@
                 "tag": "VB",
                 "text": "Ferry"
               },
+              "overrideRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "ferry",
+                "morph": {
+                  "Mood": "Imp",
+                  "Person": "2",
+                  "VerbForm": "Fin"
+                },
+                "pos": "VERB",
+                "span": {
+                  "end": 5,
+                  "start": 0
+                },
+                "tag": "VB",
+                "text": "Ferry"
+              },
+              "rootChanged": true,
               "source": "authored-diverse",
               "text": "Ferry the supplies across.",
-              "tier": "imperative-ood"
+              "tier": "imperative-ood",
+              "treeOverfire": false
             }
           ],
           "residualAfter": {
@@ -1352,19 +2428,40 @@
                 "tag": "NNP",
                 "text": "Bill"
               },
+              "baselineRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "Bill",
+                "morph": {
+                  "Number": "Sing"
+                },
+                "pos": "PROPN",
+                "span": {
+                  "end": 4,
+                  "start": 0
+                },
+                "tag": "NNP",
+                "text": "Bill"
+              },
+              "featureOverfire": false,
+              "goldImperative": true,
               "goldLeading": {
                 "pos": "VERB",
                 "text": "Bill"
               },
               "id": "ood037",
               "overrideEvent": {
+                "competingFiniteRoot": false,
                 "id": "variant-b/0038.txt#sentence-1",
                 "lemma": "bill",
                 "mode": "spacy-variant-b",
                 "promoted": false,
                 "reason": "abstained-spacy-nonverb",
                 "spacyPos": "PROPN",
+                "spacyTag": "NNP",
                 "spacyText": "Bill",
+                "spacyVerbForm": [],
                 "stanzaPos": "PROPN",
                 "stanzaText": "Bill"
               },
@@ -1384,9 +2481,27 @@
                 "tag": "NNP",
                 "text": "Bill"
               },
+              "overrideRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "Bill",
+                "morph": {
+                  "Number": "Sing"
+                },
+                "pos": "PROPN",
+                "span": {
+                  "end": 4,
+                  "start": 0
+                },
+                "tag": "NNP",
+                "text": "Bill"
+              },
+              "rootChanged": false,
               "source": "authored-diverse",
               "text": "Bill the client monthly.",
-              "tier": "imperative-ood"
+              "tier": "imperative-ood",
+              "treeOverfire": false
             },
             {
               "baselineLeading": {
@@ -1405,19 +2520,40 @@
                 "tag": "NNP",
                 "text": "Jack"
               },
+              "baselineRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "Jack",
+                "morph": {
+                  "Number": "Sing"
+                },
+                "pos": "PROPN",
+                "span": {
+                  "end": 4,
+                  "start": 0
+                },
+                "tag": "NNP",
+                "text": "Jack"
+              },
+              "featureOverfire": false,
+              "goldImperative": true,
               "goldLeading": {
                 "pos": "VERB",
                 "text": "Jack"
               },
               "id": "ood074",
               "overrideEvent": {
+                "competingFiniteRoot": false,
                 "id": "variant-b/0075.txt#sentence-1",
                 "lemma": "jack",
                 "mode": "spacy-variant-b",
                 "promoted": false,
                 "reason": "abstained-spacy-nonverb",
                 "spacyPos": "PROPN",
+                "spacyTag": "NNP",
                 "spacyText": "Jack",
+                "spacyVerbForm": [],
                 "stanzaPos": "PROPN",
                 "stanzaText": "Jack"
               },
@@ -1437,9 +2573,27 @@
                 "tag": "NNP",
                 "text": "Jack"
               },
+              "overrideRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "Jack",
+                "morph": {
+                  "Number": "Sing"
+                },
+                "pos": "PROPN",
+                "span": {
+                  "end": 4,
+                  "start": 0
+                },
+                "tag": "NNP",
+                "text": "Jack"
+              },
+              "rootChanged": false,
               "source": "authored-diverse",
               "text": "Jack the car before removing the wheel.",
-              "tier": "imperative-ood"
+              "tier": "imperative-ood",
+              "treeOverfire": false
             }
           ]
         },
@@ -1462,19 +2616,42 @@
                 "tag": "JJ",
                 "text": "Open"
               },
+              "baselineRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 1,
+                "lemma": "validate",
+                "morph": {
+                  "Number": "Sing"
+                },
+                "pos": "NOUN",
+                "span": {
+                  "end": 13,
+                  "start": 5
+                },
+                "tag": "NN",
+                "text": "Validate"
+              },
+              "featureOverfire": false,
+              "goldImperative": true,
               "goldLeading": {
                 "pos": "VERB",
                 "text": "Open"
               },
               "id": "ood147",
               "overrideEvent": {
+                "competingFiniteRoot": false,
                 "id": "variant-b/0148.txt#sentence-1",
                 "lemma": "open",
                 "mode": "spacy-variant-b",
                 "promoted": true,
                 "reason": "promoted",
                 "spacyPos": "VERB",
+                "spacyTag": "VB",
                 "spacyText": "Open",
+                "spacyVerbForm": [
+                  "Inf"
+                ],
                 "stanzaPos": "ADJ",
                 "stanzaText": "Open"
               },
@@ -1496,9 +2673,29 @@
                 "tag": "VB",
                 "text": "Open"
               },
+              "overrideRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "open",
+                "morph": {
+                  "Mood": "Imp",
+                  "Person": "2",
+                  "VerbForm": "Fin"
+                },
+                "pos": "VERB",
+                "span": {
+                  "end": 4,
+                  "start": 0
+                },
+                "tag": "VB",
+                "text": "Open"
+              },
+              "rootChanged": true,
               "source": "dps-real",
               "text": "Open Validate.",
-              "tier": "imperative-ood"
+              "tier": "imperative-ood",
+              "treeOverfire": false
             },
             {
               "baselineLeading": {
@@ -1517,19 +2714,42 @@
                 "tag": "JJ",
                 "text": "Open"
               },
+              "baselineRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 2,
+                "lemma": "scheme",
+                "morph": {
+                  "Number": "Plur"
+                },
+                "pos": "NOUN",
+                "span": {
+                  "end": 18,
+                  "start": 11
+                },
+                "tag": "NNS",
+                "text": "Schemes"
+              },
+              "featureOverfire": false,
+              "goldImperative": true,
               "goldLeading": {
                 "pos": "VERB",
                 "text": "Open"
               },
               "id": "ood154",
               "overrideEvent": {
+                "competingFiniteRoot": false,
                 "id": "variant-b/0155.txt#sentence-1",
                 "lemma": "open",
                 "mode": "spacy-variant-b",
                 "promoted": true,
                 "reason": "promoted",
                 "spacyPos": "VERB",
+                "spacyTag": "VB",
                 "spacyText": "Open",
+                "spacyVerbForm": [
+                  "Inf"
+                ],
                 "stanzaPos": "ADJ",
                 "stanzaText": "Open"
               },
@@ -1551,9 +2771,29 @@
                 "tag": "VB",
                 "text": "Open"
               },
+              "overrideRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "lemma": "open",
+                "morph": {
+                  "Mood": "Imp",
+                  "Person": "2",
+                  "VerbForm": "Fin"
+                },
+                "pos": "VERB",
+                "span": {
+                  "end": 4,
+                  "start": 0
+                },
+                "tag": "VB",
+                "text": "Open"
+              },
+              "rootChanged": true,
               "source": "dps-real",
               "text": "Open Price Schemes.",
-              "tier": "imperative-ood"
+              "tier": "imperative-ood",
+              "treeOverfire": false
             }
           ],
           "residualAfter": {
@@ -1584,19 +2824,40 @@
                 "tag": "JJ",
                 "text": "Open"
               },
+              "baselineRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 1,
+                "lemma": "component",
+                "morph": {
+                  "Number": "Plur"
+                },
+                "pos": "NOUN",
+                "span": {
+                  "end": 15,
+                  "start": 5
+                },
+                "tag": "NNS",
+                "text": "Components"
+              },
+              "featureOverfire": false,
+              "goldImperative": true,
               "goldLeading": {
                 "pos": "VERB",
                 "text": "Open"
               },
               "id": "ood155",
               "overrideEvent": {
+                "competingFiniteRoot": false,
                 "id": "variant-b/0156.txt#sentence-1",
                 "lemma": "open",
                 "mode": "spacy-variant-b",
                 "promoted": false,
                 "reason": "abstained-spacy-nonverb",
                 "spacyPos": "ADJ",
+                "spacyTag": "JJ",
                 "spacyText": "Open",
+                "spacyVerbForm": [],
                 "stanzaPos": "ADJ",
                 "stanzaText": "Open"
               },
@@ -1616,9 +2877,27 @@
                 "tag": "JJ",
                 "text": "Open"
               },
+              "overrideRoot": {
+                "deprel": "root",
+                "head": null,
+                "index": 1,
+                "lemma": "component",
+                "morph": {
+                  "Number": "Plur"
+                },
+                "pos": "NOUN",
+                "span": {
+                  "end": 15,
+                  "start": 5
+                },
+                "tag": "NNS",
+                "text": "Components"
+              },
+              "rootChanged": false,
               "source": "dps-real",
               "text": "Open Components.",
-              "tier": "imperative-ood"
+              "tier": "imperative-ood",
+              "treeOverfire": false
             }
           ]
         }
@@ -1651,19 +2930,40 @@
             "tag": "NNP",
             "text": "Bill"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "Bill",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "PROPN",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "NNP",
+            "text": "Bill"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Bill"
           },
           "id": "ood037",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0038.txt#sentence-1",
             "lemma": "bill",
             "mode": "spacy-variant-b",
             "promoted": false,
             "reason": "abstained-spacy-nonverb",
             "spacyPos": "PROPN",
+            "spacyTag": "NNP",
             "spacyText": "Bill",
+            "spacyVerbForm": [],
             "stanzaPos": "PROPN",
             "stanzaText": "Bill"
           },
@@ -1683,9 +2983,27 @@
             "tag": "NNP",
             "text": "Bill"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "Bill",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "PROPN",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "NNP",
+            "text": "Bill"
+          },
+          "rootChanged": false,
           "source": "authored-diverse",
           "text": "Bill the client monthly.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -1704,19 +3022,40 @@
             "tag": "NNP",
             "text": "Jack"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "Jack",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "PROPN",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "NNP",
+            "text": "Jack"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Jack"
           },
           "id": "ood074",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0075.txt#sentence-1",
             "lemma": "jack",
             "mode": "spacy-variant-b",
             "promoted": false,
             "reason": "abstained-spacy-nonverb",
             "spacyPos": "PROPN",
+            "spacyTag": "NNP",
             "spacyText": "Jack",
+            "spacyVerbForm": [],
             "stanzaPos": "PROPN",
             "stanzaText": "Jack"
           },
@@ -1736,9 +3075,27 @@
             "tag": "NNP",
             "text": "Jack"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "Jack",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "PROPN",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "NNP",
+            "text": "Jack"
+          },
+          "rootChanged": false,
           "source": "authored-diverse",
           "text": "Jack the car before removing the wheel.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -1757,19 +3114,40 @@
             "tag": "JJ",
             "text": "Open"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 1,
+            "lemma": "component",
+            "morph": {
+              "Number": "Plur"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 15,
+              "start": 5
+            },
+            "tag": "NNS",
+            "text": "Components"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Open"
           },
           "id": "ood155",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0156.txt#sentence-1",
             "lemma": "open",
             "mode": "spacy-variant-b",
             "promoted": false,
             "reason": "abstained-spacy-nonverb",
             "spacyPos": "ADJ",
+            "spacyTag": "JJ",
             "spacyText": "Open",
+            "spacyVerbForm": [],
             "stanzaPos": "ADJ",
             "stanzaText": "Open"
           },
@@ -1789,24 +3167,32 @@
             "tag": "JJ",
             "text": "Open"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 1,
+            "lemma": "component",
+            "morph": {
+              "Number": "Plur"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 15,
+              "start": 5
+            },
+            "tag": "NNS",
+            "text": "Components"
+          },
+          "rootChanged": false,
           "source": "dps-real",
           "text": "Open Components.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         }
       ]
     },
     "promotions": {
       "byTier": {
-        "gum-hybrid-canary": {
-          "count": 1,
-          "leadingText": [
-            {
-              "count": 1,
-              "rate": 1,
-              "value": "Manufacturing"
-            }
-          ]
-        },
         "imperative-ood": {
           "count": 12,
           "leadingText": [
@@ -1896,19 +3282,42 @@
             "tag": "NN",
             "text": "Branch"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "branch",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 6,
+              "start": 0
+            },
+            "tag": "NN",
+            "text": "Branch"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Branch"
           },
           "id": "ood020",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0021.txt#sentence-1",
             "lemma": "branch",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Branch",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "NOUN",
             "stanzaText": "Branch"
           },
@@ -1930,9 +3339,29 @@
             "tag": "VB",
             "text": "Branch"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "branch",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 6,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Branch"
+          },
+          "rootChanged": true,
           "source": "authored-diverse",
           "text": "Branch off main for the fix.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -1951,19 +3380,42 @@
             "tag": "NNP",
             "text": "Mark"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "Mark",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "PROPN",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "NNP",
+            "text": "Mark"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Mark"
           },
           "id": "ood039",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0040.txt#sentence-1",
             "lemma": "mark",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Mark",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "PROPN",
             "stanzaText": "Mark"
           },
@@ -1985,9 +3437,29 @@
             "tag": "VB",
             "text": "Mark"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "mark",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Mark"
+          },
+          "rootChanged": true,
           "source": "authored-diverse",
           "text": "Mark the invoice as paid.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -2006,19 +3478,42 @@
             "tag": "NN",
             "text": "Pipette"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "pipette",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 7,
+              "start": 0
+            },
+            "tag": "NN",
+            "text": "Pipette"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Pipette"
           },
           "id": "ood066",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0067.txt#sentence-1",
             "lemma": "pipette",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Pipette",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "NOUN",
             "stanzaText": "Pipette"
           },
@@ -2040,9 +3535,29 @@
             "tag": "VB",
             "text": "Pipette"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "pipette",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 7,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Pipette"
+          },
+          "rootChanged": true,
           "source": "authored-diverse",
           "text": "Pipette the sample into each well.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -2061,19 +3576,42 @@
             "tag": "NN",
             "text": "Torque"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "torque",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 6,
+              "start": 0
+            },
+            "tag": "NN",
+            "text": "Torque"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Torque"
           },
           "id": "ood075",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0076.txt#sentence-1",
             "lemma": "torque",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Torque",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "NOUN",
             "stanzaText": "Torque"
           },
@@ -2095,9 +3633,29 @@
             "tag": "VB",
             "text": "Torque"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "torque",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 6,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Torque"
+          },
+          "rootChanged": true,
           "source": "authored-diverse",
           "text": "Torque the bolts to spec.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -2116,19 +3674,42 @@
             "tag": "JJ",
             "text": "Prime"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 2,
+            "lemma": "pump",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 14,
+              "start": 10
+            },
+            "tag": "NN",
+            "text": "pump"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Prime"
           },
           "id": "ood079",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0080.txt#sentence-1",
             "lemma": "prime",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Prime",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "ADJ",
             "stanzaText": "Prime"
           },
@@ -2150,9 +3731,29 @@
             "tag": "VB",
             "text": "Prime"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "prime",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 5,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Prime"
+          },
+          "rootChanged": true,
           "source": "authored-diverse",
           "text": "Prime the pump before starting.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -2171,19 +3772,42 @@
             "tag": "NN",
             "text": "Time"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "time",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "NN",
+            "text": "Time"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Time"
           },
           "id": "ood094",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0095.txt#sentence-1",
             "lemma": "time",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Time",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "NOUN",
             "stanzaText": "Time"
           },
@@ -2205,9 +3829,29 @@
             "tag": "VB",
             "text": "Time"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "time",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Time"
+          },
+          "rootChanged": true,
           "source": "authored-diverse",
           "text": "Time each interval precisely.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -2226,19 +3870,42 @@
             "tag": "JJ",
             "text": "Cool"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "cool",
+            "morph": {
+              "Degree": "Pos"
+            },
+            "pos": "ADJ",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "JJ",
+            "text": "Cool"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Cool"
           },
           "id": "ood096",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0097.txt#sentence-1",
             "lemma": "cool",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Cool",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "ADJ",
             "stanzaText": "Cool"
           },
@@ -2260,9 +3927,29 @@
             "tag": "VB",
             "text": "Cool"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "cool",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Cool"
+          },
+          "rootChanged": true,
           "source": "authored-diverse",
           "text": "Cool down after the sprint.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -2281,19 +3968,42 @@
             "tag": "JJ",
             "text": "Total"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 2,
+            "lemma": "receipt",
+            "morph": {
+              "Number": "Plur"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 18,
+              "start": 10
+            },
+            "tag": "NNS",
+            "text": "receipts"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Total"
           },
           "id": "ood100",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0101.txt#sentence-1",
             "lemma": "total",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Total",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "ADJ",
             "stanzaText": "Total"
           },
@@ -2315,9 +4025,29 @@
             "tag": "VB",
             "text": "Total"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "total",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 5,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Total"
+          },
+          "rootChanged": true,
           "source": "authored-diverse",
           "text": "Total the receipts nightly.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -2336,19 +4066,42 @@
             "tag": "NN",
             "text": "Credit"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "credit",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 6,
+              "start": 0
+            },
+            "tag": "NN",
+            "text": "Credit"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Credit"
           },
           "id": "ood103",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0104.txt#sentence-1",
             "lemma": "credit",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Credit",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "NOUN",
             "stanzaText": "Credit"
           },
@@ -2370,9 +4123,29 @@
             "tag": "VB",
             "text": "Credit"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "credit",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 6,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Credit"
+          },
+          "rootChanged": true,
           "source": "authored-diverse",
           "text": "Credit the account today.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -2391,19 +4164,42 @@
             "tag": "NN",
             "text": "Ferry"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "ferry",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 5,
+              "start": 0
+            },
+            "tag": "NN",
+            "text": "Ferry"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Ferry"
           },
           "id": "ood109",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0110.txt#sentence-1",
             "lemma": "ferry",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Ferry",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "NOUN",
             "stanzaText": "Ferry"
           },
@@ -2425,9 +4221,29 @@
             "tag": "VB",
             "text": "Ferry"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "ferry",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 5,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Ferry"
+          },
+          "rootChanged": true,
           "source": "authored-diverse",
           "text": "Ferry the supplies across.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -2446,19 +4262,42 @@
             "tag": "JJ",
             "text": "Open"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 1,
+            "lemma": "validate",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 13,
+              "start": 5
+            },
+            "tag": "NN",
+            "text": "Validate"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Open"
           },
           "id": "ood147",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0148.txt#sentence-1",
             "lemma": "open",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Open",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "ADJ",
             "stanzaText": "Open"
           },
@@ -2480,9 +4319,29 @@
             "tag": "VB",
             "text": "Open"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "open",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Open"
+          },
+          "rootChanged": true,
           "source": "dps-real",
           "text": "Open Validate.",
-          "tier": "imperative-ood"
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -2501,19 +4360,42 @@
             "tag": "JJ",
             "text": "Open"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 2,
+            "lemma": "scheme",
+            "morph": {
+              "Number": "Plur"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 18,
+              "start": 11
+            },
+            "tag": "NNS",
+            "text": "Schemes"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Open"
           },
           "id": "ood154",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/0155.txt#sentence-1",
             "lemma": "open",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Open",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "ADJ",
             "stanzaText": "Open"
           },
@@ -2535,48 +4417,11 @@
             "tag": "VB",
             "text": "Open"
           },
-          "source": "dps-real",
-          "text": "Open Price Schemes.",
-          "tier": "imperative-ood"
-        },
-        {
-          "baselineLeading": {
-            "deprel": "compound",
-            "head": 1,
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
             "index": 0,
-            "lemma": "manufacturing",
-            "morph": {
-              "Number": "Sing"
-            },
-            "pos": "NOUN",
-            "span": {
-              "end": 13,
-              "start": 0
-            },
-            "tag": "NN",
-            "text": "Manufacturing"
-          },
-          "goldLeading": {
-            "pos": "VERB",
-            "text": "Manufacturing"
-          },
-          "id": "GUM_podcast_pandemic-50",
-          "overrideEvent": {
-            "id": "variant-b/0706.txt#sentence-1",
-            "lemma": "manufacture",
-            "mode": "spacy-variant-b",
-            "promoted": true,
-            "reason": "promoted",
-            "spacyPos": "VERB",
-            "spacyText": "Manufacturing",
-            "stanzaPos": "NOUN",
-            "stanzaText": "Manufacturing"
-          },
-          "overrideLeading": {
-            "deprel": "csubj",
-            "head": 15,
-            "index": 0,
-            "lemma": "manufacture",
+            "lemma": "open",
             "morph": {
               "Mood": "Imp",
               "Person": "2",
@@ -2584,15 +4429,17 @@
             },
             "pos": "VERB",
             "span": {
-              "end": 13,
+              "end": 4,
               "start": 0
             },
             "tag": "VB",
-            "text": "Manufacturing"
+            "text": "Open"
           },
-          "source": "podcast",
-          "text": "Manufacturing hundreds of millions of doses and getting people to take the vaccine will be harder and take longer.\"",
-          "tier": "gum-hybrid-canary"
+          "rootChanged": true,
+          "source": "dps-real",
+          "text": "Open Price Schemes.",
+          "tier": "imperative-ood",
+          "treeOverfire": false
         },
         {
           "baselineLeading": {
@@ -2611,19 +4458,42 @@
             "tag": "JJ",
             "text": "Open"
           },
+          "baselineRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 1,
+            "lemma": "report",
+            "morph": {
+              "Number": "Plur"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 12,
+              "start": 5
+            },
+            "tag": "NNS",
+            "text": "Reports"
+          },
+          "featureOverfire": false,
+          "goldImperative": true,
           "goldLeading": {
             "pos": "VERB",
             "text": "Open"
           },
           "id": "spec-imp-open-and-click",
           "overrideEvent": {
+            "competingFiniteRoot": false,
             "id": "variant-b/1018.txt#sentence-1",
             "lemma": "open",
             "mode": "spacy-variant-b",
             "promoted": true,
             "reason": "promoted",
             "spacyPos": "VERB",
+            "spacyTag": "VB",
             "spacyText": "Open",
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "ADJ",
             "stanzaText": "Open"
           },
@@ -2645,71 +4515,86 @@
             "tag": "VB",
             "text": "Open"
           },
+          "overrideRoot": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "open",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Open"
+          },
+          "rootChanged": true,
           "source": "non-gum-spec-smoke",
           "text": "Open Reports and click Refresh.",
-          "tier": "non-gum-spec-smoke"
+          "tier": "non-gum-spec-smoke",
+          "treeOverfire": false
         }
       ],
-      "count": 14,
+      "count": 13,
       "leadingText": [
         {
           "count": 3,
-          "rate": 0.21428571428571427,
+          "rate": 0.23076923076923078,
           "value": "Open"
         },
         {
           "count": 1,
-          "rate": 0.07142857142857142,
+          "rate": 0.07692307692307693,
           "value": "Branch"
         },
         {
           "count": 1,
-          "rate": 0.07142857142857142,
+          "rate": 0.07692307692307693,
           "value": "Cool"
         },
         {
           "count": 1,
-          "rate": 0.07142857142857142,
+          "rate": 0.07692307692307693,
           "value": "Credit"
         },
         {
           "count": 1,
-          "rate": 0.07142857142857142,
+          "rate": 0.07692307692307693,
           "value": "Ferry"
         },
         {
           "count": 1,
-          "rate": 0.07142857142857142,
-          "value": "Manufacturing"
-        },
-        {
-          "count": 1,
-          "rate": 0.07142857142857142,
+          "rate": 0.07692307692307693,
           "value": "Mark"
         },
         {
           "count": 1,
-          "rate": 0.07142857142857142,
+          "rate": 0.07692307692307693,
           "value": "Pipette"
         },
         {
           "count": 1,
-          "rate": 0.07142857142857142,
+          "rate": 0.07692307692307693,
           "value": "Prime"
         },
         {
           "count": 1,
-          "rate": 0.07142857142857142,
+          "rate": 0.07692307692307693,
           "value": "Time"
         },
         {
           "count": 1,
-          "rate": 0.07142857142857142,
+          "rate": 0.07692307692307693,
           "value": "Torque"
         },
         {
           "count": 1,
-          "rate": 0.07142857142857142,
+          "rate": 0.07692307692307693,
           "value": "Total"
         }
       ]
@@ -2724,10 +4609,10 @@
         "secondHash": "d2e0f1c6523aa88a883a74adfa011a2453820d93096e45c7d8885ce06bc119f6"
       },
       "latency": {
-        "averageElapsedMs": 100385,
-        "firstElapsedMs": 99676,
-        "secondElapsedMs": 101094,
-        "sentencesPerSecond": 10.200727200278926
+        "averageElapsedMs": 107287,
+        "firstElapsedMs": 105859,
+        "secondElapsedMs": 108715,
+        "sentencesPerSecond": 9.544492809007615
       },
       "tool": {
         "backend": "stanza-benepar",
@@ -2747,14 +4632,14 @@
       "candidate": "stanza-combined-spacy-variant-b-gated",
       "determinism": {
         "byteIdenticalTwice": true,
-        "firstHash": "8890c43dfded466c297f9b5ab0caaad024ac9e776e2a8ad04596591ef7aeb81f",
-        "secondHash": "8890c43dfded466c297f9b5ab0caaad024ac9e776e2a8ad04596591ef7aeb81f"
+        "firstHash": "62b8f8b729962db68dc0ccc21bd1e022abe3069a374c644e19eb5bd9edd68528",
+        "secondHash": "62b8f8b729962db68dc0ccc21bd1e022abe3069a374c644e19eb5bd9edd68528"
       },
       "latency": {
-        "averageElapsedMs": 120522.5,
-        "firstElapsedMs": 120073,
-        "secondElapsedMs": 120972,
-        "sentencesPerSecond": 8.496338857889606
+        "averageElapsedMs": 124451.5,
+        "firstElapsedMs": 125325,
+        "secondElapsedMs": 123578,
+        "sentencesPerSecond": 8.228104924408305
       },
       "tool": {
         "backend": "stanza-benepar",
@@ -2781,6 +4666,11 @@
     "recommendation": "Variant B remains a strong candidate for the auditor tier: it cuts OOD residuals while keeping the 828 canary clean.",
     "shippingDecision": "Do not flip the default here; this result is for Claude tree adjudication and the 2-3 auditor tier.",
     "signal": {
+      "canaryFeatureOrTreeOverfire": {
+        "count": 0,
+        "denominator": 828,
+        "rate": 0
+      },
       "canaryOverfire": {
         "count": 0,
         "denominator": 778,
@@ -2809,11 +4699,11 @@
   },
   "spacyTrfRuntime": {
     "docs": 1024,
-    "loadElapsedMs": 986.1284579999998,
+    "loadElapsedMs": 985.0131659999998,
     "model": "en_core_web_trf",
-    "parseElapsedMs": 8273.492999999999,
+    "parseElapsedMs": 8625.640834,
     "parserDisabled": true,
-    "processMaxRssBytes": 2900983808,
-    "totalElapsedMs": 9259.621458
+    "processMaxRssBytes": 2901950464,
+    "totalElapsedMs": 9610.654
   }
 }

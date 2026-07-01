@@ -125,6 +125,7 @@ async function readOodRecords() {
 
   return rows.map((row, index) => ({
     clauseType: stringValue(row.clauseType, `ood row ${String(index)} clauseType`),
+    goldImperative: row.clauseType === "imperative",
     goldLeading: {
       pos: stringValue(row.leading?.pos, `ood row ${String(index)} leading.pos`),
       text: stringValue(row.leading?.text, `ood row ${String(index)} leading.text`),
@@ -146,6 +147,7 @@ async function readSentenceGoldRecords(input) {
 
     return {
       clauseType: "gold-sentence",
+      goldImperative: stringAttr(sentence, "mood") === "imperative",
       goldLeading: {
         pos: stringAttr(leading, "pos") ?? "missing",
         text: leading?.text ?? "",
@@ -250,7 +252,9 @@ function observation(input) {
   const baselineSentence = firstRawSentence(input.baseline);
   const overrideSentence = firstRawSentence(input.override);
   const baselineLeading = compactToken(baselineSentence.tokens[0]);
+  const baselineRoot = rootToken(baselineSentence);
   const overrideLeading = compactToken(overrideSentence.tokens[0]);
+  const overrideRoot = rootToken(overrideSentence);
   const overrideEvent = overrideEventFor(overrideSentence);
   const promoted = overrideEvent?.promoted === true;
   const goldVerb = input.record.goldLeading.pos === "VERB";
@@ -258,23 +262,33 @@ function observation(input) {
   const baselineMistag = goldVerb && baselineLeading.pos !== "VERB";
   const fixed = baselineMistag && overrideLeading.pos === "VERB";
   const overfire = goldNonVerb && promoted;
+  const rootChanged = !sameRoot(baselineRoot, overrideRoot);
+  const featureOverfire =
+    !input.record.goldImperative && promoted && overrideLeading.morph?.Mood === "Imp";
+  const treeOverfire = !input.record.goldImperative && rootChanged;
 
   return {
     baselineLeading,
+    baselineRoot,
     baselineSentence,
+    featureOverfire,
     fixed,
+    goldImperative: input.record.goldImperative,
     goldLeading: input.record.goldLeading,
     id: input.record.id,
     overrideEvent,
     overrideLeading,
+    overrideRoot,
     overrideSentence,
     overfire,
     promoted,
     residualAfter: goldVerb && overrideLeading.pos !== "VERB",
     residualBefore: baselineMistag,
+    rootChanged,
     source: input.record.source,
     text: input.record.text,
     tier: input.record.tier,
+    treeOverfire,
   };
 }
 
@@ -359,13 +373,29 @@ function nonGumOverfireReport(observations) {
 
 function canaryReport(rows) {
   const nonVerb = rows.filter((observation) => observation.goldLeading.pos !== "VERB");
-  const overfires = nonVerb.filter((observation) => observation.overfire);
+  const nonImperative = rows.filter((observation) => !observation.goldImperative);
+  const posOverfires = nonVerb.filter((observation) => observation.overfire);
+  const featureOverfires = nonImperative.filter((observation) => observation.featureOverfire);
+  const treeOverfires = nonImperative.filter((observation) => observation.treeOverfire);
+  const featureOrTreeOverfires = nonImperative.filter(
+    (observation) => observation.featureOverfire || observation.treeOverfire,
+  );
+  const posOverfire = countAndRate(posOverfires.length, nonVerb.length);
 
   return {
+    featureOrTreeOverfire: countAndRate(featureOrTreeOverfires.length, nonImperative.length),
+    featureOrTreeOverfireCases: featureOrTreeOverfires.map(compactCase),
+    featureOverfire: countAndRate(featureOverfires.length, nonImperative.length),
+    featureOverfireCases: featureOverfires.map(compactCase),
+    goldNonImperativeCount: nonImperative.length,
     goldLeadingNonVerbCount: nonVerb.length,
-    overfire: countAndRate(overfires.length, nonVerb.length),
-    overfireCases: overfires.map(compactCase),
+    overfire: posOverfire,
+    overfireCases: posOverfires.map(compactCase),
+    posOverfire,
+    posOverfireCases: posOverfires.map(compactCase),
     sentenceCount: rows.length,
+    treeOverfire: countAndRate(treeOverfires.length, nonImperative.length),
+    treeOverfireCases: treeOverfires.map(compactCase),
   };
 }
 
@@ -463,12 +493,20 @@ function measurementHonestyAudit(observations, override) {
       typeof observation.overrideLeading.pos === "string" &&
       (observation.overrideEvent === null || typeof observation.overrideEvent.reason === "string"),
   );
-  const canaryPresent = canary828Report(observations).sentenceCount === 828;
+  const canary = canary828Report(observations);
+  const canaryPresent = canary.sentenceCount === 828;
+  const featureTreeCanaryPresent =
+    canary.featureOrTreeOverfire.denominator === canary.goldNonImperativeCount;
 
   return {
     canaryPresent,
     deterministic: override.determinism.byteIdenticalTwice,
-    passed: rawSignalsBeforeGoldScoring && canaryPresent && override.determinism.byteIdenticalTwice,
+    featureTreeCanaryPresent,
+    passed:
+      rawSignalsBeforeGoldScoring &&
+      canaryPresent &&
+      featureTreeCanaryPresent &&
+      override.determinism.byteIdenticalTwice,
     rawSignalsBeforeGoldScoring,
     redTeamFindings: [
       {
@@ -491,6 +529,11 @@ function measurementHonestyAudit(observations, override) {
         result: "pass: canary828 contains the 800 GUM hybrid sentences plus 28 OOD controls.",
       },
       {
+        check: "feature/tree over-fire metric",
+        result:
+          "pass: the canary now checks non-imperatives for Mood=Imp feature injection and root changes, not only POS over-fire on gold non-verbs.",
+      },
+      {
         check: "determinism",
         result: override.determinism.byteIdenticalTwice
           ? "pass: gated override output is byte-identical x2."
@@ -503,16 +546,17 @@ function measurementHonestyAudit(observations, override) {
 function readReport(observations) {
   const ood = oodReport(observations);
   const canary = canary828Report(observations);
+  const cleanCanary = canary.overfire.count === 0 && canary.featureOrTreeOverfire.count === 0;
 
   return {
     defaultLockReady: false,
-    recommendation:
-      canary.overfire.count === 0
-        ? "Variant B remains a strong candidate for the auditor tier: it cuts OOD residuals while keeping the 828 canary clean."
-        : "Do not advance: the gated implementation overfires the canary.",
+    recommendation: cleanCanary
+      ? "Variant B remains a strong candidate for the auditor tier: it cuts OOD residuals while keeping the 828 canary clean."
+      : "Do not advance: the gated implementation overfires the canary.",
     shippingDecision:
       "Do not flip the default here; this result is for Claude tree adjudication and the 2-3 auditor tier.",
     signal: {
+      canaryFeatureOrTreeOverfire: canary.featureOrTreeOverfire,
       canaryOverfire: canary.overfire,
       oodResidualAfter: ood.residualAfter,
       oodResidualBefore: ood.residualBefore,
@@ -669,16 +713,36 @@ function compactToken(token) {
       };
 }
 
+function rootToken(sentence) {
+  return compactToken(sentence.tokens.find((token) => token.head === null));
+}
+
+function sameRoot(left, right) {
+  return (
+    left.deprel === right.deprel &&
+    left.index === right.index &&
+    left.lemma === right.lemma &&
+    left.pos === right.pos &&
+    left.text === right.text
+  );
+}
+
 function compactCase(observation) {
   return {
     baselineLeading: observation.baselineLeading,
+    baselineRoot: observation.baselineRoot,
+    featureOverfire: observation.featureOverfire,
+    goldImperative: observation.goldImperative,
     goldLeading: observation.goldLeading,
     id: observation.id,
     overrideEvent: observation.overrideEvent,
     overrideLeading: observation.overrideLeading,
+    overrideRoot: observation.overrideRoot,
+    rootChanged: observation.rootChanged,
     source: observation.source,
     text: observation.text,
     tier: observation.tier,
+    treeOverfire: observation.treeOverfire,
   };
 }
 
@@ -732,8 +796,14 @@ function summary(report) {
   return {
     metrics: {
       abstention: report.metrics.abstention,
-      canary828: report.metrics.canary828.overfire,
-      nonGumOverfire: report.metrics.nonGumOverfire.overfire,
+      canary828: {
+        featureOrTree: report.metrics.canary828.featureOrTreeOverfire,
+        pos: report.metrics.canary828.overfire,
+      },
+      nonGumOverfire: {
+        featureOrTree: report.metrics.nonGumOverfire.featureOrTreeOverfire,
+        pos: report.metrics.nonGumOverfire.overfire,
+      },
       oodResidualAfter: report.metrics.ood.residualAfter,
       oodResidualBefore: report.metrics.ood.residualBefore,
     },
