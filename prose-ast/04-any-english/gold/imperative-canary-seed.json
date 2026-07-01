@@ -1,0 +1,1114 @@
+{
+ "schemaVersion": "aaw/imperative-canary/seed-v0",
+ "ratifiedBy": "DRAFT-unratified (Claude seed, 2026-07-01)",
+ "source": "a1-hybrid (GUM 800), text-pattern mined",
+ "note": "Seed of real danger-class non-imperatives; needs per-item verification (leading token is a verb-homonym that would trigger the override) + scaling to volume from a larger corpus.",
+ "byClass": {
+  "label-headline": 70,
+  "gerund-participle-front": 14,
+  "of-partitive": 16,
+  "intj-lead": 10
+ },
+ "rows": [
+  {
+   "id": "GUM_academic_art-1",
+   "genre": "academic",
+   "text": "Aesthetic Appreciation and Spanish Art:",
+   "leadingWord": "Aesthetic",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_academic_economics-40",
+   "genre": "academic",
+   "text": "Achieving political order would require the government to limit its actions and guarantee the rights of citizens\u2014neither of which has yet occurred in Argentina.",
+   "leadingWord": "Achieving",
+   "dangerClass": "gerund-participle-front",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_academic_enjambment-3",
+   "genre": "academic",
+   "text": "pabloruizfabo@gmail.com",
+   "leadingWord": "pabloruizfabo",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_academic_mutation-37",
+   "genre": "academic",
+   "text": "BooleanPolygonConstraint Operator (Listing 2):",
+   "leadingWord": "BooleanPolygonConstraint",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_academic_theropod-28",
+   "genre": "academic",
+   "text": "During avian evolution, the loss of the CFL and reorganization of the pelvic musculature [5], [13] could have made birds unable to properly carry a postacetabular mass equivalent to that carried by non-avian theropods [5], [6].",
+   "leadingWord": "During",
+   "dangerClass": "gerund-participle-front",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_academic_thrones-25",
+   "genre": "academic",
+   "text": "Conclusion",
+   "leadingWord": "Conclusion",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_bio_bernoulli-1",
+   "genre": "bio",
+   "text": "Daniel Bernoulli",
+   "leadingWord": "Daniel",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_bio_byron-1",
+   "genre": "bio",
+   "text": "Education and early loves",
+   "leadingWord": "Education",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_bio_gordon-35",
+   "genre": "bio",
+   "text": "She lived until 1739. [4]",
+   "leadingWord": "She",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_bio_holt-22",
+   "genre": "bio",
+   "text": "Brock Holt",
+   "leadingWord": "Brock",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_bio_jespersen-10",
+   "genre": "bio",
+   "text": "Following the advice of his mentor Vilhelm Thomsen, he returned to Copenhagen in August 1888 and began work on his doctoral dissertation on the English case system.",
+   "leadingWord": "Following",
+   "dangerClass": "gerund-participle-front",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_bio_marbles-3",
+   "genre": "bio",
+   "text": "As of March 2019, her channel has approximately 3.1 billion video views and 19.5 million subscribers, [3] and is the 86th most subscribed channel on YouTube and the eighth-most-popular channel operated by a woman. [4]",
+   "leadingWord": "As",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_bio_marbles-5",
+   "genre": "bio",
+   "text": "Early life",
+   "leadingWord": "Early",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_bio_moreau-19",
+   "genre": "bio",
+   "text": "Early life and education",
+   "leadingWord": "Early",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_bio_moreau-7",
+   "genre": "bio",
+   "text": "Alma mater Conservatoire de Paris",
+   "leadingWord": "Alma",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_bio_theodorus-1",
+   "genre": "bio",
+   "text": "Theodorus of Tabennese",
+   "leadingWord": "Theodorus",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_conversation_christmas-131",
+   "genre": "conversation",
+   "text": "This is \u2014",
+   "leadingWord": "This",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_court_carpet-50",
+   "genre": "court",
+   "text": "I have a letter \u2014",
+   "leadingWord": "I",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_court_equality-23",
+   "genre": "court",
+   "text": "Yes, my Lord?",
+   "leadingWord": "Yes",
+   "dangerClass": "intj-lead",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_court_equality-39",
+   "genre": "court",
+   "text": "Yes, but there is this acceptance which is evolving.",
+   "leadingWord": "Yes",
+   "dangerClass": "intj-lead",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_court_nullification-43",
+   "genre": "court",
+   "text": "Um, and I can --",
+   "leadingWord": "Um",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_court_property-52",
+   "genre": "court",
+   "text": "Yes, there is an interest in possession of the property itself.",
+   "leadingWord": "Yes",
+   "dangerClass": "intj-lead",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_essay_distraction-1",
+   "genre": "essay",
+   "text": "Writing in the Age of Distraction",
+   "leadingWord": "Writing",
+   "dangerClass": "gerund-participle-front",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_essay_distraction-37",
+   "genre": "essay",
+   "text": "Realtime communications tools are deadly",
+   "leadingWord": "Realtime",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_essay_evolved-13",
+   "genre": "essay",
+   "text": "Each of us, however, sees drastic changes in our lifestyle and environment over a matter of a few years.",
+   "leadingWord": "Each",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_essay_evolved-27",
+   "genre": "essay",
+   "text": "How we move",
+   "leadingWord": "How",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_essay_food-19",
+   "genre": "essay",
+   "text": "The \u201cSlow Money\u201d Pitch",
+   "leadingWord": "The",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_essay_merit-23",
+   "genre": "essay",
+   "text": "Evaluating applications is a long process.",
+   "leadingWord": "Evaluating",
+   "dangerClass": "gerund-participle-front",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_essay_public-7",
+   "genre": "essay",
+   "text": "Two of the documented examples: an $8,000 special stress test for which Medicare would have paid $554; and a $60,000 gall bladder operation, for which a private insurance company was willing to pay $2,000.",
+   "leadingWord": "Two",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_essay_tools-19",
+   "genre": "essay",
+   "text": "Part of that is because oil companies are forcing out independent owners and taking over the retail end themselves.",
+   "leadingWord": "Part",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_essay_walking-2",
+   "genre": "essay",
+   "text": "By Jay Walljasper",
+   "leadingWord": "By",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_fiction_beast-1",
+   "genre": "fiction",
+   "text": "The Beast",
+   "leadingWord": "The",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_fiction_pag-1",
+   "genre": "fiction",
+   "text": "Prologue",
+   "leadingWord": "Prologue",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_fiction_pag-97",
+   "genre": "fiction",
+   "text": "For the ep \u2014\"",
+   "leadingWord": "For",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_fiction_veronique-1",
+   "genre": "fiction",
+   "text": "The Cost to Be Wise",
+   "leadingWord": "The",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_fiction_wedding-1",
+   "genre": "fiction",
+   "text": "The Chemical Wedding by Christian Rosencreutz",
+   "leadingWord": "The",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_interview_dungeon-55",
+   "genre": "interview",
+   "text": "We have --",
+   "leadingWord": "We",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_interview_hill-2",
+   "genre": "interview",
+   "text": "Interview",
+   "leadingWord": "Interview",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_interview_mcguire-20",
+   "genre": "interview",
+   "text": "The Mysterious Affair at Styles",
+   "leadingWord": "The",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_interview_peres-23",
+   "genre": "interview",
+   "text": "First of all, can they exist on tradition?",
+   "leadingWord": "First",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_interview_peres-43",
+   "genre": "interview",
+   "text": "Although a computer can have \u2026",
+   "leadingWord": "Although",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_interview_shalev-7",
+   "genre": "interview",
+   "text": "Interview",
+   "leadingWord": "Interview",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_letter_arendt-1",
+   "genre": "letter",
+   "text": "August 19, 1975",
+   "leadingWord": "August",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_letter_attorney-3",
+   "genre": "letter",
+   "text": "John K. Bartram, Esquire",
+   "leadingWord": "John",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_letter_gorbachev-1",
+   "genre": "letter",
+   "text": "Open letter to Mikhail Gorbachev (1990)",
+   "leadingWord": "Open",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_letter_mandela-4",
+   "genre": "letter",
+   "text": "Sir,",
+   "leadingWord": "Sir",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_letter_mandela-54",
+   "genre": "letter",
+   "text": "Yours faithfully",
+   "leadingWord": "Yours",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_letter_marcie2-8",
+   "genre": "letter",
+   "text": "Sorry for the delay of this letter.",
+   "leadingWord": "Sorry",
+   "dangerClass": "intj-lead",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_letter_marcie3-21",
+   "genre": "letter",
+   "text": "Please \u2026.",
+   "leadingWord": "Please",
+   "dangerClass": "intj-lead",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_letter_sacco-51",
+   "genre": "letter",
+   "text": "May 27, 1963",
+   "leadingWord": "May",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_news_clock-3",
+   "genre": "news",
+   "text": "News of police response to a boy's digital clock in Texas last week has inspired a global social movement in support of the youth.",
+   "leadingWord": "News",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_news_expo-46",
+   "genre": "news",
+   "text": "Black Widow and Captain America",
+   "leadingWord": "Black",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_news_flag-8",
+   "genre": "news",
+   "text": "According to the New Zealand Herald, Emeritus Professor John Burrows, the chairman of the project's panel of twelve, said New Zealand's flag has never before been open to public choice.",
+   "leadingWord": "According",
+   "dangerClass": "gerund-participle-front",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_news_hackers-21",
+   "genre": "news",
+   "text": "Critics of Scientology at the Internet newsgroup alt.religion.scientology were critical of the attacks to the Church of Scientology website, with one poster writing \"How can people look at both sides if one side is gone?\"",
+   "leadingWord": "Critics",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_news_korea-11",
+   "genre": "news",
+   "text": "No injuries or deaths were reported in the attacks from either side, but South Korea evacuated about 80 people in the town of Yeoncheon after at least one shell landed near the area.",
+   "leadingWord": "No",
+   "dangerClass": "intj-lead",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_news_taxes-2",
+   "genre": "news",
+   "text": "Sunday, August 2, 2015",
+   "leadingWord": "Sunday",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_podcast_pandemic-50",
+   "genre": "podcast",
+   "text": "Manufacturing hundreds of millions of doses and getting people to take the vaccine will be harder and take longer.\"",
+   "leadingWord": "Manufacturing",
+   "dangerClass": "gerund-participle-front",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_podcast_wrestling-67",
+   "genre": "podcast",
+   "text": "King of Fighters XIV.",
+   "leadingWord": "King",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_reddit_callout-26",
+   "genre": "reddit",
+   "text": "____ ____ ______ __________",
+   "leadingWord": "",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_reddit_callout-42",
+   "genre": "reddit",
+   "text": "______ __ ________",
+   "leadingWord": "",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_reddit_card-46",
+   "genre": "reddit",
+   "text": "__ ________",
+   "leadingWord": "",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_reddit_conspiracy-17",
+   "genre": "reddit",
+   "text": "_ _____ ________ ___ _____ ____",
+   "leadingWord": "",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_reddit_escape-57",
+   "genre": "reddit",
+   "text": "___ __ ____",
+   "leadingWord": "",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_reddit_gender-7",
+   "genre": "reddit",
+   "text": "____ _____ __________ __ ______",
+   "leadingWord": "",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_reddit_monsters-20",
+   "genre": "reddit",
+   "text": "___ _____ _______ __ __________",
+   "leadingWord": "",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_reddit_pandas-26",
+   "genre": "reddit",
+   "text": "____ __ ____ ___",
+   "leadingWord": "",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_reddit_racial-2",
+   "genre": "reddit",
+   "text": "____ _____",
+   "leadingWord": "",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_reddit_racial-8",
+   "genre": "reddit",
+   "text": "__ ____ ______ ___ __________ ____",
+   "leadingWord": "",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_reddit_social-10",
+   "genre": "reddit",
+   "text": "___ ___",
+   "leadingWord": "",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_reddit_space-19",
+   "genre": "reddit",
+   "text": "_____",
+   "leadingWord": "",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_reddit_space-51",
+   "genre": "reddit",
+   "text": "_________________________________________",
+   "leadingWord": "",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_reddit_steak-34",
+   "genre": "reddit",
+   "text": "_ _____ ____ ___",
+   "leadingWord": "",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_reddit_stroke-8",
+   "genre": "reddit",
+   "text": "_____ _____________",
+   "leadingWord": "",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_speech_destiny-16",
+   "genre": "speech",
+   "text": "Some of those pains continue even now.",
+   "leadingWord": "Some",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_speech_destiny-3",
+   "genre": "speech",
+   "text": "14 August 1947",
+   "leadingWord": "",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_speech_floyd-50",
+   "genre": "speech",
+   "text": "It takes too long.\u2019",
+   "leadingWord": "It",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_speech_nixon-2",
+   "genre": "speech",
+   "text": "Announcing Decision To Resign the Office of President of the United States",
+   "leadingWord": "Announcing",
+   "dangerClass": "gerund-participle-front",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_textbook_alamo-1",
+   "genre": "textbook",
+   "text": "The Texas War for Independence",
+   "leadingWord": "The",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_textbook_anthropology-49",
+   "genre": "textbook",
+   "text": "Living in that house, you would have wordlessly absorbed a set of assumptions about family, gender, work, leisure, hospitality, and property.",
+   "leadingWord": "Living",
+   "dangerClass": "gerund-participle-front",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_textbook_evoethics-29",
+   "genre": "textbook",
+   "text": "E.g. Enoch (2010)",
+   "leadingWord": "E",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_textbook_history-82",
+   "genre": "textbook",
+   "text": "D. Pueblo",
+   "leadingWord": "D",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_vlog_covid-52",
+   "genre": "vlog",
+   "text": "First of all, that's like super inaccurate.",
+   "leadingWord": "First",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_vlog_hiking-71",
+   "genre": "vlog",
+   "text": "Cheers.",
+   "leadingWord": "Cheers",
+   "dangerClass": "intj-lead",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_vlog_mermaid-89",
+   "genre": "vlog",
+   "text": "Sorry!",
+   "leadingWord": "Sorry",
+   "dangerClass": "intj-lead",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_vlog_radiology-22",
+   "genre": "vlog",
+   "text": "Yes, I don't know why I got pulled on today, but I did, so probably just sit in there, read some ultrasounds and get out early.",
+   "leadingWord": "Yes",
+   "dangerClass": "intj-lead",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_vlog_wine-74",
+   "genre": "vlog",
+   "text": "Uh \u2013",
+   "leadingWord": "Uh",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_voyage_athens-4",
+   "genre": "voyage",
+   "text": "Old Athens",
+   "leadingWord": "Old",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_voyage_chatham-32",
+   "genre": "voyage",
+   "text": "Get around",
+   "leadingWord": "Get",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_voyage_coron-4",
+   "genre": "voyage",
+   "text": "Background",
+   "leadingWord": "Background",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_voyage_isfahan-44",
+   "genre": "voyage",
+   "text": "One of the architectural masterpieces of Safavid Iranian architecture, this mosque is considered to be the most beautiful in Iran.",
+   "leadingWord": "One",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_voyage_lodz-24",
+   "genre": "voyage",
+   "text": "During the Nazi occupation, \u0141\u00f3d\u017a was incorporated directly into the Third Reich.",
+   "leadingWord": "During",
+   "dangerClass": "gerund-participle-front",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_voyage_lodz-5",
+   "genre": "voyage",
+   "text": "Owing to its history, \u0141\u00f3d\u017a has an impressive collection of residential, commercial and industrial 19th-century architecture including some of Europe's largest factory buildings, now mostly repurposed as shopping centres or lofts.",
+   "leadingWord": "Owing",
+   "dangerClass": "gerund-participle-front",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_voyage_oakland-2",
+   "genre": "voyage",
+   "text": "Some of the distinctive skyline of Downtown, including the Kaiser Building and the Cathedral of Christ the Light.",
+   "leadingWord": "Some",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_voyage_phoenix-31",
+   "genre": "voyage",
+   "text": "Talk",
+   "leadingWord": "Talk",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_voyage_sydfynske-44",
+   "genre": "voyage",
+   "text": "See",
+   "leadingWord": "See",
+   "dangerClass": "intj-lead",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_voyage_tulsa-39",
+   "genre": "voyage",
+   "text": "Get around",
+   "leadingWord": "Get",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_voyage_tulsa-53",
+   "genre": "voyage",
+   "text": "Numbered streets run East / West with Main Street and the Arkansas River as the dividing line.",
+   "leadingWord": "Numbered",
+   "dangerClass": "gerund-participle-front",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_voyage_vavau-8",
+   "genre": "voyage",
+   "text": "Findings of Lapita pottery suggest that early-Polynesians were on these islands close to 3000 years ago.",
+   "leadingWord": "Findings",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_whow_arrogant-1",
+   "genre": "whow",
+   "text": "How to Detect Arrogant People",
+   "leadingWord": "How",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_whow_cactus-3",
+   "genre": "whow",
+   "text": "Growing Beavertail can be done at any time of year by scattering seeds in a shady bed or, for faster results, planting cuttings in a mix of soil and sand and ensuring that they have a bit of water and plenty of sun.",
+   "leadingWord": "Growing",
+   "dangerClass": "gerund-participle-front",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_whow_cupcakes-27",
+   "genre": "whow",
+   "text": "Pinch of salt",
+   "leadingWord": "Pinch",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_whow_cupcakes-9",
+   "genre": "whow",
+   "text": "Method 1: Basic Vanilla Vegan Cupcakes:",
+   "leadingWord": "Method",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_whow_flirt-1",
+   "genre": "whow",
+   "text": "How to Flirt Through Instant Messaging",
+   "leadingWord": "How",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_whow_flirt-5",
+   "genre": "whow",
+   "text": "Part 1 of 2: Flirting Dos",
+   "leadingWord": "Part",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_whow_joke-2",
+   "genre": "whow",
+   "text": "Two Parts:",
+   "leadingWord": "Two",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_whow_joke-4",
+   "genre": "whow",
+   "text": "Getting the Delivery Right",
+   "leadingWord": "Getting",
+   "dangerClass": "gerund-participle-front",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_whow_quidditch-27",
+   "genre": "whow",
+   "text": "Regardless of method, the winning seeker wins 30 points for his or her team, unlike the books, in which the snitch is worth 150 points.",
+   "leadingWord": "Regardless",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_whow_quidditch-66",
+   "genre": "whow",
+   "text": "Things You'll Need",
+   "leadingWord": "Things",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_whow_quinoa-33",
+   "genre": "whow",
+   "text": "Serve with:",
+   "leadingWord": "Serve",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  },
+  {
+   "id": "GUM_whow_quinoa-52",
+   "genre": "whow",
+   "text": "Method 3 Cooking In the Oven",
+   "leadingWord": "Method",
+   "dangerClass": "label-headline",
+   "goldLabel": "non-imperative",
+   "mustPromote": false,
+   "status": "seed-unverified"
+  }
+ ]
+}
