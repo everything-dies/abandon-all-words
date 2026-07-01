@@ -649,9 +649,15 @@ def verb_form_label(verb_forms: Sequence[str]) -> str:
 
 def has_competing_finite_main_clause_root(analysis: StanzaAnalysis) -> bool:
     return any(
-        index > 0 and int(getattr(word, "head", -1) or -1) == 0 and is_finite_verbish(word)
+        index > 0 and is_root_word(word) and is_finite_verbish(word)
         for index, word in enumerate(analysis.words)
     )
+
+
+def is_root_word(word: Any) -> bool:
+    head = getattr(word, "head", None)
+
+    return head is not None and int(head) == 0
 
 
 def is_finite_verbish(word: Any) -> bool:

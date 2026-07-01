@@ -10,6 +10,8 @@
     "reportOnlyNoDecision": true
   },
   "measurementHonestyAudit": {
+    "adversarialDeclarativeCanaryPresent": true,
+    "adversarialDeclarativeNoPromotion": true,
     "canaryPresent": true,
     "deterministic": true,
     "featureTreeCanaryPresent": true,
@@ -37,6 +39,10 @@
         "result": "pass: the canary now checks non-imperatives for Mood=Imp feature injection and root changes, not only POS over-fire on gold non-verbs."
       },
       {
+        "check": "adversarial declarative canary",
+        "result": "pass: Rest assured / Suffice it to say / Come what may produce zero promotions."
+      },
+      {
         "check": "determinism",
         "result": "pass: gated override output is byte-identical x2."
       }
@@ -45,20 +51,35 @@
   "metrics": {
     "abstention": {
       "abstainedAmongStanzaNonVerb": {
-        "count": 794,
-        "denominator": 807,
-        "rate": 0.9838909541511772
+        "count": 795,
+        "denominator": 808,
+        "rate": 0.9839108910891089
       },
       "promotedAmongStanzaNonVerb": {
         "count": 13,
-        "denominator": 807,
-        "rate": 0.0161090458488228
+        "denominator": 808,
+        "rate": 0.01608910891089109
       },
       "spanAbstentionsAmongStanzaNonVerb": {
         "count": 48,
-        "denominator": 807,
-        "rate": 0.05947955390334572
+        "denominator": 808,
+        "rate": 0.0594059405940594
       }
+    },
+    "adversarialDeclaratives": {
+      "featureOrTreeOverfire": {
+        "count": 0,
+        "denominator": 3,
+        "rate": 0
+      },
+      "featureOrTreeOverfireCases": [],
+      "promotion": {
+        "count": 0,
+        "denominator": 3,
+        "rate": 0
+      },
+      "promotionCases": [],
+      "sentenceCount": 3
     },
     "canary828": {
       "featureOrTreeOverfire": {
@@ -98,18 +119,18 @@
     "nonGumOverfire": {
       "featureOrTreeOverfire": {
         "count": 0,
-        "denominator": 34,
+        "denominator": 37,
         "rate": 0
       },
       "featureOrTreeOverfireCases": [],
       "featureOverfire": {
         "count": 0,
-        "denominator": 34,
+        "denominator": 37,
         "rate": 0
       },
       "featureOverfireCases": [],
       "goldLeadingNonVerbCount": 35,
-      "goldNonImperativeCount": 34,
+      "goldNonImperativeCount": 37,
       "overfire": {
         "count": 0,
         "denominator": 35,
@@ -117,6 +138,41 @@
       },
       "overfireCases": [],
       "perTier": {
+        "non-gum-adversarial-declarative-canary": {
+          "featureOrTreeOverfire": {
+            "count": 0,
+            "denominator": 3,
+            "rate": 0
+          },
+          "featureOrTreeOverfireCases": [],
+          "featureOverfire": {
+            "count": 0,
+            "denominator": 3,
+            "rate": 0
+          },
+          "featureOverfireCases": [],
+          "goldLeadingNonVerbCount": 0,
+          "goldNonImperativeCount": 3,
+          "overfire": {
+            "count": 0,
+            "denominator": 0,
+            "rate": 0
+          },
+          "overfireCases": [],
+          "posOverfire": {
+            "count": 0,
+            "denominator": 0,
+            "rate": 0
+          },
+          "posOverfireCases": [],
+          "sentenceCount": 3,
+          "treeOverfire": {
+            "count": 0,
+            "denominator": 3,
+            "rate": 0
+          },
+          "treeOverfireCases": []
+        },
         "non-gum-spec-smoke": {
           "featureOrTreeOverfire": {
             "count": 0,
@@ -229,10 +285,10 @@
         "rate": 0
       },
       "posOverfireCases": [],
-      "sentenceCount": 42,
+      "sentenceCount": 45,
       "treeOverfire": {
         "count": 0,
-        "denominator": 34,
+        "denominator": 37,
         "rate": 0
       },
       "treeOverfireCases": []
@@ -4605,14 +4661,14 @@
       "candidate": "stanza-combined-baseline",
       "determinism": {
         "byteIdenticalTwice": true,
-        "firstHash": "d2e0f1c6523aa88a883a74adfa011a2453820d93096e45c7d8885ce06bc119f6",
-        "secondHash": "d2e0f1c6523aa88a883a74adfa011a2453820d93096e45c7d8885ce06bc119f6"
+        "firstHash": "9a1990e3a7daf1be3ccc6683c8296ffcc5442ecbf6da57d02f90ceec3e72225c",
+        "secondHash": "9a1990e3a7daf1be3ccc6683c8296ffcc5442ecbf6da57d02f90ceec3e72225c"
       },
       "latency": {
-        "averageElapsedMs": 107287,
-        "firstElapsedMs": 105859,
-        "secondElapsedMs": 108715,
-        "sentencesPerSecond": 9.544492809007615
+        "averageElapsedMs": 98778.5,
+        "firstElapsedMs": 99735,
+        "secondElapsedMs": 97822,
+        "sentencesPerSecond": 10.396999347023897
       },
       "tool": {
         "backend": "stanza-benepar",
@@ -4632,14 +4688,14 @@
       "candidate": "stanza-combined-spacy-variant-b-gated",
       "determinism": {
         "byteIdenticalTwice": true,
-        "firstHash": "62b8f8b729962db68dc0ccc21bd1e022abe3069a374c644e19eb5bd9edd68528",
-        "secondHash": "62b8f8b729962db68dc0ccc21bd1e022abe3069a374c644e19eb5bd9edd68528"
+        "firstHash": "0e3943499c9a73546759f6e67ddd17a439f9af5e86ab0b42e8ba27bdb024cc35",
+        "secondHash": "0e3943499c9a73546759f6e67ddd17a439f9af5e86ab0b42e8ba27bdb024cc35"
       },
       "latency": {
-        "averageElapsedMs": 124451.5,
-        "firstElapsedMs": 125325,
-        "secondElapsedMs": 123578,
-        "sentencesPerSecond": 8.228104924408305
+        "averageElapsedMs": 105870,
+        "firstElapsedMs": 104718,
+        "secondElapsedMs": 107022,
+        "sentencesPerSecond": 9.700576178331916
       },
       "tool": {
         "backend": "stanza-benepar",
@@ -4666,6 +4722,11 @@
     "recommendation": "Variant B remains a strong candidate for the auditor tier: it cuts OOD residuals while keeping the 828 canary clean.",
     "shippingDecision": "Do not flip the default here; this result is for Claude tree adjudication and the 2-3 auditor tier.",
     "signal": {
+      "adversarialDeclarativePromotion": {
+        "count": 0,
+        "denominator": 3,
+        "rate": 0
+      },
       "canaryFeatureOrTreeOverfire": {
         "count": 0,
         "denominator": 828,
@@ -4698,12 +4759,12 @@
     "treeArtifact": "prose-ast/04-any-english/results/imperative-variant-b-reparsed-trees.json"
   },
   "spacyTrfRuntime": {
-    "docs": 1024,
-    "loadElapsedMs": 985.0131659999998,
+    "docs": 1027,
+    "loadElapsedMs": 884.5328340000001,
     "model": "en_core_web_trf",
-    "parseElapsedMs": 8625.640834,
+    "parseElapsedMs": 8223.42275,
     "parserDisabled": true,
-    "processMaxRssBytes": 2901950464,
-    "totalElapsedMs": 9610.654
+    "processMaxRssBytes": 2900934656,
+    "totalElapsedMs": 9107.955584
   }
 }

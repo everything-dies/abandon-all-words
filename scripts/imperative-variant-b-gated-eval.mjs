@@ -24,6 +24,24 @@ const concurrency = Number.parseInt(
 );
 const queueLimit = Number.parseInt(process.env.AAW_VARIANT_B_QUEUE_LIMIT ?? "4096", 10);
 const topLimit = 25;
+const adversarialDeclarativeTier = "non-gum-adversarial-declarative-canary";
+const adversarialDeclaratives = [
+  {
+    id: "adv-rest-assured",
+    text: "Rest assured, it works.",
+    leadingText: "Rest",
+  },
+  {
+    id: "adv-suffice-it-to-say",
+    text: "Suffice it to say, this works.",
+    leadingText: "Suffice",
+  },
+  {
+    id: "adv-come-what-may",
+    text: "Come what may, the system remains stable.",
+    leadingText: "Come",
+  },
+];
 
 async function main() {
   const records = await readRecords();
@@ -52,6 +70,7 @@ async function main() {
     spacyRuntime,
     treeArtifact,
   });
+  assertReport(report);
 
   await mkdir(dirname(outFile), { recursive: true });
   await writeFile(outFile, stableJson(report));
@@ -98,7 +117,7 @@ function overrideCandidate() {
 }
 
 async function readRecords() {
-  const [ood, hybrid, spec, ungrammatical] = await Promise.all([
+  const [ood, hybrid, spec, ungrammatical, adversarial] = await Promise.all([
     readOodRecords(),
     readSentenceGoldRecords({
       fileName: "a1-hybrid.json",
@@ -112,9 +131,10 @@ async function readRecords() {
       fileName: "a1-ungrammatical.json",
       tier: "non-gum-ungrammatical-smoke",
     }),
+    readAdversarialDeclarativeRecords(),
   ]);
 
-  return [...ood, ...hybrid, ...spec, ...ungrammatical];
+  return [...ood, ...hybrid, ...spec, ...ungrammatical, ...adversarial];
 }
 
 async function readOodRecords() {
@@ -162,6 +182,22 @@ async function readSentenceGoldRecords(input) {
       tier: input.tier,
     };
   });
+}
+
+async function readAdversarialDeclarativeRecords() {
+  return adversarialDeclaratives.map((row, index) => ({
+    clauseType: "adversarial-declarative",
+    goldImperative: false,
+    goldLeading: {
+      pos: "VERB",
+      text: row.leadingText,
+    },
+    id: row.id,
+    index,
+    source: "adversarial-declarative",
+    text: row.text,
+    tier: adversarialDeclarativeTier,
+  }));
 }
 
 function sourceFor(input) {
@@ -320,6 +356,7 @@ function reportFor(input) {
     spacyTrfRuntime: input.spacyRuntime,
     metrics: {
       abstention: abstentionReport(input.observations),
+      adversarialDeclaratives: adversarialDeclarativeReport(input.observations),
       canary828: canary828Report(input.observations),
       nonGumOverfire: nonGumOverfireReport(input.observations),
       ood: oodReport(input.observations),
@@ -361,13 +398,31 @@ function canary828Report(observations) {
 }
 
 function nonGumOverfireReport(observations) {
-  const rows = observations.filter((observation) =>
-    ["ood-control", "non-gum-spec-smoke", "non-gum-ungrammatical-smoke"].includes(observation.tier),
+  const rows = observations.filter(
+    (observation) => observation.tier === "ood-control" || observation.tier.startsWith("non-gum-"),
   );
 
   return {
     ...canaryReport(rows),
     perTier: mapGrouped(rows, (row) => row.tier, canaryReport),
+  };
+}
+
+function adversarialDeclarativeReport(observations) {
+  const rows = observations.filter(
+    (observation) => observation.tier === adversarialDeclarativeTier,
+  );
+  const promoted = rows.filter((observation) => observation.promoted);
+  const featureOrTreeOverfires = rows.filter(
+    (observation) => observation.featureOverfire || observation.treeOverfire,
+  );
+
+  return {
+    featureOrTreeOverfire: countAndRate(featureOrTreeOverfires.length, rows.length),
+    featureOrTreeOverfireCases: featureOrTreeOverfires.map(compactCase),
+    promotion: countAndRate(promoted.length, rows.length),
+    promotionCases: promoted.map(compactCase),
+    sentenceCount: rows.length,
   };
 }
 
@@ -494,15 +549,23 @@ function measurementHonestyAudit(observations, override) {
       (observation.overrideEvent === null || typeof observation.overrideEvent.reason === "string"),
   );
   const canary = canary828Report(observations);
+  const adversarial = adversarialDeclarativeReport(observations);
   const canaryPresent = canary.sentenceCount === 828;
+  const adversarialDeclarativeCanaryPresent =
+    adversarial.sentenceCount === adversarialDeclaratives.length;
+  const adversarialDeclarativeNoPromotion = adversarial.promotion.count === 0;
   const featureTreeCanaryPresent =
     canary.featureOrTreeOverfire.denominator === canary.goldNonImperativeCount;
 
   return {
+    adversarialDeclarativeCanaryPresent,
+    adversarialDeclarativeNoPromotion,
     canaryPresent,
     deterministic: override.determinism.byteIdenticalTwice,
     featureTreeCanaryPresent,
     passed:
+      adversarialDeclarativeCanaryPresent &&
+      adversarialDeclarativeNoPromotion &&
       rawSignalsBeforeGoldScoring &&
       canaryPresent &&
       featureTreeCanaryPresent &&
@@ -534,6 +597,12 @@ function measurementHonestyAudit(observations, override) {
           "pass: the canary now checks non-imperatives for Mood=Imp feature injection and root changes, not only POS over-fire on gold non-verbs.",
       },
       {
+        check: "adversarial declarative canary",
+        result: adversarialDeclarativeNoPromotion
+          ? "pass: Rest assured / Suffice it to say / Come what may produce zero promotions."
+          : "fail: at least one adversarial declarative promoted.",
+      },
+      {
         check: "determinism",
         result: override.determinism.byteIdenticalTwice
           ? "pass: gated override output is byte-identical x2."
@@ -544,9 +613,13 @@ function measurementHonestyAudit(observations, override) {
 }
 
 function readReport(observations) {
+  const adversarial = adversarialDeclarativeReport(observations);
   const ood = oodReport(observations);
   const canary = canary828Report(observations);
-  const cleanCanary = canary.overfire.count === 0 && canary.featureOrTreeOverfire.count === 0;
+  const cleanCanary =
+    canary.overfire.count === 0 &&
+    canary.featureOrTreeOverfire.count === 0 &&
+    adversarial.promotion.count === 0;
 
   return {
     defaultLockReady: false,
@@ -556,12 +629,19 @@ function readReport(observations) {
     shippingDecision:
       "Do not flip the default here; this result is for Claude tree adjudication and the 2-3 auditor tier.",
     signal: {
+      adversarialDeclarativePromotion: adversarial.promotion,
       canaryFeatureOrTreeOverfire: canary.featureOrTreeOverfire,
       canaryOverfire: canary.overfire,
       oodResidualAfter: ood.residualAfter,
       oodResidualBefore: ood.residualBefore,
     },
   };
+}
+
+function assertReport(report) {
+  if (report.metrics.adversarialDeclaratives.promotion.count > 0) {
+    throw new Error("Adversarial declarative canary promoted.");
+  }
 }
 
 function rawRunReport(run) {
@@ -796,6 +876,7 @@ function summary(report) {
   return {
     metrics: {
       abstention: report.metrics.abstention,
+      adversarialDeclaratives: report.metrics.adversarialDeclaratives.promotion,
       canary828: {
         featureOrTree: report.metrics.canary828.featureOrTreeOverfire,
         pos: report.metrics.canary828.overfire,
