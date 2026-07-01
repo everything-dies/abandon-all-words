@@ -1,0 +1,6795 @@
+{
+ "schemaVersion": "aaw/imperative-canary/candidate-pool-v0",
+ "ratifiedBy": "DRAFT-unratified (workflow-generated, needs gate-reach filter + curation)",
+ "byClass": {
+  "copular-optative": 99,
+  "nominal-pp-title": 429,
+  "noun-participle-status": 296,
+  "of-partitive": 67,
+  "intj-gerund-lead": 84,
+  "ui-label-ambiguous": 87,
+  "positive-control-imperative": 68
+ },
+ "rows": [
+  {
+   "text": "Peace be with you.",
+   "leadingWord": "Peace",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Praise be to God.",
+   "leadingWord": "Praise",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Blame be upon them who broke the covenant.",
+   "leadingWord": "Blame",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Glory be to the risen king.",
+   "leadingWord": "Glory",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Grace be with all of you.",
+   "leadingWord": "Grace",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Order be restored to the realm.",
+   "leadingWord": "Order",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Peace be upon the prophet.",
+   "leadingWord": "Peace",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Change be the only constant here.",
+   "leadingWord": "Change",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Hope be with the sailors tonight.",
+   "leadingWord": "Hope",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Praise be, the harvest came.",
+   "leadingWord": "Praise",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Rest be granted to the fallen.",
+   "leadingWord": "Rest",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Trust be the foundation of our house.",
+   "leadingWord": "Trust",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Doubt be far from your heart.",
+   "leadingWord": "Doubt",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Comfort be to those who grieve.",
+   "leadingWord": "Comfort",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ruin be the wage of pride.",
+   "leadingWord": "Ruin",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Light be your guide through the dark.",
+   "leadingWord": "Light",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Peace be still, said the storm's master.",
+   "leadingWord": "Peace",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Rest be far from the restless mind.",
+   "leadingWord": "Rest",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Praise be given where praise is due.",
+   "leadingWord": "Praise",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sign be given to the doubting.",
+   "leadingWord": "Sign",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Grace be sufficient for the day.",
+   "leadingWord": "Grace",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Change be gentle with the old ways.",
+   "leadingWord": "Change",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Blame be laid at no one's door.",
+   "leadingWord": "Blame",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Rest be his, for the war is over.",
+   "leadingWord": "Rest",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Praise be the bridge that held.",
+   "leadingWord": "Praise",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Peace be the harbour we sail toward.",
+   "leadingWord": "Peace",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Order be the watchword of the guild.",
+   "leadingWord": "Order",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Quest be your purpose, wanderer.",
+   "leadingWord": "Quest",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Race be far from your thoughts on the sabbath.",
+   "leadingWord": "Race",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Hunt be forbidden in the sacred grove.",
+   "leadingWord": "Hunt",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pitch be true and the roof will hold.",
+   "leadingWord": "Pitch",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bridge be sound before the caravan crosses.",
+   "leadingWord": "Bridge",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pool be still, that we may see the stars.",
+   "leadingWord": "Pool",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Guide be with you on the mountain.",
+   "leadingWord": "Guide",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Access be granted only to the worthy.",
+   "leadingWord": "Access",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Request be honoured, said the steward.",
+   "leadingWord": "Request",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Stack be balanced before the audit closes.",
+   "leadingWord": "Stack",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Break be brief, then back to the forge.",
+   "leadingWord": "Break",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Point be taken, the council conceded.",
+   "leadingWord": "Point",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Dash be added between the two words.",
+   "leadingWord": "Dash",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pinch be all he took, and no more.",
+   "leadingWord": "Pinch",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Book be closed on that sad chapter.",
+   "leadingWord": "Book",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Post be manned through the night.",
+   "leadingWord": "Post",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Mark be upon Cain forever.",
+   "leadingWord": "Mark",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bill be settled before we part.",
+   "leadingWord": "Bill",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ship be seaworthy ere she sails.",
+   "leadingWord": "Ship",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Log be complete before the shift ends.",
+   "leadingWord": "Log",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bridge be blessed and the river tamed.",
+   "leadingWord": "Bridge",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pitch be forgiven, the choir went on.",
+   "leadingWord": "Pitch",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Peace be to this house and all within.",
+   "leadingWord": "Peace",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Rest be sweet upon your pillow.",
+   "leadingWord": "Rest",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Change be welcome in the spring.",
+   "leadingWord": "Change",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Order be his legacy to the court.",
+   "leadingWord": "Order",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Trust be earned and never bought.",
+   "leadingWord": "Trust",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Guide be true, the compass whispered.",
+   "leadingWord": "Guide",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Hunt be blessed by the old gods.",
+   "leadingWord": "Hunt",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Race be run with honour, whoever wins.",
+   "leadingWord": "Race",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Quest be finished by the winter solstice.",
+   "leadingWord": "Quest",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Access be denied to the uninvited.",
+   "leadingWord": "Access",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pool be filled before the summer comes.",
+   "leadingWord": "Pool",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Stack be sorted ere the merchant arrives.",
+   "leadingWord": "Stack",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Break be over, back to your desks.",
+   "leadingWord": "Break",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Point be moot, the judge declared.",
+   "leadingWord": "Point",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sign be clear to all who pass.",
+   "leadingWord": "Sign",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Post be quiet through the vigil.",
+   "leadingWord": "Post",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Mark be faint but the road was found.",
+   "leadingWord": "Mark",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Book be open at the marked page.",
+   "leadingWord": "Book",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bill be paid, the innkeeper smiled.",
+   "leadingWord": "Bill",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ship be laden with the season's grain.",
+   "leadingWord": "Ship",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Log be signed by every watchman.",
+   "leadingWord": "Log",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Dash be swift and the message will arrive.",
+   "leadingWord": "Dash",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pinch be forgiven this once, cook.",
+   "leadingWord": "Pinch",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Request be with the clerk by noon.",
+   "leadingWord": "Request",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pitch be higher than the last verse.",
+   "leadingWord": "Pitch",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Blame be shared among the guilty.",
+   "leadingWord": "Blame",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Praise be louder than the storm.",
+   "leadingWord": "Praise",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Peace be nearer than we feared.",
+   "leadingWord": "Peace",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Rest be earned by honest toil.",
+   "leadingWord": "Rest",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Guide be gentle with the novice.",
+   "leadingWord": "Guide",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Order be the first law of the archive.",
+   "leadingWord": "Order",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Change be feared by the fearful only.",
+   "leadingWord": "Change",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Quest be long but the reward is greater.",
+   "leadingWord": "Quest",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Trust be broken but once, they say.",
+   "leadingWord": "Trust",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Access be logged for every entry.",
+   "leadingWord": "Access",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Mark be upon the door of the spared.",
+   "leadingWord": "Mark",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sign be with us, the pilgrims prayed.",
+   "leadingWord": "Sign",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Hunt be over by the harvest moon.",
+   "leadingWord": "Hunt",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Race be fair, whatever the outcome.",
+   "leadingWord": "Race",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pool be clear enough to drink.",
+   "leadingWord": "Pool",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bridge be strong against the flood.",
+   "leadingWord": "Bridge",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Stack be neat upon the shelf.",
+   "leadingWord": "Stack",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Post be silent till the relief arrives.",
+   "leadingWord": "Post",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Break be short, the foreman warned in jest.",
+   "leadingWord": "Break",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Point be granted, the debater bowed.",
+   "leadingWord": "Point",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bill be light this month, we hoped.",
+   "leadingWord": "Bill",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Log be legible for the next crew.",
+   "leadingWord": "Log",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ship be sound and the crew be brave.",
+   "leadingWord": "Ship",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pinch be small if the recipe is followed.",
+   "leadingWord": "Pinch",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Dash be all that's left in the flask.",
+   "leadingWord": "Dash",
+   "dangerClass": "copular-optative",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Quest for glory.",
+   "leadingWord": "Quest",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Hunt for the truth.",
+   "leadingWord": "Hunt",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Race to the bottom.",
+   "leadingWord": "Race",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Access to the vault.",
+   "leadingWord": "Access",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pitch for the account.",
+   "leadingWord": "Pitch",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Guide to the galaxy.",
+   "leadingWord": "Guide",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Break in the clouds.",
+   "leadingWord": "Break",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Change of heart.",
+   "leadingWord": "Change",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Request for comment.",
+   "leadingWord": "Request",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pool of blood.",
+   "leadingWord": "Pool",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Stack of pancakes.",
+   "leadingWord": "Stack",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sign of the times.",
+   "leadingWord": "Sign",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Mark of excellence.",
+   "leadingWord": "Mark",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bill for services.",
+   "leadingWord": "Bill",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pinch of salt.",
+   "leadingWord": "Pinch",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Praise for the chef.",
+   "leadingWord": "Praise",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Point of no return.",
+   "leadingWord": "Point",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Blame for the loss.",
+   "leadingWord": "Blame",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Book of secrets.",
+   "leadingWord": "Book",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Order of operations.",
+   "leadingWord": "Order",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Log of events.",
+   "leadingWord": "Log",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Trace of doubt.",
+   "leadingWord": "Trace",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Shift in policy.",
+   "leadingWord": "Shift",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Surge in demand.",
+   "leadingWord": "Surge",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Drop in temperature.",
+   "leadingWord": "Drop",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Search for meaning.",
+   "leadingWord": "Search",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Call to arms.",
+   "leadingWord": "Call",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Spark of genius.",
+   "leadingWord": "Spark",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Flash of insight.",
+   "leadingWord": "Flash",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Twist of fate.",
+   "leadingWord": "Twist",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Turn for the worse.",
+   "leadingWord": "Turn",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Leap of faith.",
+   "leadingWord": "Leap",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Cloud over the harbor.",
+   "leadingWord": "Cloud",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Storm on the horizon.",
+   "leadingWord": "Storm",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Rain on the plains.",
+   "leadingWord": "Rain",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Fire in the hole.",
+   "leadingWord": "Fire",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Light at the end.",
+   "leadingWord": "Light",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Wave of nostalgia.",
+   "leadingWord": "Wave",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Stream of consciousness.",
+   "leadingWord": "Stream",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Flood of memories.",
+   "leadingWord": "Flood",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ring of fire.",
+   "leadingWord": "Ring",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Chain of command.",
+   "leadingWord": "Chain",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Circle of trust.",
+   "leadingWord": "Circle",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Wall of sound.",
+   "leadingWord": "Wall",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bank on the corner.",
+   "leadingWord": "Bank",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Branch of government.",
+   "leadingWord": "Branch",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Root of the problem.",
+   "leadingWord": "Root",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Seed of doubt.",
+   "leadingWord": "Seed",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Field of dreams.",
+   "leadingWord": "Field",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Harvest of sorrow.",
+   "leadingWord": "Harvest",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Garden of Eden.",
+   "leadingWord": "Garden",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "House of cards.",
+   "leadingWord": "House",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Gate to the east.",
+   "leadingWord": "Gate",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Key to success.",
+   "leadingWord": "Key",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Lock on the door.",
+   "leadingWord": "Lock",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Chair of the board.",
+   "leadingWord": "Chair",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Table of contents.",
+   "leadingWord": "Table",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bed of roses.",
+   "leadingWord": "Bed",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bottle of wine.",
+   "leadingWord": "Bottle",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Plate of shrimp.",
+   "leadingWord": "Plate",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Spoon in the drawer.",
+   "leadingWord": "Spoon",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Fork in the road.",
+   "leadingWord": "Fork",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Knife to the heart.",
+   "leadingWord": "Knife",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Hammer to the wall.",
+   "leadingWord": "Hammer",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Nail in the coffin.",
+   "leadingWord": "Nail",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Screw in the works.",
+   "leadingWord": "Screw",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bolt from the blue.",
+   "leadingWord": "Bolt",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Chip on the shoulder.",
+   "leadingWord": "Chip",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Block on the chain.",
+   "leadingWord": "Block",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Brick in the wall.",
+   "leadingWord": "Brick",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Stone in the shoe.",
+   "leadingWord": "Stone",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Rock of ages.",
+   "leadingWord": "Rock",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sand in the gears.",
+   "leadingWord": "Sand",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Dust in the wind.",
+   "leadingWord": "Dust",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Smoke on the water.",
+   "leadingWord": "Smoke",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Steam from the kettle.",
+   "leadingWord": "Steam",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Frost on the window.",
+   "leadingWord": "Frost",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ice on the road.",
+   "leadingWord": "Ice",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Snow on the mountain.",
+   "leadingWord": "Snow",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Wind in the willows.",
+   "leadingWord": "Wind",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Salt on the wound.",
+   "leadingWord": "Salt",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Butter on the bread.",
+   "leadingWord": "Butter",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Cream in the coffee.",
+   "leadingWord": "Cream",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Milk of the land.",
+   "leadingWord": "Milk",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Egg on the face.",
+   "leadingWord": "Egg",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Toast to the bride.",
+   "leadingWord": "Toast",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Roast for the critic.",
+   "leadingWord": "Roast",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Grill on the patio.",
+   "leadingWord": "Grill",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Feast for the eyes.",
+   "leadingWord": "Feast",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Taste of honey.",
+   "leadingWord": "Taste",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sip of tea.",
+   "leadingWord": "Sip",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Gulp of air.",
+   "leadingWord": "Gulp",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Kick in the door.",
+   "leadingWord": "Kick",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Punch to the gut.",
+   "leadingWord": "Punch",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Slap on the wrist.",
+   "leadingWord": "Slap",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Push for reform.",
+   "leadingWord": "Push",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pull of the tide.",
+   "leadingWord": "Pull",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Throw of the dice.",
+   "leadingWord": "Throw",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Catch of the day.",
+   "leadingWord": "Catch",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Grip on reality.",
+   "leadingWord": "Grip",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Grasp of the subject.",
+   "leadingWord": "Grasp",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Hold on the market.",
+   "leadingWord": "Hold",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Stretch of the imagination.",
+   "leadingWord": "Stretch",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Walk in the park.",
+   "leadingWord": "Walk",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Run for the roses.",
+   "leadingWord": "Run",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sail to the horizon.",
+   "leadingWord": "Sail",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Row on the lake.",
+   "leadingWord": "Row",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Drift in the current.",
+   "leadingWord": "Drift",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Float on the breeze.",
+   "leadingWord": "Float",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Dive into the deep.",
+   "leadingWord": "Dive",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Plunge into darkness.",
+   "leadingWord": "Plunge",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Advance on the city.",
+   "leadingWord": "Advance",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Retreat to the hills.",
+   "leadingWord": "Retreat",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Attack on Titan.",
+   "leadingWord": "Attack",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Guard at the gate.",
+   "leadingWord": "Guard",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Shield from the storm.",
+   "leadingWord": "Shield",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Cover of night.",
+   "leadingWord": "Cover",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Screen for the role.",
+   "leadingWord": "Screen",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Filter on the lens.",
+   "leadingWord": "Filter",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Frame of reference.",
+   "leadingWord": "Frame",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "View from the top.",
+   "leadingWord": "View",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Glance at the clock.",
+   "leadingWord": "Glance",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Peek behind the curtain.",
+   "leadingWord": "Peek",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Voice of reason.",
+   "leadingWord": "Voice",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Whisper in the dark.",
+   "leadingWord": "Whisper",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Shout across the room.",
+   "leadingWord": "Shout",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Cry for help.",
+   "leadingWord": "Cry",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Scream in the night.",
+   "leadingWord": "Scream",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Echo of the past.",
+   "leadingWord": "Echo",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sound of silence.",
+   "leadingWord": "Sound",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Dance in the rain.",
+   "leadingWord": "Dance",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Play on words.",
+   "leadingWord": "Play",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Game of thrones.",
+   "leadingWord": "Game",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Match for the ages.",
+   "leadingWord": "Match",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Score for the team.",
+   "leadingWord": "Score",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Win for the underdog.",
+   "leadingWord": "Win",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Trade for the future.",
+   "leadingWord": "Trade",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Deal of the century.",
+   "leadingWord": "Deal",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Offer on the table.",
+   "leadingWord": "Offer",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bid for the contract.",
+   "leadingWord": "Bid",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Gift from the heart.",
+   "leadingWord": "Gift",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Loan against the house.",
+   "leadingWord": "Loan",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Fund for the arts.",
+   "leadingWord": "Fund",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Budget for the year.",
+   "leadingWord": "Budget",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Cost of living.",
+   "leadingWord": "Cost",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Price of freedom.",
+   "leadingWord": "Price",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Value of the estate.",
+   "leadingWord": "Value",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Profit from the sale.",
+   "leadingWord": "Profit",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Gain on the year.",
+   "leadingWord": "Gain",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Interest on the loan.",
+   "leadingWord": "Interest",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Tax on the rich.",
+   "leadingWord": "Tax",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Fine for littering.",
+   "leadingWord": "Fine",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Refund for the trouble.",
+   "leadingWord": "Refund",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Credit to the team.",
+   "leadingWord": "Credit",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Balance in the account.",
+   "leadingWord": "Balance",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Report on the incident.",
+   "leadingWord": "Report",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Notice of eviction.",
+   "leadingWord": "Notice",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Alert on the system.",
+   "leadingWord": "Alert",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Watch on the wall.",
+   "leadingWord": "Watch",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Check on the patient.",
+   "leadingWord": "Check",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Test of character.",
+   "leadingWord": "Test",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Study of the mind.",
+   "leadingWord": "Study",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Review of the year.",
+   "leadingWord": "Review",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Survey of the land.",
+   "leadingWord": "Survey",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Poll of the voters.",
+   "leadingWord": "Poll",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Vote of confidence.",
+   "leadingWord": "Vote",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Count of the ballots.",
+   "leadingWord": "Count",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sum of the parts.",
+   "leadingWord": "Sum",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Total of the invoice.",
+   "leadingWord": "Total",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Average for the class.",
+   "leadingWord": "Average",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Rate of exchange.",
+   "leadingWord": "Rate",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Rank of the officer.",
+   "leadingWord": "Rank",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Grade on the curve.",
+   "leadingWord": "Grade",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Level of the water.",
+   "leadingWord": "Level",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Measure of a man.",
+   "leadingWord": "Measure",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Weight of the world.",
+   "leadingWord": "Weight",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Mass in the sky.",
+   "leadingWord": "Mass",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Force of nature.",
+   "leadingWord": "Force",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Power to the people.",
+   "leadingWord": "Power",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pressure on the pipe.",
+   "leadingWord": "Pressure",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Strain on the system.",
+   "leadingWord": "Strain",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Load on the server.",
+   "leadingWord": "Load",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Burden of proof.",
+   "leadingWord": "Burden",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Anchor in the storm.",
+   "leadingWord": "Anchor",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bridge over the river.",
+   "leadingWord": "Bridge",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Tunnel to freedom.",
+   "leadingWord": "Tunnel",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Track to the station.",
+   "leadingWord": "Track",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Route to the coast.",
+   "leadingWord": "Route",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Trail of tears.",
+   "leadingWord": "Trail",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ferry to the mainland.",
+   "leadingWord": "Ferry",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Cruise to the Bahamas.",
+   "leadingWord": "Cruise",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Tour of the city.",
+   "leadingWord": "Tour",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Trip to the moon.",
+   "leadingWord": "Trip",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Voyage to the deep.",
+   "leadingWord": "Voyage",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Journey to the west.",
+   "leadingWord": "Journey",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ticket to ride.",
+   "leadingWord": "Ticket",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pass to the game.",
+   "leadingWord": "Pass",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Permit for the build.",
+   "leadingWord": "Permit",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "License to kill.",
+   "leadingWord": "License",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Stamp of approval.",
+   "leadingWord": "Stamp",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Seal on the letter.",
+   "leadingWord": "Seal",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Label on the jar.",
+   "leadingWord": "Label",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Tag on the shirt.",
+   "leadingWord": "Tag",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Flag on the play.",
+   "leadingWord": "Flag",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Board of directors.",
+   "leadingWord": "Board",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Panel of experts.",
+   "leadingWord": "Panel",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Team of rivals.",
+   "leadingWord": "Team",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Crew of the ship.",
+   "leadingWord": "Crew",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Band on the run.",
+   "leadingWord": "Band",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Group of strangers.",
+   "leadingWord": "Group",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Party of five.",
+   "leadingWord": "Party",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Gang of thieves.",
+   "leadingWord": "Gang",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pack of wolves.",
+   "leadingWord": "Pack",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Herd of cattle.",
+   "leadingWord": "Herd",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Flock of birds.",
+   "leadingWord": "Flock",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Swarm of bees.",
+   "leadingWord": "Swarm",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "School of fish.",
+   "leadingWord": "School",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Nest of vipers.",
+   "leadingWord": "Nest",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Cage for the beast.",
+   "leadingWord": "Cage",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Trap for the unwary.",
+   "leadingWord": "Trap",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Net for the catch.",
+   "leadingWord": "Net",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Hook for the coat.",
+   "leadingWord": "Hook",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bait on the line.",
+   "leadingWord": "Bait",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Lure of the city.",
+   "leadingWord": "Lure",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Snare for the rabbit.",
+   "leadingWord": "Snare",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Web of lies.",
+   "leadingWord": "Web",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ship in a bottle.",
+   "leadingWord": "Ship",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Splash of color.",
+   "leadingWord": "Splash",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Hint of lemon.",
+   "leadingWord": "Hint",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Touch of frost.",
+   "leadingWord": "Touch",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Dose of reality.",
+   "leadingWord": "Dose",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Blast from the past.",
+   "leadingWord": "Blast",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Burst of speed.",
+   "leadingWord": "Burst",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Crush on the neighbor.",
+   "leadingWord": "Crush",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Brush with death.",
+   "leadingWord": "Brush",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sweep of the plains.",
+   "leadingWord": "Sweep",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Wash of the tide.",
+   "leadingWord": "Wash",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Rinse of the cycle.",
+   "leadingWord": "Rinse",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Spin on the story.",
+   "leadingWord": "Spin",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Whirl of activity.",
+   "leadingWord": "Whirl",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Roll of the dice.",
+   "leadingWord": "Roll",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Toss of the coin.",
+   "leadingWord": "Toss",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Flip of a switch.",
+   "leadingWord": "Flip",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bounce in the step.",
+   "leadingWord": "Bounce",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Skip in the record.",
+   "leadingWord": "Skip",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Trot to the barn.",
+   "leadingWord": "Trot",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Gallop across the field.",
+   "leadingWord": "Gallop",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sprint to the line.",
+   "leadingWord": "Sprint",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Jog around the block.",
+   "leadingWord": "Jog",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Stroll down memory lane.",
+   "leadingWord": "Stroll",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Hike up the trail.",
+   "leadingWord": "Hike",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ride into the sunset.",
+   "leadingWord": "Ride",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Drive to the coast.",
+   "leadingWord": "Drive",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Park by the river.",
+   "leadingWord": "Park",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Halt at the border.",
+   "leadingWord": "Halt",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pause for effect.",
+   "leadingWord": "Pause",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Delay in the schedule.",
+   "leadingWord": "Delay",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Lag in the network.",
+   "leadingWord": "Lag",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Spike in prices.",
+   "leadingWord": "Spike",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Dip in the road.",
+   "leadingWord": "Dip",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Peak of the season.",
+   "leadingWord": "Peak",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Slump in sales.",
+   "leadingWord": "Slump",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Crash on the highway.",
+   "leadingWord": "Crash",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Boom in the market.",
+   "leadingWord": "Boom",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bust of Caesar.",
+   "leadingWord": "Bust",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Freeze on hiring.",
+   "leadingWord": "Freeze",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Thaw in relations.",
+   "leadingWord": "Thaw",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Glow in the dark.",
+   "leadingWord": "Glow",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Shine on the horizon.",
+   "leadingWord": "Shine",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Gleam in the eye.",
+   "leadingWord": "Gleam",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Beam of light.",
+   "leadingWord": "Beam",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Glint of steel.",
+   "leadingWord": "Glint",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Shimmer on the lake.",
+   "leadingWord": "Shimmer",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Blush on the cheek.",
+   "leadingWord": "Blush",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Flush of victory.",
+   "leadingWord": "Flush",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Rush of adrenaline.",
+   "leadingWord": "Rush",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Smile for the camera.",
+   "leadingWord": "Smile",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Frown on the practice.",
+   "leadingWord": "Frown",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Grin from ear to ear.",
+   "leadingWord": "Grin",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Laugh at the joke.",
+   "leadingWord": "Laugh",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sob in the corner.",
+   "leadingWord": "Sob",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sigh of relief.",
+   "leadingWord": "Sigh",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Yawn in the meeting.",
+   "leadingWord": "Yawn",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Blink of an eye.",
+   "leadingWord": "Blink",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Nod to the past.",
+   "leadingWord": "Nod",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Shrug of the shoulders.",
+   "leadingWord": "Shrug",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Wink at the crowd.",
+   "leadingWord": "Wink",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Wave from the shore.",
+   "leadingWord": "Wave",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bow to the queen.",
+   "leadingWord": "Bow",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Salute to the flag.",
+   "leadingWord": "Salute",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Hug for the road.",
+   "leadingWord": "Hug",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Kiss on the cheek.",
+   "leadingWord": "Kiss",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Embrace of the night.",
+   "leadingWord": "Embrace",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Cheer for the team.",
+   "leadingWord": "Cheer",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Boo from the stands.",
+   "leadingWord": "Boo",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Chant of the crowd.",
+   "leadingWord": "Chant",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Roar of the engine.",
+   "leadingWord": "Roar",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Growl from the dog.",
+   "leadingWord": "Growl",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Hiss of the snake.",
+   "leadingWord": "Hiss",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Buzz of the crowd.",
+   "leadingWord": "Buzz",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Hum of the machine.",
+   "leadingWord": "Hum",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ring at the door.",
+   "leadingWord": "Ring",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Chime of the clock.",
+   "leadingWord": "Chime",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Clap of thunder.",
+   "leadingWord": "Clap",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bang on the wall.",
+   "leadingWord": "Bang",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Knock at the door.",
+   "leadingWord": "Knock",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Tap on the shoulder.",
+   "leadingWord": "Tap",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Rap on the knuckles.",
+   "leadingWord": "Rap",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Slam of the door.",
+   "leadingWord": "Slam",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Whack at the pi\u00f1ata.",
+   "leadingWord": "Whack",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Poke in the ribs.",
+   "leadingWord": "Poke",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Prod from the boss.",
+   "leadingWord": "Prod",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Nudge in the right direction.",
+   "leadingWord": "Nudge",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Shove out the door.",
+   "leadingWord": "Shove",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Squeeze on the budget.",
+   "leadingWord": "Squeeze",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pump at the station.",
+   "leadingWord": "Pump",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Drain on resources.",
+   "leadingWord": "Drain",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Leak in the pipe.",
+   "leadingWord": "Leak",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Spill on the floor.",
+   "leadingWord": "Spill",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Overflow from the tank.",
+   "leadingWord": "Overflow",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Flow of traffic.",
+   "leadingWord": "Flow",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Trickle of visitors.",
+   "leadingWord": "Trickle",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Gush of water.",
+   "leadingWord": "Gush",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Spray of the sea.",
+   "leadingWord": "Spray",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Mist over the valley.",
+   "leadingWord": "Mist",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Fog on the glass.",
+   "leadingWord": "Fog",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Dawn of a new day.",
+   "leadingWord": "Dawn",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Eclipse of the sun.",
+   "leadingWord": "Eclipse",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Orbit around the earth.",
+   "leadingWord": "Orbit",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Launch of the rocket.",
+   "leadingWord": "Launch",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Approach to the runway.",
+   "leadingWord": "Approach",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Exit from the freeway.",
+   "leadingWord": "Exit",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ban on plastic.",
+   "leadingWord": "Ban",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Boycott of the brand.",
+   "leadingWord": "Boycott",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Protest at the capitol.",
+   "leadingWord": "Protest",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Riot in the streets.",
+   "leadingWord": "Riot",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Revolt against the king.",
+   "leadingWord": "Revolt",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Strike on the picket line.",
+   "leadingWord": "Strike",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Rally for the cause.",
+   "leadingWord": "Rally",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "March to the sea.",
+   "leadingWord": "March",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Parade down Main Street.",
+   "leadingWord": "Parade",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Raid on the compound.",
+   "leadingWord": "Raid",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ambush in the pass.",
+   "leadingWord": "Ambush",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Battle for the throne.",
+   "leadingWord": "Battle",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "War on drugs.",
+   "leadingWord": "War",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Fight for the title.",
+   "leadingWord": "Fight",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Clash of the titans.",
+   "leadingWord": "Clash",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Duel at dawn.",
+   "leadingWord": "Duel",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Feud between families.",
+   "leadingWord": "Feud",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Quarrel over money.",
+   "leadingWord": "Quarrel",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Dispute over the border.",
+   "leadingWord": "Dispute",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Debate over the bill.",
+   "leadingWord": "Debate",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Appeal to reason.",
+   "leadingWord": "Appeal",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Vow of silence.",
+   "leadingWord": "Vow",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pledge to the flag.",
+   "leadingWord": "Pledge",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Promise of tomorrow.",
+   "leadingWord": "Promise",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Note to self.",
+   "leadingWord": "Note",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Message in a bottle.",
+   "leadingWord": "Message",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Text from a stranger.",
+   "leadingWord": "Text",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Email to the boss.",
+   "leadingWord": "Email",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Call from the past.",
+   "leadingWord": "Call",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ping from the server.",
+   "leadingWord": "Ping",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Signal in the noise.",
+   "leadingWord": "Signal",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Broadcast to the nation.",
+   "leadingWord": "Broadcast",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Feed from the camera.",
+   "leadingWord": "Feed",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Post on the board.",
+   "leadingWord": "Post",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Comment on the thread.",
+   "leadingWord": "Comment",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Reply to the message.",
+   "leadingWord": "Reply",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Share of the profits.",
+   "leadingWord": "Share",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Like on the photo.",
+   "leadingWord": "Like",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Query on the database.",
+   "leadingWord": "Query",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Prompt for the password.",
+   "leadingWord": "Prompt",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Command over the fleet.",
+   "leadingWord": "Command",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Control of the ball.",
+   "leadingWord": "Control",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Rule of law.",
+   "leadingWord": "Rule",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Reign of terror.",
+   "leadingWord": "Reign",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sway over the masses.",
+   "leadingWord": "Sway",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Influence on the youth.",
+   "leadingWord": "Influence",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Impact on the economy.",
+   "leadingWord": "Impact",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Effect on the outcome.",
+   "leadingWord": "Effect",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Cause for concern.",
+   "leadingWord": "Cause",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Reason for the season.",
+   "leadingWord": "Reason",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ground for divorce.",
+   "leadingWord": "Ground",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Base of the mountain.",
+   "leadingWord": "Base",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Support for the bill.",
+   "leadingWord": "Support",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Boost to morale.",
+   "leadingWord": "Boost",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Lift to the summit.",
+   "leadingWord": "Lift",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Aid to the region.",
+   "leadingWord": "Aid",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Help for the homeless.",
+   "leadingWord": "Help",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Rescue at sea.",
+   "leadingWord": "Rescue",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Comfort in the storm.",
+   "leadingWord": "Comfort",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Cure for the disease.",
+   "leadingWord": "Cure",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Remedy for the ache.",
+   "leadingWord": "Remedy",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Fix for the bug.",
+   "leadingWord": "Fix",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Patch on the tire.",
+   "leadingWord": "Patch",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Repair to the roof.",
+   "leadingWord": "Repair",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Update on the situation.",
+   "leadingWord": "Update",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Upgrade to the plan.",
+   "leadingWord": "Upgrade",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Release of the film.",
+   "leadingWord": "Release",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Merge of the branches.",
+   "leadingWord": "Merge",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Fork of the project.",
+   "leadingWord": "Fork",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Clone of the disk.",
+   "leadingWord": "Clone",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Cache of weapons.",
+   "leadingWord": "Cache",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Store on the corner.",
+   "leadingWord": "Store",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Stock on the shelf.",
+   "leadingWord": "Stock",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Supply for the winter.",
+   "leadingWord": "Supply",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Reserve for the army.",
+   "leadingWord": "Reserve",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ration for the day.",
+   "leadingWord": "Ration",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Portion of the meal.",
+   "leadingWord": "Portion",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Slice of the pie.",
+   "leadingWord": "Slice",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Piece of the action.",
+   "leadingWord": "Piece",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Split of the vote.",
+   "leadingWord": "Split",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Divide between the classes.",
+   "leadingWord": "Divide",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Gap in the market.",
+   "leadingWord": "Gap",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Crack in the armor.",
+   "leadingWord": "Crack",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Fracture in the bone.",
+   "leadingWord": "Fracture",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Tear in the fabric.",
+   "leadingWord": "Tear",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Rip in the sail.",
+   "leadingWord": "Rip",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Hole in the wall.",
+   "leadingWord": "Hole",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Dent in the fender.",
+   "leadingWord": "Dent",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Scratch on the surface.",
+   "leadingWord": "Scratch",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Scar on the land.",
+   "leadingWord": "Scar",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bruise on the arm.",
+   "leadingWord": "Bruise",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Wound to the pride.",
+   "leadingWord": "Wound",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Burn on the hand.",
+   "leadingWord": "Burn",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sting of defeat.",
+   "leadingWord": "Sting",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Chill in the air.",
+   "leadingWord": "Chill",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Heat of the moment.",
+   "leadingWord": "Heat",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Cool of the evening.",
+   "leadingWord": "Cool",
+   "dangerClass": "nominal-pp-title",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Access denied.",
+   "leadingWord": "Access",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Order shipped.",
+   "leadingWord": "Order",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Request approved.",
+   "leadingWord": "Request",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Change saved.",
+   "leadingWord": "Change",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Post deleted.",
+   "leadingWord": "Post",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ship impounded.",
+   "leadingWord": "Ship",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Log rotated.",
+   "leadingWord": "Log",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sign posted.",
+   "leadingWord": "Sign",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Mark applied.",
+   "leadingWord": "Mark",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bill settled.",
+   "leadingWord": "Bill",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Book returned.",
+   "leadingWord": "Book",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Rest granted.",
+   "leadingWord": "Rest",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pool drained.",
+   "leadingWord": "Pool",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Stack rebalanced.",
+   "leadingWord": "Stack",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Blame assigned.",
+   "leadingWord": "Blame",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bridge closed.",
+   "leadingWord": "Bridge",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Guide published.",
+   "leadingWord": "Guide",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pitch rejected.",
+   "leadingWord": "Pitch",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Break approved.",
+   "leadingWord": "Break",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Point deducted.",
+   "leadingWord": "Point",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Race postponed.",
+   "leadingWord": "Race",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Hunt suspended.",
+   "leadingWord": "Hunt",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Quest completed.",
+   "leadingWord": "Quest",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pinch detected.",
+   "leadingWord": "Pinch",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Dash cancelled.",
+   "leadingWord": "Dash",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Praise noted.",
+   "leadingWord": "Praise",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Order cancelled.",
+   "leadingWord": "Order",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Order delivered.",
+   "leadingWord": "Order",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Request denied.",
+   "leadingWord": "Request",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Request queued.",
+   "leadingWord": "Request",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Change reverted.",
+   "leadingWord": "Change",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Change merged.",
+   "leadingWord": "Change",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Post pinned.",
+   "leadingWord": "Post",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Post flagged.",
+   "leadingWord": "Post",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Access revoked.",
+   "leadingWord": "Access",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Access restored.",
+   "leadingWord": "Access",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Log archived.",
+   "leadingWord": "Log",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Log truncated.",
+   "leadingWord": "Log",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ship refuelled.",
+   "leadingWord": "Ship",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ship boarded.",
+   "leadingWord": "Ship",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bill printed.",
+   "leadingWord": "Bill",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bill disputed.",
+   "leadingWord": "Bill",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Book reserved.",
+   "leadingWord": "Book",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Mark cleared.",
+   "leadingWord": "Mark",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Mark removed.",
+   "leadingWord": "Mark",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Guide updated.",
+   "leadingWord": "Guide",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bridge reopened.",
+   "leadingWord": "Bridge",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pool reserved.",
+   "leadingWord": "Pool",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Stack deployed.",
+   "leadingWord": "Stack",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Blame shifted.",
+   "leadingWord": "Blame",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pitch accepted.",
+   "leadingWord": "Pitch",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Break denied.",
+   "leadingWord": "Break",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Point awarded.",
+   "leadingWord": "Point",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Race resumed.",
+   "leadingWord": "Race",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Hunt resumed.",
+   "leadingWord": "Hunt",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Quest failed.",
+   "leadingWord": "Quest",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Dash completed.",
+   "leadingWord": "Dash",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pinch registered.",
+   "leadingWord": "Pinch",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sign vandalized.",
+   "leadingWord": "Sign",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Praise withheld.",
+   "leadingWord": "Praise",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Rest denied.",
+   "leadingWord": "Rest",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ping dropped.",
+   "leadingWord": "Ping",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ping received.",
+   "leadingWord": "Ping",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ticket resolved.",
+   "leadingWord": "Ticket",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ticket escalated.",
+   "leadingWord": "Ticket",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ticket closed.",
+   "leadingWord": "Ticket",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Report filed.",
+   "leadingWord": "Report",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Report generated.",
+   "leadingWord": "Report",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Report reviewed.",
+   "leadingWord": "Report",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Comment removed.",
+   "leadingWord": "Comment",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Comment hidden.",
+   "leadingWord": "Comment",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Comment posted.",
+   "leadingWord": "Comment",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Message delivered.",
+   "leadingWord": "Message",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Message sent.",
+   "leadingWord": "Message",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Message flagged.",
+   "leadingWord": "Message",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Profile updated.",
+   "leadingWord": "Profile",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Profile verified.",
+   "leadingWord": "Profile",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Account suspended.",
+   "leadingWord": "Account",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Account locked.",
+   "leadingWord": "Account",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Account verified.",
+   "leadingWord": "Account",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Invoice paid.",
+   "leadingWord": "Invoice",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Invoice voided.",
+   "leadingWord": "Invoice",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Refund processed.",
+   "leadingWord": "Refund",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Refund issued.",
+   "leadingWord": "Refund",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Deposit cleared.",
+   "leadingWord": "Deposit",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Deposit refunded.",
+   "leadingWord": "Deposit",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Transfer completed.",
+   "leadingWord": "Transfer",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Transfer declined.",
+   "leadingWord": "Transfer",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Upload finished.",
+   "leadingWord": "Upload",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Upload failed.",
+   "leadingWord": "Upload",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Download blocked.",
+   "leadingWord": "Download",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Download paused.",
+   "leadingWord": "Download",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Backup restored.",
+   "leadingWord": "Backup",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Backup completed.",
+   "leadingWord": "Backup",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Build passed.",
+   "leadingWord": "Build",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Build failed.",
+   "leadingWord": "Build",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Merge blocked.",
+   "leadingWord": "Merge",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Merge approved.",
+   "leadingWord": "Merge",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Release shipped.",
+   "leadingWord": "Release",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Release rolled back.",
+   "leadingWord": "Release",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Deploy queued.",
+   "leadingWord": "Deploy",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Deploy aborted.",
+   "leadingWord": "Deploy",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Scan completed.",
+   "leadingWord": "Scan",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Scan blocked.",
+   "leadingWord": "Scan",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Search indexed.",
+   "leadingWord": "Search",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Search saved.",
+   "leadingWord": "Search",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Filter cleared.",
+   "leadingWord": "Filter",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Filter applied.",
+   "leadingWord": "Filter",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Draft saved.",
+   "leadingWord": "Draft",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Draft discarded.",
+   "leadingWord": "Draft",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Form submitted.",
+   "leadingWord": "Form",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Form validated.",
+   "leadingWord": "Form",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Vote recorded.",
+   "leadingWord": "Vote",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Vote counted.",
+   "leadingWord": "Vote",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Claim approved.",
+   "leadingWord": "Claim",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Claim rejected.",
+   "leadingWord": "Claim",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Grant awarded.",
+   "leadingWord": "Grant",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Grant renewed.",
+   "leadingWord": "Grant",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "License revoked.",
+   "leadingWord": "License",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "License activated.",
+   "leadingWord": "License",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Permit granted.",
+   "leadingWord": "Permit",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Permit denied.",
+   "leadingWord": "Permit",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Contract signed.",
+   "leadingWord": "Contract",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Contract terminated.",
+   "leadingWord": "Contract",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Alert dismissed.",
+   "leadingWord": "Alert",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Alert triggered.",
+   "leadingWord": "Alert",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Trip cancelled.",
+   "leadingWord": "Trip",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Trip rebooked.",
+   "leadingWord": "Trip",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Match postponed.",
+   "leadingWord": "Match",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Match forfeited.",
+   "leadingWord": "Match",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Rank updated.",
+   "leadingWord": "Rank",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Score submitted.",
+   "leadingWord": "Score",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Score disqualified.",
+   "leadingWord": "Score",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Level unlocked.",
+   "leadingWord": "Level",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Level completed.",
+   "leadingWord": "Level",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Round concluded.",
+   "leadingWord": "Round",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Cache purged.",
+   "leadingWord": "Cache",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Cache invalidated.",
+   "leadingWord": "Cache",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Queue drained.",
+   "leadingWord": "Queue",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Queue paused.",
+   "leadingWord": "Queue",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Batch processed.",
+   "leadingWord": "Batch",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Batch skipped.",
+   "leadingWord": "Batch",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sync completed.",
+   "leadingWord": "Sync",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sync interrupted.",
+   "leadingWord": "Sync",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pledge fulfilled.",
+   "leadingWord": "Pledge",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pledge cancelled.",
+   "leadingWord": "Pledge",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bid accepted.",
+   "leadingWord": "Bid",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bid outbid.",
+   "leadingWord": "Bid",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Offer withdrawn.",
+   "leadingWord": "Offer",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Offer accepted.",
+   "leadingWord": "Offer",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Quote approved.",
+   "leadingWord": "Quote",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Quote expired.",
+   "leadingWord": "Quote",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Estimate revised.",
+   "leadingWord": "Estimate",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Package delivered.",
+   "leadingWord": "Package",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Package returned.",
+   "leadingWord": "Package",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Label printed.",
+   "leadingWord": "Label",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Label removed.",
+   "leadingWord": "Label",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Tag applied.",
+   "leadingWord": "Tag",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Tag deleted.",
+   "leadingWord": "Tag",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Branch merged.",
+   "leadingWord": "Branch",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Branch deleted.",
+   "leadingWord": "Branch",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Commit reverted.",
+   "leadingWord": "Commit",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Commit signed.",
+   "leadingWord": "Commit",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Push rejected.",
+   "leadingWord": "Push",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pull merged.",
+   "leadingWord": "Pull",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Fork synced.",
+   "leadingWord": "Fork",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Snapshot captured.",
+   "leadingWord": "Snapshot",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Snapshot deleted.",
+   "leadingWord": "Snapshot",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Cluster scaled.",
+   "leadingWord": "Cluster",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Signal lost.",
+   "leadingWord": "Signal",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Signal restored.",
+   "leadingWord": "Signal",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Stream ended.",
+   "leadingWord": "Stream",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Stream muted.",
+   "leadingWord": "Stream",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Broadcast interrupted.",
+   "leadingWord": "Broadcast",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Record expunged.",
+   "leadingWord": "Record",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Record sealed.",
+   "leadingWord": "Record",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Order refunded.",
+   "leadingWord": "Order",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Mark verified.",
+   "leadingWord": "Mark",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Note archived.",
+   "leadingWord": "Note",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Note pinned.",
+   "leadingWord": "Note",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Task completed.",
+   "leadingWord": "Task",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Task reassigned.",
+   "leadingWord": "Task",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Flag raised.",
+   "leadingWord": "Flag",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Flag cleared.",
+   "leadingWord": "Flag",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Coach benched.",
+   "leadingWord": "Coach",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Host banned.",
+   "leadingWord": "Host",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Guest checked in.",
+   "leadingWord": "Guest",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Chair repaired.",
+   "leadingWord": "Chair",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Screen locked.",
+   "leadingWord": "Screen",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Screen shared.",
+   "leadingWord": "Screen",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Table locked.",
+   "leadingWord": "Table",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Table truncated.",
+   "leadingWord": "Table",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Index rebuilt.",
+   "leadingWord": "Index",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Index dropped.",
+   "leadingWord": "Index",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "View refreshed.",
+   "leadingWord": "View",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Key rotated.",
+   "leadingWord": "Key",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Key expired.",
+   "leadingWord": "Key",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Lock released.",
+   "leadingWord": "Lock",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Gate closed.",
+   "leadingWord": "Gate",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Route blocked.",
+   "leadingWord": "Route",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Route recalculated.",
+   "leadingWord": "Route",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Trace captured.",
+   "leadingWord": "Trace",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bond posted.",
+   "leadingWord": "Bond",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Charge dropped.",
+   "leadingWord": "Charge",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Charge reversed.",
+   "leadingWord": "Charge",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ban lifted.",
+   "leadingWord": "Ban",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Fine waived.",
+   "leadingWord": "Fine",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Warrant issued.",
+   "leadingWord": "Warrant",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Appeal denied.",
+   "leadingWord": "Appeal",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Appeal granted.",
+   "leadingWord": "Appeal",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Answer accepted.",
+   "leadingWord": "Answer",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Answer flagged.",
+   "leadingWord": "Answer",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Question closed.",
+   "leadingWord": "Question",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Question reopened.",
+   "leadingWord": "Question",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Review published.",
+   "leadingWord": "Review",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Review removed.",
+   "leadingWord": "Review",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Reward claimed.",
+   "leadingWord": "Reward",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Reward forfeited.",
+   "leadingWord": "Reward",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Credit applied.",
+   "leadingWord": "Credit",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Credit expired.",
+   "leadingWord": "Credit",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Balance settled.",
+   "leadingWord": "Balance",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Discount applied.",
+   "leadingWord": "Discount",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Plan upgraded.",
+   "leadingWord": "Plan",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Plan downgraded.",
+   "leadingWord": "Plan",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Trial extended.",
+   "leadingWord": "Trial",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Seat assigned.",
+   "leadingWord": "Seat",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Seat reserved.",
+   "leadingWord": "Seat",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Room booked.",
+   "leadingWord": "Room",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ride cancelled.",
+   "leadingWord": "Ride",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ride completed.",
+   "leadingWord": "Ride",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Tip added.",
+   "leadingWord": "Tip",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Cart cleared.",
+   "leadingWord": "Cart",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Cart abandoned.",
+   "leadingWord": "Cart",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Wish granted.",
+   "leadingWord": "Wish",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Gift redeemed.",
+   "leadingWord": "Gift",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pass revoked.",
+   "leadingWord": "Pass",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pass activated.",
+   "leadingWord": "Pass",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Badge earned.",
+   "leadingWord": "Badge",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Track muted.",
+   "leadingWord": "Track",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Track skipped.",
+   "leadingWord": "Track",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Frame dropped.",
+   "leadingWord": "Frame",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Trigger fired.",
+   "leadingWord": "Trigger",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Trigger disabled.",
+   "leadingWord": "Trigger",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Hook installed.",
+   "leadingWord": "Hook",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Hook removed.",
+   "leadingWord": "Hook",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Patch applied.",
+   "leadingWord": "Patch",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Patch reverted.",
+   "leadingWord": "Patch",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Fix verified.",
+   "leadingWord": "Fix",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Feature shipped.",
+   "leadingWord": "Feature",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Feature deprecated.",
+   "leadingWord": "Feature",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Import completed.",
+   "leadingWord": "Import",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Import rejected.",
+   "leadingWord": "Import",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Export generated.",
+   "leadingWord": "Export",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Export failed.",
+   "leadingWord": "Export",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Print queued.",
+   "leadingWord": "Print",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Print cancelled.",
+   "leadingWord": "Print",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Copy flagged.",
+   "leadingWord": "Copy",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Draft approved.",
+   "leadingWord": "Draft",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Proof approved.",
+   "leadingWord": "Proof",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Rebuild triggered.",
+   "leadingWord": "Rebuild",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Restart scheduled.",
+   "leadingWord": "Restart",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Reboot completed.",
+   "leadingWord": "Reboot",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Update installed.",
+   "leadingWord": "Update",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Update rolled out.",
+   "leadingWord": "Update",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Install completed.",
+   "leadingWord": "Install",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Test skipped.",
+   "leadingWord": "Test",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Test passed.",
+   "leadingWord": "Test",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Check failed.",
+   "leadingWord": "Check",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Check passed.",
+   "leadingWord": "Check",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Lease signed.",
+   "leadingWord": "Lease",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Lease renewed.",
+   "leadingWord": "Lease",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Loan approved.",
+   "leadingWord": "Loan",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Loan disbursed.",
+   "leadingWord": "Loan",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Wire settled.",
+   "leadingWord": "Wire",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Return processed.",
+   "leadingWord": "Return",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Return approved.",
+   "leadingWord": "Return",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Exchange completed.",
+   "leadingWord": "Exchange",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Signal jammed.",
+   "leadingWord": "Signal",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Voyage logged.",
+   "leadingWord": "Voyage",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Anchor dropped.",
+   "leadingWord": "Anchor",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Berth assigned.",
+   "leadingWord": "Berth",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Freight billed.",
+   "leadingWord": "Freight",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Toll charged.",
+   "leadingWord": "Toll",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Fuel logged.",
+   "leadingWord": "Fuel",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Signal spoofed.",
+   "leadingWord": "Signal",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Beacon activated.",
+   "leadingWord": "Beacon",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Motion detected.",
+   "leadingWord": "Motion",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Motion carried.",
+   "leadingWord": "Motion",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ballot cast.",
+   "leadingWord": "Ballot",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Poll closed.",
+   "leadingWord": "Poll",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Petition rejected.",
+   "leadingWord": "Petition",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Survey closed.",
+   "leadingWord": "Survey",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Interview scheduled.",
+   "leadingWord": "Interview",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Interview cancelled.",
+   "leadingWord": "Interview",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Offer rescinded.",
+   "leadingWord": "Offer",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Screen passed.",
+   "leadingWord": "Screen",
+   "dangerClass": "noun-participle-status",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Dash of pepper.",
+   "leadingWord": "Dash",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Stack of papers.",
+   "leadingWord": "Stack",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Break of dawn.",
+   "leadingWord": "Break",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Point of order.",
+   "leadingWord": "Point",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Splash of milk.",
+   "leadingWord": "Splash",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Drop of water.",
+   "leadingWord": "Drop",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Slice of bread.",
+   "leadingWord": "Slice",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Scoop of ice cream.",
+   "leadingWord": "Scoop",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sprinkle of cinnamon.",
+   "leadingWord": "Sprinkle",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Dollop of cream.",
+   "leadingWord": "Dollop",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Heap of trouble.",
+   "leadingWord": "Heap",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pile of laundry.",
+   "leadingWord": "Pile",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sheet of ice.",
+   "leadingWord": "Sheet",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Streak of luck.",
+   "leadingWord": "Streak",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Burst of energy.",
+   "leadingWord": "Burst",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Wave of nausea.",
+   "leadingWord": "Wave",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Gust of wind.",
+   "leadingWord": "Gust",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bite of the apple.",
+   "leadingWord": "Bite",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Chunk of change.",
+   "leadingWord": "Chunk",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Hint of garlic.",
+   "leadingWord": "Hint",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Spot of tea.",
+   "leadingWord": "Spot",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Measure of respect.",
+   "leadingWord": "Measure",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Portion of the blame.",
+   "leadingWord": "Portion",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Batch of cookies.",
+   "leadingWord": "Batch",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bunch of grapes.",
+   "leadingWord": "Bunch",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Cluster of stars.",
+   "leadingWord": "Cluster",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bundle of nerves.",
+   "leadingWord": "Bundle",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Round of applause.",
+   "leadingWord": "Round",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Crack of thunder.",
+   "leadingWord": "Crack",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Peal of laughter.",
+   "leadingWord": "Peal",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Fit of rage.",
+   "leadingWord": "Fit",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Spell of dizziness.",
+   "leadingWord": "Spell",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Stretch of road.",
+   "leadingWord": "Stretch",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Patch of fog.",
+   "leadingWord": "Patch",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Strip of land.",
+   "leadingWord": "Strip",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Band of thieves.",
+   "leadingWord": "Band",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Nip of brandy.",
+   "leadingWord": "Nip",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Shot of espresso.",
+   "leadingWord": "Shot",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Grain of truth.",
+   "leadingWord": "Grain",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Cloud of smoke.",
+   "leadingWord": "Cloud",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Curl of steam.",
+   "leadingWord": "Curl",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Coil of rope.",
+   "leadingWord": "Coil",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Loaf of bread.",
+   "leadingWord": "Loaf",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Surge of pride.",
+   "leadingWord": "Surge",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Twinge of guilt.",
+   "leadingWord": "Twinge",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Stroke of luck.",
+   "leadingWord": "Stroke",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Flurry of activity.",
+   "leadingWord": "Flurry",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Spray of flowers.",
+   "leadingWord": "Spray",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Torrent of abuse.",
+   "leadingWord": "Torrent",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ribbon of highway.",
+   "leadingWord": "Ribbon",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Knot of anxiety.",
+   "leadingWord": "Knot",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Tangle of wires.",
+   "leadingWord": "Tangle",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Blanket of snow.",
+   "leadingWord": "Blanket",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Carpet of leaves.",
+   "leadingWord": "Carpet",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Chorus of boos.",
+   "leadingWord": "Chorus",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Litter of puppies.",
+   "leadingWord": "Litter",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Chain of events.",
+   "leadingWord": "Chain",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "String of failures.",
+   "leadingWord": "String",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Line of credit.",
+   "leadingWord": "Line",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Mark of quality.",
+   "leadingWord": "Mark",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Rest of the story.",
+   "leadingWord": "Rest",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bill of rights.",
+   "leadingWord": "Bill",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Book of hours.",
+   "leadingWord": "Book",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Guide of the tour.",
+   "leadingWord": "Guide",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Post of duty.",
+   "leadingWord": "Post",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pitch of the roof.",
+   "leadingWord": "Pitch",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bridge of the nose.",
+   "leadingWord": "Bridge",
+   "dangerClass": "of-partitive",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Shipping delays are common during the holidays.",
+   "leadingWord": "Shipping",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Booking early usually saves you money.",
+   "leadingWord": "Booking",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Marking the exams took the whole weekend.",
+   "leadingWord": "Marking",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ordering online is faster than calling the store.",
+   "leadingWord": "Ordering",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Logging every request would fill the disk in hours.",
+   "leadingWord": "Logging",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Racing on wet tarmac is genuinely dangerous.",
+   "leadingWord": "Racing",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Hunting was banned in that county last year.",
+   "leadingWord": "Hunting",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pitching to investors terrifies most first-time founders.",
+   "leadingWord": "Pitching",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Guiding tourists through the caves requires a permit.",
+   "leadingWord": "Guiding",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Signing the lease commits you for a full year.",
+   "leadingWord": "Signing",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Posting spoilers before the finale is bad form.",
+   "leadingWord": "Posting",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Requesting a refund took three phone calls.",
+   "leadingWord": "Requesting",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Breaking the seal voids the warranty immediately.",
+   "leadingWord": "Breaking",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pooling our savings let us buy the boat.",
+   "leadingWord": "Pooling",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Stacking the crates too high is a safety hazard.",
+   "leadingWord": "Stacking",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Blaming the intern won't fix the outage.",
+   "leadingWord": "Blaming",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Resting between sets helps your muscles recover.",
+   "leadingWord": "Resting",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Booking a table for twelve proved impossible.",
+   "leadingWord": "Booking",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Billing the client twice was an honest mistake.",
+   "leadingWord": "Billing",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Accessing the archive needs two-factor authentication.",
+   "leadingWord": "Accessing",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Changing the oil regularly extends the engine's life.",
+   "leadingWord": "Changing",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bridging the two networks introduced a security gap.",
+   "leadingWord": "Bridging",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Praising the team publicly boosted morale overnight.",
+   "leadingWord": "Praising",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pinching pennies now means comfort later.",
+   "leadingWord": "Pinching",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Dashing across the platform nearly got him hurt.",
+   "leadingWord": "Dashing",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pointing fingers rarely resolves a dispute.",
+   "leadingWord": "Pointing",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Questing for the relic consumed years of his life.",
+   "leadingWord": "Questing",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bookmarking pages helps me find them later.",
+   "leadingWord": "Bookmarking",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sketching the plan first saved us a lot of rework.",
+   "leadingWord": "Sketching",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Framing the argument that way misled the jury.",
+   "leadingWord": "Framing",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Shipping costs have doubled since January.",
+   "leadingWord": "Shipping",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Handling complaints all day drained her patience.",
+   "leadingWord": "Handling",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Filing the paperwork late cost the firm a fine.",
+   "leadingWord": "Filing",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Watching the debate changed a few undecided minds.",
+   "leadingWord": "Watching",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Cheers, everyone, the merger finally closed.",
+   "leadingWord": "Cheers",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Thanks, but I've already eaten.",
+   "leadingWord": "Thanks",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Cheers to the newlyweds and their long road ahead.",
+   "leadingWord": "Cheers",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Thanks for covering my shift last night.",
+   "leadingWord": "Thanks",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Peace, I'm heading out early today.",
+   "leadingWord": "Peace",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Booking confirmations are sent within five minutes.",
+   "leadingWord": "Booking",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Parking is free after six on weekdays.",
+   "leadingWord": "Parking",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Charging the battery overnight is perfectly safe.",
+   "leadingWord": "Charging",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Boarding begins twenty minutes before departure.",
+   "leadingWord": "Boarding",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Voicing concerns early prevented a bigger blowup.",
+   "leadingWord": "Voicing",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Mining the data revealed an obvious pattern.",
+   "leadingWord": "Mining",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Fielding questions for an hour left him exhausted.",
+   "leadingWord": "Fielding",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Chairing the committee is a thankless job.",
+   "leadingWord": "Chairing",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Housing the refugees strained the town's budget.",
+   "leadingWord": "Housing",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ferrying passengers across the strait takes ninety minutes.",
+   "leadingWord": "Ferrying",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Anchoring the tent properly kept it from blowing away.",
+   "leadingWord": "Anchoring",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Padding the invoice like that borders on fraud.",
+   "leadingWord": "Padding",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Sourcing parts locally cut the lead time in half.",
+   "leadingWord": "Sourcing",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Staffing the booth all weekend wore everyone out.",
+   "leadingWord": "Staffing",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bottling the sauce by hand slowed production considerably.",
+   "leadingWord": "Bottling",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Papering over the cracks only delays the reckoning.",
+   "leadingWord": "Papering",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Weathering the recession took real discipline.",
+   "leadingWord": "Weathering",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Fueling the jets on time is a logistical feat.",
+   "leadingWord": "Fueling",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Skirting the issue only made the audit worse.",
+   "leadingWord": "Skirting",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Fashioning a splint from branches saved his leg.",
+   "leadingWord": "Fashioning",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Championing the cause cost her several old friends.",
+   "leadingWord": "Championing",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Coloring outside the lines is half the fun.",
+   "leadingWord": "Coloring",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Mirroring the client's tone builds quick rapport.",
+   "leadingWord": "Mirroring",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Shouldering the blame alone wasn't fair to him.",
+   "leadingWord": "Shouldering",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Pocketing the change quietly got him fired.",
+   "leadingWord": "Pocketing",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Heading the department meant endless meetings.",
+   "leadingWord": "Heading",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Flooring the accelerator in the rain was reckless.",
+   "leadingWord": "Flooring",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Nursing the injury for weeks kept him off the field.",
+   "leadingWord": "Nursing",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Toasting the couple, the best man forgot his notes.",
+   "leadingWord": "Toasting",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Milking the cows at dawn is exhausting work.",
+   "leadingWord": "Milking",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Grooming the horses took the stable hands all morning.",
+   "leadingWord": "Grooming",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Fingering the culprit put the witness in danger.",
+   "leadingWord": "Fingering",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Nailing the landing earned her a perfect score.",
+   "leadingWord": "Nailing",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ballooning costs forced the studio to cancel the film.",
+   "leadingWord": "Ballooning",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Peppering the speech with jokes lightened the mood.",
+   "leadingWord": "Peppering",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Weeding the beds by hand is slow but satisfying.",
+   "leadingWord": "Weeding",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Bridging that gap will take years of trust-building.",
+   "leadingWord": "Bridging",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Farming this valley has fed the family for generations.",
+   "leadingWord": "Farming",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Docking the ship in that wind demanded real skill.",
+   "leadingWord": "Docking",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ticketing every car on the block seemed excessive.",
+   "leadingWord": "Ticketing",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Flagging the transaction triggered a manual review.",
+   "leadingWord": "Flagging",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Banking the profits offshore drew the auditors' attention.",
+   "leadingWord": "Banking",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Cushioning the fall with the mat prevented a bad injury.",
+   "leadingWord": "Cushioning",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Screening the applicants carefully paid off in the end.",
+   "leadingWord": "Screening",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Warehousing the surplus tied up a lot of capital.",
+   "leadingWord": "Warehousing",
+   "dangerClass": "intj-gerund-lead",
+   "goldLabel": "non-imperative"
+  },
+  {
+   "text": "Ship Now",
+   "leadingWord": "Ship",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Order Now",
+   "leadingWord": "Order",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Log Out",
+   "leadingWord": "Log",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Sign Up",
+   "leadingWord": "Sign",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Book Now",
+   "leadingWord": "Book",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Post Comment",
+   "leadingWord": "Post",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Access Portal",
+   "leadingWord": "Access",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Request Access",
+   "leadingWord": "Request",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Ship Order",
+   "leadingWord": "Ship",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Pitch Idea",
+   "leadingWord": "Pitch",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Guide Me",
+   "leadingWord": "Guide",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Pool Funds",
+   "leadingWord": "Pool",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Stack Layers",
+   "leadingWord": "Stack",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Mark Read",
+   "leadingWord": "Mark",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Bridge Accounts",
+   "leadingWord": "Bridge",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Race Live",
+   "leadingWord": "Race",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Hunt Bugs",
+   "leadingWord": "Hunt",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Quest On",
+   "leadingWord": "Quest",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Break Now",
+   "leadingWord": "Break",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Point Here",
+   "leadingWord": "Point",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Change Plan",
+   "leadingWord": "Change",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Rest Here",
+   "leadingWord": "Rest",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Sign In",
+   "leadingWord": "Sign",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Book Table",
+   "leadingWord": "Book",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Bill Client",
+   "leadingWord": "Bill",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Praise Team",
+   "leadingWord": "Praise",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Dash Home",
+   "leadingWord": "Dash",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Pinch Zoom",
+   "leadingWord": "Pinch",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Blame View",
+   "leadingWord": "Blame",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Order Ahead",
+   "leadingWord": "Order",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Ship It",
+   "leadingWord": "Ship",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Mark Done",
+   "leadingWord": "Mark",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Sign Here",
+   "leadingWord": "Sign",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Book Ride",
+   "leadingWord": "Book",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Post Job",
+   "leadingWord": "Post",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Request Demo",
+   "leadingWord": "Request",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Guide Tour",
+   "leadingWord": "Guide",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Break Free",
+   "leadingWord": "Break",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Point Cast",
+   "leadingWord": "Point",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Race Ahead",
+   "leadingWord": "Race",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Peace Out",
+   "leadingWord": "Peace",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Pinch Save",
+   "leadingWord": "Pinch",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Guide Setup",
+   "leadingWord": "Guide",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Bill Me",
+   "leadingWord": "Bill",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Order Refill",
+   "leadingWord": "Order",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Log Time",
+   "leadingWord": "Log",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Post Reply",
+   "leadingWord": "Post",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Ship Free",
+   "leadingWord": "Ship",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Stack Deals",
+   "leadingWord": "Stack",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Pool Ride",
+   "leadingWord": "Pool",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Mark Paid",
+   "leadingWord": "Mark",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Sign Off",
+   "leadingWord": "Sign",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Book Slot",
+   "leadingWord": "Book",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Access Files",
+   "leadingWord": "Access",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Request Payout",
+   "leadingWord": "Request",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Change Seat",
+   "leadingWord": "Change",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Point Blank",
+   "leadingWord": "Point",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Bridge Loan",
+   "leadingWord": "Bridge",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Hunt Deals",
+   "leadingWord": "Hunt",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Quest Start",
+   "leadingWord": "Quest",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Break Fast",
+   "leadingWord": "Break",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Rest Timer",
+   "leadingWord": "Rest",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Log Meal",
+   "leadingWord": "Log",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Post Story",
+   "leadingWord": "Post",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Ship Return",
+   "leadingWord": "Ship",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Order Test",
+   "leadingWord": "Order",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Sign Lease",
+   "leadingWord": "Sign",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Book Call",
+   "leadingWord": "Book",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Guide Home",
+   "leadingWord": "Guide",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Pitch Deck",
+   "leadingWord": "Pitch",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Praise Report",
+   "leadingWord": "Praise",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Dash Cam",
+   "leadingWord": "Dash",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Pinch Point",
+   "leadingWord": "Pinch",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Blame Line",
+   "leadingWord": "Blame",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Bill Split",
+   "leadingWord": "Bill",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Change Theme",
+   "leadingWord": "Change",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Point Reward",
+   "leadingWord": "Point",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Stack Save",
+   "leadingWord": "Stack",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Pool Order",
+   "leadingWord": "Pool",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Bridge Data",
+   "leadingWord": "Bridge",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Mark Spam",
+   "leadingWord": "Mark",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Rest Day",
+   "leadingWord": "Rest",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Hunt Mode",
+   "leadingWord": "Hunt",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Log Set",
+   "leadingWord": "Log",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Order Parts",
+   "leadingWord": "Order",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Ship Label",
+   "leadingWord": "Ship",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Request Quote",
+   "leadingWord": "Request",
+   "dangerClass": "ui-label-ambiguous",
+   "goldLabel": "ambiguous"
+  },
+  {
+   "text": "Ship the order before noon.",
+   "leadingWord": "Ship",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Order the replacement parts today.",
+   "leadingWord": "Order",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Log out of the admin console.",
+   "leadingWord": "Log",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Quest for the missing artifact.",
+   "leadingWord": "Quest",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Hunt for the memory leak in the render loop.",
+   "leadingWord": "Hunt",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Race the staging build against production.",
+   "leadingWord": "Race",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Praise the team for the clean release.",
+   "leadingWord": "Praise",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Access the shared drive from the VPN.",
+   "leadingWord": "Access",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Pinch the dough at the seam.",
+   "leadingWord": "Pinch",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Dash to the gate before boarding closes.",
+   "leadingWord": "Dash",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Guide the new hires through the onboarding flow.",
+   "leadingWord": "Guide",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Pitch the idea to the steering committee.",
+   "leadingWord": "Pitch",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Break for lunch at half past twelve.",
+   "leadingWord": "Break",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Point the antenna toward the tower.",
+   "leadingWord": "Point",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Change into the safety gear before entering.",
+   "leadingWord": "Change",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Request access from the platform team.",
+   "leadingWord": "Request",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Bridge the two networks with a relay.",
+   "leadingWord": "Bridge",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Pool the resources across both teams.",
+   "leadingWord": "Pool",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Stack the crates against the wall.",
+   "leadingWord": "Stack",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Blame the outage on the config drift.",
+   "leadingWord": "Blame",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Rest the ladder against the gutter.",
+   "leadingWord": "Rest",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Book the conference room for Thursday.",
+   "leadingWord": "Book",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Sign for the delivery at the front desk.",
+   "leadingWord": "Sign",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Post the results to the dashboard.",
+   "leadingWord": "Post",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Mark the invoice as paid.",
+   "leadingWord": "Mark",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Bill the client for the extra hours.",
+   "leadingWord": "Bill",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Track the shipment through the carrier portal.",
+   "leadingWord": "Track",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Fund the pilot from next quarter's budget.",
+   "leadingWord": "Fund",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Chair the review meeting on Monday.",
+   "leadingWord": "Chair",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Head for the emergency exit calmly.",
+   "leadingWord": "Head",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Fire the retro rockets on my mark.",
+   "leadingWord": "Fire",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Bank the plane into the turn.",
+   "leadingWord": "Bank",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Table the motion until next session.",
+   "leadingWord": "Table",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Ground the drone before the storm hits.",
+   "leadingWord": "Ground",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Mirror the repo to the backup host.",
+   "leadingWord": "Mirror",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Anchor the tent to the rocks.",
+   "leadingWord": "Anchor",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Screen the applicants for security clearance.",
+   "leadingWord": "Screen",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Staff the booth during peak hours.",
+   "leadingWord": "Staff",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Fork the repo into your own namespace.",
+   "leadingWord": "Fork",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Cache the response for one hour.",
+   "leadingWord": "Cache",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Queue the job behind the nightly batch.",
+   "leadingWord": "Queue",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Ping the on-call engineer about the alert.",
+   "leadingWord": "Ping",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Patch the kernel against the exploit.",
+   "leadingWord": "Patch",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Brand the packaging with the new logo.",
+   "leadingWord": "Brand",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Fuel the generator before the shift.",
+   "leadingWord": "Fuel",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Bottle the sauce while it's hot.",
+   "leadingWord": "Bottle",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Map the domain onto the schema.",
+   "leadingWord": "Map",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Chain the deploys into a single pipeline.",
+   "leadingWord": "Chain",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Seed the database with sample rows.",
+   "leadingWord": "Seed",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Weather the downturn without layoffs.",
+   "leadingWord": "Weather",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Bag the samples for the lab.",
+   "leadingWord": "Bag",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Nail the trim to the frame.",
+   "leadingWord": "Nail",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Farm the render tasks out to the cluster.",
+   "leadingWord": "Farm",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Pepper the roast with cracked seasoning.",
+   "leadingWord": "Pepper",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Shoulder the load for the last mile.",
+   "leadingWord": "Shoulder",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Butter the pan before the batter goes in.",
+   "leadingWord": "Butter",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Fence the yard against the wildlife.",
+   "leadingWord": "Fence",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Ferry the crew across the channel.",
+   "leadingWord": "Ferry",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Pilot the change through a small cohort first.",
+   "leadingWord": "Pilot",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Salt the walkway before the freeze.",
+   "leadingWord": "Salt",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Champion the proposal at the all-hands.",
+   "leadingWord": "Champion",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Partner with the vendor on the rollout.",
+   "leadingWord": "Partner",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Ticket the incident under the outage queue.",
+   "leadingWord": "Ticket",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Flag the transaction for manual review.",
+   "leadingWord": "Flag",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Route the traffic around the failed node.",
+   "leadingWord": "Route",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Ration the supplies over the winter.",
+   "leadingWord": "Ration",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Harbor no doubts about the plan.",
+   "leadingWord": "Harbor",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  },
+  {
+   "text": "Garden the borders along the fence line.",
+   "leadingWord": "Garden",
+   "dangerClass": "positive-control-imperative",
+   "goldLabel": "imperative"
+  }
+ ]
+}
