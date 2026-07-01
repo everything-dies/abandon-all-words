@@ -1,0 +1,1508 @@
+{
+  "corpus": {
+    "files": [
+      "../../../../private/tmp/aaw-ud-sources/en_gum-ud-train.conllu"
+    ],
+    "records": {
+      "perGenre": {
+        "academic": 491,
+        "bio": 639,
+        "conversation": 1494,
+        "court": 404,
+        "essay": 253,
+        "fiction": 862,
+        "interview": 876,
+        "letter": 346,
+        "news": 616,
+        "podcast": 465,
+        "speech": 586,
+        "textbook": 613,
+        "vlog": 1025,
+        "voyage": 681,
+        "whow": 873
+      },
+      "totalSentences": 10224
+    }
+  },
+  "discipline": {
+    "engineReceivesGold": false,
+    "evaluatorOnlyGoldConsumer": true,
+    "gatedOverrideDefaultOff": true,
+    "noEngineDefaultChange": true,
+    "noSchemaChange": true,
+    "noTraining": true,
+    "reportOnlyNoDecision": true
+  },
+  "measurementHonestyAudit": {
+    "deterministic": true,
+    "goldSignalsAfterRaw": true,
+    "passed": true,
+    "redTeamFindings": [
+      {
+        "check": "gold-blind dataflow",
+        "result": "pass: worker jobs contain only sentence text and opaque ids; GUM labels are consumed only after raw guarded outputs return."
+      },
+      {
+        "check": "default-off discipline",
+        "result": "pass: the script opts into --leading-pos-override spacy-variant-b for measurement only; no worker default or schema changes are made."
+      },
+      {
+        "check": "determinism",
+        "result": "pass: guarded override output is byte-identical x2."
+      },
+      {
+        "check": "proxy limitation",
+        "result": "pass with caveat: promotion/disagreement is an imperfect proxy — it bounds, not pins, the true rate."
+      },
+      {
+        "check": "feature/tree over-fire limitation",
+        "result": "pass with caveat: GUM CoNLL-U gives UD root/features, not gold PTB constituency; tree over-fire here means a post-override UD-root mismatch on gold non-imperatives, not a baseline-isolated constituency error."
+      },
+      {
+        "check": "corpus representativeness",
+        "result": "pass with caveat: this is a large stratified GUM train sample with whow instructional prose; it is not a global English prevalence estimate."
+      }
+    ]
+  },
+  "metrics": {
+    "boundedPrevalence": {
+      "caveat": "Promotion/disagreement is an imperfect proxy: it bounds, not pins, the true natural rate of imperative-initial parser errors.",
+      "confirmedGoldImperativeLowerBound": {
+        "count": 0,
+        "denominator": 2880,
+        "rate": 0
+      },
+      "goldContradictedPromotionRate": {
+        "count": 0,
+        "denominator": 2880,
+        "rate": 0
+      },
+      "promotionUpperBound": {
+        "count": 0,
+        "denominator": 2880,
+        "rate": 0
+      },
+      "statement": "The true prevalence of useful guarded promotions is at most the promotion rate and at least the gold-confirmed imperative promotion rate in this sampled GUM train corpus; non-imperative promotions are candidate over-fire, not parser wins."
+    },
+    "instructionalVsGeneral": {
+      "bands": {
+        "general": {
+          "abstention": {
+            "count": 2688,
+            "denominator": 2688,
+            "rate": 1
+          },
+          "abstentionAmongStanzaNonVerb": {
+            "count": 2579,
+            "denominator": 2579,
+            "rate": 1
+          },
+          "abstentionReasons": [
+            {
+              "count": 2554,
+              "rate": 0.9501488095238095,
+              "reason": "abstained-spacy-nonverb"
+            },
+            {
+              "count": 109,
+              "rate": 0.04055059523809524,
+              "reason": "abstained-stanza-verb"
+            },
+            {
+              "count": 20,
+              "rate": 0.00744047619047619,
+              "reason": "abstained-span"
+            },
+            {
+              "count": 4,
+              "rate": 0.001488095238095238,
+              "reason": "abstained-spacy-verbform-Part"
+            },
+            {
+              "count": 1,
+              "rate": 0.0003720238095238095,
+              "reason": "abstained-spacy-verbform-Fin"
+            }
+          ],
+          "featureOrTreeOverfire": {
+            "count": 0,
+            "denominator": 2688,
+            "rate": 0
+          },
+          "featureOverfire": {
+            "count": 0,
+            "denominator": 2688,
+            "rate": 0
+          },
+          "goldConfirmedImperativePromotions": {
+            "count": 0,
+            "denominator": 2688,
+            "rate": 0
+          },
+          "goldContradictedPromotions": {
+            "count": 0,
+            "denominator": 2688,
+            "rate": 0
+          },
+          "leadingLemmaDistribution": [],
+          "promotion": {
+            "count": 0,
+            "denominator": 2688,
+            "rate": 0
+          },
+          "promotionAmongStanzaNonVerb": {
+            "count": 0,
+            "denominator": 2579,
+            "rate": 0
+          },
+          "sentenceCount": 2688,
+          "stanzaLeadingNonVerb": {
+            "count": 2579,
+            "denominator": 2688,
+            "rate": 0.9594494047619048
+          },
+          "treeOverfire": {
+            "count": 0,
+            "denominator": 2688,
+            "rate": 0
+          }
+        },
+        "instructional": {
+          "abstention": {
+            "count": 192,
+            "denominator": 192,
+            "rate": 1
+          },
+          "abstentionAmongStanzaNonVerb": {
+            "count": 145,
+            "denominator": 145,
+            "rate": 1
+          },
+          "abstentionReasons": [
+            {
+              "count": 143,
+              "rate": 0.7447916666666666,
+              "reason": "abstained-spacy-nonverb"
+            },
+            {
+              "count": 47,
+              "rate": 0.24479166666666666,
+              "reason": "abstained-stanza-verb"
+            },
+            {
+              "count": 1,
+              "rate": 0.005208333333333333,
+              "reason": "abstained-competing-finite-root"
+            },
+            {
+              "count": 1,
+              "rate": 0.005208333333333333,
+              "reason": "abstained-span"
+            }
+          ],
+          "featureOrTreeOverfire": {
+            "count": 0,
+            "denominator": 192,
+            "rate": 0
+          },
+          "featureOverfire": {
+            "count": 0,
+            "denominator": 192,
+            "rate": 0
+          },
+          "goldConfirmedImperativePromotions": {
+            "count": 0,
+            "denominator": 192,
+            "rate": 0
+          },
+          "goldContradictedPromotions": {
+            "count": 0,
+            "denominator": 192,
+            "rate": 0
+          },
+          "leadingLemmaDistribution": [],
+          "promotion": {
+            "count": 0,
+            "denominator": 192,
+            "rate": 0
+          },
+          "promotionAmongStanzaNonVerb": {
+            "count": 0,
+            "denominator": 145,
+            "rate": 0
+          },
+          "sentenceCount": 192,
+          "stanzaLeadingNonVerb": {
+            "count": 145,
+            "denominator": 192,
+            "rate": 0.7552083333333334
+          },
+          "treeOverfire": {
+            "count": 0,
+            "denominator": 192,
+            "rate": 0
+          }
+        }
+      },
+      "concentrationRatio": null,
+      "instructionalGenres": [
+        "whow"
+      ],
+      "read": "Guarded promotions are not concentrated in instructional prose on this sample."
+    },
+    "overall": {
+      "abstention": {
+        "count": 2880,
+        "denominator": 2880,
+        "rate": 1
+      },
+      "abstentionAmongStanzaNonVerb": {
+        "count": 2724,
+        "denominator": 2724,
+        "rate": 1
+      },
+      "abstentionReasons": [
+        {
+          "count": 2697,
+          "rate": 0.9364583333333333,
+          "reason": "abstained-spacy-nonverb"
+        },
+        {
+          "count": 156,
+          "rate": 0.05416666666666667,
+          "reason": "abstained-stanza-verb"
+        },
+        {
+          "count": 21,
+          "rate": 0.007291666666666667,
+          "reason": "abstained-span"
+        },
+        {
+          "count": 4,
+          "rate": 0.001388888888888889,
+          "reason": "abstained-spacy-verbform-Part"
+        },
+        {
+          "count": 1,
+          "rate": 0.00034722222222222224,
+          "reason": "abstained-competing-finite-root"
+        },
+        {
+          "count": 1,
+          "rate": 0.00034722222222222224,
+          "reason": "abstained-spacy-verbform-Fin"
+        }
+      ],
+      "featureOrTreeOverfire": {
+        "count": 0,
+        "denominator": 2880,
+        "rate": 0
+      },
+      "featureOverfire": {
+        "count": 0,
+        "denominator": 2880,
+        "rate": 0
+      },
+      "goldConfirmedImperativePromotions": {
+        "count": 0,
+        "denominator": 2880,
+        "rate": 0
+      },
+      "goldContradictedPromotions": {
+        "count": 0,
+        "denominator": 2880,
+        "rate": 0
+      },
+      "leadingLemmaDistribution": [],
+      "promotion": {
+        "count": 0,
+        "denominator": 2880,
+        "rate": 0
+      },
+      "promotionAmongStanzaNonVerb": {
+        "count": 0,
+        "denominator": 2724,
+        "rate": 0
+      },
+      "sentenceCount": 2880,
+      "stanzaLeadingNonVerb": {
+        "count": 2724,
+        "denominator": 2880,
+        "rate": 0.9458333333333333
+      },
+      "treeOverfire": {
+        "count": 0,
+        "denominator": 2880,
+        "rate": 0
+      }
+    },
+    "overfireCases": [],
+    "perGenre": {
+      "academic": {
+        "abstention": {
+          "count": 192,
+          "denominator": 192,
+          "rate": 1
+        },
+        "abstentionAmongStanzaNonVerb": {
+          "count": 189,
+          "denominator": 189,
+          "rate": 1
+        },
+        "abstentionReasons": [
+          {
+            "count": 181,
+            "rate": 0.9427083333333334,
+            "reason": "abstained-spacy-nonverb"
+          },
+          {
+            "count": 8,
+            "rate": 0.041666666666666664,
+            "reason": "abstained-span"
+          },
+          {
+            "count": 3,
+            "rate": 0.015625,
+            "reason": "abstained-stanza-verb"
+          }
+        ],
+        "featureOrTreeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "featureOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldConfirmedImperativePromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldContradictedPromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "leadingLemmaDistribution": [],
+        "promotion": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "promotionAmongStanzaNonVerb": {
+          "count": 0,
+          "denominator": 189,
+          "rate": 0
+        },
+        "sentenceCount": 192,
+        "stanzaLeadingNonVerb": {
+          "count": 189,
+          "denominator": 192,
+          "rate": 0.984375
+        },
+        "treeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        }
+      },
+      "bio": {
+        "abstention": {
+          "count": 192,
+          "denominator": 192,
+          "rate": 1
+        },
+        "abstentionAmongStanzaNonVerb": {
+          "count": 187,
+          "denominator": 187,
+          "rate": 1
+        },
+        "abstentionReasons": [
+          {
+            "count": 185,
+            "rate": 0.9635416666666666,
+            "reason": "abstained-spacy-nonverb"
+          },
+          {
+            "count": 5,
+            "rate": 0.026041666666666668,
+            "reason": "abstained-stanza-verb"
+          },
+          {
+            "count": 1,
+            "rate": 0.005208333333333333,
+            "reason": "abstained-spacy-verbform-Fin"
+          },
+          {
+            "count": 1,
+            "rate": 0.005208333333333333,
+            "reason": "abstained-span"
+          }
+        ],
+        "featureOrTreeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "featureOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldConfirmedImperativePromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldContradictedPromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "leadingLemmaDistribution": [],
+        "promotion": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "promotionAmongStanzaNonVerb": {
+          "count": 0,
+          "denominator": 187,
+          "rate": 0
+        },
+        "sentenceCount": 192,
+        "stanzaLeadingNonVerb": {
+          "count": 187,
+          "denominator": 192,
+          "rate": 0.9739583333333334
+        },
+        "treeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        }
+      },
+      "conversation": {
+        "abstention": {
+          "count": 192,
+          "denominator": 192,
+          "rate": 1
+        },
+        "abstentionAmongStanzaNonVerb": {
+          "count": 186,
+          "denominator": 186,
+          "rate": 1
+        },
+        "abstentionReasons": [
+          {
+            "count": 186,
+            "rate": 0.96875,
+            "reason": "abstained-spacy-nonverb"
+          },
+          {
+            "count": 6,
+            "rate": 0.03125,
+            "reason": "abstained-stanza-verb"
+          }
+        ],
+        "featureOrTreeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "featureOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldConfirmedImperativePromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldContradictedPromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "leadingLemmaDistribution": [],
+        "promotion": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "promotionAmongStanzaNonVerb": {
+          "count": 0,
+          "denominator": 186,
+          "rate": 0
+        },
+        "sentenceCount": 192,
+        "stanzaLeadingNonVerb": {
+          "count": 186,
+          "denominator": 192,
+          "rate": 0.96875
+        },
+        "treeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        }
+      },
+      "court": {
+        "abstention": {
+          "count": 192,
+          "denominator": 192,
+          "rate": 1
+        },
+        "abstentionAmongStanzaNonVerb": {
+          "count": 188,
+          "denominator": 188,
+          "rate": 1
+        },
+        "abstentionReasons": [
+          {
+            "count": 188,
+            "rate": 0.9791666666666666,
+            "reason": "abstained-spacy-nonverb"
+          },
+          {
+            "count": 4,
+            "rate": 0.020833333333333332,
+            "reason": "abstained-stanza-verb"
+          }
+        ],
+        "featureOrTreeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "featureOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldConfirmedImperativePromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldContradictedPromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "leadingLemmaDistribution": [],
+        "promotion": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "promotionAmongStanzaNonVerb": {
+          "count": 0,
+          "denominator": 188,
+          "rate": 0
+        },
+        "sentenceCount": 192,
+        "stanzaLeadingNonVerb": {
+          "count": 188,
+          "denominator": 192,
+          "rate": 0.9791666666666666
+        },
+        "treeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        }
+      },
+      "essay": {
+        "abstention": {
+          "count": 192,
+          "denominator": 192,
+          "rate": 1
+        },
+        "abstentionAmongStanzaNonVerb": {
+          "count": 175,
+          "denominator": 175,
+          "rate": 1
+        },
+        "abstentionReasons": [
+          {
+            "count": 170,
+            "rate": 0.8854166666666666,
+            "reason": "abstained-spacy-nonverb"
+          },
+          {
+            "count": 17,
+            "rate": 0.08854166666666667,
+            "reason": "abstained-stanza-verb"
+          },
+          {
+            "count": 4,
+            "rate": 0.020833333333333332,
+            "reason": "abstained-span"
+          },
+          {
+            "count": 1,
+            "rate": 0.005208333333333333,
+            "reason": "abstained-spacy-verbform-Part"
+          }
+        ],
+        "featureOrTreeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "featureOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldConfirmedImperativePromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldContradictedPromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "leadingLemmaDistribution": [],
+        "promotion": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "promotionAmongStanzaNonVerb": {
+          "count": 0,
+          "denominator": 175,
+          "rate": 0
+        },
+        "sentenceCount": 192,
+        "stanzaLeadingNonVerb": {
+          "count": 175,
+          "denominator": 192,
+          "rate": 0.9114583333333334
+        },
+        "treeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        }
+      },
+      "fiction": {
+        "abstention": {
+          "count": 192,
+          "denominator": 192,
+          "rate": 1
+        },
+        "abstentionAmongStanzaNonVerb": {
+          "count": 188,
+          "denominator": 188,
+          "rate": 1
+        },
+        "abstentionReasons": [
+          {
+            "count": 188,
+            "rate": 0.9791666666666666,
+            "reason": "abstained-spacy-nonverb"
+          },
+          {
+            "count": 4,
+            "rate": 0.020833333333333332,
+            "reason": "abstained-stanza-verb"
+          }
+        ],
+        "featureOrTreeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "featureOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldConfirmedImperativePromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldContradictedPromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "leadingLemmaDistribution": [],
+        "promotion": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "promotionAmongStanzaNonVerb": {
+          "count": 0,
+          "denominator": 188,
+          "rate": 0
+        },
+        "sentenceCount": 192,
+        "stanzaLeadingNonVerb": {
+          "count": 188,
+          "denominator": 192,
+          "rate": 0.9791666666666666
+        },
+        "treeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        }
+      },
+      "interview": {
+        "abstention": {
+          "count": 192,
+          "denominator": 192,
+          "rate": 1
+        },
+        "abstentionAmongStanzaNonVerb": {
+          "count": 182,
+          "denominator": 182,
+          "rate": 1
+        },
+        "abstentionReasons": [
+          {
+            "count": 181,
+            "rate": 0.9427083333333334,
+            "reason": "abstained-spacy-nonverb"
+          },
+          {
+            "count": 10,
+            "rate": 0.052083333333333336,
+            "reason": "abstained-stanza-verb"
+          },
+          {
+            "count": 1,
+            "rate": 0.005208333333333333,
+            "reason": "abstained-span"
+          }
+        ],
+        "featureOrTreeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "featureOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldConfirmedImperativePromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldContradictedPromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "leadingLemmaDistribution": [],
+        "promotion": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "promotionAmongStanzaNonVerb": {
+          "count": 0,
+          "denominator": 182,
+          "rate": 0
+        },
+        "sentenceCount": 192,
+        "stanzaLeadingNonVerb": {
+          "count": 182,
+          "denominator": 192,
+          "rate": 0.9479166666666666
+        },
+        "treeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        }
+      },
+      "letter": {
+        "abstention": {
+          "count": 192,
+          "denominator": 192,
+          "rate": 1
+        },
+        "abstentionAmongStanzaNonVerb": {
+          "count": 182,
+          "denominator": 182,
+          "rate": 1
+        },
+        "abstentionReasons": [
+          {
+            "count": 180,
+            "rate": 0.9375,
+            "reason": "abstained-spacy-nonverb"
+          },
+          {
+            "count": 10,
+            "rate": 0.052083333333333336,
+            "reason": "abstained-stanza-verb"
+          },
+          {
+            "count": 2,
+            "rate": 0.010416666666666666,
+            "reason": "abstained-span"
+          }
+        ],
+        "featureOrTreeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "featureOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldConfirmedImperativePromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldContradictedPromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "leadingLemmaDistribution": [],
+        "promotion": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "promotionAmongStanzaNonVerb": {
+          "count": 0,
+          "denominator": 182,
+          "rate": 0
+        },
+        "sentenceCount": 192,
+        "stanzaLeadingNonVerb": {
+          "count": 182,
+          "denominator": 192,
+          "rate": 0.9479166666666666
+        },
+        "treeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        }
+      },
+      "news": {
+        "abstention": {
+          "count": 192,
+          "denominator": 192,
+          "rate": 1
+        },
+        "abstentionAmongStanzaNonVerb": {
+          "count": 186,
+          "denominator": 186,
+          "rate": 1
+        },
+        "abstentionReasons": [
+          {
+            "count": 185,
+            "rate": 0.9635416666666666,
+            "reason": "abstained-spacy-nonverb"
+          },
+          {
+            "count": 6,
+            "rate": 0.03125,
+            "reason": "abstained-stanza-verb"
+          },
+          {
+            "count": 1,
+            "rate": 0.005208333333333333,
+            "reason": "abstained-span"
+          }
+        ],
+        "featureOrTreeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "featureOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldConfirmedImperativePromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldContradictedPromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "leadingLemmaDistribution": [],
+        "promotion": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "promotionAmongStanzaNonVerb": {
+          "count": 0,
+          "denominator": 186,
+          "rate": 0
+        },
+        "sentenceCount": 192,
+        "stanzaLeadingNonVerb": {
+          "count": 186,
+          "denominator": 192,
+          "rate": 0.96875
+        },
+        "treeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        }
+      },
+      "podcast": {
+        "abstention": {
+          "count": 192,
+          "denominator": 192,
+          "rate": 1
+        },
+        "abstentionAmongStanzaNonVerb": {
+          "count": 191,
+          "denominator": 191,
+          "rate": 1
+        },
+        "abstentionReasons": [
+          {
+            "count": 190,
+            "rate": 0.9895833333333334,
+            "reason": "abstained-spacy-nonverb"
+          },
+          {
+            "count": 1,
+            "rate": 0.005208333333333333,
+            "reason": "abstained-spacy-verbform-Part"
+          },
+          {
+            "count": 1,
+            "rate": 0.005208333333333333,
+            "reason": "abstained-stanza-verb"
+          }
+        ],
+        "featureOrTreeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "featureOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldConfirmedImperativePromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldContradictedPromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "leadingLemmaDistribution": [],
+        "promotion": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "promotionAmongStanzaNonVerb": {
+          "count": 0,
+          "denominator": 191,
+          "rate": 0
+        },
+        "sentenceCount": 192,
+        "stanzaLeadingNonVerb": {
+          "count": 191,
+          "denominator": 192,
+          "rate": 0.9947916666666666
+        },
+        "treeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        }
+      },
+      "speech": {
+        "abstention": {
+          "count": 192,
+          "denominator": 192,
+          "rate": 1
+        },
+        "abstentionAmongStanzaNonVerb": {
+          "count": 187,
+          "denominator": 187,
+          "rate": 1
+        },
+        "abstentionReasons": [
+          {
+            "count": 186,
+            "rate": 0.96875,
+            "reason": "abstained-spacy-nonverb"
+          },
+          {
+            "count": 5,
+            "rate": 0.026041666666666668,
+            "reason": "abstained-stanza-verb"
+          },
+          {
+            "count": 1,
+            "rate": 0.005208333333333333,
+            "reason": "abstained-spacy-verbform-Part"
+          }
+        ],
+        "featureOrTreeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "featureOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldConfirmedImperativePromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldContradictedPromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "leadingLemmaDistribution": [],
+        "promotion": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "promotionAmongStanzaNonVerb": {
+          "count": 0,
+          "denominator": 187,
+          "rate": 0
+        },
+        "sentenceCount": 192,
+        "stanzaLeadingNonVerb": {
+          "count": 187,
+          "denominator": 192,
+          "rate": 0.9739583333333334
+        },
+        "treeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        }
+      },
+      "textbook": {
+        "abstention": {
+          "count": 192,
+          "denominator": 192,
+          "rate": 1
+        },
+        "abstentionAmongStanzaNonVerb": {
+          "count": 182,
+          "denominator": 182,
+          "rate": 1
+        },
+        "abstentionReasons": [
+          {
+            "count": 181,
+            "rate": 0.9427083333333334,
+            "reason": "abstained-spacy-nonverb"
+          },
+          {
+            "count": 10,
+            "rate": 0.052083333333333336,
+            "reason": "abstained-stanza-verb"
+          },
+          {
+            "count": 1,
+            "rate": 0.005208333333333333,
+            "reason": "abstained-spacy-verbform-Part"
+          }
+        ],
+        "featureOrTreeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "featureOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldConfirmedImperativePromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldContradictedPromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "leadingLemmaDistribution": [],
+        "promotion": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "promotionAmongStanzaNonVerb": {
+          "count": 0,
+          "denominator": 182,
+          "rate": 0
+        },
+        "sentenceCount": 192,
+        "stanzaLeadingNonVerb": {
+          "count": 182,
+          "denominator": 192,
+          "rate": 0.9479166666666666
+        },
+        "treeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        }
+      },
+      "vlog": {
+        "abstention": {
+          "count": 192,
+          "denominator": 192,
+          "rate": 1
+        },
+        "abstentionAmongStanzaNonVerb": {
+          "count": 184,
+          "denominator": 184,
+          "rate": 1
+        },
+        "abstentionReasons": [
+          {
+            "count": 183,
+            "rate": 0.953125,
+            "reason": "abstained-spacy-nonverb"
+          },
+          {
+            "count": 8,
+            "rate": 0.041666666666666664,
+            "reason": "abstained-stanza-verb"
+          },
+          {
+            "count": 1,
+            "rate": 0.005208333333333333,
+            "reason": "abstained-span"
+          }
+        ],
+        "featureOrTreeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "featureOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldConfirmedImperativePromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldContradictedPromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "leadingLemmaDistribution": [],
+        "promotion": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "promotionAmongStanzaNonVerb": {
+          "count": 0,
+          "denominator": 184,
+          "rate": 0
+        },
+        "sentenceCount": 192,
+        "stanzaLeadingNonVerb": {
+          "count": 184,
+          "denominator": 192,
+          "rate": 0.9583333333333334
+        },
+        "treeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        }
+      },
+      "voyage": {
+        "abstention": {
+          "count": 192,
+          "denominator": 192,
+          "rate": 1
+        },
+        "abstentionAmongStanzaNonVerb": {
+          "count": 172,
+          "denominator": 172,
+          "rate": 1
+        },
+        "abstentionReasons": [
+          {
+            "count": 170,
+            "rate": 0.8854166666666666,
+            "reason": "abstained-spacy-nonverb"
+          },
+          {
+            "count": 20,
+            "rate": 0.10416666666666667,
+            "reason": "abstained-stanza-verb"
+          },
+          {
+            "count": 2,
+            "rate": 0.010416666666666666,
+            "reason": "abstained-span"
+          }
+        ],
+        "featureOrTreeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "featureOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldConfirmedImperativePromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldContradictedPromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "leadingLemmaDistribution": [],
+        "promotion": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "promotionAmongStanzaNonVerb": {
+          "count": 0,
+          "denominator": 172,
+          "rate": 0
+        },
+        "sentenceCount": 192,
+        "stanzaLeadingNonVerb": {
+          "count": 172,
+          "denominator": 192,
+          "rate": 0.8958333333333334
+        },
+        "treeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        }
+      },
+      "whow": {
+        "abstention": {
+          "count": 192,
+          "denominator": 192,
+          "rate": 1
+        },
+        "abstentionAmongStanzaNonVerb": {
+          "count": 145,
+          "denominator": 145,
+          "rate": 1
+        },
+        "abstentionReasons": [
+          {
+            "count": 143,
+            "rate": 0.7447916666666666,
+            "reason": "abstained-spacy-nonverb"
+          },
+          {
+            "count": 47,
+            "rate": 0.24479166666666666,
+            "reason": "abstained-stanza-verb"
+          },
+          {
+            "count": 1,
+            "rate": 0.005208333333333333,
+            "reason": "abstained-competing-finite-root"
+          },
+          {
+            "count": 1,
+            "rate": 0.005208333333333333,
+            "reason": "abstained-span"
+          }
+        ],
+        "featureOrTreeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "featureOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldConfirmedImperativePromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "goldContradictedPromotions": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "leadingLemmaDistribution": [],
+        "promotion": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        },
+        "promotionAmongStanzaNonVerb": {
+          "count": 0,
+          "denominator": 145,
+          "rate": 0
+        },
+        "sentenceCount": 192,
+        "stanzaLeadingNonVerb": {
+          "count": 145,
+          "denominator": 192,
+          "rate": 0.7552083333333334
+        },
+        "treeOverfire": {
+          "count": 0,
+          "denominator": 192,
+          "rate": 0
+        }
+      }
+    },
+    "promotedCandidates": [],
+    "rawCandidateSample": []
+  },
+  "raw": {
+    "override": {
+      "candidate": "stanza-combined-spacy-variant-b-guarded",
+      "determinism": {
+        "byteIdenticalTwice": true,
+        "firstHash": "821bdc0d4b3e696cc18bfe086bb8992d70e280c0c2cdd2bc0ff6ad63c013506a",
+        "secondHash": "821bdc0d4b3e696cc18bfe086bb8992d70e280c0c2cdd2bc0ff6ad63c013506a"
+      },
+      "latency": {
+        "averageElapsedMs": 331027.5,
+        "firstElapsedMs": 330473,
+        "secondElapsedMs": 331582,
+        "sentencesPerSecond": 8.700183519496115
+      },
+      "tool": {
+        "backend": "stanza-benepar",
+        "beneparModel": "benepar_en3",
+        "leadingPosOverride": {
+          "enabled": true,
+          "mode": "spacy-variant-b",
+          "spacyModel": "en_core_web_trf"
+        },
+        "stanzaModelDir": "/tmp/aaw-stanza-resources",
+        "stanzaNerPackage": "ontonotes-ww-multi_nocharlm",
+        "stanzaPackage": "combined",
+        "stanzaProcessors": "tokenize,mwt,pos,lemma,depparse",
+        "versions": {
+          "benepar": "0.2.0",
+          "spacy": "3.8.7",
+          "stanza": "1.10.1"
+        }
+      }
+    }
+  },
+  "read": {
+    "boundedNaturalPrevalence": "The promotion rate is an upper bound on the natural prevalence of the targeted imperative-initial error; gold-confirmed imperative promotions are the lower measured bound on useful promotions in this sample.",
+    "caveat": "Promotion/disagreement is an imperfect proxy: it bounds, not pins, the true natural rate of imperative-initial parser errors.",
+    "decision": "Report only; do not flip a parser default from this measurement.",
+    "headline": {
+      "featureOrTreeOverfire": {
+        "count": 0,
+        "denominator": 2880,
+        "rate": 0
+      },
+      "goldConfirmedImperativePromotions": {
+        "count": 0,
+        "denominator": 2880,
+        "rate": 0
+      },
+      "goldContradictedPromotions": {
+        "count": 0,
+        "denominator": 2880,
+        "rate": 0
+      },
+      "promotionUpperBound": {
+        "count": 0,
+        "denominator": 2880,
+        "rate": 0
+      }
+    },
+    "instructionalVsGeneral": {
+      "concentrationRatio": null,
+      "read": "Guarded promotions are not concentrated in instructional prose on this sample."
+    }
+  },
+  "run": {
+    "concurrency": 2,
+    "queueLimit": 4096,
+    "samplePerGenre": 192
+  },
+  "sample": {
+    "perGenre": {
+      "academic": 192,
+      "bio": 192,
+      "conversation": 192,
+      "court": 192,
+      "essay": 192,
+      "fiction": 192,
+      "interview": 192,
+      "letter": 192,
+      "news": 192,
+      "podcast": 192,
+      "speech": 192,
+      "textbook": 192,
+      "vlog": 192,
+      "voyage": 192,
+      "whow": 192
+    },
+    "samplePerGenre": 192,
+    "totalSentences": 2880
+  },
+  "schemaVersion": "aaw/imperative-natural-prevalence/v0",
+  "source": {
+    "corpusRoots": [
+      "../../../../private/tmp/aaw-ud-sources/en_gum-ud-train.conllu"
+    ],
+    "note": "GUM train CoNLL-U provides natural text, genre metadata, and UD gold for feature/root over-fire checks; no gold is sent to the worker."
+  }
+}
