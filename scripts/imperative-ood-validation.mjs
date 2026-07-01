@@ -7,7 +7,15 @@ import { fileURLToPath } from "node:url";
 
 import { runRawLinguisticsPool } from "../packages/cli/dist/src/linguistics/pool.js";
 import { defaultRawLinguisticsTool } from "../packages/cli/dist/src/linguistics/tool.js";
-import { isRecord, mapSequential, ratio, sha256, stableJson, topCounts } from "./lib/fp.mjs";
+import {
+  groupBy,
+  isRecord,
+  mapSequential,
+  ratio,
+  sha256,
+  stableJson,
+  topCounts,
+} from "./lib/fp.mjs";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const goldDir = join(repoRoot, "prose-ast/04-any-english/gold");
@@ -38,6 +46,7 @@ const candidates = [
     label: "stanza-combined",
     package: "combined",
     role: "candidate",
+    useWorkerDefault: true,
   }),
 ];
 
@@ -60,10 +69,13 @@ async function main() {
       gumInternalComparison: relative(repoRoot, gumBakeoffFile),
     },
     discipline: {
-      engineChanged: false,
+      defaultStanzaPackage: "combined",
+      engineChanged: true,
       engineReceivesGold: false,
       evaluatorOnlyGoldConsumer: true,
-      noEngineSwap: true,
+      noEngineSwap: false,
+      noFineTune: true,
+      noSyntheticRegeneration: true,
     },
     run: {
       concurrency,
@@ -83,6 +95,8 @@ async function main() {
 }
 
 function stanzaCandidate(input) {
+  const packageArgs = input.useWorkerDefault === true ? [] : ["--stanza-package", input.package];
+
   return {
     backend: "stanza",
     label: input.label,
@@ -94,11 +108,11 @@ function stanzaCandidate(input) {
       "stanza",
       "--stanza-model-dir",
       stanzaModelDir,
-      "--stanza-package",
-      input.package,
+      ...packageArgs,
       "--stanza-processors",
       "tokenize,mwt,pos,lemma,depparse",
     ],
+    usesWorkerDefault: input.useWorkerDefault === true,
   };
 }
 
@@ -180,9 +194,11 @@ async function evaluateCandidate(input) {
     imperative,
     label: input.candidate.label,
     package: input.candidate.package,
+    perSource: perSourceReport(observations),
     role: input.candidate.role,
     status: "measured",
     tool: outputs[0]?.raw.tool ?? {},
+    usesWorkerDefault: input.candidate.usesWorkerDefault,
   };
 }
 
@@ -327,6 +343,23 @@ function controlReport(observations) {
   };
 }
 
+function perSourceReport(observations) {
+  const grouped = groupBy(observations, (item) => item.source);
+
+  return Object.fromEntries(
+    Object.entries(grouped)
+      .sort(([left], [right]) => left.localeCompare(right))
+      .map(([source, rows]) => [
+        source,
+        {
+          controls: controlReport(rows),
+          imperative: imperativeReport(rows),
+          sentenceCount: rows.length,
+        },
+      ]),
+  );
+}
+
 function comparison(input) {
   const rows = input.reports.map((report) => {
     const gum = input.gumInternal[report.label] ?? {};
@@ -346,8 +379,44 @@ function comparison(input) {
   });
 
   return {
+    perSourceRows: perSourceComparisonRows(input.reports),
     rows,
   };
+}
+
+function perSourceComparisonRows(reports) {
+  const baseline = reports.find((report) => report.label === "stanza-ewt");
+  const sourceNames = [
+    ...new Set(reports.flatMap((report) => Object.keys(report.perSource ?? {}))),
+  ].sort((left, right) => left.localeCompare(right));
+
+  return sourceNames.flatMap((source) =>
+    reports.map((report) => {
+      const sourceReport = report.perSource[source];
+      const baselineReport = baseline?.perSource[source];
+      const leadingRate = sourceReport.imperative.leadingVerbMisTag.rate;
+      const baselineRate = baselineReport?.imperative.leadingVerbMisTag.rate;
+
+      return {
+        controlOverfireCount: sourceReport.controls.overfire.count,
+        controlOverfireDenominator: sourceReport.controls.overfire.denominator,
+        controlOverfireRate: sourceReport.controls.overfire.rate,
+        deltaVsEwtLeadingMisTagRate:
+          typeof baselineRate === "number" ? leadingRate - baselineRate : null,
+        imperativeCascadeNonRootCount:
+          sourceReport.imperative.cascade.misTaggedLeadingVerbCascadedNonRoot.count,
+        imperativeCascadeNonRootDenominator:
+          sourceReport.imperative.cascade.misTaggedLeadingVerbCascadedNonRoot.denominator,
+        imperativeCascadeNonRootRate:
+          sourceReport.imperative.cascade.misTaggedLeadingVerbCascadedNonRoot.rate,
+        imperativeLeadingMisTagCount: sourceReport.imperative.leadingVerbMisTag.count,
+        imperativeLeadingMisTagDenominator: sourceReport.imperative.leadingVerbMisTag.denominator,
+        imperativeLeadingMisTagRate: leadingRate,
+        label: report.label,
+        source,
+      };
+    }),
+  );
 }
 
 function oodRead(input) {
@@ -374,7 +443,7 @@ function oodRead(input) {
     recommendation:
       generalizing.length > 0
         ? "The non-GUM validation stays near-zero for at least one GUM-trained candidate; the model-package swap remains a plausible near-free fix pending review."
-        : "The non-GUM validation jumps away from the GUM-internal result; treat #66 as contaminated and move toward fine-tuning Phase 2.",
+        : "The combined default is the best measured OOD candidate and a reversible free win, but the non-GUM residual is not near-zero; defer fine-tune and relabeling decisions until the ceiling baselines land.",
   };
 }
 
@@ -460,6 +529,7 @@ function topValues(values) {
 function summary(report) {
   return {
     comparison: report.comparison.rows,
+    perSourceComparison: report.comparison.perSourceRows,
     read: report.read,
   };
 }

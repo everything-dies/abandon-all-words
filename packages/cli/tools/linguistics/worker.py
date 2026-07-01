@@ -71,7 +71,7 @@ def parse_args(argv: Optional[Sequence[str]]) -> argparse.Namespace:
         "--stanza-model-dir",
         default=os.environ.get("AAW_STANZA_MODEL_DIR", "/tmp/aaw-stanza-resources"),
     )
-    parser.add_argument("--stanza-package", default="ewt")
+    parser.add_argument("--stanza-package", default="combined")
     parser.add_argument("--stanza-ner-package", default="ontonotes-ww-multi_nocharlm")
     parser.add_argument("--stanza-processors", default="tokenize,mwt,pos,lemma,depparse,ner")
 
