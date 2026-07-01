@@ -71,7 +71,7 @@ def parse_args(argv: Optional[Sequence[str]]) -> argparse.Namespace:
     parser.add_argument("--benepar-model", default="benepar_en3")
     parser.add_argument(
         "--leading-pos-override",
-        choices=["off", "spacy-variant-b"],
+        choices=["off", "spacy-variant-b", "benepar-preterminal"],
         default="off",
     )
     parser.add_argument(
@@ -277,6 +277,7 @@ class StanzaBeneparBackend:
         analyses = stanza_analyses(sentences=sentences, nlp=self._stanza_nlp)
         analyses = apply_leading_pos_override(
             analyses=analyses,
+            benepar_nlp=self._benepar_nlp,
             override=self._leading_pos_override,
             sentences=sentences,
             stanza_nlp=self._stanza_nlp,
@@ -415,6 +416,7 @@ class StanzaAnalysis:
 class LeadingPosOverride(Protocol):
     def apply(
         self,
+        benepar_nlp: Any,
         sentences: Sequence[SentenceInput],
         analyses: Sequence[StanzaAnalysis],
         stanza_nlp: Any,
@@ -429,6 +431,7 @@ class SpacyVariantBLeadingPosOverride:
 
     def apply(
         self,
+        benepar_nlp: Any,
         sentences: Sequence[SentenceInput],
         analyses: Sequence[StanzaAnalysis],
         stanza_nlp: Any,
@@ -446,11 +449,41 @@ class SpacyVariantBLeadingPosOverride:
         ]
 
 
+class BeneparPreterminalLeadingPosOverride:
+    def apply(
+        self,
+        benepar_nlp: Any,
+        sentences: Sequence[SentenceInput],
+        analyses: Sequence[StanzaAnalysis],
+        stanza_nlp: Any,
+    ) -> Sequence[StanzaAnalysis]:
+        docs = [
+            benepar_doc_from_stanza(
+                analysis=analysis,
+                vocab=benepar_nlp.vocab,
+            )
+            for analysis in analyses
+        ]
+        parsed_docs = list(benepar_nlp.pipe(docs))
+
+        return [
+            apply_benepar_preterminal_decision(
+                analysis=analysis,
+                benepar_preterminal=first_preterminal_for_benepar_doc(doc),
+                sentence=sentence,
+                stanza_nlp=stanza_nlp,
+            )
+            for sentence, analysis, doc in zip(sentences, analyses, parsed_docs)
+        ]
+
+
 @dataclass(frozen=True)
 class LeadingPosOverrideDecision:
+    benepar_preterminal: str
     code: str
     competing_finite_root: bool
     lemma: str
+    mode: str
     promoted: bool
     reason: str
     span: Optional["FixturePart"]
@@ -475,10 +508,11 @@ class LeadingPosOverrideDecision:
 
     def event(self, sentence: SentenceInput) -> JsonObject:
         return {
+            "beneparPreterminal": self.benepar_preterminal,
             "competingFiniteRoot": self.competing_finite_root,
             "id": sentence.id,
             "lemma": self.lemma,
-            "mode": "spacy-variant-b",
+            "mode": self.mode,
             "promoted": self.promoted,
             "reason": self.reason,
             "spacyPos": self.spacy_pos,
@@ -493,6 +527,8 @@ class LeadingPosOverrideDecision:
 def leading_pos_override_for(config: ToolConfig) -> Optional[LeadingPosOverride]:
     if config.leading_pos_override == "spacy-variant-b":
         return SpacyVariantBLeadingPosOverride(config)
+    if config.leading_pos_override == "benepar-preterminal":
+        return BeneparPreterminalLeadingPosOverride()
 
     return None
 
@@ -511,6 +547,7 @@ def leading_pos_override_tool(config: ToolConfig) -> JsonObject:
 
 def apply_leading_pos_override(
     analyses: Sequence[StanzaAnalysis],
+    benepar_nlp: Any,
     override: Optional[LeadingPosOverride],
     sentences: Sequence[SentenceInput],
     stanza_nlp: Any,
@@ -518,7 +555,12 @@ def apply_leading_pos_override(
     return (
         analyses
         if override is None
-        else override.apply(sentences=sentences, analyses=analyses, stanza_nlp=stanza_nlp)
+        else override.apply(
+            benepar_nlp=benepar_nlp,
+            sentences=sentences,
+            analyses=analyses,
+            stanza_nlp=stanza_nlp,
+        )
     )
 
 
@@ -536,6 +578,36 @@ def apply_spacy_variant_b_decision(
         leading_span=leading_span,
         leading_word=leading_word,
         spacy_token=spacy_token,
+    )
+
+    if decision.promoted and leading_word is not None:
+        force_leading_verb(word=leading_word, lemma=decision.lemma)
+        stanza_nlp.processors["depparse"].process(analysis.doc)
+
+    return replace(
+        analysis,
+        diagnostics=[*analysis.diagnostics, decision.diagnostic(sentence)],
+        override_events=[*analysis.override_events, decision.event(sentence)],
+        token_diagnostics={
+            **analysis.token_diagnostics,
+            **({0: [decision.diagnostic(sentence)]} if decision.promoted else {}),
+        },
+    )
+
+
+def apply_benepar_preterminal_decision(
+    analysis: StanzaAnalysis,
+    benepar_preterminal: str,
+    sentence: SentenceInput,
+    stanza_nlp: Any,
+) -> StanzaAnalysis:
+    leading_word = analysis.words[0] if analysis.words else None
+    leading_span = analysis.word_spans[0] if analysis.word_spans else None
+    decision = benepar_preterminal_decision(
+        analysis=analysis,
+        benepar_preterminal=benepar_preterminal,
+        leading_span=leading_span,
+        leading_word=leading_word,
     )
 
     if decision.promoted and leading_word is not None:
@@ -608,9 +680,11 @@ def spacy_variant_b_decision(
     )
 
     return LeadingPosOverrideDecision(
+        benepar_preterminal="missing",
         code="promoted" if promoted else "abstained",
         competing_finite_root=competing_finite_root,
         lemma=base_lemma(spacy_token=spacy_token, stanza_word=leading_word),
+        mode="spacy-variant-b",
         promoted=promoted,
         reason=reason,
         span=leading_span,
@@ -618,6 +692,56 @@ def spacy_variant_b_decision(
         spacy_tag=spacy_tag or "missing",
         spacy_text="" if spacy_token is None else str(spacy_token.text),
         spacy_verb_form=spacy_verb_form,
+        stanza_pos=stanza_pos or "missing",
+        stanza_text="" if leading_word is None else str(leading_word.text),
+    )
+
+
+def benepar_preterminal_decision(
+    analysis: StanzaAnalysis,
+    benepar_preterminal: str,
+    leading_span: Optional["FixturePart"],
+    leading_word: Optional[Any],
+) -> LeadingPosOverrideDecision:
+    stanza_pos = "" if leading_word is None else str(getattr(leading_word, "upos", ""))
+    competing_finite_root = has_competing_finite_main_clause_root(analysis=analysis)
+    promoted = (
+        leading_word is not None
+        and stanza_pos != "VERB"
+        and benepar_preterminal == "VB"
+        and not competing_finite_root
+    )
+    reason = (
+        "promoted"
+        if promoted
+        else (
+            "abstained-span"
+            if leading_span is None
+            else (
+                "abstained-stanza-verb"
+                if stanza_pos == "VERB"
+                else (
+                    "abstained-benepar-non-vb"
+                    if benepar_preterminal != "VB"
+                    else "abstained-competing-finite-root"
+                )
+            )
+        )
+    )
+
+    return LeadingPosOverrideDecision(
+        benepar_preterminal=benepar_preterminal or "missing",
+        code="promoted" if promoted else "abstained",
+        competing_finite_root=competing_finite_root,
+        lemma=base_lemma(spacy_token=None, stanza_word=leading_word),
+        mode="benepar-preterminal",
+        promoted=promoted,
+        reason=reason,
+        span=leading_span,
+        spacy_pos="missing",
+        spacy_tag="missing",
+        spacy_text="",
+        spacy_verb_form=[],
         stanza_pos=stanza_pos or "missing",
         stanza_text="" if leading_word is None else str(leading_word.text),
     )
@@ -923,6 +1047,38 @@ def constituency_for_benepar_doc(doc: Any) -> object:
     span = spans[0] if spans else doc[:]
 
     return constituency_for(span)
+
+
+def first_preterminal_for_benepar_doc(doc: Any) -> str:
+    constituency = constituency_for_benepar_doc(doc)
+    parse = constituency.get("parse") if isinstance(constituency, dict) else None
+
+    return first_preterminal_for_parse(parse) if isinstance(parse, str) else ""
+
+
+def first_preterminal_for_parse(parse: str) -> str:
+    from nltk.tree import Tree  # type: ignore[import-untyped]
+
+    return first_preterminal_for_tree(Tree.fromstring(parse))
+
+
+def first_preterminal_for_tree(tree: object) -> str:
+    if isinstance(tree, str):
+        return ""
+
+    children = list(tree)
+
+    if len(children) == 1 and isinstance(children[0], str):
+        return str(tree.label())
+
+    return next(
+        (
+            label
+            for label in (first_preterminal_for_tree(child) for child in children)
+            if label
+        ),
+        "",
+    )
 
 
 def ptb_leaf_count(parse: str) -> int:

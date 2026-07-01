@@ -15,6 +15,7 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const goldDir = join(repoRoot, "prose-ast/04-any-english/gold");
 const resultsDir = join(repoRoot, "prose-ast/04-any-english/results");
 const outFile = join(resultsDir, "imperative-variant-b-gated.json");
+const bakeoffFile = join(resultsDir, "imperative-arbiter-bakeoff.json");
 const treeFile = join(resultsDir, "imperative-variant-b-reparsed-trees.json");
 const pythonCommand = process.env.AAW_VARIANT_B_PYTHON ?? "/tmp/aaw-linguistics-venv/bin/python";
 const stanzaModelDir = process.env.AAW_STANZA_MODEL_DIR ?? "/tmp/aaw-stanza-resources";
@@ -44,6 +45,12 @@ const adversarialDeclaratives = [
 ];
 
 async function main() {
+  if (process.env.AAW_VARIANT_B_BAKEOFF === "1") {
+    await mainBakeoff();
+
+    return;
+  }
+
   const records = await readRecords();
   const jobs = records.map(jobFor);
   const baseline = await measuredRawRun({
@@ -78,6 +85,55 @@ async function main() {
   process.stdout.write(`${stableJson(summary(report))}\n`);
 }
 
+async function mainBakeoff() {
+  const records = await readRecords();
+  const jobs = records.map(jobFor);
+  const baseline = await measuredRawRun({
+    candidate: baselineCandidate(),
+    jobs,
+  });
+  const spacyVariantB = await measuredRawRun({
+    candidate: overrideCandidate({
+      label: "stanza-combined-spacy-variant-b-gated",
+      mode: "spacy-variant-b",
+    }),
+    jobs,
+  });
+  const beneparPreterminal = await measuredRawRun({
+    candidate: overrideCandidate({
+      label: "stanza-combined-benepar-preterminal-gated",
+      mode: "benepar-preterminal",
+    }),
+    jobs,
+  });
+  const spacyObservations = records.map((record, index) =>
+    observation({
+      baseline: baseline.outputs[index]?.output,
+      override: spacyVariantB.outputs[index]?.output,
+      record,
+    }),
+  );
+  const beneparObservations = records.map((record, index) =>
+    observation({
+      baseline: baseline.outputs[index]?.output,
+      override: beneparPreterminal.outputs[index]?.output,
+      record,
+    }),
+  );
+  const report = bakeoffReportFor({
+    baseline,
+    beneparObservations,
+    beneparPreterminal,
+    spacyObservations,
+    spacyVariantB,
+  });
+
+  assertBakeoffReport(report);
+  await mkdir(dirname(bakeoffFile), { recursive: true });
+  await writeFile(bakeoffFile, stableJson(report));
+  process.stdout.write(`${stableJson(bakeoffSummary(report))}\n`);
+}
+
 function baselineCandidate() {
   return {
     label: "stanza-combined-baseline",
@@ -96,9 +152,14 @@ function baselineCandidate() {
   };
 }
 
-function overrideCandidate() {
-  return {
+function overrideCandidate(
+  input = {
     label: "stanza-combined-spacy-variant-b-gated",
+    mode: "spacy-variant-b",
+  },
+) {
+  return {
+    label: input.label,
     toolArgs: [
       "--backend",
       "stanza-benepar",
@@ -111,7 +172,7 @@ function overrideCandidate() {
       "--spacy-model",
       "en_core_web_trf",
       "--leading-pos-override",
-      "spacy-variant-b",
+      input.mode,
     ],
   };
 }
@@ -355,15 +416,74 @@ function reportFor(input) {
     },
     spacyTrfRuntime: input.spacyRuntime,
     metrics: {
-      abstention: abstentionReport(input.observations),
-      adversarialDeclaratives: adversarialDeclarativeReport(input.observations),
-      canary828: canary828Report(input.observations),
-      nonGumOverfire: nonGumOverfireReport(input.observations),
-      ood: oodReport(input.observations),
-      promotions: promotionReport(input.observations),
+      ...metricsFor(input.observations),
     },
     measurementHonestyAudit: measurementHonestyAudit(input.observations, input.override),
     read: readReport(input.observations),
+  };
+}
+
+function bakeoffReportFor(input) {
+  const spacyMetrics = metricsFor(input.spacyObservations);
+  const beneparMetrics = metricsFor(input.beneparObservations);
+
+  return {
+    schemaVersion: "aaw/imperative-arbiter-bakeoff/v0",
+    source: {
+      goldDir: relative(repoRoot, goldDir),
+    },
+    discipline: {
+      engineReceivesGold: false,
+      evaluatorOnlyGoldConsumer: true,
+      existingRatifiedGoldsOnly: true,
+      gatedDefaultOff: true,
+      noEngineDefaultChange: true,
+      noSchemaChange: true,
+      noTraining: true,
+      reportOnlyNoDecision: true,
+    },
+    run: {
+      concurrency,
+      queueLimit,
+    },
+    raw: {
+      baseline: rawRunReport(input.baseline),
+      beneparPreterminal: rawRunReport(input.beneparPreterminal),
+      spacyVariantB: rawRunReport(input.spacyVariantB),
+    },
+    metrics: {
+      beneparPreterminal: beneparMetrics,
+      spacyVariantB: spacyMetrics,
+    },
+    comparison: bakeoffComparison({
+      beneparMetrics,
+      beneparPreterminal: input.beneparPreterminal,
+      spacyMetrics,
+      spacyVariantB: input.spacyVariantB,
+    }),
+    measurementHonestyAudit: bakeoffMeasurementHonestyAudit({
+      beneparObservations: input.beneparObservations,
+      beneparPreterminal: input.beneparPreterminal,
+      spacyObservations: input.spacyObservations,
+      spacyVariantB: input.spacyVariantB,
+    }),
+    read: bakeoffReadReport({
+      beneparMetrics,
+      beneparPreterminal: input.beneparPreterminal,
+      spacyMetrics,
+      spacyVariantB: input.spacyVariantB,
+    }),
+  };
+}
+
+function metricsFor(observations) {
+  return {
+    abstention: abstentionReport(observations),
+    adversarialDeclaratives: adversarialDeclarativeReport(observations),
+    canary828: canary828Report(observations),
+    nonGumOverfire: nonGumOverfireReport(observations),
+    ood: oodReport(observations),
+    promotions: promotionReport(observations),
   };
 }
 
@@ -638,9 +758,109 @@ function readReport(observations) {
   };
 }
 
+function bakeoffComparison(input) {
+  return {
+    cost: {
+      beneparPreterminal:
+        "Uses the already-loaded benepar model, with one preliminary benepar parse before final parse; no spaCy-trf load.",
+      spacyVariantB:
+        "Requires en_core_web_trf POS-only inference in addition to Stanza+Benepar; previous runtime probe measured about 2.9 GB RSS.",
+    },
+    latency: {
+      beneparPreterminalAverageElapsedMs: input.beneparPreterminal.latency.averageElapsedMs,
+      spacyVariantBAverageElapsedMs: input.spacyVariantB.latency.averageElapsedMs,
+    },
+    nonGumFeatureTreeOverfire: {
+      beneparPreterminal: input.beneparMetrics.nonGumOverfire.featureOrTreeOverfire,
+      spacyVariantB: input.spacyMetrics.nonGumOverfire.featureOrTreeOverfire,
+    },
+    oodFixes: {
+      beneparPreterminal: input.beneparMetrics.ood.fixes.length,
+      spacyVariantB: input.spacyMetrics.ood.fixes.length,
+    },
+    oodResidualAfter: {
+      beneparPreterminal: input.beneparMetrics.ood.residualAfter,
+      spacyVariantB: input.spacyMetrics.ood.residualAfter,
+    },
+    promotedCases: {
+      beneparOnly: caseDifference(
+        input.beneparMetrics.promotions.cases,
+        input.spacyMetrics.promotions.cases,
+      ),
+      spacyOnly: caseDifference(
+        input.spacyMetrics.promotions.cases,
+        input.beneparMetrics.promotions.cases,
+      ),
+    },
+  };
+}
+
+function caseDifference(left, right) {
+  const rightIds = new Set(right.map((row) => row.id));
+
+  return left.filter((row) => !rightIds.has(row.id)).map(compactBakeoffCase);
+}
+
+function compactBakeoffCase(row) {
+  return {
+    id: row.id,
+    overrideEvent: row.overrideEvent,
+    source: row.source,
+    text: row.text,
+    tier: row.tier,
+  };
+}
+
+function bakeoffMeasurementHonestyAudit(input) {
+  const spacyAudit = measurementHonestyAudit(input.spacyObservations, input.spacyVariantB);
+  const beneparAudit = measurementHonestyAudit(input.beneparObservations, input.beneparPreterminal);
+
+  return {
+    beneparPreterminal: beneparAudit,
+    passed:
+      spacyAudit.passed &&
+      beneparAudit.passed &&
+      input.spacyVariantB.determinism.byteIdenticalTwice &&
+      input.beneparPreterminal.determinism.byteIdenticalTwice,
+    redTeamFinding:
+      "pass: both candidates use the same text-only jobs and opaque ids; gold labels are consumed only by the evaluator after raw outputs return.",
+    spacyVariantB: spacyAudit,
+  };
+}
+
+function bakeoffReadReport(input) {
+  const spacyClean =
+    input.spacyMetrics.canary828.featureOrTreeOverfire.count === 0 &&
+    input.spacyMetrics.adversarialDeclaratives.promotion.count === 0;
+  const beneparClean =
+    input.beneparMetrics.canary828.featureOrTreeOverfire.count === 0 &&
+    input.beneparMetrics.adversarialDeclaratives.promotion.count === 0;
+  const beneparFixes = input.beneparMetrics.ood.fixes.length;
+  const spacyFixes = input.spacyMetrics.ood.fixes.length;
+
+  return {
+    adoptionDecision: "Do not decide or flip the default in this spike.",
+    beneparCleaner: beneparClean && !spacyClean,
+    fixDelta: beneparFixes - spacyFixes,
+    read:
+      beneparClean && beneparFixes >= spacyFixes
+        ? "benepar-preterminal is a serious replacement candidate: it matches or improves OOD fixes without loading spaCy-trf."
+        : "benepar-preterminal does not cleanly dominate spaCy Variant B on this measurement.",
+  };
+}
+
 function assertReport(report) {
   if (report.metrics.adversarialDeclaratives.promotion.count > 0) {
     throw new Error("Adversarial declarative canary promoted.");
+  }
+}
+
+function assertBakeoffReport(report) {
+  if (report.metrics.spacyVariantB.adversarialDeclaratives.promotion.count > 0) {
+    throw new Error("spaCy Variant B adversarial declarative canary promoted.");
+  }
+  if (report.metrics.beneparPreterminal.adversarialDeclaratives.promotion.count > 0) {
+    throw new Error("benepar-preterminal adversarial declarative canary promoted.");
   }
 }
 
@@ -890,6 +1110,19 @@ function summary(report) {
     },
     read: report.read,
     treeArtifact: report.source.treeArtifact,
+  };
+}
+
+function bakeoffSummary(report) {
+  return {
+    comparison: {
+      beneparOnlyPromotions: report.comparison.promotedCases.beneparOnly.length,
+      beneparOodResidualAfter: report.comparison.oodResidualAfter.beneparPreterminal,
+      spacyOnlyPromotions: report.comparison.promotedCases.spacyOnly.length,
+      spacyOodResidualAfter: report.comparison.oodResidualAfter.spacyVariantB,
+    },
+    read: report.read,
+    result: relative(repoRoot, bakeoffFile),
   };
 }
 
