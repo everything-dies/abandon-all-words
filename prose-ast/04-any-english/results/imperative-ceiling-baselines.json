@@ -1,0 +1,4847 @@
+{
+  "candidates": [
+    {
+      "aggregate": {
+        "controls": {
+          "distributions": {
+            "engineDeprelOnOverfire": [],
+            "enginePosOnControls": [
+              {
+                "count": 17,
+                "rate": 0.6071428571428571,
+                "value": "DET"
+              },
+              {
+                "count": 7,
+                "rate": 0.25,
+                "value": "NOUN"
+              },
+              {
+                "count": 2,
+                "rate": 0.07142857142857142,
+                "value": "ADJ"
+              },
+              {
+                "count": 1,
+                "rate": 0.03571428571428571,
+                "value": "PRON"
+              },
+              {
+                "count": 1,
+                "rate": 0.03571428571428571,
+                "value": "PROPN"
+              }
+            ],
+            "leadingTextOnOverfire": [],
+            "sourceOnOverfire": []
+          },
+          "goldLeadingNonVerbCount": 28,
+          "leadingTextAlignment": {
+            "count": 28,
+            "denominator": 28,
+            "rate": 1
+          },
+          "observations": [],
+          "overfire": {
+            "count": 0,
+            "denominator": 28,
+            "rate": 0
+          },
+          "sentenceCount": 28
+        },
+        "imperative": {
+          "cascade": {
+            "goldLeadingVerbRootRetained": {
+              "count": 177,
+              "denominator": 182,
+              "rate": 0.9725274725274725
+            },
+            "misTaggedLeadingVerbCascadedNonRoot": {
+              "count": 5,
+              "denominator": 15,
+              "rate": 0.3333333333333333
+            },
+            "misTaggedLeadingVerbRootRetained": {
+              "count": 10,
+              "denominator": 15,
+              "rate": 0.6666666666666666
+            }
+          },
+          "distributions": {
+            "engineDeprelOnMistagged": [
+              {
+                "count": 10,
+                "rate": 0.6666666666666666,
+                "value": "root"
+              },
+              {
+                "count": 5,
+                "rate": 0.3333333333333333,
+                "value": "amod"
+              }
+            ],
+            "enginePosOnMistagged": [
+              {
+                "count": 6,
+                "rate": 0.4,
+                "value": "ADJ"
+              },
+              {
+                "count": 6,
+                "rate": 0.4,
+                "value": "NOUN"
+              },
+              {
+                "count": 3,
+                "rate": 0.2,
+                "value": "PROPN"
+              }
+            ],
+            "leadingTextOnMistagged": [
+              {
+                "count": 3,
+                "rate": 0.2,
+                "value": "Open"
+              },
+              {
+                "count": 1,
+                "rate": 0.06666666666666667,
+                "value": "Bill"
+              },
+              {
+                "count": 1,
+                "rate": 0.06666666666666667,
+                "value": "Branch"
+              },
+              {
+                "count": 1,
+                "rate": 0.06666666666666667,
+                "value": "Cool"
+              },
+              {
+                "count": 1,
+                "rate": 0.06666666666666667,
+                "value": "Credit"
+              },
+              {
+                "count": 1,
+                "rate": 0.06666666666666667,
+                "value": "Ferry"
+              },
+              {
+                "count": 1,
+                "rate": 0.06666666666666667,
+                "value": "Jack"
+              },
+              {
+                "count": 1,
+                "rate": 0.06666666666666667,
+                "value": "Mark"
+              },
+              {
+                "count": 1,
+                "rate": 0.06666666666666667,
+                "value": "Pipette"
+              },
+              {
+                "count": 1,
+                "rate": 0.06666666666666667,
+                "value": "Prime"
+              },
+              {
+                "count": 1,
+                "rate": 0.06666666666666667,
+                "value": "Time"
+              },
+              {
+                "count": 1,
+                "rate": 0.06666666666666667,
+                "value": "Torque"
+              },
+              {
+                "count": 1,
+                "rate": 0.06666666666666667,
+                "value": "Total"
+              }
+            ],
+            "sourceOnMistagged": [
+              {
+                "count": 12,
+                "rate": 0.8,
+                "value": "authored-diverse"
+              },
+              {
+                "count": 3,
+                "rate": 0.2,
+                "value": "dps-real"
+              }
+            ]
+          },
+          "goldLeadingVerbCount": 182,
+          "leadingTextAlignment": {
+            "count": 182,
+            "denominator": 182,
+            "rate": 1
+          },
+          "leadingVerbMisTag": {
+            "count": 15,
+            "denominator": 182,
+            "rate": 0.08241758241758242
+          },
+          "observations": [
+            {
+              "engine": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "pos": "NOUN",
+                "tag": "NN",
+                "text": "Branch"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Branch"
+              },
+              "id": "ood020",
+              "signals": {
+                "leadingTextAligned": true,
+                "root": true
+              },
+              "source": "authored-diverse",
+              "text": "Branch off main for the fix."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "pos": "PROPN",
+                "tag": "NNP",
+                "text": "Bill"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Bill"
+              },
+              "id": "ood037",
+              "signals": {
+                "leadingTextAligned": true,
+                "root": true
+              },
+              "source": "authored-diverse",
+              "text": "Bill the client monthly."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "pos": "PROPN",
+                "tag": "NNP",
+                "text": "Mark"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Mark"
+              },
+              "id": "ood039",
+              "signals": {
+                "leadingTextAligned": true,
+                "root": true
+              },
+              "source": "authored-diverse",
+              "text": "Mark the invoice as paid."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "pos": "NOUN",
+                "tag": "NN",
+                "text": "Pipette"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Pipette"
+              },
+              "id": "ood066",
+              "signals": {
+                "leadingTextAligned": true,
+                "root": true
+              },
+              "source": "authored-diverse",
+              "text": "Pipette the sample into each well."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "pos": "PROPN",
+                "tag": "NNP",
+                "text": "Jack"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Jack"
+              },
+              "id": "ood074",
+              "signals": {
+                "leadingTextAligned": true,
+                "root": true
+              },
+              "source": "authored-diverse",
+              "text": "Jack the car before removing the wheel."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "pos": "NOUN",
+                "tag": "NN",
+                "text": "Torque"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Torque"
+              },
+              "id": "ood075",
+              "signals": {
+                "leadingTextAligned": true,
+                "root": true
+              },
+              "source": "authored-diverse",
+              "text": "Torque the bolts to spec."
+            },
+            {
+              "engine": {
+                "deprel": "amod",
+                "head": 2,
+                "index": 0,
+                "pos": "ADJ",
+                "tag": "JJ",
+                "text": "Prime"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Prime"
+              },
+              "id": "ood079",
+              "signals": {
+                "leadingTextAligned": true,
+                "root": false
+              },
+              "source": "authored-diverse",
+              "text": "Prime the pump before starting."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "pos": "NOUN",
+                "tag": "NN",
+                "text": "Time"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Time"
+              },
+              "id": "ood094",
+              "signals": {
+                "leadingTextAligned": true,
+                "root": true
+              },
+              "source": "authored-diverse",
+              "text": "Time each interval precisely."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "pos": "ADJ",
+                "tag": "JJ",
+                "text": "Cool"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Cool"
+              },
+              "id": "ood096",
+              "signals": {
+                "leadingTextAligned": true,
+                "root": true
+              },
+              "source": "authored-diverse",
+              "text": "Cool down after the sprint."
+            },
+            {
+              "engine": {
+                "deprel": "amod",
+                "head": 2,
+                "index": 0,
+                "pos": "ADJ",
+                "tag": "JJ",
+                "text": "Total"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Total"
+              },
+              "id": "ood100",
+              "signals": {
+                "leadingTextAligned": true,
+                "root": false
+              },
+              "source": "authored-diverse",
+              "text": "Total the receipts nightly."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "pos": "NOUN",
+                "tag": "NN",
+                "text": "Credit"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Credit"
+              },
+              "id": "ood103",
+              "signals": {
+                "leadingTextAligned": true,
+                "root": true
+              },
+              "source": "authored-diverse",
+              "text": "Credit the account today."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "head": null,
+                "index": 0,
+                "pos": "NOUN",
+                "tag": "NN",
+                "text": "Ferry"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Ferry"
+              },
+              "id": "ood109",
+              "signals": {
+                "leadingTextAligned": true,
+                "root": true
+              },
+              "source": "authored-diverse",
+              "text": "Ferry the supplies across."
+            },
+            {
+              "engine": {
+                "deprel": "amod",
+                "head": 1,
+                "index": 0,
+                "pos": "ADJ",
+                "tag": "JJ",
+                "text": "Open"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Open"
+              },
+              "id": "ood147",
+              "signals": {
+                "leadingTextAligned": true,
+                "root": false
+              },
+              "source": "dps-real",
+              "text": "Open Validate."
+            },
+            {
+              "engine": {
+                "deprel": "amod",
+                "head": 2,
+                "index": 0,
+                "pos": "ADJ",
+                "tag": "JJ",
+                "text": "Open"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Open"
+              },
+              "id": "ood154",
+              "signals": {
+                "leadingTextAligned": true,
+                "root": false
+              },
+              "source": "dps-real",
+              "text": "Open Price Schemes."
+            },
+            {
+              "engine": {
+                "deprel": "amod",
+                "head": 1,
+                "index": 0,
+                "pos": "ADJ",
+                "tag": "JJ",
+                "text": "Open"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Open"
+              },
+              "id": "ood155",
+              "signals": {
+                "leadingTextAligned": true,
+                "root": false
+              },
+              "source": "dps-real",
+              "text": "Open Components."
+            }
+          ],
+          "sentenceCount": 182
+        }
+      },
+      "label": "stanza-combined",
+      "metadata": {
+        "defaultEngine": true,
+        "fromArtifact": "prose-ast/04-any-english/results/imperative-ood-validation.json",
+        "tool": {
+          "backend": "stanza",
+          "stanzaModelDir": "/tmp/aaw-stanza-resources",
+          "stanzaNerPackage": "ontonotes-ww-multi_nocharlm",
+          "stanzaPackage": "combined",
+          "stanzaProcessors": "tokenize,mwt,pos,lemma,depparse",
+          "versions": {
+            "stanza": "1.10.1"
+          }
+        },
+        "usesWorkerDefault": true
+      },
+      "perSource": {
+        "authored-control": {
+          "controls": {
+            "distributions": {
+              "engineDeprelOnOverfire": [],
+              "enginePosOnControls": [
+                {
+                  "count": 17,
+                  "rate": 0.6071428571428571,
+                  "value": "DET"
+                },
+                {
+                  "count": 7,
+                  "rate": 0.25,
+                  "value": "NOUN"
+                },
+                {
+                  "count": 2,
+                  "rate": 0.07142857142857142,
+                  "value": "ADJ"
+                },
+                {
+                  "count": 1,
+                  "rate": 0.03571428571428571,
+                  "value": "PRON"
+                },
+                {
+                  "count": 1,
+                  "rate": 0.03571428571428571,
+                  "value": "PROPN"
+                }
+              ],
+              "leadingTextOnOverfire": [],
+              "sourceOnOverfire": []
+            },
+            "goldLeadingNonVerbCount": 28,
+            "leadingTextAlignment": {
+              "count": 28,
+              "denominator": 28,
+              "rate": 1
+            },
+            "observations": [],
+            "overfire": {
+              "count": 0,
+              "denominator": 28,
+              "rate": 0
+            },
+            "sentenceCount": 28
+          },
+          "imperative": {
+            "cascade": {
+              "goldLeadingVerbRootRetained": {
+                "count": 0,
+                "denominator": 0,
+                "rate": 0
+              },
+              "misTaggedLeadingVerbCascadedNonRoot": {
+                "count": 0,
+                "denominator": 0,
+                "rate": 0
+              },
+              "misTaggedLeadingVerbRootRetained": {
+                "count": 0,
+                "denominator": 0,
+                "rate": 0
+              }
+            },
+            "distributions": {
+              "engineDeprelOnMistagged": [],
+              "enginePosOnMistagged": [],
+              "leadingTextOnMistagged": [],
+              "sourceOnMistagged": []
+            },
+            "goldLeadingVerbCount": 0,
+            "leadingTextAlignment": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "leadingVerbMisTag": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "observations": [],
+            "sentenceCount": 0
+          },
+          "sentenceCount": 28
+        },
+        "authored-diverse": {
+          "controls": {
+            "distributions": {
+              "engineDeprelOnOverfire": [],
+              "enginePosOnControls": [],
+              "leadingTextOnOverfire": [],
+              "sourceOnOverfire": []
+            },
+            "goldLeadingNonVerbCount": 0,
+            "leadingTextAlignment": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "observations": [],
+            "overfire": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "sentenceCount": 0
+          },
+          "imperative": {
+            "cascade": {
+              "goldLeadingVerbRootRetained": {
+                "count": 120,
+                "denominator": 122,
+                "rate": 0.9836065573770492
+              },
+              "misTaggedLeadingVerbCascadedNonRoot": {
+                "count": 2,
+                "denominator": 12,
+                "rate": 0.16666666666666666
+              },
+              "misTaggedLeadingVerbRootRetained": {
+                "count": 10,
+                "denominator": 12,
+                "rate": 0.8333333333333334
+              }
+            },
+            "distributions": {
+              "engineDeprelOnMistagged": [
+                {
+                  "count": 10,
+                  "rate": 0.8333333333333334,
+                  "value": "root"
+                },
+                {
+                  "count": 2,
+                  "rate": 0.16666666666666666,
+                  "value": "amod"
+                }
+              ],
+              "enginePosOnMistagged": [
+                {
+                  "count": 6,
+                  "rate": 0.5,
+                  "value": "NOUN"
+                },
+                {
+                  "count": 3,
+                  "rate": 0.25,
+                  "value": "ADJ"
+                },
+                {
+                  "count": 3,
+                  "rate": 0.25,
+                  "value": "PROPN"
+                }
+              ],
+              "leadingTextOnMistagged": [
+                {
+                  "count": 1,
+                  "rate": 0.08333333333333333,
+                  "value": "Bill"
+                },
+                {
+                  "count": 1,
+                  "rate": 0.08333333333333333,
+                  "value": "Branch"
+                },
+                {
+                  "count": 1,
+                  "rate": 0.08333333333333333,
+                  "value": "Cool"
+                },
+                {
+                  "count": 1,
+                  "rate": 0.08333333333333333,
+                  "value": "Credit"
+                },
+                {
+                  "count": 1,
+                  "rate": 0.08333333333333333,
+                  "value": "Ferry"
+                },
+                {
+                  "count": 1,
+                  "rate": 0.08333333333333333,
+                  "value": "Jack"
+                },
+                {
+                  "count": 1,
+                  "rate": 0.08333333333333333,
+                  "value": "Mark"
+                },
+                {
+                  "count": 1,
+                  "rate": 0.08333333333333333,
+                  "value": "Pipette"
+                },
+                {
+                  "count": 1,
+                  "rate": 0.08333333333333333,
+                  "value": "Prime"
+                },
+                {
+                  "count": 1,
+                  "rate": 0.08333333333333333,
+                  "value": "Time"
+                },
+                {
+                  "count": 1,
+                  "rate": 0.08333333333333333,
+                  "value": "Torque"
+                },
+                {
+                  "count": 1,
+                  "rate": 0.08333333333333333,
+                  "value": "Total"
+                }
+              ],
+              "sourceOnMistagged": [
+                {
+                  "count": 12,
+                  "rate": 1,
+                  "value": "authored-diverse"
+                }
+              ]
+            },
+            "goldLeadingVerbCount": 122,
+            "leadingTextAlignment": {
+              "count": 122,
+              "denominator": 122,
+              "rate": 1
+            },
+            "leadingVerbMisTag": {
+              "count": 12,
+              "denominator": 122,
+              "rate": 0.09836065573770492
+            },
+            "observations": [
+              {
+                "engine": {
+                  "deprel": "root",
+                  "head": null,
+                  "index": 0,
+                  "pos": "NOUN",
+                  "tag": "NN",
+                  "text": "Branch"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Branch"
+                },
+                "id": "ood020",
+                "signals": {
+                  "leadingTextAligned": true,
+                  "root": true
+                },
+                "source": "authored-diverse",
+                "text": "Branch off main for the fix."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "head": null,
+                  "index": 0,
+                  "pos": "PROPN",
+                  "tag": "NNP",
+                  "text": "Bill"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Bill"
+                },
+                "id": "ood037",
+                "signals": {
+                  "leadingTextAligned": true,
+                  "root": true
+                },
+                "source": "authored-diverse",
+                "text": "Bill the client monthly."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "head": null,
+                  "index": 0,
+                  "pos": "PROPN",
+                  "tag": "NNP",
+                  "text": "Mark"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Mark"
+                },
+                "id": "ood039",
+                "signals": {
+                  "leadingTextAligned": true,
+                  "root": true
+                },
+                "source": "authored-diverse",
+                "text": "Mark the invoice as paid."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "head": null,
+                  "index": 0,
+                  "pos": "NOUN",
+                  "tag": "NN",
+                  "text": "Pipette"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Pipette"
+                },
+                "id": "ood066",
+                "signals": {
+                  "leadingTextAligned": true,
+                  "root": true
+                },
+                "source": "authored-diverse",
+                "text": "Pipette the sample into each well."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "head": null,
+                  "index": 0,
+                  "pos": "PROPN",
+                  "tag": "NNP",
+                  "text": "Jack"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Jack"
+                },
+                "id": "ood074",
+                "signals": {
+                  "leadingTextAligned": true,
+                  "root": true
+                },
+                "source": "authored-diverse",
+                "text": "Jack the car before removing the wheel."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "head": null,
+                  "index": 0,
+                  "pos": "NOUN",
+                  "tag": "NN",
+                  "text": "Torque"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Torque"
+                },
+                "id": "ood075",
+                "signals": {
+                  "leadingTextAligned": true,
+                  "root": true
+                },
+                "source": "authored-diverse",
+                "text": "Torque the bolts to spec."
+              },
+              {
+                "engine": {
+                  "deprel": "amod",
+                  "head": 2,
+                  "index": 0,
+                  "pos": "ADJ",
+                  "tag": "JJ",
+                  "text": "Prime"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Prime"
+                },
+                "id": "ood079",
+                "signals": {
+                  "leadingTextAligned": true,
+                  "root": false
+                },
+                "source": "authored-diverse",
+                "text": "Prime the pump before starting."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "head": null,
+                  "index": 0,
+                  "pos": "NOUN",
+                  "tag": "NN",
+                  "text": "Time"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Time"
+                },
+                "id": "ood094",
+                "signals": {
+                  "leadingTextAligned": true,
+                  "root": true
+                },
+                "source": "authored-diverse",
+                "text": "Time each interval precisely."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "head": null,
+                  "index": 0,
+                  "pos": "ADJ",
+                  "tag": "JJ",
+                  "text": "Cool"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Cool"
+                },
+                "id": "ood096",
+                "signals": {
+                  "leadingTextAligned": true,
+                  "root": true
+                },
+                "source": "authored-diverse",
+                "text": "Cool down after the sprint."
+              },
+              {
+                "engine": {
+                  "deprel": "amod",
+                  "head": 2,
+                  "index": 0,
+                  "pos": "ADJ",
+                  "tag": "JJ",
+                  "text": "Total"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Total"
+                },
+                "id": "ood100",
+                "signals": {
+                  "leadingTextAligned": true,
+                  "root": false
+                },
+                "source": "authored-diverse",
+                "text": "Total the receipts nightly."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "head": null,
+                  "index": 0,
+                  "pos": "NOUN",
+                  "tag": "NN",
+                  "text": "Credit"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Credit"
+                },
+                "id": "ood103",
+                "signals": {
+                  "leadingTextAligned": true,
+                  "root": true
+                },
+                "source": "authored-diverse",
+                "text": "Credit the account today."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "head": null,
+                  "index": 0,
+                  "pos": "NOUN",
+                  "tag": "NN",
+                  "text": "Ferry"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Ferry"
+                },
+                "id": "ood109",
+                "signals": {
+                  "leadingTextAligned": true,
+                  "root": true
+                },
+                "source": "authored-diverse",
+                "text": "Ferry the supplies across."
+              }
+            ],
+            "sentenceCount": 122
+          },
+          "sentenceCount": 122
+        },
+        "dps-real": {
+          "controls": {
+            "distributions": {
+              "engineDeprelOnOverfire": [],
+              "enginePosOnControls": [],
+              "leadingTextOnOverfire": [],
+              "sourceOnOverfire": []
+            },
+            "goldLeadingNonVerbCount": 0,
+            "leadingTextAlignment": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "observations": [],
+            "overfire": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "sentenceCount": 0
+          },
+          "imperative": {
+            "cascade": {
+              "goldLeadingVerbRootRetained": {
+                "count": 57,
+                "denominator": 60,
+                "rate": 0.95
+              },
+              "misTaggedLeadingVerbCascadedNonRoot": {
+                "count": 3,
+                "denominator": 3,
+                "rate": 1
+              },
+              "misTaggedLeadingVerbRootRetained": {
+                "count": 0,
+                "denominator": 3,
+                "rate": 0
+              }
+            },
+            "distributions": {
+              "engineDeprelOnMistagged": [
+                {
+                  "count": 3,
+                  "rate": 1,
+                  "value": "amod"
+                }
+              ],
+              "enginePosOnMistagged": [
+                {
+                  "count": 3,
+                  "rate": 1,
+                  "value": "ADJ"
+                }
+              ],
+              "leadingTextOnMistagged": [
+                {
+                  "count": 3,
+                  "rate": 1,
+                  "value": "Open"
+                }
+              ],
+              "sourceOnMistagged": [
+                {
+                  "count": 3,
+                  "rate": 1,
+                  "value": "dps-real"
+                }
+              ]
+            },
+            "goldLeadingVerbCount": 60,
+            "leadingTextAlignment": {
+              "count": 60,
+              "denominator": 60,
+              "rate": 1
+            },
+            "leadingVerbMisTag": {
+              "count": 3,
+              "denominator": 60,
+              "rate": 0.05
+            },
+            "observations": [
+              {
+                "engine": {
+                  "deprel": "amod",
+                  "head": 1,
+                  "index": 0,
+                  "pos": "ADJ",
+                  "tag": "JJ",
+                  "text": "Open"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Open"
+                },
+                "id": "ood147",
+                "signals": {
+                  "leadingTextAligned": true,
+                  "root": false
+                },
+                "source": "dps-real",
+                "text": "Open Validate."
+              },
+              {
+                "engine": {
+                  "deprel": "amod",
+                  "head": 2,
+                  "index": 0,
+                  "pos": "ADJ",
+                  "tag": "JJ",
+                  "text": "Open"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Open"
+                },
+                "id": "ood154",
+                "signals": {
+                  "leadingTextAligned": true,
+                  "root": false
+                },
+                "source": "dps-real",
+                "text": "Open Price Schemes."
+              },
+              {
+                "engine": {
+                  "deprel": "amod",
+                  "head": 1,
+                  "index": 0,
+                  "pos": "ADJ",
+                  "tag": "JJ",
+                  "text": "Open"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Open"
+                },
+                "id": "ood155",
+                "signals": {
+                  "leadingTextAligned": true,
+                  "root": false
+                },
+                "source": "dps-real",
+                "text": "Open Components."
+              }
+            ],
+            "sentenceCount": 60
+          },
+          "sentenceCount": 60
+        }
+      },
+      "status": "measured"
+    },
+    {
+      "aggregate": {
+        "controls": {
+          "distributions": {
+            "engineDeprelOnOverfire": [],
+            "enginePosOnControls": [
+              {
+                "count": 17,
+                "rate": 0.6071428571428571,
+                "value": "DET"
+              },
+              {
+                "count": 8,
+                "rate": 0.2857142857142857,
+                "value": "NOUN"
+              },
+              {
+                "count": 2,
+                "rate": 0.07142857142857142,
+                "value": "ADJ"
+              },
+              {
+                "count": 1,
+                "rate": 0.03571428571428571,
+                "value": "PRON"
+              }
+            ],
+            "leadingTextOnOverfire": [],
+            "sourceOnOverfire": []
+          },
+          "goldLeadingNonVerbCount": 28,
+          "leadingTextAlignment": {
+            "count": 28,
+            "denominator": 28,
+            "rate": 1
+          },
+          "observations": [],
+          "overfire": {
+            "count": 0,
+            "denominator": 28,
+            "rate": 0
+          },
+          "rootOverfire": {
+            "count": 0,
+            "denominator": 28,
+            "rate": 0
+          },
+          "sentenceCount": 28
+        },
+        "imperative": {
+          "distributions": {
+            "engineDeprelOnMistagged": [
+              {
+                "count": 6,
+                "rate": 0.8571428571428571,
+                "value": "ROOT"
+              },
+              {
+                "count": 1,
+                "rate": 0.14285714285714285,
+                "value": "amod"
+              }
+            ],
+            "enginePosOnMistagged": [
+              {
+                "count": 3,
+                "rate": 0.42857142857142855,
+                "value": "PROPN"
+              },
+              {
+                "count": 2,
+                "rate": 0.2857142857142857,
+                "value": "ADJ"
+              },
+              {
+                "count": 2,
+                "rate": 0.2857142857142857,
+                "value": "NOUN"
+              }
+            ],
+            "leadingTextOnMistagged": [
+              {
+                "count": 1,
+                "rate": 0.14285714285714285,
+                "value": "Bill"
+              },
+              {
+                "count": 1,
+                "rate": 0.14285714285714285,
+                "value": "Eye"
+              },
+              {
+                "count": 1,
+                "rate": 0.14285714285714285,
+                "value": "Jack"
+              },
+              {
+                "count": 1,
+                "rate": 0.14285714285714285,
+                "value": "Open"
+              },
+              {
+                "count": 1,
+                "rate": 0.14285714285714285,
+                "value": "Plank"
+              },
+              {
+                "count": 1,
+                "rate": 0.14285714285714285,
+                "value": "Pot"
+              },
+              {
+                "count": 1,
+                "rate": 0.14285714285714285,
+                "value": "Price"
+              }
+            ],
+            "sourceOnMistagged": [
+              {
+                "count": 6,
+                "rate": 0.8571428571428571,
+                "value": "authored-diverse"
+              },
+              {
+                "count": 1,
+                "rate": 0.14285714285714285,
+                "value": "dps-real"
+              }
+            ]
+          },
+          "goldLeadingVerbCount": 182,
+          "imperativeRootMiss": {
+            "count": 1,
+            "denominator": 182,
+            "rate": 0.005494505494505495
+          },
+          "leadingTextAlignment": {
+            "count": 182,
+            "denominator": 182,
+            "rate": 1
+          },
+          "leadingVerbMisTag": {
+            "count": 7,
+            "denominator": 182,
+            "rate": 0.038461538461538464
+          },
+          "observations": [
+            {
+              "engine": {
+                "deprel": "ROOT",
+                "imperativeRoot": true,
+                "pos": "PROPN",
+                "tag": "NNP",
+                "text": "Bill"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Bill"
+              },
+              "id": "ood037",
+              "signals": {
+                "imperativeRoot": true,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Bill the client monthly."
+            },
+            {
+              "engine": {
+                "deprel": "ROOT",
+                "imperativeRoot": true,
+                "pos": "PROPN",
+                "tag": "NNP",
+                "text": "Pot"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Pot"
+              },
+              "id": "ood052",
+              "signals": {
+                "imperativeRoot": true,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Pot the cuttings in sand."
+            },
+            {
+              "engine": {
+                "deprel": "ROOT",
+                "imperativeRoot": true,
+                "pos": "PROPN",
+                "tag": "NNP",
+                "text": "Jack"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Jack"
+              },
+              "id": "ood074",
+              "signals": {
+                "imperativeRoot": true,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Jack the car before removing the wheel."
+            },
+            {
+              "engine": {
+                "deprel": "ROOT",
+                "imperativeRoot": true,
+                "pos": "ADJ",
+                "tag": "JJ",
+                "text": "Plank"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Plank"
+              },
+              "id": "ood092",
+              "signals": {
+                "imperativeRoot": true,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Plank for thirty seconds."
+            },
+            {
+              "engine": {
+                "deprel": "ROOT",
+                "imperativeRoot": true,
+                "pos": "NOUN",
+                "tag": "NN",
+                "text": "Price"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Price"
+              },
+              "id": "ood099",
+              "signals": {
+                "imperativeRoot": true,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Price the items by weight."
+            },
+            {
+              "engine": {
+                "deprel": "ROOT",
+                "imperativeRoot": true,
+                "pos": "NOUN",
+                "tag": "NN",
+                "text": "Eye"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Eye"
+              },
+              "id": "ood115",
+              "signals": {
+                "imperativeRoot": true,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Eye the horizon for storms."
+            },
+            {
+              "engine": {
+                "deprel": "amod",
+                "imperativeRoot": false,
+                "pos": "ADJ",
+                "tag": "JJ",
+                "text": "Open"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Open"
+              },
+              "id": "ood155",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Open Components."
+            },
+            {
+              "engine": {
+                "deprel": "amod",
+                "imperativeRoot": false,
+                "pos": "ADJ",
+                "tag": "JJ",
+                "text": "Open"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Open"
+              },
+              "id": "ood155",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Open Components."
+            }
+          ],
+          "sentenceCount": 182
+        }
+      },
+      "determinism": {
+        "byteIdenticalTwice": true,
+        "firstHash": "57141f7536b7bf4ac80e4320da112877b31978e84a1741dda0a7c0c3e7e871f1",
+        "secondHash": "57141f7536b7bf4ac80e4320da112877b31978e84a1741dda0a7c0c3e7e871f1"
+      },
+      "label": "spacy-transformer",
+      "metadata": {
+        "model": "en_core_web_trf",
+        "python": "/tmp/aaw-linguistics-venv/bin/python",
+        "tool": "spaCy transformer direct probe"
+      },
+      "perSource": {
+        "authored-control": {
+          "controls": {
+            "distributions": {
+              "engineDeprelOnOverfire": [],
+              "enginePosOnControls": [
+                {
+                  "count": 17,
+                  "rate": 0.6071428571428571,
+                  "value": "DET"
+                },
+                {
+                  "count": 8,
+                  "rate": 0.2857142857142857,
+                  "value": "NOUN"
+                },
+                {
+                  "count": 2,
+                  "rate": 0.07142857142857142,
+                  "value": "ADJ"
+                },
+                {
+                  "count": 1,
+                  "rate": 0.03571428571428571,
+                  "value": "PRON"
+                }
+              ],
+              "leadingTextOnOverfire": [],
+              "sourceOnOverfire": []
+            },
+            "goldLeadingNonVerbCount": 28,
+            "leadingTextAlignment": {
+              "count": 28,
+              "denominator": 28,
+              "rate": 1
+            },
+            "observations": [],
+            "overfire": {
+              "count": 0,
+              "denominator": 28,
+              "rate": 0
+            },
+            "rootOverfire": {
+              "count": 0,
+              "denominator": 28,
+              "rate": 0
+            },
+            "sentenceCount": 28
+          },
+          "imperative": {
+            "distributions": {
+              "engineDeprelOnMistagged": [],
+              "enginePosOnMistagged": [],
+              "leadingTextOnMistagged": [],
+              "sourceOnMistagged": []
+            },
+            "goldLeadingVerbCount": 0,
+            "imperativeRootMiss": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "leadingTextAlignment": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "leadingVerbMisTag": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "observations": [],
+            "sentenceCount": 0
+          },
+          "sentenceCount": 28
+        },
+        "authored-diverse": {
+          "controls": {
+            "distributions": {
+              "engineDeprelOnOverfire": [],
+              "enginePosOnControls": [],
+              "leadingTextOnOverfire": [],
+              "sourceOnOverfire": []
+            },
+            "goldLeadingNonVerbCount": 0,
+            "leadingTextAlignment": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "observations": [],
+            "overfire": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "rootOverfire": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "sentenceCount": 0
+          },
+          "imperative": {
+            "distributions": {
+              "engineDeprelOnMistagged": [
+                {
+                  "count": 6,
+                  "rate": 1,
+                  "value": "ROOT"
+                }
+              ],
+              "enginePosOnMistagged": [
+                {
+                  "count": 3,
+                  "rate": 0.5,
+                  "value": "PROPN"
+                },
+                {
+                  "count": 2,
+                  "rate": 0.3333333333333333,
+                  "value": "NOUN"
+                },
+                {
+                  "count": 1,
+                  "rate": 0.16666666666666666,
+                  "value": "ADJ"
+                }
+              ],
+              "leadingTextOnMistagged": [
+                {
+                  "count": 1,
+                  "rate": 0.16666666666666666,
+                  "value": "Bill"
+                },
+                {
+                  "count": 1,
+                  "rate": 0.16666666666666666,
+                  "value": "Eye"
+                },
+                {
+                  "count": 1,
+                  "rate": 0.16666666666666666,
+                  "value": "Jack"
+                },
+                {
+                  "count": 1,
+                  "rate": 0.16666666666666666,
+                  "value": "Plank"
+                },
+                {
+                  "count": 1,
+                  "rate": 0.16666666666666666,
+                  "value": "Pot"
+                },
+                {
+                  "count": 1,
+                  "rate": 0.16666666666666666,
+                  "value": "Price"
+                }
+              ],
+              "sourceOnMistagged": [
+                {
+                  "count": 6,
+                  "rate": 1,
+                  "value": "authored-diverse"
+                }
+              ]
+            },
+            "goldLeadingVerbCount": 122,
+            "imperativeRootMiss": {
+              "count": 0,
+              "denominator": 122,
+              "rate": 0
+            },
+            "leadingTextAlignment": {
+              "count": 122,
+              "denominator": 122,
+              "rate": 1
+            },
+            "leadingVerbMisTag": {
+              "count": 6,
+              "denominator": 122,
+              "rate": 0.04918032786885246
+            },
+            "observations": [
+              {
+                "engine": {
+                  "deprel": "ROOT",
+                  "imperativeRoot": true,
+                  "pos": "PROPN",
+                  "tag": "NNP",
+                  "text": "Bill"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Bill"
+                },
+                "id": "ood037",
+                "signals": {
+                  "imperativeRoot": true,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Bill the client monthly."
+              },
+              {
+                "engine": {
+                  "deprel": "ROOT",
+                  "imperativeRoot": true,
+                  "pos": "PROPN",
+                  "tag": "NNP",
+                  "text": "Pot"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Pot"
+                },
+                "id": "ood052",
+                "signals": {
+                  "imperativeRoot": true,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Pot the cuttings in sand."
+              },
+              {
+                "engine": {
+                  "deprel": "ROOT",
+                  "imperativeRoot": true,
+                  "pos": "PROPN",
+                  "tag": "NNP",
+                  "text": "Jack"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Jack"
+                },
+                "id": "ood074",
+                "signals": {
+                  "imperativeRoot": true,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Jack the car before removing the wheel."
+              },
+              {
+                "engine": {
+                  "deprel": "ROOT",
+                  "imperativeRoot": true,
+                  "pos": "ADJ",
+                  "tag": "JJ",
+                  "text": "Plank"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Plank"
+                },
+                "id": "ood092",
+                "signals": {
+                  "imperativeRoot": true,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Plank for thirty seconds."
+              },
+              {
+                "engine": {
+                  "deprel": "ROOT",
+                  "imperativeRoot": true,
+                  "pos": "NOUN",
+                  "tag": "NN",
+                  "text": "Price"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Price"
+                },
+                "id": "ood099",
+                "signals": {
+                  "imperativeRoot": true,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Price the items by weight."
+              },
+              {
+                "engine": {
+                  "deprel": "ROOT",
+                  "imperativeRoot": true,
+                  "pos": "NOUN",
+                  "tag": "NN",
+                  "text": "Eye"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Eye"
+                },
+                "id": "ood115",
+                "signals": {
+                  "imperativeRoot": true,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Eye the horizon for storms."
+              }
+            ],
+            "sentenceCount": 122
+          },
+          "sentenceCount": 122
+        },
+        "dps-real": {
+          "controls": {
+            "distributions": {
+              "engineDeprelOnOverfire": [],
+              "enginePosOnControls": [],
+              "leadingTextOnOverfire": [],
+              "sourceOnOverfire": []
+            },
+            "goldLeadingNonVerbCount": 0,
+            "leadingTextAlignment": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "observations": [],
+            "overfire": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "rootOverfire": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "sentenceCount": 0
+          },
+          "imperative": {
+            "distributions": {
+              "engineDeprelOnMistagged": [
+                {
+                  "count": 1,
+                  "rate": 1,
+                  "value": "amod"
+                }
+              ],
+              "enginePosOnMistagged": [
+                {
+                  "count": 1,
+                  "rate": 1,
+                  "value": "ADJ"
+                }
+              ],
+              "leadingTextOnMistagged": [
+                {
+                  "count": 1,
+                  "rate": 1,
+                  "value": "Open"
+                }
+              ],
+              "sourceOnMistagged": [
+                {
+                  "count": 1,
+                  "rate": 1,
+                  "value": "dps-real"
+                }
+              ]
+            },
+            "goldLeadingVerbCount": 60,
+            "imperativeRootMiss": {
+              "count": 1,
+              "denominator": 60,
+              "rate": 0.016666666666666666
+            },
+            "leadingTextAlignment": {
+              "count": 60,
+              "denominator": 60,
+              "rate": 1
+            },
+            "leadingVerbMisTag": {
+              "count": 1,
+              "denominator": 60,
+              "rate": 0.016666666666666666
+            },
+            "observations": [
+              {
+                "engine": {
+                  "deprel": "amod",
+                  "imperativeRoot": false,
+                  "pos": "ADJ",
+                  "tag": "JJ",
+                  "text": "Open"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Open"
+                },
+                "id": "ood155",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Open Components."
+              },
+              {
+                "engine": {
+                  "deprel": "amod",
+                  "imperativeRoot": false,
+                  "pos": "ADJ",
+                  "tag": "JJ",
+                  "text": "Open"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Open"
+                },
+                "id": "ood155",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Open Components."
+              }
+            ],
+            "sentenceCount": 60
+          },
+          "sentenceCount": 60
+        }
+      },
+      "status": "measured"
+    },
+    {
+      "aggregate": {
+        "controls": {
+          "distributions": {
+            "engineDeprelOnOverfire": [],
+            "enginePosOnControls": [
+              {
+                "count": 18,
+                "rate": 0.6428571428571429,
+                "value": "DET"
+              },
+              {
+                "count": 8,
+                "rate": 0.2857142857142857,
+                "value": "NOUN"
+              },
+              {
+                "count": 1,
+                "rate": 0.03571428571428571,
+                "value": "ADJ"
+              },
+              {
+                "count": 1,
+                "rate": 0.03571428571428571,
+                "value": "PRON"
+              }
+            ],
+            "leadingTextOnOverfire": [],
+            "sourceOnOverfire": []
+          },
+          "goldLeadingNonVerbCount": 28,
+          "leadingTextAlignment": {
+            "count": 28,
+            "denominator": 28,
+            "rate": 1
+          },
+          "observations": [
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": true,
+                "pos": "NOUN",
+                "tag": "",
+                "text": "Subscribers"
+              },
+              "gold": {
+                "pos": "NOUN",
+                "text": "Subscribers"
+              },
+              "id": "ood202",
+              "signals": {
+                "imperativeRoot": true,
+                "leadingTextAligned": true
+              },
+              "source": "authored-control",
+              "text": "Subscribers see lower fees."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": true,
+                "pos": "NOUN",
+                "tag": "",
+                "text": "Compost"
+              },
+              "gold": {
+                "pos": "NOUN",
+                "text": "Compost"
+              },
+              "id": "ood204",
+              "signals": {
+                "imperativeRoot": true,
+                "leadingTextAligned": true
+              },
+              "source": "authored-control",
+              "text": "Compost needs both green and brown."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": true,
+                "pos": "NOUN",
+                "tag": "",
+                "text": "Saltwater"
+              },
+              "gold": {
+                "pos": "NOUN",
+                "text": "Saltwater"
+              },
+              "id": "ood206",
+              "signals": {
+                "imperativeRoot": true,
+                "leadingTextAligned": true
+              },
+              "source": "authored-control",
+              "text": "Saltwater raises the boiling point."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": true,
+                "pos": "NOUN",
+                "tag": "",
+                "text": "Invoices"
+              },
+              "gold": {
+                "pos": "NOUN",
+                "text": "Invoices"
+              },
+              "id": "ood208",
+              "signals": {
+                "imperativeRoot": true,
+                "leadingTextAligned": true
+              },
+              "source": "authored-control",
+              "text": "Invoices are due on delivery."
+            }
+          ],
+          "overfire": {
+            "count": 0,
+            "denominator": 28,
+            "rate": 0
+          },
+          "rootOverfire": {
+            "count": 4,
+            "denominator": 28,
+            "rate": 0.14285714285714285
+          },
+          "sentenceCount": 28
+        },
+        "imperative": {
+          "distributions": {
+            "engineDeprelOnMistagged": [],
+            "enginePosOnMistagged": [],
+            "leadingTextOnMistagged": [],
+            "sourceOnMistagged": []
+          },
+          "goldLeadingVerbCount": 182,
+          "imperativeRootMiss": {
+            "count": 57,
+            "denominator": 182,
+            "rate": 0.3131868131868132
+          },
+          "leadingTextAlignment": {
+            "count": 182,
+            "denominator": 182,
+            "rate": 1
+          },
+          "leadingVerbMisTag": {
+            "count": 0,
+            "denominator": 182,
+            "rate": 0
+          },
+          "observations": [
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Merge"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Merge"
+              },
+              "id": "ood031",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Merge the branch after review."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Address"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Address"
+              },
+              "id": "ood034",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Address the envelope clearly."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Charge"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Charge"
+              },
+              "id": "ood038",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Charge the meeting to project nine."
+            },
+            {
+              "engine": {
+                "deprel": "not-root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Drill"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Drill"
+              },
+              "id": "ood059",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Drill a pilot hole first."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Wire"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Wire"
+              },
+              "id": "ood063",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Wire the switch to the panel."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Paint"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Paint"
+              },
+              "id": "ood065",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Paint the door with two coats."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Label"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Label"
+              },
+              "id": "ood067",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Label the vials by date."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Plate"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Plate"
+              },
+              "id": "ood069",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Plate the culture overnight."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Dose"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Dose"
+              },
+              "id": "ood071",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Dose the solution carefully."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Plot"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Plot"
+              },
+              "id": "ood073",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Plot the curve against time."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Torque"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Torque"
+              },
+              "id": "ood075",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Torque the bolts to spec."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Gap"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Gap"
+              },
+              "id": "ood077",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Gap the spark plugs correctly."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Prime"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Prime"
+              },
+              "id": "ood079",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Prime the pump before starting."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Audit"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Audit"
+              },
+              "id": "ood104",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Audit the ledger each quarter."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Map"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Map"
+              },
+              "id": "ood106",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Map the route before leaving."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Dock"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Dock"
+              },
+              "id": "ood108",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Dock the boat at the marina."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Pilot"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Pilot"
+              },
+              "id": "ood110",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Pilot the drone above the field."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Shoulder"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Shoulder"
+              },
+              "id": "ood112",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Shoulder the pack and go."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Mind"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Mind"
+              },
+              "id": "ood114",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Mind the gap when boarding."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Voice"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Voice"
+              },
+              "id": "ood116",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Voice your concerns clearly."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Shoulder"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Shoulder"
+              },
+              "id": "ood118",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "authored-diverse",
+              "text": "Shoulder the blame if needed."
+            },
+            {
+              "engine": {
+                "deprel": "not-root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Continue"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Continue"
+              },
+              "id": "ood123",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Continue from the welcome page."
+            },
+            {
+              "engine": {
+                "deprel": "not-root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Continue"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Continue"
+              },
+              "id": "ood125",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Continue to attributes."
+            },
+            {
+              "engine": {
+                "deprel": "not-root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Select"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Select"
+              },
+              "id": "ood127",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Select either read or write permission."
+            },
+            {
+              "engine": {
+                "deprel": "not-root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Continue"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Continue"
+              },
+              "id": "ood129",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Continue to review."
+            },
+            {
+              "engine": {
+                "deprel": "not-root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Add"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Add"
+              },
+              "id": "ood131",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Add the namespace GLOBAL for staging access."
+            },
+            {
+              "engine": {
+                "deprel": "not-root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Open"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Open"
+              },
+              "id": "ood133",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Open the Dynamic Pricing Service Dashboard."
+            },
+            {
+              "engine": {
+                "deprel": "not-root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Press"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Press"
+              },
+              "id": "ood135",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Press \"Dynamic Pricing Service Dashboard\"."
+            },
+            {
+              "engine": {
+                "deprel": "not-root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Select"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Select"
+              },
+              "id": "ood137",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Select the Global Entity ID from the top-right dropdown menu."
+            },
+            {
+              "engine": {
+                "deprel": "not-root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Open"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Open"
+              },
+              "id": "ood139",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Open a component or assignment that already has a comment."
+            },
+            {
+              "engine": {
+                "deprel": "not-root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Review"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Review"
+              },
+              "id": "ood141",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Review the comment field on the configuration page."
+            },
+            {
+              "engine": {
+                "deprel": "not-root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Wait"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Wait"
+              },
+              "id": "ood143",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Wait for the save comment prompt to appear."
+            },
+            {
+              "engine": {
+                "deprel": "not-root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Fill"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Fill"
+              },
+              "id": "ood144",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Fill the comment field with a concise reason for the change."
+            },
+            {
+              "engine": {
+                "deprel": "not-root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Search"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Search"
+              },
+              "id": "ood146",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Search for the comment text from DPS search."
+            },
+            {
+              "engine": {
+                "deprel": "not-root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Open"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Open"
+              },
+              "id": "ood148",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Open the Co-Funding area."
+            },
+            {
+              "engine": {
+                "deprel": "not-root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Open"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Open"
+              },
+              "id": "ood150",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Open the Co-Funding menu."
+            },
+            {
+              "engine": {
+                "deprel": "not-root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Choose"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Choose"
+              },
+              "id": "ood152",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Choose the saved CSV file."
+            },
+            {
+              "engine": {
+                "deprel": "not-root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Open"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Open"
+              },
+              "id": "ood154",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Open Price Schemes."
+            },
+            {
+              "engine": {
+                "deprel": "not-root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Choose"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Choose"
+              },
+              "id": "ood156",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Choose the component type of interest."
+            },
+            {
+              "engine": {
+                "deprel": "not-root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Choose"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Choose"
+              },
+              "id": "ood158",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Choose Delivery Fee."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Save"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Save"
+              },
+              "id": "ood162",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Save the component."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Check"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Check"
+              },
+              "id": "ood163",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Check \"Flat Delivery Fee\"."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Fill"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Fill"
+              },
+              "id": "ood164",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Fill \"Delivery Fee\" with a value."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Choose"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Choose"
+              },
+              "id": "ood165",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Choose Minimum Order Value."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Open"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Open"
+              },
+              "id": "ood166",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Open the Minimum Order Value component create form."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Open"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Open"
+              },
+              "id": "ood167",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Open the MOV Type selector."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Confirm"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Confirm"
+              },
+              "id": "ood168",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Confirm that the form displays the fields for the selected MOV type."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Fill"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Fill"
+              },
+              "id": "ood169",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Fill a Minimum Order Value."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Fill"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Fill"
+              },
+              "id": "ood170",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Fill a Flat Minimum Order Value."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Fill"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Fill"
+              },
+              "id": "ood171",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Fill Fleet Delay thresholds with the Minimum Order Value corresponding to said threshold."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Choose"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Choose"
+              },
+              "id": "ood173",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Choose Fleet Delay Fee."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Select"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Select"
+              },
+              "id": "ood174",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Select Percentage for the type."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Set"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Set"
+              },
+              "id": "ood175",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Set Drive Distance range and Add More Intervals if needed."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Set"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Set"
+              },
+              "id": "ood176",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Set Fleet Delay Thresholds and Add More Intervals if needed."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Choose"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Choose"
+              },
+              "id": "ood177",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Choose Basket Value."
+            },
+            {
+              "engine": {
+                "deprel": "root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Remove"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Remove"
+              },
+              "id": "ood179",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Remove to drop a range and its associated Surchage/Discount."
+            },
+            {
+              "engine": {
+                "deprel": "not-root",
+                "imperativeRoot": false,
+                "pos": "VERB",
+                "tag": "",
+                "text": "Select"
+              },
+              "gold": {
+                "pos": "VERB",
+                "text": "Select"
+              },
+              "id": "ood181",
+              "signals": {
+                "imperativeRoot": false,
+                "leadingTextAligned": true
+              },
+              "source": "dps-real",
+              "text": "Select Absolute for the type."
+            }
+          ],
+          "sentenceCount": 182
+        }
+      },
+      "determinism": {
+        "byteIdenticalTwice": false,
+        "firstHash": "ec74e277de3cbb1434a30924a625f6371768e91e59512d0d94d4ce72c4c0191e",
+        "secondHash": "52955843c4f05c080bb0f1a4d1a3700b281b9e5ba964ce1d2e5d69610795a579"
+      },
+      "label": "ollama-llm-direct",
+      "metadata": {
+        "endpoint": "http://127.0.0.1:11434/api/generate",
+        "model": "llama3.1:8b",
+        "prompt": "leading-token POS + imperative-root JSON classifier; no gold labels supplied",
+        "provider": "ollama"
+      },
+      "perSource": {
+        "authored-control": {
+          "controls": {
+            "distributions": {
+              "engineDeprelOnOverfire": [],
+              "enginePosOnControls": [
+                {
+                  "count": 18,
+                  "rate": 0.6428571428571429,
+                  "value": "DET"
+                },
+                {
+                  "count": 8,
+                  "rate": 0.2857142857142857,
+                  "value": "NOUN"
+                },
+                {
+                  "count": 1,
+                  "rate": 0.03571428571428571,
+                  "value": "ADJ"
+                },
+                {
+                  "count": 1,
+                  "rate": 0.03571428571428571,
+                  "value": "PRON"
+                }
+              ],
+              "leadingTextOnOverfire": [],
+              "sourceOnOverfire": []
+            },
+            "goldLeadingNonVerbCount": 28,
+            "leadingTextAlignment": {
+              "count": 28,
+              "denominator": 28,
+              "rate": 1
+            },
+            "observations": [
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": true,
+                  "pos": "NOUN",
+                  "tag": "",
+                  "text": "Subscribers"
+                },
+                "gold": {
+                  "pos": "NOUN",
+                  "text": "Subscribers"
+                },
+                "id": "ood202",
+                "signals": {
+                  "imperativeRoot": true,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-control",
+                "text": "Subscribers see lower fees."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": true,
+                  "pos": "NOUN",
+                  "tag": "",
+                  "text": "Compost"
+                },
+                "gold": {
+                  "pos": "NOUN",
+                  "text": "Compost"
+                },
+                "id": "ood204",
+                "signals": {
+                  "imperativeRoot": true,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-control",
+                "text": "Compost needs both green and brown."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": true,
+                  "pos": "NOUN",
+                  "tag": "",
+                  "text": "Saltwater"
+                },
+                "gold": {
+                  "pos": "NOUN",
+                  "text": "Saltwater"
+                },
+                "id": "ood206",
+                "signals": {
+                  "imperativeRoot": true,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-control",
+                "text": "Saltwater raises the boiling point."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": true,
+                  "pos": "NOUN",
+                  "tag": "",
+                  "text": "Invoices"
+                },
+                "gold": {
+                  "pos": "NOUN",
+                  "text": "Invoices"
+                },
+                "id": "ood208",
+                "signals": {
+                  "imperativeRoot": true,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-control",
+                "text": "Invoices are due on delivery."
+              }
+            ],
+            "overfire": {
+              "count": 0,
+              "denominator": 28,
+              "rate": 0
+            },
+            "rootOverfire": {
+              "count": 4,
+              "denominator": 28,
+              "rate": 0.14285714285714285
+            },
+            "sentenceCount": 28
+          },
+          "imperative": {
+            "distributions": {
+              "engineDeprelOnMistagged": [],
+              "enginePosOnMistagged": [],
+              "leadingTextOnMistagged": [],
+              "sourceOnMistagged": []
+            },
+            "goldLeadingVerbCount": 0,
+            "imperativeRootMiss": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "leadingTextAlignment": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "leadingVerbMisTag": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "observations": [],
+            "sentenceCount": 0
+          },
+          "sentenceCount": 28
+        },
+        "authored-diverse": {
+          "controls": {
+            "distributions": {
+              "engineDeprelOnOverfire": [],
+              "enginePosOnControls": [],
+              "leadingTextOnOverfire": [],
+              "sourceOnOverfire": []
+            },
+            "goldLeadingNonVerbCount": 0,
+            "leadingTextAlignment": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "observations": [],
+            "overfire": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "rootOverfire": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "sentenceCount": 0
+          },
+          "imperative": {
+            "distributions": {
+              "engineDeprelOnMistagged": [],
+              "enginePosOnMistagged": [],
+              "leadingTextOnMistagged": [],
+              "sourceOnMistagged": []
+            },
+            "goldLeadingVerbCount": 122,
+            "imperativeRootMiss": {
+              "count": 21,
+              "denominator": 122,
+              "rate": 0.1721311475409836
+            },
+            "leadingTextAlignment": {
+              "count": 122,
+              "denominator": 122,
+              "rate": 1
+            },
+            "leadingVerbMisTag": {
+              "count": 0,
+              "denominator": 122,
+              "rate": 0
+            },
+            "observations": [
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Merge"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Merge"
+                },
+                "id": "ood031",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Merge the branch after review."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Address"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Address"
+                },
+                "id": "ood034",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Address the envelope clearly."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Charge"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Charge"
+                },
+                "id": "ood038",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Charge the meeting to project nine."
+              },
+              {
+                "engine": {
+                  "deprel": "not-root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Drill"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Drill"
+                },
+                "id": "ood059",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Drill a pilot hole first."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Wire"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Wire"
+                },
+                "id": "ood063",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Wire the switch to the panel."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Paint"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Paint"
+                },
+                "id": "ood065",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Paint the door with two coats."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Label"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Label"
+                },
+                "id": "ood067",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Label the vials by date."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Plate"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Plate"
+                },
+                "id": "ood069",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Plate the culture overnight."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Dose"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Dose"
+                },
+                "id": "ood071",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Dose the solution carefully."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Plot"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Plot"
+                },
+                "id": "ood073",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Plot the curve against time."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Torque"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Torque"
+                },
+                "id": "ood075",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Torque the bolts to spec."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Gap"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Gap"
+                },
+                "id": "ood077",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Gap the spark plugs correctly."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Prime"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Prime"
+                },
+                "id": "ood079",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Prime the pump before starting."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Audit"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Audit"
+                },
+                "id": "ood104",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Audit the ledger each quarter."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Map"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Map"
+                },
+                "id": "ood106",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Map the route before leaving."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Dock"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Dock"
+                },
+                "id": "ood108",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Dock the boat at the marina."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Pilot"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Pilot"
+                },
+                "id": "ood110",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Pilot the drone above the field."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Shoulder"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Shoulder"
+                },
+                "id": "ood112",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Shoulder the pack and go."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Mind"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Mind"
+                },
+                "id": "ood114",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Mind the gap when boarding."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Voice"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Voice"
+                },
+                "id": "ood116",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Voice your concerns clearly."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Shoulder"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Shoulder"
+                },
+                "id": "ood118",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "authored-diverse",
+                "text": "Shoulder the blame if needed."
+              }
+            ],
+            "sentenceCount": 122
+          },
+          "sentenceCount": 122
+        },
+        "dps-real": {
+          "controls": {
+            "distributions": {
+              "engineDeprelOnOverfire": [],
+              "enginePosOnControls": [],
+              "leadingTextOnOverfire": [],
+              "sourceOnOverfire": []
+            },
+            "goldLeadingNonVerbCount": 0,
+            "leadingTextAlignment": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "observations": [],
+            "overfire": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "rootOverfire": {
+              "count": 0,
+              "denominator": 0,
+              "rate": 0
+            },
+            "sentenceCount": 0
+          },
+          "imperative": {
+            "distributions": {
+              "engineDeprelOnMistagged": [],
+              "enginePosOnMistagged": [],
+              "leadingTextOnMistagged": [],
+              "sourceOnMistagged": []
+            },
+            "goldLeadingVerbCount": 60,
+            "imperativeRootMiss": {
+              "count": 36,
+              "denominator": 60,
+              "rate": 0.6
+            },
+            "leadingTextAlignment": {
+              "count": 60,
+              "denominator": 60,
+              "rate": 1
+            },
+            "leadingVerbMisTag": {
+              "count": 0,
+              "denominator": 60,
+              "rate": 0
+            },
+            "observations": [
+              {
+                "engine": {
+                  "deprel": "not-root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Continue"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Continue"
+                },
+                "id": "ood123",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Continue from the welcome page."
+              },
+              {
+                "engine": {
+                  "deprel": "not-root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Continue"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Continue"
+                },
+                "id": "ood125",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Continue to attributes."
+              },
+              {
+                "engine": {
+                  "deprel": "not-root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Select"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Select"
+                },
+                "id": "ood127",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Select either read or write permission."
+              },
+              {
+                "engine": {
+                  "deprel": "not-root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Continue"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Continue"
+                },
+                "id": "ood129",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Continue to review."
+              },
+              {
+                "engine": {
+                  "deprel": "not-root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Add"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Add"
+                },
+                "id": "ood131",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Add the namespace GLOBAL for staging access."
+              },
+              {
+                "engine": {
+                  "deprel": "not-root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Open"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Open"
+                },
+                "id": "ood133",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Open the Dynamic Pricing Service Dashboard."
+              },
+              {
+                "engine": {
+                  "deprel": "not-root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Press"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Press"
+                },
+                "id": "ood135",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Press \"Dynamic Pricing Service Dashboard\"."
+              },
+              {
+                "engine": {
+                  "deprel": "not-root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Select"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Select"
+                },
+                "id": "ood137",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Select the Global Entity ID from the top-right dropdown menu."
+              },
+              {
+                "engine": {
+                  "deprel": "not-root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Open"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Open"
+                },
+                "id": "ood139",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Open a component or assignment that already has a comment."
+              },
+              {
+                "engine": {
+                  "deprel": "not-root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Review"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Review"
+                },
+                "id": "ood141",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Review the comment field on the configuration page."
+              },
+              {
+                "engine": {
+                  "deprel": "not-root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Wait"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Wait"
+                },
+                "id": "ood143",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Wait for the save comment prompt to appear."
+              },
+              {
+                "engine": {
+                  "deprel": "not-root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Fill"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Fill"
+                },
+                "id": "ood144",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Fill the comment field with a concise reason for the change."
+              },
+              {
+                "engine": {
+                  "deprel": "not-root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Search"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Search"
+                },
+                "id": "ood146",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Search for the comment text from DPS search."
+              },
+              {
+                "engine": {
+                  "deprel": "not-root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Open"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Open"
+                },
+                "id": "ood148",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Open the Co-Funding area."
+              },
+              {
+                "engine": {
+                  "deprel": "not-root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Open"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Open"
+                },
+                "id": "ood150",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Open the Co-Funding menu."
+              },
+              {
+                "engine": {
+                  "deprel": "not-root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Choose"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Choose"
+                },
+                "id": "ood152",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Choose the saved CSV file."
+              },
+              {
+                "engine": {
+                  "deprel": "not-root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Open"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Open"
+                },
+                "id": "ood154",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Open Price Schemes."
+              },
+              {
+                "engine": {
+                  "deprel": "not-root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Choose"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Choose"
+                },
+                "id": "ood156",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Choose the component type of interest."
+              },
+              {
+                "engine": {
+                  "deprel": "not-root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Choose"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Choose"
+                },
+                "id": "ood158",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Choose Delivery Fee."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Save"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Save"
+                },
+                "id": "ood162",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Save the component."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Check"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Check"
+                },
+                "id": "ood163",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Check \"Flat Delivery Fee\"."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Fill"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Fill"
+                },
+                "id": "ood164",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Fill \"Delivery Fee\" with a value."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Choose"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Choose"
+                },
+                "id": "ood165",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Choose Minimum Order Value."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Open"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Open"
+                },
+                "id": "ood166",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Open the Minimum Order Value component create form."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Open"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Open"
+                },
+                "id": "ood167",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Open the MOV Type selector."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Confirm"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Confirm"
+                },
+                "id": "ood168",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Confirm that the form displays the fields for the selected MOV type."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Fill"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Fill"
+                },
+                "id": "ood169",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Fill a Minimum Order Value."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Fill"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Fill"
+                },
+                "id": "ood170",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Fill a Flat Minimum Order Value."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Fill"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Fill"
+                },
+                "id": "ood171",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Fill Fleet Delay thresholds with the Minimum Order Value corresponding to said threshold."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Choose"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Choose"
+                },
+                "id": "ood173",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Choose Fleet Delay Fee."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Select"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Select"
+                },
+                "id": "ood174",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Select Percentage for the type."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Set"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Set"
+                },
+                "id": "ood175",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Set Drive Distance range and Add More Intervals if needed."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Set"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Set"
+                },
+                "id": "ood176",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Set Fleet Delay Thresholds and Add More Intervals if needed."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Choose"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Choose"
+                },
+                "id": "ood177",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Choose Basket Value."
+              },
+              {
+                "engine": {
+                  "deprel": "root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Remove"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Remove"
+                },
+                "id": "ood179",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Remove to drop a range and its associated Surchage/Discount."
+              },
+              {
+                "engine": {
+                  "deprel": "not-root",
+                  "imperativeRoot": false,
+                  "pos": "VERB",
+                  "tag": "",
+                  "text": "Select"
+                },
+                "gold": {
+                  "pos": "VERB",
+                  "text": "Select"
+                },
+                "id": "ood181",
+                "signals": {
+                  "imperativeRoot": false,
+                  "leadingTextAligned": true
+                },
+                "source": "dps-real",
+                "text": "Select Absolute for the type."
+              }
+            ],
+            "sentenceCount": 60
+          },
+          "sentenceCount": 60
+        }
+      },
+      "status": "measured"
+    }
+  ],
+  "comparison": {
+    "perSourceRows": [
+      {
+        "controlOverfireCount": 0,
+        "controlOverfireDenominator": 28,
+        "controlOverfireRate": 0,
+        "imperativeRootMissCount": null,
+        "imperativeRootMissDenominator": null,
+        "imperativeRootMissRate": null,
+        "label": "stanza-combined",
+        "leadingMisTagCount": 0,
+        "leadingMisTagDenominator": 0,
+        "leadingMisTagRate": 0,
+        "source": "authored-control"
+      },
+      {
+        "controlOverfireCount": 0,
+        "controlOverfireDenominator": 28,
+        "controlOverfireRate": 0,
+        "imperativeRootMissCount": 0,
+        "imperativeRootMissDenominator": 0,
+        "imperativeRootMissRate": 0,
+        "label": "spacy-transformer",
+        "leadingMisTagCount": 0,
+        "leadingMisTagDenominator": 0,
+        "leadingMisTagRate": 0,
+        "source": "authored-control"
+      },
+      {
+        "controlOverfireCount": 0,
+        "controlOverfireDenominator": 28,
+        "controlOverfireRate": 0,
+        "imperativeRootMissCount": 0,
+        "imperativeRootMissDenominator": 0,
+        "imperativeRootMissRate": 0,
+        "label": "ollama-llm-direct",
+        "leadingMisTagCount": 0,
+        "leadingMisTagDenominator": 0,
+        "leadingMisTagRate": 0,
+        "source": "authored-control"
+      },
+      {
+        "controlOverfireCount": 0,
+        "controlOverfireDenominator": 0,
+        "controlOverfireRate": 0,
+        "imperativeRootMissCount": null,
+        "imperativeRootMissDenominator": null,
+        "imperativeRootMissRate": null,
+        "label": "stanza-combined",
+        "leadingMisTagCount": 12,
+        "leadingMisTagDenominator": 122,
+        "leadingMisTagRate": 0.09836065573770492,
+        "source": "authored-diverse"
+      },
+      {
+        "controlOverfireCount": 0,
+        "controlOverfireDenominator": 0,
+        "controlOverfireRate": 0,
+        "imperativeRootMissCount": 0,
+        "imperativeRootMissDenominator": 122,
+        "imperativeRootMissRate": 0,
+        "label": "spacy-transformer",
+        "leadingMisTagCount": 6,
+        "leadingMisTagDenominator": 122,
+        "leadingMisTagRate": 0.04918032786885246,
+        "source": "authored-diverse"
+      },
+      {
+        "controlOverfireCount": 0,
+        "controlOverfireDenominator": 0,
+        "controlOverfireRate": 0,
+        "imperativeRootMissCount": 21,
+        "imperativeRootMissDenominator": 122,
+        "imperativeRootMissRate": 0.1721311475409836,
+        "label": "ollama-llm-direct",
+        "leadingMisTagCount": 0,
+        "leadingMisTagDenominator": 122,
+        "leadingMisTagRate": 0,
+        "source": "authored-diverse"
+      },
+      {
+        "controlOverfireCount": 0,
+        "controlOverfireDenominator": 0,
+        "controlOverfireRate": 0,
+        "imperativeRootMissCount": null,
+        "imperativeRootMissDenominator": null,
+        "imperativeRootMissRate": null,
+        "label": "stanza-combined",
+        "leadingMisTagCount": 3,
+        "leadingMisTagDenominator": 60,
+        "leadingMisTagRate": 0.05,
+        "source": "dps-real"
+      },
+      {
+        "controlOverfireCount": 0,
+        "controlOverfireDenominator": 0,
+        "controlOverfireRate": 0,
+        "imperativeRootMissCount": 1,
+        "imperativeRootMissDenominator": 60,
+        "imperativeRootMissRate": 0.016666666666666666,
+        "label": "spacy-transformer",
+        "leadingMisTagCount": 1,
+        "leadingMisTagDenominator": 60,
+        "leadingMisTagRate": 0.016666666666666666,
+        "source": "dps-real"
+      },
+      {
+        "controlOverfireCount": 0,
+        "controlOverfireDenominator": 0,
+        "controlOverfireRate": 0,
+        "imperativeRootMissCount": 36,
+        "imperativeRootMissDenominator": 60,
+        "imperativeRootMissRate": 0.6,
+        "label": "ollama-llm-direct",
+        "leadingMisTagCount": 0,
+        "leadingMisTagDenominator": 60,
+        "leadingMisTagRate": 0,
+        "source": "dps-real"
+      }
+    ],
+    "rows": [
+      {
+        "controlOverfireRate": 0,
+        "imperativeRootMissRate": null,
+        "label": "stanza-combined",
+        "leadingMisTagRate": 0.08241758241758242,
+        "status": "measured"
+      },
+      {
+        "controlOverfireRate": 0,
+        "imperativeRootMissRate": 0.005494505494505495,
+        "label": "spacy-transformer",
+        "leadingMisTagRate": 0.038461538461538464,
+        "status": "measured"
+      },
+      {
+        "controlOverfireRate": 0,
+        "imperativeRootMissRate": 0.3131868131868132,
+        "label": "ollama-llm-direct",
+        "leadingMisTagRate": 0,
+        "status": "measured"
+      }
+    ]
+  },
+  "discipline": {
+    "engineReceivesGold": false,
+    "evaluatorOnlyGoldConsumer": true,
+    "noFineTune": true,
+    "noSyntheticRegeneration": true
+  },
+  "read": {
+    "bestBalancedCandidate": "spacy-transformer",
+    "bestLeadingPosCandidate": "ollama-llm-direct",
+    "measured": [
+      {
+        "controlOverfireRate": 0,
+        "imperativeRootMissRate": null,
+        "label": "stanza-combined",
+        "leadingMisTagRate": 0.08241758241758242
+      },
+      {
+        "controlOverfireRate": 0,
+        "imperativeRootMissRate": 0.005494505494505495,
+        "label": "spacy-transformer",
+        "leadingMisTagRate": 0.038461538461538464
+      },
+      {
+        "controlOverfireRate": 0,
+        "imperativeRootMissRate": 0.3131868131868132,
+        "label": "ollama-llm-direct",
+        "leadingMisTagRate": 0
+      }
+    ],
+    "recommendation": "spaCy transformer is the best balanced teacher candidate: it beats combined on leading POS while keeping imperative-root misses low. LLM-direct is a POS ceiling, but its root signal is too weak as-is.",
+    "skipped": []
+  },
+  "run": {
+    "concurrency": 2,
+    "controls": 28,
+    "imperatives": 182,
+    "llmBatchSize": 20,
+    "sentences": 210
+  },
+  "schemaVersion": "aaw/imperative-ceiling-baselines/v0",
+  "source": {
+    "combinedBaseline": "prose-ast/04-any-english/results/imperative-ood-validation.json",
+    "gold": "prose-ast/04-any-english/gold/imperative-ood-validation.json"
+  }
+}
