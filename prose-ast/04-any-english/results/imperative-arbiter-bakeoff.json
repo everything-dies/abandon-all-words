@@ -5,8 +5,8 @@
       "spacyVariantB": "Requires en_core_web_trf POS-only inference in addition to Stanza+Benepar; previous runtime probe measured about 2.9 GB RSS."
     },
     "latency": {
-      "beneparPreterminalAverageElapsedMs": 118410,
-      "spacyVariantBAverageElapsedMs": 131055.5
+      "beneparPreterminalAverageElapsedMs": 108343,
+      "spacyVariantBAverageElapsedMs": 119884.5
     },
     "nonGumFeatureTreeOverfire": {
       "beneparPreterminal": {
@@ -44,6 +44,7 @@
             "beneparPreterminal": "VB",
             "competingFiniteRoot": false,
             "id": "variant-b/0038.txt#sentence-1",
+            "imperativeGateRejects": [],
             "lemma": "bill",
             "mode": "benepar-preterminal",
             "promoted": true,
@@ -65,6 +66,7 @@
             "beneparPreterminal": "VB",
             "competingFiniteRoot": false,
             "id": "variant-b/0075.txt#sentence-1",
+            "imperativeGateRejects": [],
             "lemma": "jack",
             "mode": "benepar-preterminal",
             "promoted": true,
@@ -86,6 +88,7 @@
             "beneparPreterminal": "VB",
             "competingFiniteRoot": false,
             "id": "variant-b/0156.txt#sentence-1",
+            "imperativeGateRejects": [],
             "lemma": "open",
             "mode": "benepar-preterminal",
             "promoted": true,
@@ -100,48 +103,6 @@
           "source": "dps-real",
           "text": "Open Components.",
           "tier": "imperative-ood"
-        },
-        {
-          "id": "GUM_letter_marcie3-21",
-          "overrideEvent": {
-            "beneparPreterminal": "VB",
-            "competingFiniteRoot": false,
-            "id": "variant-b/0590.txt#sentence-1",
-            "lemma": "please",
-            "mode": "benepar-preterminal",
-            "promoted": true,
-            "reason": "promoted",
-            "spacyPos": "missing",
-            "spacyTag": "missing",
-            "spacyText": "",
-            "spacyVerbForm": [],
-            "stanzaPos": "INTJ",
-            "stanzaText": "Please"
-          },
-          "source": "letter",
-          "text": "Please ….",
-          "tier": "gum-hybrid-canary"
-        },
-        {
-          "id": "GUM_whow_cupcakes-27",
-          "overrideEvent": {
-            "beneparPreterminal": "VB",
-            "competingFiniteRoot": false,
-            "id": "variant-b/0974.txt#sentence-1",
-            "lemma": "pinch",
-            "mode": "benepar-preterminal",
-            "promoted": true,
-            "reason": "promoted",
-            "spacyPos": "missing",
-            "spacyTag": "missing",
-            "spacyText": "",
-            "spacyVerbForm": [],
-            "stanzaPos": "NOUN",
-            "stanzaText": "Pinch"
-          },
-          "source": "whow",
-          "text": "Pinch of salt",
-          "tier": "gum-hybrid-canary"
         }
       ],
       "spacyOnly": [
@@ -151,6 +112,7 @@
             "beneparPreterminal": "missing",
             "competingFiniteRoot": false,
             "id": "variant-b/0155.txt#sentence-1",
+            "imperativeGateRejects": [],
             "lemma": "open",
             "mode": "spacy-variant-b",
             "promoted": true,
@@ -158,7 +120,9 @@
             "spacyPos": "VERB",
             "spacyTag": "VB",
             "spacyText": "Open",
-            "spacyVerbForm": ["Inf"],
+            "spacyVerbForm": [
+              "Inf"
+            ],
             "stanzaPos": "ADJ",
             "stanzaText": "Open"
           },
@@ -195,7 +159,7 @@
         },
         {
           "check": "gated default-off implementation",
-          "result": "pass: the worker behavior changes only with --leading-pos-override spacy-variant-b; default raw worker args are untouched."
+          "result": "pass: the worker behavior changes only with an explicit --leading-pos-override mode; default raw worker args are untouched."
         },
         {
           "check": "asymmetric override",
@@ -236,7 +200,7 @@
         },
         {
           "check": "gated default-off implementation",
-          "result": "pass: the worker behavior changes only with --leading-pos-override spacy-variant-b; default raw worker args are untouched."
+          "result": "pass: the worker behavior changes only with an explicit --leading-pos-override mode; default raw worker args are untouched."
         },
         {
           "check": "asymmetric override",
@@ -265,14 +229,14 @@
     "beneparPreterminal": {
       "abstention": {
         "abstainedAmongStanzaNonVerb": {
-          "count": 791,
+          "count": 793,
           "denominator": 808,
-          "rate": 0.9789603960396039
+          "rate": 0.9814356435643564
         },
         "promotedAmongStanzaNonVerb": {
-          "count": 17,
+          "count": 15,
           "denominator": 808,
-          "rate": 0.02103960396039604
+          "rate": 0.018564356435643563
         },
         "spanAbstentionsAmongStanzaNonVerb": {
           "count": 0,
@@ -297,802 +261,41 @@
       },
       "canary828": {
         "featureOrTreeOverfire": {
-          "count": 2,
+          "count": 0,
           "denominator": 828,
-          "rate": 0.0024154589371980675
+          "rate": 0
         },
-        "featureOrTreeOverfireCases": [
-          {
-            "baselineLeading": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {},
-              "pos": "INTJ",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "UH",
-              "text": "Please"
-            },
-            "baselineRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {},
-              "pos": "INTJ",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "UH",
-              "text": "Please"
-            },
-            "featureOverfire": true,
-            "goldImperative": false,
-            "goldLeading": {
-              "pos": "INTJ",
-              "text": "Please"
-            },
-            "id": "GUM_letter_marcie3-21",
-            "overrideEvent": {
-              "beneparPreterminal": "VB",
-              "competingFiniteRoot": false,
-              "id": "variant-b/0590.txt#sentence-1",
-              "lemma": "please",
-              "mode": "benepar-preterminal",
-              "promoted": true,
-              "reason": "promoted",
-              "spacyPos": "missing",
-              "spacyTag": "missing",
-              "spacyText": "",
-              "spacyVerbForm": [],
-              "stanzaPos": "INTJ",
-              "stanzaText": "Please"
-            },
-            "overrideLeading": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Please"
-            },
-            "overrideRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Please"
-            },
-            "rootChanged": true,
-            "source": "letter",
-            "text": "Please ….",
-            "tier": "gum-hybrid-canary",
-            "treeOverfire": true
-          },
-          {
-            "baselineLeading": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "Pinch",
-              "morph": {
-                "Number": "Sing"
-              },
-              "pos": "NOUN",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "NN",
-              "text": "Pinch"
-            },
-            "baselineRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "Pinch",
-              "morph": {
-                "Number": "Sing"
-              },
-              "pos": "NOUN",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "NN",
-              "text": "Pinch"
-            },
-            "featureOverfire": true,
-            "goldImperative": false,
-            "goldLeading": {
-              "pos": "NOUN",
-              "text": "Pinch"
-            },
-            "id": "GUM_whow_cupcakes-27",
-            "overrideEvent": {
-              "beneparPreterminal": "VB",
-              "competingFiniteRoot": false,
-              "id": "variant-b/0974.txt#sentence-1",
-              "lemma": "pinch",
-              "mode": "benepar-preterminal",
-              "promoted": true,
-              "reason": "promoted",
-              "spacyPos": "missing",
-              "spacyTag": "missing",
-              "spacyText": "",
-              "spacyVerbForm": [],
-              "stanzaPos": "NOUN",
-              "stanzaText": "Pinch"
-            },
-            "overrideLeading": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "pinch",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Pinch"
-            },
-            "overrideRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "pinch",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Pinch"
-            },
-            "rootChanged": true,
-            "source": "whow",
-            "text": "Pinch of salt",
-            "tier": "gum-hybrid-canary",
-            "treeOverfire": true
-          }
-        ],
+        "featureOrTreeOverfireCases": [],
         "featureOverfire": {
-          "count": 2,
+          "count": 0,
           "denominator": 828,
-          "rate": 0.0024154589371980675
+          "rate": 0
         },
-        "featureOverfireCases": [
-          {
-            "baselineLeading": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {},
-              "pos": "INTJ",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "UH",
-              "text": "Please"
-            },
-            "baselineRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {},
-              "pos": "INTJ",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "UH",
-              "text": "Please"
-            },
-            "featureOverfire": true,
-            "goldImperative": false,
-            "goldLeading": {
-              "pos": "INTJ",
-              "text": "Please"
-            },
-            "id": "GUM_letter_marcie3-21",
-            "overrideEvent": {
-              "beneparPreterminal": "VB",
-              "competingFiniteRoot": false,
-              "id": "variant-b/0590.txt#sentence-1",
-              "lemma": "please",
-              "mode": "benepar-preterminal",
-              "promoted": true,
-              "reason": "promoted",
-              "spacyPos": "missing",
-              "spacyTag": "missing",
-              "spacyText": "",
-              "spacyVerbForm": [],
-              "stanzaPos": "INTJ",
-              "stanzaText": "Please"
-            },
-            "overrideLeading": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Please"
-            },
-            "overrideRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Please"
-            },
-            "rootChanged": true,
-            "source": "letter",
-            "text": "Please ….",
-            "tier": "gum-hybrid-canary",
-            "treeOverfire": true
-          },
-          {
-            "baselineLeading": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "Pinch",
-              "morph": {
-                "Number": "Sing"
-              },
-              "pos": "NOUN",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "NN",
-              "text": "Pinch"
-            },
-            "baselineRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "Pinch",
-              "morph": {
-                "Number": "Sing"
-              },
-              "pos": "NOUN",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "NN",
-              "text": "Pinch"
-            },
-            "featureOverfire": true,
-            "goldImperative": false,
-            "goldLeading": {
-              "pos": "NOUN",
-              "text": "Pinch"
-            },
-            "id": "GUM_whow_cupcakes-27",
-            "overrideEvent": {
-              "beneparPreterminal": "VB",
-              "competingFiniteRoot": false,
-              "id": "variant-b/0974.txt#sentence-1",
-              "lemma": "pinch",
-              "mode": "benepar-preterminal",
-              "promoted": true,
-              "reason": "promoted",
-              "spacyPos": "missing",
-              "spacyTag": "missing",
-              "spacyText": "",
-              "spacyVerbForm": [],
-              "stanzaPos": "NOUN",
-              "stanzaText": "Pinch"
-            },
-            "overrideLeading": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "pinch",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Pinch"
-            },
-            "overrideRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "pinch",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Pinch"
-            },
-            "rootChanged": true,
-            "source": "whow",
-            "text": "Pinch of salt",
-            "tier": "gum-hybrid-canary",
-            "treeOverfire": true
-          }
-        ],
+        "featureOverfireCases": [],
         "goldLeadingNonVerbCount": 778,
         "goldNonImperativeCount": 828,
         "overfire": {
-          "count": 2,
+          "count": 0,
           "denominator": 778,
-          "rate": 0.002570694087403599
+          "rate": 0
         },
-        "overfireCases": [
-          {
-            "baselineLeading": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {},
-              "pos": "INTJ",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "UH",
-              "text": "Please"
-            },
-            "baselineRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {},
-              "pos": "INTJ",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "UH",
-              "text": "Please"
-            },
-            "featureOverfire": true,
-            "goldImperative": false,
-            "goldLeading": {
-              "pos": "INTJ",
-              "text": "Please"
-            },
-            "id": "GUM_letter_marcie3-21",
-            "overrideEvent": {
-              "beneparPreterminal": "VB",
-              "competingFiniteRoot": false,
-              "id": "variant-b/0590.txt#sentence-1",
-              "lemma": "please",
-              "mode": "benepar-preterminal",
-              "promoted": true,
-              "reason": "promoted",
-              "spacyPos": "missing",
-              "spacyTag": "missing",
-              "spacyText": "",
-              "spacyVerbForm": [],
-              "stanzaPos": "INTJ",
-              "stanzaText": "Please"
-            },
-            "overrideLeading": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Please"
-            },
-            "overrideRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Please"
-            },
-            "rootChanged": true,
-            "source": "letter",
-            "text": "Please ….",
-            "tier": "gum-hybrid-canary",
-            "treeOverfire": true
-          },
-          {
-            "baselineLeading": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "Pinch",
-              "morph": {
-                "Number": "Sing"
-              },
-              "pos": "NOUN",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "NN",
-              "text": "Pinch"
-            },
-            "baselineRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "Pinch",
-              "morph": {
-                "Number": "Sing"
-              },
-              "pos": "NOUN",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "NN",
-              "text": "Pinch"
-            },
-            "featureOverfire": true,
-            "goldImperative": false,
-            "goldLeading": {
-              "pos": "NOUN",
-              "text": "Pinch"
-            },
-            "id": "GUM_whow_cupcakes-27",
-            "overrideEvent": {
-              "beneparPreterminal": "VB",
-              "competingFiniteRoot": false,
-              "id": "variant-b/0974.txt#sentence-1",
-              "lemma": "pinch",
-              "mode": "benepar-preterminal",
-              "promoted": true,
-              "reason": "promoted",
-              "spacyPos": "missing",
-              "spacyTag": "missing",
-              "spacyText": "",
-              "spacyVerbForm": [],
-              "stanzaPos": "NOUN",
-              "stanzaText": "Pinch"
-            },
-            "overrideLeading": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "pinch",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Pinch"
-            },
-            "overrideRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "pinch",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Pinch"
-            },
-            "rootChanged": true,
-            "source": "whow",
-            "text": "Pinch of salt",
-            "tier": "gum-hybrid-canary",
-            "treeOverfire": true
-          }
-        ],
+        "overfireCases": [],
         "posOverfire": {
-          "count": 2,
+          "count": 0,
           "denominator": 778,
-          "rate": 0.002570694087403599
+          "rate": 0
         },
-        "posOverfireCases": [
-          {
-            "baselineLeading": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {},
-              "pos": "INTJ",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "UH",
-              "text": "Please"
-            },
-            "baselineRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {},
-              "pos": "INTJ",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "UH",
-              "text": "Please"
-            },
-            "featureOverfire": true,
-            "goldImperative": false,
-            "goldLeading": {
-              "pos": "INTJ",
-              "text": "Please"
-            },
-            "id": "GUM_letter_marcie3-21",
-            "overrideEvent": {
-              "beneparPreterminal": "VB",
-              "competingFiniteRoot": false,
-              "id": "variant-b/0590.txt#sentence-1",
-              "lemma": "please",
-              "mode": "benepar-preterminal",
-              "promoted": true,
-              "reason": "promoted",
-              "spacyPos": "missing",
-              "spacyTag": "missing",
-              "spacyText": "",
-              "spacyVerbForm": [],
-              "stanzaPos": "INTJ",
-              "stanzaText": "Please"
-            },
-            "overrideLeading": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Please"
-            },
-            "overrideRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Please"
-            },
-            "rootChanged": true,
-            "source": "letter",
-            "text": "Please ….",
-            "tier": "gum-hybrid-canary",
-            "treeOverfire": true
-          },
-          {
-            "baselineLeading": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "Pinch",
-              "morph": {
-                "Number": "Sing"
-              },
-              "pos": "NOUN",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "NN",
-              "text": "Pinch"
-            },
-            "baselineRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "Pinch",
-              "morph": {
-                "Number": "Sing"
-              },
-              "pos": "NOUN",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "NN",
-              "text": "Pinch"
-            },
-            "featureOverfire": true,
-            "goldImperative": false,
-            "goldLeading": {
-              "pos": "NOUN",
-              "text": "Pinch"
-            },
-            "id": "GUM_whow_cupcakes-27",
-            "overrideEvent": {
-              "beneparPreterminal": "VB",
-              "competingFiniteRoot": false,
-              "id": "variant-b/0974.txt#sentence-1",
-              "lemma": "pinch",
-              "mode": "benepar-preterminal",
-              "promoted": true,
-              "reason": "promoted",
-              "spacyPos": "missing",
-              "spacyTag": "missing",
-              "spacyText": "",
-              "spacyVerbForm": [],
-              "stanzaPos": "NOUN",
-              "stanzaText": "Pinch"
-            },
-            "overrideLeading": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "pinch",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Pinch"
-            },
-            "overrideRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "pinch",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Pinch"
-            },
-            "rootChanged": true,
-            "source": "whow",
-            "text": "Pinch of salt",
-            "tier": "gum-hybrid-canary",
-            "treeOverfire": true
-          }
-        ],
+        "posOverfireCases": [],
         "sentenceCount": 828,
         "treeOverfire": {
-          "count": 2,
+          "count": 0,
           "denominator": 828,
-          "rate": 0.0024154589371980675
+          "rate": 0
         },
-        "treeOverfireCases": [
+        "treeOverfireCases": []
+      },
+      "gateRejections": {
+        "cases": [
           {
             "baselineLeading": {
               "deprel": "root",
@@ -1108,35 +311,21 @@
               "tag": "UH",
               "text": "Please"
             },
-            "baselineRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {},
-              "pos": "INTJ",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "UH",
-              "text": "Please"
-            },
-            "featureOverfire": true,
-            "goldImperative": false,
-            "goldLeading": {
-              "pos": "INTJ",
-              "text": "Please"
-            },
+            "gateRejects": [
+              "original-upos-INTJ"
+            ],
             "id": "GUM_letter_marcie3-21",
             "overrideEvent": {
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0590.txt#sentence-1",
+              "imperativeGateRejects": [
+                "original-upos-INTJ"
+              ],
               "lemma": "please",
               "mode": "benepar-preterminal",
-              "promoted": true,
-              "reason": "promoted",
+              "promoted": false,
+              "reason": "abstained-imperative-gate-original-upos-INTJ",
               "spacyPos": "missing",
               "spacyTag": "missing",
               "spacyText": "",
@@ -1144,47 +333,9 @@
               "stanzaPos": "INTJ",
               "stanzaText": "Please"
             },
-            "overrideLeading": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Please"
-            },
-            "overrideRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Please"
-            },
-            "rootChanged": true,
             "source": "letter",
             "text": "Please ….",
-            "tier": "gum-hybrid-canary",
-            "treeOverfire": true
+            "tier": "gum-hybrid-canary"
           },
           {
             "baselineLeading": {
@@ -1203,37 +354,21 @@
               "tag": "NN",
               "text": "Pinch"
             },
-            "baselineRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "Pinch",
-              "morph": {
-                "Number": "Sing"
-              },
-              "pos": "NOUN",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "NN",
-              "text": "Pinch"
-            },
-            "featureOverfire": true,
-            "goldImperative": false,
-            "goldLeading": {
-              "pos": "NOUN",
-              "text": "Pinch"
-            },
+            "gateRejects": [
+              "nominal-of-pp-sole-complement"
+            ],
             "id": "GUM_whow_cupcakes-27",
             "overrideEvent": {
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0974.txt#sentence-1",
+              "imperativeGateRejects": [
+                "nominal-of-pp-sole-complement"
+              ],
               "lemma": "pinch",
               "mode": "benepar-preterminal",
-              "promoted": true,
-              "reason": "promoted",
+              "promoted": false,
+              "reason": "abstained-imperative-gate-nominal-of-pp-sole-complement",
               "spacyPos": "missing",
               "spacyTag": "missing",
               "spacyText": "",
@@ -1241,47 +376,167 @@
               "stanzaPos": "NOUN",
               "stanzaText": "Pinch"
             },
-            "overrideLeading": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "pinch",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Pinch"
-            },
-            "overrideRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "pinch",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Pinch"
-            },
-            "rootChanged": true,
             "source": "whow",
             "text": "Pinch of salt",
-            "tier": "gum-hybrid-canary",
-            "treeOverfire": true
+            "tier": "gum-hybrid-canary"
+          },
+          {
+            "baselineLeading": {
+              "deprel": "aux",
+              "head": 2,
+              "index": 0,
+              "lemma": "do",
+              "morph": {
+                "Mood": "Imp",
+                "VerbForm": "Fin"
+              },
+              "pos": "AUX",
+              "span": {
+                "end": 2,
+                "start": 0
+              },
+              "tag": "VB",
+              "text": "Do"
+            },
+            "gateRejects": [
+              "original-upos-AUX",
+              "competing-finite-root"
+            ],
+            "id": "GUM_whow_overalls-19",
+            "overrideEvent": {
+              "beneparPreterminal": "VB",
+              "competingFiniteRoot": true,
+              "id": "variant-b/0993.txt#sentence-1",
+              "imperativeGateRejects": [
+                "original-upos-AUX",
+                "competing-finite-root"
+              ],
+              "lemma": "do",
+              "mode": "benepar-preterminal",
+              "promoted": false,
+              "reason": "abstained-imperative-gate-original-upos-AUX",
+              "spacyPos": "missing",
+              "spacyTag": "missing",
+              "spacyText": "",
+              "spacyVerbForm": [],
+              "stanzaPos": "AUX",
+              "stanzaText": "Do"
+            },
+            "source": "whow",
+            "text": "Don’t skip it.",
+            "tier": "gum-hybrid-canary"
+          },
+          {
+            "baselineLeading": {
+              "deprel": "aux",
+              "head": 2,
+              "index": 0,
+              "lemma": "do",
+              "morph": {
+                "Mood": "Imp",
+                "VerbForm": "Fin"
+              },
+              "pos": "AUX",
+              "span": {
+                "end": 2,
+                "start": 0
+              },
+              "tag": "VB",
+              "text": "Do"
+            },
+            "gateRejects": [
+              "original-upos-AUX",
+              "competing-finite-root"
+            ],
+            "id": "spec-imp-do-not-submit",
+            "overrideEvent": {
+              "beneparPreterminal": "VB",
+              "competingFiniteRoot": true,
+              "id": "variant-b/1017.txt#sentence-1",
+              "imperativeGateRejects": [
+                "original-upos-AUX",
+                "competing-finite-root"
+              ],
+              "lemma": "do",
+              "mode": "benepar-preterminal",
+              "promoted": false,
+              "reason": "abstained-imperative-gate-original-upos-AUX",
+              "spacyPos": "missing",
+              "spacyTag": "missing",
+              "spacyText": "",
+              "spacyVerbForm": [],
+              "stanzaPos": "AUX",
+              "stanzaText": "Do"
+            },
+            "source": "non-gum-spec-smoke",
+            "text": "Do not submit the form.",
+            "tier": "non-gum-spec-smoke"
+          },
+          {
+            "baselineLeading": {
+              "deprel": "nsubj:pass",
+              "head": 1,
+              "index": 0,
+              "lemma": "Rest",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 4,
+                "start": 0
+              },
+              "tag": "NN",
+              "text": "Rest"
+            },
+            "gateRejects": [
+              "competing-finite-root"
+            ],
+            "id": "adv-rest-assured",
+            "overrideEvent": {
+              "beneparPreterminal": "VB",
+              "competingFiniteRoot": true,
+              "id": "variant-b/1025.txt#sentence-1",
+              "imperativeGateRejects": [
+                "competing-finite-root"
+              ],
+              "lemma": "rest",
+              "mode": "benepar-preterminal",
+              "promoted": false,
+              "reason": "abstained-imperative-gate-competing-finite-root",
+              "spacyPos": "missing",
+              "spacyTag": "missing",
+              "spacyText": "",
+              "spacyVerbForm": [],
+              "stanzaPos": "NOUN",
+              "stanzaText": "Rest"
+            },
+            "source": "adversarial-declarative",
+            "text": "Rest assured, it works.",
+            "tier": "non-gum-adversarial-declarative-canary"
+          }
+        ],
+        "count": 5,
+        "reasons": [
+          {
+            "count": 3,
+            "rate": 0.42857142857142855,
+            "reason": "competing-finite-root"
+          },
+          {
+            "count": 2,
+            "rate": 0.2857142857142857,
+            "reason": "original-upos-AUX"
+          },
+          {
+            "count": 1,
+            "rate": 0.14285714285714285,
+            "reason": "nominal-of-pp-sole-complement"
+          },
+          {
+            "count": 1,
+            "rate": 0.14285714285714285,
+            "reason": "original-upos-INTJ"
           }
         ]
       },
@@ -1508,6 +763,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0021.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "branch",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -1605,6 +861,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0038.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "bill",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -1702,6 +959,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0040.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "mark",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -1799,6 +1057,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0067.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "pipette",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -1896,6 +1155,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0075.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "jack",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -1993,6 +1253,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0076.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "torque",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -2090,6 +1351,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0080.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "prime",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -2187,6 +1449,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0095.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "time",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -2284,6 +1547,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0097.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "cool",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -2381,6 +1645,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0101.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "total",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -2478,6 +1743,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0104.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "credit",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -2575,6 +1841,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0110.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "ferry",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -2672,6 +1939,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0148.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "open",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -2769,6 +2037,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0156.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "open",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -2870,6 +2139,7 @@
                   "beneparPreterminal": "VB",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0021.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "branch",
                   "mode": "benepar-preterminal",
                   "promoted": true,
@@ -2967,6 +2237,7 @@
                   "beneparPreterminal": "VB",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0038.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "bill",
                   "mode": "benepar-preterminal",
                   "promoted": true,
@@ -3064,6 +2335,7 @@
                   "beneparPreterminal": "VB",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0040.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "mark",
                   "mode": "benepar-preterminal",
                   "promoted": true,
@@ -3161,6 +2433,7 @@
                   "beneparPreterminal": "VB",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0067.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "pipette",
                   "mode": "benepar-preterminal",
                   "promoted": true,
@@ -3258,6 +2531,7 @@
                   "beneparPreterminal": "VB",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0075.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "jack",
                   "mode": "benepar-preterminal",
                   "promoted": true,
@@ -3355,6 +2629,7 @@
                   "beneparPreterminal": "VB",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0076.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "torque",
                   "mode": "benepar-preterminal",
                   "promoted": true,
@@ -3452,6 +2727,7 @@
                   "beneparPreterminal": "VB",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0080.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "prime",
                   "mode": "benepar-preterminal",
                   "promoted": true,
@@ -3549,6 +2825,7 @@
                   "beneparPreterminal": "VB",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0095.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "time",
                   "mode": "benepar-preterminal",
                   "promoted": true,
@@ -3646,6 +2923,7 @@
                   "beneparPreterminal": "VB",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0097.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "cool",
                   "mode": "benepar-preterminal",
                   "promoted": true,
@@ -3743,6 +3021,7 @@
                   "beneparPreterminal": "VB",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0101.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "total",
                   "mode": "benepar-preterminal",
                   "promoted": true,
@@ -3840,6 +3119,7 @@
                   "beneparPreterminal": "VB",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0104.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "credit",
                   "mode": "benepar-preterminal",
                   "promoted": true,
@@ -3937,6 +3217,7 @@
                   "beneparPreterminal": "VB",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0110.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "ferry",
                   "mode": "benepar-preterminal",
                   "promoted": true,
@@ -4049,6 +3330,7 @@
                   "beneparPreterminal": "VB",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0148.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "open",
                   "mode": "benepar-preterminal",
                   "promoted": true,
@@ -4146,6 +3428,7 @@
                   "beneparPreterminal": "VB",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0156.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "open",
                   "mode": "benepar-preterminal",
                   "promoted": true,
@@ -4255,6 +3538,7 @@
                   "beneparPreterminal": "JJ",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0155.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "open",
                   "mode": "benepar-preterminal",
                   "promoted": false,
@@ -4362,6 +3646,7 @@
               "beneparPreterminal": "JJ",
               "competingFiniteRoot": false,
               "id": "variant-b/0155.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "open",
               "mode": "benepar-preterminal",
               "promoted": false,
@@ -4415,21 +3700,6 @@
       },
       "promotions": {
         "byTier": {
-          "gum-hybrid-canary": {
-            "count": 2,
-            "leadingText": [
-              {
-                "count": 1,
-                "rate": 0.5,
-                "value": "Pinch"
-              },
-              {
-                "count": 1,
-                "rate": 0.5,
-                "value": "Please"
-              }
-            ]
-          },
           "imperative-ood": {
             "count": 14,
             "leadingText": [
@@ -4556,6 +3826,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0021.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "branch",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -4653,6 +3924,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0038.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "bill",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -4750,6 +4022,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0040.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "mark",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -4847,6 +4120,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0067.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "pipette",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -4944,6 +4218,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0075.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "jack",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -5041,6 +4316,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0076.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "torque",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -5138,6 +4414,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0080.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "prime",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -5235,6 +4512,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0095.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "time",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -5332,6 +4610,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0097.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "cool",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -5429,6 +4708,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0101.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "total",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -5526,6 +4806,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0104.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "credit",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -5623,6 +4904,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0110.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "ferry",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -5720,6 +5002,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0148.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "open",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -5817,6 +5100,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/0156.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "open",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -5872,196 +5156,6 @@
           },
           {
             "baselineLeading": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {},
-              "pos": "INTJ",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "UH",
-              "text": "Please"
-            },
-            "baselineRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {},
-              "pos": "INTJ",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "UH",
-              "text": "Please"
-            },
-            "featureOverfire": true,
-            "goldImperative": false,
-            "goldLeading": {
-              "pos": "INTJ",
-              "text": "Please"
-            },
-            "id": "GUM_letter_marcie3-21",
-            "overrideEvent": {
-              "beneparPreterminal": "VB",
-              "competingFiniteRoot": false,
-              "id": "variant-b/0590.txt#sentence-1",
-              "lemma": "please",
-              "mode": "benepar-preterminal",
-              "promoted": true,
-              "reason": "promoted",
-              "spacyPos": "missing",
-              "spacyTag": "missing",
-              "spacyText": "",
-              "spacyVerbForm": [],
-              "stanzaPos": "INTJ",
-              "stanzaText": "Please"
-            },
-            "overrideLeading": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Please"
-            },
-            "overrideRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "please",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 6,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Please"
-            },
-            "rootChanged": true,
-            "source": "letter",
-            "text": "Please ….",
-            "tier": "gum-hybrid-canary",
-            "treeOverfire": true
-          },
-          {
-            "baselineLeading": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "Pinch",
-              "morph": {
-                "Number": "Sing"
-              },
-              "pos": "NOUN",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "NN",
-              "text": "Pinch"
-            },
-            "baselineRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "Pinch",
-              "morph": {
-                "Number": "Sing"
-              },
-              "pos": "NOUN",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "NN",
-              "text": "Pinch"
-            },
-            "featureOverfire": true,
-            "goldImperative": false,
-            "goldLeading": {
-              "pos": "NOUN",
-              "text": "Pinch"
-            },
-            "id": "GUM_whow_cupcakes-27",
-            "overrideEvent": {
-              "beneparPreterminal": "VB",
-              "competingFiniteRoot": false,
-              "id": "variant-b/0974.txt#sentence-1",
-              "lemma": "pinch",
-              "mode": "benepar-preterminal",
-              "promoted": true,
-              "reason": "promoted",
-              "spacyPos": "missing",
-              "spacyTag": "missing",
-              "spacyText": "",
-              "spacyVerbForm": [],
-              "stanzaPos": "NOUN",
-              "stanzaText": "Pinch"
-            },
-            "overrideLeading": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "pinch",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Pinch"
-            },
-            "overrideRoot": {
-              "deprel": "root",
-              "head": null,
-              "index": 0,
-              "lemma": "pinch",
-              "morph": {
-                "Mood": "Imp",
-                "Person": "2",
-                "VerbForm": "Fin"
-              },
-              "pos": "VERB",
-              "span": {
-                "end": 5,
-                "start": 0
-              },
-              "tag": "VB",
-              "text": "Pinch"
-            },
-            "rootChanged": true,
-            "source": "whow",
-            "text": "Pinch of salt",
-            "tier": "gum-hybrid-canary",
-            "treeOverfire": true
-          },
-          {
-            "baselineLeading": {
               "deprel": "amod",
               "head": 1,
               "index": 0,
@@ -6104,6 +5198,7 @@
               "beneparPreterminal": "VB",
               "competingFiniteRoot": false,
               "id": "variant-b/1018.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "open",
               "mode": "benepar-preterminal",
               "promoted": true,
@@ -6158,81 +5253,71 @@
             "treeOverfire": false
           }
         ],
-        "count": 17,
+        "count": 15,
         "leadingText": [
           {
             "count": 3,
-            "rate": 0.17647058823529413,
+            "rate": 0.2,
             "value": "Open"
           },
           {
             "count": 1,
-            "rate": 0.058823529411764705,
+            "rate": 0.06666666666666667,
             "value": "Bill"
           },
           {
             "count": 1,
-            "rate": 0.058823529411764705,
+            "rate": 0.06666666666666667,
             "value": "Branch"
           },
           {
             "count": 1,
-            "rate": 0.058823529411764705,
+            "rate": 0.06666666666666667,
             "value": "Cool"
           },
           {
             "count": 1,
-            "rate": 0.058823529411764705,
+            "rate": 0.06666666666666667,
             "value": "Credit"
           },
           {
             "count": 1,
-            "rate": 0.058823529411764705,
+            "rate": 0.06666666666666667,
             "value": "Ferry"
           },
           {
             "count": 1,
-            "rate": 0.058823529411764705,
+            "rate": 0.06666666666666667,
             "value": "Jack"
           },
           {
             "count": 1,
-            "rate": 0.058823529411764705,
+            "rate": 0.06666666666666667,
             "value": "Mark"
           },
           {
             "count": 1,
-            "rate": 0.058823529411764705,
-            "value": "Pinch"
-          },
-          {
-            "count": 1,
-            "rate": 0.058823529411764705,
+            "rate": 0.06666666666666667,
             "value": "Pipette"
           },
           {
             "count": 1,
-            "rate": 0.058823529411764705,
-            "value": "Please"
-          },
-          {
-            "count": 1,
-            "rate": 0.058823529411764705,
+            "rate": 0.06666666666666667,
             "value": "Prime"
           },
           {
             "count": 1,
-            "rate": 0.058823529411764705,
+            "rate": 0.06666666666666667,
             "value": "Time"
           },
           {
             "count": 1,
-            "rate": 0.058823529411764705,
+            "rate": 0.06666666666666667,
             "value": "Torque"
           },
           {
             "count": 1,
-            "rate": 0.058823529411764705,
+            "rate": 0.06666666666666667,
             "value": "Total"
           }
         ]
@@ -6305,6 +5390,11 @@
           "rate": 0
         },
         "treeOverfireCases": []
+      },
+      "gateRejections": {
+        "cases": [],
+        "count": 0,
+        "reasons": []
       },
       "nonGumOverfire": {
         "featureOrTreeOverfire": {
@@ -6529,6 +5619,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0021.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "branch",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -6536,7 +5627,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Branch",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "NOUN",
               "stanzaText": "Branch"
             },
@@ -6626,6 +5719,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0040.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "mark",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -6633,7 +5727,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Mark",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "PROPN",
               "stanzaText": "Mark"
             },
@@ -6723,6 +5819,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0067.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "pipette",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -6730,7 +5827,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Pipette",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "NOUN",
               "stanzaText": "Pipette"
             },
@@ -6820,6 +5919,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0076.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "torque",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -6827,7 +5927,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Torque",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "NOUN",
               "stanzaText": "Torque"
             },
@@ -6917,6 +6019,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0080.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "prime",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -6924,7 +6027,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Prime",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "ADJ",
               "stanzaText": "Prime"
             },
@@ -7014,6 +6119,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0095.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "time",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -7021,7 +6127,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Time",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "NOUN",
               "stanzaText": "Time"
             },
@@ -7111,6 +6219,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0097.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "cool",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -7118,7 +6227,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Cool",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "ADJ",
               "stanzaText": "Cool"
             },
@@ -7208,6 +6319,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0101.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "total",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -7215,7 +6327,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Total",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "ADJ",
               "stanzaText": "Total"
             },
@@ -7305,6 +6419,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0104.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "credit",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -7312,7 +6427,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Credit",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "NOUN",
               "stanzaText": "Credit"
             },
@@ -7402,6 +6519,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0110.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "ferry",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -7409,7 +6527,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Ferry",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "NOUN",
               "stanzaText": "Ferry"
             },
@@ -7499,6 +6619,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0148.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "open",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -7506,7 +6627,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Open",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "ADJ",
               "stanzaText": "Open"
             },
@@ -7596,6 +6719,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0155.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "open",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -7603,7 +6727,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Open",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "ADJ",
               "stanzaText": "Open"
             },
@@ -7697,6 +6823,7 @@
                   "beneparPreterminal": "missing",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0021.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "branch",
                   "mode": "spacy-variant-b",
                   "promoted": true,
@@ -7704,7 +6831,9 @@
                   "spacyPos": "VERB",
                   "spacyTag": "VB",
                   "spacyText": "Branch",
-                  "spacyVerbForm": ["Inf"],
+                  "spacyVerbForm": [
+                    "Inf"
+                  ],
                   "stanzaPos": "NOUN",
                   "stanzaText": "Branch"
                 },
@@ -7794,6 +6923,7 @@
                   "beneparPreterminal": "missing",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0040.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "mark",
                   "mode": "spacy-variant-b",
                   "promoted": true,
@@ -7801,7 +6931,9 @@
                   "spacyPos": "VERB",
                   "spacyTag": "VB",
                   "spacyText": "Mark",
-                  "spacyVerbForm": ["Inf"],
+                  "spacyVerbForm": [
+                    "Inf"
+                  ],
                   "stanzaPos": "PROPN",
                   "stanzaText": "Mark"
                 },
@@ -7891,6 +7023,7 @@
                   "beneparPreterminal": "missing",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0067.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "pipette",
                   "mode": "spacy-variant-b",
                   "promoted": true,
@@ -7898,7 +7031,9 @@
                   "spacyPos": "VERB",
                   "spacyTag": "VB",
                   "spacyText": "Pipette",
-                  "spacyVerbForm": ["Inf"],
+                  "spacyVerbForm": [
+                    "Inf"
+                  ],
                   "stanzaPos": "NOUN",
                   "stanzaText": "Pipette"
                 },
@@ -7988,6 +7123,7 @@
                   "beneparPreterminal": "missing",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0076.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "torque",
                   "mode": "spacy-variant-b",
                   "promoted": true,
@@ -7995,7 +7131,9 @@
                   "spacyPos": "VERB",
                   "spacyTag": "VB",
                   "spacyText": "Torque",
-                  "spacyVerbForm": ["Inf"],
+                  "spacyVerbForm": [
+                    "Inf"
+                  ],
                   "stanzaPos": "NOUN",
                   "stanzaText": "Torque"
                 },
@@ -8085,6 +7223,7 @@
                   "beneparPreterminal": "missing",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0080.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "prime",
                   "mode": "spacy-variant-b",
                   "promoted": true,
@@ -8092,7 +7231,9 @@
                   "spacyPos": "VERB",
                   "spacyTag": "VB",
                   "spacyText": "Prime",
-                  "spacyVerbForm": ["Inf"],
+                  "spacyVerbForm": [
+                    "Inf"
+                  ],
                   "stanzaPos": "ADJ",
                   "stanzaText": "Prime"
                 },
@@ -8182,6 +7323,7 @@
                   "beneparPreterminal": "missing",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0095.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "time",
                   "mode": "spacy-variant-b",
                   "promoted": true,
@@ -8189,7 +7331,9 @@
                   "spacyPos": "VERB",
                   "spacyTag": "VB",
                   "spacyText": "Time",
-                  "spacyVerbForm": ["Inf"],
+                  "spacyVerbForm": [
+                    "Inf"
+                  ],
                   "stanzaPos": "NOUN",
                   "stanzaText": "Time"
                 },
@@ -8279,6 +7423,7 @@
                   "beneparPreterminal": "missing",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0097.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "cool",
                   "mode": "spacy-variant-b",
                   "promoted": true,
@@ -8286,7 +7431,9 @@
                   "spacyPos": "VERB",
                   "spacyTag": "VB",
                   "spacyText": "Cool",
-                  "spacyVerbForm": ["Inf"],
+                  "spacyVerbForm": [
+                    "Inf"
+                  ],
                   "stanzaPos": "ADJ",
                   "stanzaText": "Cool"
                 },
@@ -8376,6 +7523,7 @@
                   "beneparPreterminal": "missing",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0101.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "total",
                   "mode": "spacy-variant-b",
                   "promoted": true,
@@ -8383,7 +7531,9 @@
                   "spacyPos": "VERB",
                   "spacyTag": "VB",
                   "spacyText": "Total",
-                  "spacyVerbForm": ["Inf"],
+                  "spacyVerbForm": [
+                    "Inf"
+                  ],
                   "stanzaPos": "ADJ",
                   "stanzaText": "Total"
                 },
@@ -8473,6 +7623,7 @@
                   "beneparPreterminal": "missing",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0104.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "credit",
                   "mode": "spacy-variant-b",
                   "promoted": true,
@@ -8480,7 +7631,9 @@
                   "spacyPos": "VERB",
                   "spacyTag": "VB",
                   "spacyText": "Credit",
-                  "spacyVerbForm": ["Inf"],
+                  "spacyVerbForm": [
+                    "Inf"
+                  ],
                   "stanzaPos": "NOUN",
                   "stanzaText": "Credit"
                 },
@@ -8570,6 +7723,7 @@
                   "beneparPreterminal": "missing",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0110.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "ferry",
                   "mode": "spacy-variant-b",
                   "promoted": true,
@@ -8577,7 +7731,9 @@
                   "spacyPos": "VERB",
                   "spacyTag": "VB",
                   "spacyText": "Ferry",
-                  "spacyVerbForm": ["Inf"],
+                  "spacyVerbForm": [
+                    "Inf"
+                  ],
                   "stanzaPos": "NOUN",
                   "stanzaText": "Ferry"
                 },
@@ -8679,6 +7835,7 @@
                   "beneparPreterminal": "missing",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0038.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "bill",
                   "mode": "spacy-variant-b",
                   "promoted": false,
@@ -8772,6 +7929,7 @@
                   "beneparPreterminal": "missing",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0075.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "jack",
                   "mode": "spacy-variant-b",
                   "promoted": false,
@@ -8869,6 +8027,7 @@
                   "beneparPreterminal": "missing",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0148.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "open",
                   "mode": "spacy-variant-b",
                   "promoted": true,
@@ -8876,7 +8035,9 @@
                   "spacyPos": "VERB",
                   "spacyTag": "VB",
                   "spacyText": "Open",
-                  "spacyVerbForm": ["Inf"],
+                  "spacyVerbForm": [
+                    "Inf"
+                  ],
                   "stanzaPos": "ADJ",
                   "stanzaText": "Open"
                 },
@@ -8966,6 +8127,7 @@
                   "beneparPreterminal": "missing",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0155.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "open",
                   "mode": "spacy-variant-b",
                   "promoted": true,
@@ -8973,7 +8135,9 @@
                   "spacyPos": "VERB",
                   "spacyTag": "VB",
                   "spacyText": "Open",
-                  "spacyVerbForm": ["Inf"],
+                  "spacyVerbForm": [
+                    "Inf"
+                  ],
                   "stanzaPos": "ADJ",
                   "stanzaText": "Open"
                 },
@@ -9075,6 +8239,7 @@
                   "beneparPreterminal": "missing",
                   "competingFiniteRoot": false,
                   "id": "variant-b/0156.txt#sentence-1",
+                  "imperativeGateRejects": [],
                   "lemma": "open",
                   "mode": "spacy-variant-b",
                   "promoted": false,
@@ -9182,6 +8347,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0038.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "bill",
               "mode": "spacy-variant-b",
               "promoted": false,
@@ -9275,6 +8441,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0075.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "jack",
               "mode": "spacy-variant-b",
               "promoted": false,
@@ -9368,6 +8535,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0156.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "open",
               "mode": "spacy-variant-b",
               "promoted": false,
@@ -9537,6 +8705,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0021.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "branch",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -9544,7 +8713,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Branch",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "NOUN",
               "stanzaText": "Branch"
             },
@@ -9634,6 +8805,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0040.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "mark",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -9641,7 +8813,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Mark",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "PROPN",
               "stanzaText": "Mark"
             },
@@ -9731,6 +8905,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0067.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "pipette",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -9738,7 +8913,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Pipette",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "NOUN",
               "stanzaText": "Pipette"
             },
@@ -9828,6 +9005,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0076.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "torque",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -9835,7 +9013,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Torque",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "NOUN",
               "stanzaText": "Torque"
             },
@@ -9925,6 +9105,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0080.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "prime",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -9932,7 +9113,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Prime",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "ADJ",
               "stanzaText": "Prime"
             },
@@ -10022,6 +9205,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0095.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "time",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -10029,7 +9213,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Time",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "NOUN",
               "stanzaText": "Time"
             },
@@ -10119,6 +9305,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0097.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "cool",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -10126,7 +9313,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Cool",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "ADJ",
               "stanzaText": "Cool"
             },
@@ -10216,6 +9405,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0101.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "total",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -10223,7 +9413,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Total",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "ADJ",
               "stanzaText": "Total"
             },
@@ -10313,6 +9505,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0104.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "credit",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -10320,7 +9513,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Credit",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "NOUN",
               "stanzaText": "Credit"
             },
@@ -10410,6 +9605,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0110.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "ferry",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -10417,7 +9613,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Ferry",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "NOUN",
               "stanzaText": "Ferry"
             },
@@ -10507,6 +9705,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0148.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "open",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -10514,7 +9713,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Open",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "ADJ",
               "stanzaText": "Open"
             },
@@ -10604,6 +9805,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/0155.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "open",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -10611,7 +9813,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Open",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "ADJ",
               "stanzaText": "Open"
             },
@@ -10701,6 +9905,7 @@
               "beneparPreterminal": "missing",
               "competingFiniteRoot": false,
               "id": "variant-b/1018.txt#sentence-1",
+              "imperativeGateRejects": [],
               "lemma": "open",
               "mode": "spacy-variant-b",
               "promoted": true,
@@ -10708,7 +9913,9 @@
               "spacyPos": "VERB",
               "spacyTag": "VB",
               "spacyText": "Open",
-              "spacyVerbForm": ["Inf"],
+              "spacyVerbForm": [
+                "Inf"
+              ],
               "stanzaPos": "ADJ",
               "stanzaText": "Open"
             },
@@ -10825,10 +10032,10 @@
         "secondHash": "9a1990e3a7daf1be3ccc6683c8296ffcc5442ecbf6da57d02f90ceec3e72225c"
       },
       "latency": {
-        "averageElapsedMs": 98447.5,
-        "firstElapsedMs": 97230,
-        "secondElapsedMs": 99665,
-        "sentencesPerSecond": 10.431956118743493
+        "averageElapsedMs": 98475.5,
+        "firstElapsedMs": 98186,
+        "secondElapsedMs": 98765,
+        "sentencesPerSecond": 10.428989951815426
       },
       "tool": {
         "backend": "stanza-benepar",
@@ -10848,14 +10055,14 @@
       "candidate": "stanza-combined-benepar-preterminal-gated",
       "determinism": {
         "byteIdenticalTwice": true,
-        "firstHash": "c1fe17fa377f2b968a5ca23ca119e7ac222c3200c97a001446d4bd2ffa176fcb",
-        "secondHash": "c1fe17fa377f2b968a5ca23ca119e7ac222c3200c97a001446d4bd2ffa176fcb"
+        "firstHash": "4e5338c8afbb2d5974aaa009d733891018c9283499ad3ace38c725aa9b799f42",
+        "secondHash": "4e5338c8afbb2d5974aaa009d733891018c9283499ad3ace38c725aa9b799f42"
       },
       "latency": {
-        "averageElapsedMs": 118410,
-        "firstElapsedMs": 123228,
-        "secondElapsedMs": 113592,
-        "sentencesPerSecond": 8.673253948146272
+        "averageElapsedMs": 108343,
+        "firstElapsedMs": 109459,
+        "secondElapsedMs": 107227,
+        "sentencesPerSecond": 9.479154167781951
       },
       "tool": {
         "backend": "stanza-benepar",
@@ -10880,14 +10087,14 @@
       "candidate": "stanza-combined-spacy-variant-b-gated",
       "determinism": {
         "byteIdenticalTwice": true,
-        "firstHash": "8b40e2ed6b02276d5e66169477900218ef3da7e2181f349f202d09b8d090560f",
-        "secondHash": "8b40e2ed6b02276d5e66169477900218ef3da7e2181f349f202d09b8d090560f"
+        "firstHash": "61987340bc389ed3ab08dd89455a28fd552a1fc7f3245e7ac9c703eb1aab92c5",
+        "secondHash": "61987340bc389ed3ab08dd89455a28fd552a1fc7f3245e7ac9c703eb1aab92c5"
       },
       "latency": {
-        "averageElapsedMs": 131055.5,
-        "firstElapsedMs": 123593,
-        "secondElapsedMs": 138518,
-        "sentencesPerSecond": 7.836374665695068
+        "averageElapsedMs": 119884.5,
+        "firstElapsedMs": 122755,
+        "secondElapsedMs": 117014,
+        "sentencesPerSecond": 8.566578665298684
       },
       "tool": {
         "backend": "stanza-benepar",
@@ -10913,7 +10120,8 @@
     "adoptionDecision": "Do not decide or flip the default in this spike.",
     "beneparCleaner": false,
     "fixDelta": 2,
-    "read": "benepar-preterminal does not cleanly dominate spaCy Variant B on this measurement."
+    "gateRejectedCases": 5,
+    "read": "benepar-preterminal is a serious replacement candidate: it matches or improves OOD fixes without loading spaCy-trf."
   },
   "run": {
     "concurrency": 2,
@@ -10921,6 +10129,7 @@
   },
   "schemaVersion": "aaw/imperative-arbiter-bakeoff/v0",
   "source": {
-    "goldDir": "prose-ast/04-any-english/gold"
+    "goldDir": "prose-ast/04-any-english/gold",
+    "treeArtifact": "prose-ast/04-any-english/results/imperative-benepar-gate-reparsed-trees.json"
   }
 }

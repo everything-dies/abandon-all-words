@@ -17,6 +17,7 @@ const resultsDir = join(repoRoot, "prose-ast/04-any-english/results");
 const outFile = join(resultsDir, "imperative-variant-b-gated.json");
 const bakeoffFile = join(resultsDir, "imperative-arbiter-bakeoff.json");
 const treeFile = join(resultsDir, "imperative-variant-b-reparsed-trees.json");
+const beneparGateTreeFile = join(resultsDir, "imperative-benepar-gate-reparsed-trees.json");
 const pythonCommand = process.env.AAW_VARIANT_B_PYTHON ?? "/tmp/aaw-linguistics-venv/bin/python";
 const stanzaModelDir = process.env.AAW_STANZA_MODEL_DIR ?? "/tmp/aaw-stanza-resources";
 const concurrency = Number.parseInt(
@@ -120,10 +121,12 @@ async function mainBakeoff() {
       record,
     }),
   );
+  const beneparTreeArtifact = treeArtifactFromObservations(beneparObservations);
   const report = bakeoffReportFor({
     baseline,
     beneparObservations,
     beneparPreterminal,
+    beneparTreeArtifact,
     spacyObservations,
     spacyVariantB,
   });
@@ -131,6 +134,7 @@ async function mainBakeoff() {
   assertBakeoffReport(report);
   await mkdir(dirname(bakeoffFile), { recursive: true });
   await writeFile(bakeoffFile, stableJson(report));
+  await writeFile(beneparGateTreeFile, stableJson(beneparTreeArtifact));
   process.stdout.write(`${stableJson(bakeoffSummary(report))}\n`);
 }
 
@@ -431,6 +435,7 @@ function bakeoffReportFor(input) {
     schemaVersion: "aaw/imperative-arbiter-bakeoff/v0",
     source: {
       goldDir: relative(repoRoot, goldDir),
+      treeArtifact: relative(repoRoot, beneparGateTreeFile),
     },
     discipline: {
       engineReceivesGold: false,
@@ -481,6 +486,7 @@ function metricsFor(observations) {
     abstention: abstentionReport(observations),
     adversarialDeclaratives: adversarialDeclarativeReport(observations),
     canary828: canary828Report(observations),
+    gateRejections: gateRejectionReport(observations),
     nonGumOverfire: nonGumOverfireReport(observations),
     ood: oodReport(observations),
     promotions: promotionReport(observations),
@@ -611,6 +617,34 @@ function promotionReport(observations) {
   };
 }
 
+function gateRejectionReport(observations) {
+  const rejected = observations.filter((observation) => gateRejects(observation).length > 0);
+
+  return {
+    cases: rejected.map(compactGateRejectionCase),
+    count: rejected.length,
+    reasons: topCounts(rejected.flatMap(gateRejects), topLimit, "reason"),
+  };
+}
+
+function gateRejects(observation) {
+  const value = observation.overrideEvent?.imperativeGateRejects;
+
+  return Array.isArray(value) ? value.filter((item) => typeof item === "string") : [];
+}
+
+function compactGateRejectionCase(observation) {
+  return {
+    baselineLeading: observation.baselineLeading,
+    gateRejects: gateRejects(observation),
+    id: observation.id,
+    overrideEvent: observation.overrideEvent,
+    source: observation.source,
+    text: observation.text,
+    tier: observation.tier,
+  };
+}
+
 function treeArtifactFromObservations(observations) {
   const residualBefore = observations.filter(
     (observation) => observation.tier === "imperative-ood" && observation.residualBefore,
@@ -700,7 +734,7 @@ function measurementHonestyAudit(observations, override) {
       {
         check: "gated default-off implementation",
         result:
-          "pass: the worker behavior changes only with --leading-pos-override spacy-variant-b; default raw worker args are untouched.",
+          "pass: the worker behavior changes only with an explicit --leading-pos-override mode; default raw worker args are untouched.",
       },
       {
         check: "asymmetric override",
@@ -842,6 +876,7 @@ function bakeoffReadReport(input) {
     adoptionDecision: "Do not decide or flip the default in this spike.",
     beneparCleaner: beneparClean && !spacyClean,
     fixDelta: beneparFixes - spacyFixes,
+    gateRejectedCases: input.beneparMetrics.gateRejections.count,
     read:
       beneparClean && beneparFixes >= spacyFixes
         ? "benepar-preterminal is a serious replacement candidate: it matches or improves OOD fixes without loading spaCy-trf."
@@ -861,6 +896,15 @@ function assertBakeoffReport(report) {
   }
   if (report.metrics.beneparPreterminal.adversarialDeclaratives.promotion.count > 0) {
     throw new Error("benepar-preterminal adversarial declarative canary promoted.");
+  }
+  if (report.metrics.beneparPreterminal.canary828.featureOrTreeOverfire.count > 0) {
+    throw new Error("benepar-preterminal feature/tree over-fired the 828 canary.");
+  }
+  if (report.metrics.beneparPreterminal.nonGumOverfire.featureOrTreeOverfire.count > 0) {
+    throw new Error("benepar-preterminal feature/tree over-fired the non-GUM canary.");
+  }
+  if (report.metrics.beneparPreterminal.ood.residualAfter.count > 1) {
+    throw new Error("benepar-preterminal missed the expected OOD residual bound.");
   }
 }
 
@@ -1116,6 +1160,7 @@ function summary(report) {
 function bakeoffSummary(report) {
   return {
     comparison: {
+      beneparGateRejections: report.metrics.beneparPreterminal.gateRejections.count,
       beneparOnlyPromotions: report.comparison.promotedCases.beneparOnly.length,
       beneparOodResidualAfter: report.comparison.oodResidualAfter.beneparPreterminal,
       spacyOnlyPromotions: report.comparison.promotedCases.spacyOnly.length,
@@ -1123,6 +1168,7 @@ function bakeoffSummary(report) {
     },
     read: report.read,
     result: relative(repoRoot, bakeoffFile),
+    treeArtifact: report.source.treeArtifact,
   };
 }
 

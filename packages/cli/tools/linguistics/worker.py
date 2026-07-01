@@ -482,6 +482,7 @@ class LeadingPosOverrideDecision:
     benepar_preterminal: str
     code: str
     competing_finite_root: bool
+    imperative_gate_rejects: Sequence[str]
     lemma: str
     mode: str
     promoted: bool
@@ -511,6 +512,7 @@ class LeadingPosOverrideDecision:
             "beneparPreterminal": self.benepar_preterminal,
             "competingFiniteRoot": self.competing_finite_root,
             "id": sentence.id,
+            "imperativeGateRejects": list(self.imperative_gate_rejects),
             "lemma": self.lemma,
             "mode": self.mode,
             "promoted": self.promoted,
@@ -683,6 +685,7 @@ def spacy_variant_b_decision(
         benepar_preterminal="missing",
         code="promoted" if promoted else "abstained",
         competing_finite_root=competing_finite_root,
+        imperative_gate_rejects=[],
         lemma=base_lemma(spacy_token=spacy_token, stanza_word=leading_word),
         mode="spacy-variant-b",
         promoted=promoted,
@@ -705,11 +708,22 @@ def benepar_preterminal_decision(
 ) -> LeadingPosOverrideDecision:
     stanza_pos = "" if leading_word is None else str(getattr(leading_word, "upos", ""))
     competing_finite_root = has_competing_finite_main_clause_root(analysis=analysis)
+    candidate = (
+        leading_word is not None and stanza_pos != "VERB" and benepar_preterminal == "VB"
+    )
+    gate_rejects = (
+        imperative_gate_rejects(
+            analysis=analysis,
+            competing_finite_root=competing_finite_root,
+            leading_word=leading_word,
+            stanza_pos=stanza_pos,
+        )
+        if candidate
+        else []
+    )
     promoted = (
-        leading_word is not None
-        and stanza_pos != "VERB"
-        and benepar_preterminal == "VB"
-        and not competing_finite_root
+        candidate
+        and not gate_rejects
     )
     reason = (
         "promoted"
@@ -723,7 +737,11 @@ def benepar_preterminal_decision(
                 else (
                     "abstained-benepar-non-vb"
                     if benepar_preterminal != "VB"
-                    else "abstained-competing-finite-root"
+                    else (
+                        f"abstained-imperative-gate-{gate_rejects[0]}"
+                        if gate_rejects
+                        else "abstained-unknown"
+                    )
                 )
             )
         )
@@ -733,6 +751,7 @@ def benepar_preterminal_decision(
         benepar_preterminal=benepar_preterminal or "missing",
         code="promoted" if promoted else "abstained",
         competing_finite_root=competing_finite_root,
+        imperative_gate_rejects=gate_rejects,
         lemma=base_lemma(spacy_token=None, stanza_word=leading_word),
         mode="benepar-preterminal",
         promoted=promoted,
@@ -745,6 +764,96 @@ def benepar_preterminal_decision(
         stanza_pos=stanza_pos or "missing",
         stanza_text="" if leading_word is None else str(leading_word.text),
     )
+
+
+noun_class_ambiguity_upos = {"ADJ", "NOUN", "PROPN"}
+
+
+def imperative_gate_rejects(
+    analysis: StanzaAnalysis,
+    competing_finite_root: bool,
+    leading_word: Optional[Any],
+    stanza_pos: str,
+) -> list[str]:
+    return (
+        []
+        if leading_word is None
+        else [
+            *([] if stanza_pos in noun_class_ambiguity_upos else [f"original-upos-{stanza_pos}"]),
+            *([] if not competing_finite_root else ["competing-finite-root"]),
+            *(
+                []
+                if not has_nominal_of_pp_sole_complement(
+                    analysis=analysis,
+                    leading_word=leading_word,
+                )
+                else ["nominal-of-pp-sole-complement"]
+            ),
+        ]
+    )
+
+
+def has_nominal_of_pp_sole_complement(analysis: StanzaAnalysis, leading_word: Any) -> bool:
+    return (
+        not has_direct_object_child(analysis=analysis, word=leading_word)
+        and len(of_pp_children(analysis=analysis, word=leading_word)) > 0
+    )
+
+
+def has_direct_object_child(analysis: StanzaAnalysis, word: Any) -> bool:
+    return any(
+        deprel_base(child) in {"dobj", "iobj", "obj"}
+        for child in children_of(analysis=analysis, word=word)
+    )
+
+
+def of_pp_children(analysis: StanzaAnalysis, word: Any) -> list[Any]:
+    return [
+        child
+        for child in children_of(analysis=analysis, word=word)
+        if deprel_base(child) in {"nmod", "obl"}
+        and has_of_case_child(analysis=analysis, word=child)
+    ]
+
+
+def has_of_case_child(analysis: StanzaAnalysis, word: Any) -> bool:
+    return any(
+        deprel_base(child) == "case" and word_text(child).lower() == "of"
+        for child in children_of(analysis=analysis, word=word)
+    )
+
+
+def children_of(analysis: StanzaAnalysis, word: Any) -> list[Any]:
+    parent_id = word_id(word)
+
+    return [
+        child
+        for child in analysis.words
+        if word_head(child) is not None and word_head(child) == parent_id
+    ]
+
+
+def word_id(word: Any) -> Optional[int]:
+    value = getattr(word, "id", None)
+
+    return int(value) if isinstance(value, int) else None
+
+
+def word_head(word: Any) -> Optional[int]:
+    value = getattr(word, "head", None)
+
+    return int(value) if value is not None else None
+
+
+def deprel_base(word: Any) -> str:
+    return str(getattr(word, "deprel", "")).split(":", maxsplit=1)[0].lower()
+
+
+def word_text(word: Any) -> str:
+    lemma = str(getattr(word, "lemma", ""))
+    text = str(getattr(word, "text", ""))
+
+    return lemma or text
 
 
 def spacy_verb_forms(spacy_token: Optional[Any]) -> list[str]:
