@@ -6,7 +6,7 @@ import os
 import re
 import sys
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from importlib import metadata
 from typing import Any, Optional, Protocol, TextIO
 
@@ -29,6 +29,7 @@ class Request:
 class ToolConfig:
     backend: str
     benepar_model: str
+    leading_pos_override: str
     spacy_model: str
     stanza_model_dir: str
     stanza_ner_package: str
@@ -46,6 +47,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         ToolConfig(
             backend=options.backend,
             benepar_model=options.benepar_model,
+            leading_pos_override=options.leading_pos_override,
             spacy_model=options.spacy_model,
             stanza_model_dir=options.stanza_model_dir,
             stanza_ner_package=options.stanza_ner_package,
@@ -67,6 +69,11 @@ def parse_args(argv: Optional[Sequence[str]]) -> argparse.Namespace:
     )
     parser.add_argument("--spacy-model", default="en_core_web_sm")
     parser.add_argument("--benepar-model", default="benepar_en3")
+    parser.add_argument(
+        "--leading-pos-override",
+        choices=["off", "spacy-variant-b"],
+        default="off",
+    )
     parser.add_argument(
         "--stanza-model-dir",
         default=os.environ.get("AAW_STANZA_MODEL_DIR", "/tmp/aaw-stanza-resources"),
@@ -239,15 +246,22 @@ class StanzaBackend:
 
 class StanzaBeneparBackend:
     _benepar_nlp: Any
+    _leading_pos_override: Optional["LeadingPosOverride"]
     _stanza_nlp: Any
     _tool: JsonObject
 
     def __init__(self, config: ToolConfig) -> None:
         self._stanza_nlp = load_stanza(config)
         self._benepar_nlp = load_benepar_host(config)
+        self._leading_pos_override = leading_pos_override_for(config)
         self._tool = {
             "backend": "stanza-benepar",
             "beneparModel": config.benepar_model,
+            **(
+                {"leadingPosOverride": leading_pos_override_tool(config)}
+                if config.leading_pos_override != "off"
+                else {}
+            ),
             "stanzaModelDir": config.stanza_model_dir,
             "stanzaNerPackage": config.stanza_ner_package,
             "stanzaPackage": config.stanza_package,
@@ -261,6 +275,12 @@ class StanzaBeneparBackend:
 
     def analyze(self, sentences: Sequence[SentenceInput]) -> JsonObject:
         analyses = stanza_analyses(sentences=sentences, nlp=self._stanza_nlp)
+        analyses = apply_leading_pos_override(
+            analyses=analyses,
+            override=self._leading_pos_override,
+            sentences=sentences,
+            stanza_nlp=self._stanza_nlp,
+        )
         docs = [
             benepar_doc_from_stanza(
                 analysis=analysis,
@@ -291,6 +311,12 @@ def load_spacy_benepar(config: ToolConfig) -> Any:
         nlp.add_pipe("benepar", config={"model": config.benepar_model})
 
     return nlp
+
+
+def load_spacy_pos(config: ToolConfig) -> Any:
+    import spacy
+
+    return spacy.load(config.spacy_model, disable=["parser", "ner"])
 
 
 def load_stanza(config: ToolConfig) -> Any:
@@ -362,15 +388,221 @@ def stanza_analysis(sentence: SentenceInput, doc: Any) -> StanzaAnalysis:
     word_spans = [] if stanza_span is None else stanza_word_spans(sentence.text, stanza_span)
     entities = stanza_entities(doc)
 
-    return StanzaAnalysis(entities=entities, spans=spans, word_spans=word_spans, words=words)
+    return StanzaAnalysis(
+        diagnostics=[],
+        doc=doc,
+        entities=entities,
+        override_events=[],
+        spans=spans,
+        token_diagnostics={},
+        word_spans=word_spans,
+        words=words,
+    )
 
 
 @dataclass(frozen=True)
 class StanzaAnalysis:
+    diagnostics: Sequence[JsonObject]
+    doc: Any
     entities: Sequence["StanzaEntity"]
+    override_events: Sequence[JsonObject]
     spans: Sequence[object]
+    token_diagnostics: Mapping[int, Sequence[JsonObject]]
     word_spans: Sequence[FixturePart]
     words: Sequence[Any]
+
+
+class LeadingPosOverride(Protocol):
+    def apply(
+        self,
+        sentences: Sequence[SentenceInput],
+        analyses: Sequence[StanzaAnalysis],
+        stanza_nlp: Any,
+    ) -> Sequence[StanzaAnalysis]: ...
+
+
+class SpacyVariantBLeadingPosOverride:
+    _nlp: Any
+
+    def __init__(self, config: ToolConfig) -> None:
+        self._nlp = load_spacy_pos(config)
+
+    def apply(
+        self,
+        sentences: Sequence[SentenceInput],
+        analyses: Sequence[StanzaAnalysis],
+        stanza_nlp: Any,
+    ) -> Sequence[StanzaAnalysis]:
+        docs = list(self._nlp.pipe([sentence.text for sentence in sentences]))
+
+        return [
+            apply_spacy_variant_b_decision(
+                analysis=analysis,
+                doc=doc,
+                sentence=sentence,
+                stanza_nlp=stanza_nlp,
+            )
+            for sentence, analysis, doc in zip(sentences, analyses, docs)
+        ]
+
+
+@dataclass(frozen=True)
+class LeadingPosOverrideDecision:
+    code: str
+    lemma: str
+    promoted: bool
+    reason: str
+    span: Optional["FixturePart"]
+    spacy_pos: str
+    spacy_text: str
+    stanza_pos: str
+    stanza_text: str
+
+    def diagnostic(self, sentence: SentenceInput) -> JsonObject:
+        return {
+            "code": f"linguistics.leading_pos_override.{self.code}",
+            "message": f"Leading POS override {self.reason} for {sentence.id}.",
+            "severity": "info",
+            **(
+                {}
+                if self.span is None
+                else {"span": {"end": self.span.end, "start": self.span.start}}
+            ),
+        }
+
+    def event(self, sentence: SentenceInput) -> JsonObject:
+        return {
+            "id": sentence.id,
+            "lemma": self.lemma,
+            "mode": "spacy-variant-b",
+            "promoted": self.promoted,
+            "reason": self.reason,
+            "spacyPos": self.spacy_pos,
+            "spacyText": self.spacy_text,
+            "stanzaPos": self.stanza_pos,
+            "stanzaText": self.stanza_text,
+        }
+
+
+def leading_pos_override_for(config: ToolConfig) -> Optional[LeadingPosOverride]:
+    if config.leading_pos_override == "spacy-variant-b":
+        return SpacyVariantBLeadingPosOverride(config)
+
+    return None
+
+
+def leading_pos_override_tool(config: ToolConfig) -> JsonObject:
+    return (
+        {
+            "enabled": True,
+            "mode": config.leading_pos_override,
+            "spacyModel": config.spacy_model,
+        }
+        if config.leading_pos_override != "off"
+        else {"enabled": False, "mode": "off"}
+    )
+
+
+def apply_leading_pos_override(
+    analyses: Sequence[StanzaAnalysis],
+    override: Optional[LeadingPosOverride],
+    sentences: Sequence[SentenceInput],
+    stanza_nlp: Any,
+) -> Sequence[StanzaAnalysis]:
+    return (
+        analyses
+        if override is None
+        else override.apply(sentences=sentences, analyses=analyses, stanza_nlp=stanza_nlp)
+    )
+
+
+def apply_spacy_variant_b_decision(
+    analysis: StanzaAnalysis,
+    doc: Any,
+    sentence: SentenceInput,
+    stanza_nlp: Any,
+) -> StanzaAnalysis:
+    leading_word = analysis.words[0] if analysis.words else None
+    leading_span = analysis.word_spans[0] if analysis.word_spans else None
+    spacy_token = first_exact_spacy_token(doc=doc, span=leading_span)
+    decision = spacy_variant_b_decision(
+        leading_span=leading_span,
+        leading_word=leading_word,
+        spacy_token=spacy_token,
+    )
+
+    if decision.promoted and leading_word is not None:
+        force_leading_verb(word=leading_word, lemma=decision.lemma)
+        stanza_nlp.processors["depparse"].process(analysis.doc)
+
+    return replace(
+        analysis,
+        diagnostics=[*analysis.diagnostics, decision.diagnostic(sentence)],
+        override_events=[*analysis.override_events, decision.event(sentence)],
+        token_diagnostics={
+            **analysis.token_diagnostics,
+            **({0: [decision.diagnostic(sentence)]} if decision.promoted else {}),
+        },
+    )
+
+
+def first_exact_spacy_token(doc: Any, span: Optional["FixturePart"]) -> Optional[Any]:
+    if span is None:
+        return None
+
+    matches = [
+        token
+        for token in doc
+        if int(token.idx) == span.start and int(token.idx) + len(str(token.text)) == span.end
+    ]
+
+    return matches[0] if len(matches) == 1 else None
+
+
+def spacy_variant_b_decision(
+    leading_span: Optional["FixturePart"],
+    leading_word: Optional[Any],
+    spacy_token: Optional[Any],
+) -> LeadingPosOverrideDecision:
+    stanza_pos = "" if leading_word is None else str(getattr(leading_word, "upos", ""))
+    spacy_pos = "" if spacy_token is None else str(spacy_token.pos_)
+    promoted = leading_word is not None and stanza_pos != "VERB" and spacy_pos == "VERB"
+    reason = (
+        "promoted"
+        if promoted
+        else (
+            "abstained-span"
+            if spacy_token is None
+            else ("abstained-stanza-verb" if stanza_pos == "VERB" else "abstained-spacy-nonverb")
+        )
+    )
+
+    return LeadingPosOverrideDecision(
+        code="promoted" if promoted else "abstained",
+        lemma=base_lemma(spacy_token=spacy_token, stanza_word=leading_word),
+        promoted=promoted,
+        reason=reason,
+        span=leading_span,
+        spacy_pos=spacy_pos or "missing",
+        spacy_text="" if spacy_token is None else str(spacy_token.text),
+        stanza_pos=stanza_pos or "missing",
+        stanza_text="" if leading_word is None else str(leading_word.text),
+    )
+
+
+def base_lemma(spacy_token: Optional[Any], stanza_word: Optional[Any]) -> str:
+    spacy_lemma = "" if spacy_token is None else str(spacy_token.lemma_).lower()
+    stanza_lemma = "" if stanza_word is None else str(getattr(stanza_word, "lemma", "")).lower()
+    text = "" if stanza_word is None else str(stanza_word.text).lower()
+
+    return next((value for value in [spacy_lemma, stanza_lemma, text] if value), "")
+
+
+def force_leading_verb(word: Any, lemma: str) -> None:
+    word.upos = "VERB"
+    word.xpos = "VB"
+    word.feats = "Mood=Imp|Person=2|VerbForm=Fin"
+    word.lemma = lemma
 
 
 @dataclass(frozen=True)
@@ -405,12 +637,15 @@ def stanza_sentence(
         "diagnostics": [
             *stanza_sentence_diagnostics(sentence=sentence, spans=analysis.spans),
             *diagnostics,
+            *analysis.diagnostics,
         ],
         "id": sentence.id,
+        **({"leadingPosOverride": list(analysis.override_events)} if analysis.override_events else {}),
         "text": sentence.text,
         "tokens": [
             stanza_token(
                 StanzaTokenInput(
+                    diagnostics=analysis.token_diagnostics.get(index, []),
                     index=index,
                     ner=entity_type_for(
                         analysis.word_spans[index] if index < len(analysis.word_spans) else None,
@@ -488,12 +723,15 @@ def stanza_token(input: StanzaTokenInput) -> JsonObject:
 
     if input.ner is not None:
         token["ner"] = input.ner
+    if input.diagnostics:
+        token["diagnostics"] = list(input.diagnostics)
 
     return token
 
 
 @dataclass(frozen=True)
 class StanzaTokenInput:
+    diagnostics: Sequence[JsonObject]
     index: int
     ner: Optional[str]
     span: Optional[FixturePart]

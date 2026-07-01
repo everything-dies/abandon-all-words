@@ -1,0 +1,4744 @@
+{
+  "adjudicationSets": {
+    "oodBaselineResidualCases": [
+      {
+        "baseline": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Branch) (PP (IN off) (NP (NN main))) (PP (IN for) (NP (DT the) (NN fix)))) (. .))"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "branch",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 6,
+              "start": 0
+            },
+            "tag": "NN",
+            "text": "Branch"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "lemma": "branch",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 6,
+                "start": 0
+              },
+              "tag": "NN",
+              "text": "Branch"
+            },
+            {
+              "deprel": "case",
+              "head": 2,
+              "index": 1,
+              "lemma": "off",
+              "morph": {},
+              "pos": "ADP",
+              "span": {
+                "end": 10,
+                "start": 7
+              },
+              "tag": "IN",
+              "text": "off"
+            },
+            {
+              "deprel": "nmod",
+              "head": 0,
+              "index": 2,
+              "lemma": "main",
+              "morph": {
+                "Degree": "Pos"
+              },
+              "pos": "ADJ",
+              "span": {
+                "end": 15,
+                "start": 11
+              },
+              "tag": "JJ",
+              "text": "main"
+            },
+            {
+              "deprel": "case",
+              "head": 5,
+              "index": 3,
+              "lemma": "for",
+              "morph": {},
+              "pos": "ADP",
+              "span": {
+                "end": 19,
+                "start": 16
+              },
+              "tag": "IN",
+              "text": "for"
+            },
+            {
+              "deprel": "det",
+              "head": 5,
+              "index": 4,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 23,
+                "start": 20
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obl",
+              "head": 2,
+              "index": 5,
+              "lemma": "fix",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 27,
+                "start": 24
+              },
+              "tag": "NN",
+              "text": "fix"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 6,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 28,
+                "start": 27
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "goldLeading": {
+          "pos": "VERB",
+          "text": "Branch"
+        },
+        "id": "ood020",
+        "override": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Branch) (PP (IN off) (NP (NN main))) (PP (IN for) (NP (DT the) (NN fix)))) (. .))"
+          },
+          "event": {
+            "id": "variant-b/0021.txt#sentence-1",
+            "lemma": "branch",
+            "mode": "spacy-variant-b",
+            "promoted": true,
+            "reason": "promoted",
+            "spacyPos": "VERB",
+            "spacyText": "Branch",
+            "stanzaPos": "NOUN",
+            "stanzaText": "Branch"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "branch",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 6,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Branch"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "diagnostics": [
+                {
+                  "code": "linguistics.leading_pos_override.promoted",
+                  "message": "Leading POS override promoted for variant-b/0021.txt#sentence-1.",
+                  "severity": "info",
+                  "span": {
+                    "end": 6,
+                    "start": 0
+                  }
+                }
+              ],
+              "head": null,
+              "index": 0,
+              "lemma": "branch",
+              "morph": {
+                "Mood": "Imp",
+                "Person": "2",
+                "VerbForm": "Fin"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 6,
+                "start": 0
+              },
+              "tag": "VB",
+              "text": "Branch"
+            },
+            {
+              "deprel": "case",
+              "head": 2,
+              "index": 1,
+              "lemma": "off",
+              "morph": {},
+              "pos": "ADP",
+              "span": {
+                "end": 10,
+                "start": 7
+              },
+              "tag": "IN",
+              "text": "off"
+            },
+            {
+              "deprel": "obl",
+              "head": 0,
+              "index": 2,
+              "lemma": "main",
+              "morph": {
+                "Degree": "Pos"
+              },
+              "pos": "ADJ",
+              "span": {
+                "end": 15,
+                "start": 11
+              },
+              "tag": "JJ",
+              "text": "main"
+            },
+            {
+              "deprel": "case",
+              "head": 5,
+              "index": 3,
+              "lemma": "for",
+              "morph": {},
+              "pos": "ADP",
+              "span": {
+                "end": 19,
+                "start": 16
+              },
+              "tag": "IN",
+              "text": "for"
+            },
+            {
+              "deprel": "det",
+              "head": 5,
+              "index": 4,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 23,
+                "start": 20
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obl",
+              "head": 0,
+              "index": 5,
+              "lemma": "fix",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 27,
+                "start": 24
+              },
+              "tag": "NN",
+              "text": "fix"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 6,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 28,
+                "start": 27
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "source": "authored-diverse",
+        "text": "Branch off main for the fix.",
+        "tier": "imperative-ood"
+      },
+      {
+        "baseline": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Bill) (NP (DT the) (NN client)) (ADVP (RB monthly))) (. .))"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "Bill",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "PROPN",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "NNP",
+            "text": "Bill"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "lemma": "Bill",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "PROPN",
+              "span": {
+                "end": 4,
+                "start": 0
+              },
+              "tag": "NNP",
+              "text": "Bill"
+            },
+            {
+              "deprel": "det",
+              "head": 2,
+              "index": 1,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 8,
+                "start": 5
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obj",
+              "head": 0,
+              "index": 2,
+              "lemma": "client",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 15,
+                "start": 9
+              },
+              "tag": "NN",
+              "text": "client"
+            },
+            {
+              "deprel": "advmod",
+              "head": 0,
+              "index": 3,
+              "lemma": "monthly",
+              "morph": {},
+              "pos": "ADV",
+              "span": {
+                "end": 23,
+                "start": 16
+              },
+              "tag": "RB",
+              "text": "monthly"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 4,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 24,
+                "start": 23
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "goldLeading": {
+          "pos": "VERB",
+          "text": "Bill"
+        },
+        "id": "ood037",
+        "override": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Bill) (NP (DT the) (NN client)) (ADVP (RB monthly))) (. .))"
+          },
+          "event": {
+            "id": "variant-b/0038.txt#sentence-1",
+            "lemma": "bill",
+            "mode": "spacy-variant-b",
+            "promoted": false,
+            "reason": "abstained-spacy-nonverb",
+            "spacyPos": "PROPN",
+            "spacyText": "Bill",
+            "stanzaPos": "PROPN",
+            "stanzaText": "Bill"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "Bill",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "PROPN",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "NNP",
+            "text": "Bill"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "lemma": "Bill",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "PROPN",
+              "span": {
+                "end": 4,
+                "start": 0
+              },
+              "tag": "NNP",
+              "text": "Bill"
+            },
+            {
+              "deprel": "det",
+              "head": 2,
+              "index": 1,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 8,
+                "start": 5
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obj",
+              "head": 0,
+              "index": 2,
+              "lemma": "client",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 15,
+                "start": 9
+              },
+              "tag": "NN",
+              "text": "client"
+            },
+            {
+              "deprel": "advmod",
+              "head": 0,
+              "index": 3,
+              "lemma": "monthly",
+              "morph": {},
+              "pos": "ADV",
+              "span": {
+                "end": 23,
+                "start": 16
+              },
+              "tag": "RB",
+              "text": "monthly"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 4,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 24,
+                "start": 23
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "source": "authored-diverse",
+        "text": "Bill the client monthly.",
+        "tier": "imperative-ood"
+      },
+      {
+        "baseline": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Mark) (NP (DT the) (NN invoice)) (SBAR (IN as) (S (VP (VBN paid))))) (. .))"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "Mark",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "PROPN",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "NNP",
+            "text": "Mark"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "lemma": "Mark",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "PROPN",
+              "span": {
+                "end": 4,
+                "start": 0
+              },
+              "tag": "NNP",
+              "text": "Mark"
+            },
+            {
+              "deprel": "det",
+              "head": 2,
+              "index": 1,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 8,
+                "start": 5
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "appos",
+              "head": 0,
+              "index": 2,
+              "lemma": "invoice",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 16,
+                "start": 9
+              },
+              "tag": "NN",
+              "text": "invoice"
+            },
+            {
+              "deprel": "mark",
+              "head": 4,
+              "index": 3,
+              "lemma": "as",
+              "morph": {},
+              "pos": "SCONJ",
+              "span": {
+                "end": 19,
+                "start": 17
+              },
+              "tag": "IN",
+              "text": "as"
+            },
+            {
+              "deprel": "acl",
+              "head": 2,
+              "index": 4,
+              "lemma": "pay",
+              "morph": {
+                "Tense": "Past",
+                "VerbForm": "Part",
+                "Voice": "Pass"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 24,
+                "start": 20
+              },
+              "tag": "VBN",
+              "text": "paid"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 5,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 25,
+                "start": 24
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "goldLeading": {
+          "pos": "VERB",
+          "text": "Mark"
+        },
+        "id": "ood039",
+        "override": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Mark) (NP (DT the) (NN invoice)) (SBAR (IN as) (S (VP (VBN paid))))) (. .))"
+          },
+          "event": {
+            "id": "variant-b/0040.txt#sentence-1",
+            "lemma": "mark",
+            "mode": "spacy-variant-b",
+            "promoted": true,
+            "reason": "promoted",
+            "spacyPos": "VERB",
+            "spacyText": "Mark",
+            "stanzaPos": "PROPN",
+            "stanzaText": "Mark"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "mark",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Mark"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "diagnostics": [
+                {
+                  "code": "linguistics.leading_pos_override.promoted",
+                  "message": "Leading POS override promoted for variant-b/0040.txt#sentence-1.",
+                  "severity": "info",
+                  "span": {
+                    "end": 4,
+                    "start": 0
+                  }
+                }
+              ],
+              "head": null,
+              "index": 0,
+              "lemma": "mark",
+              "morph": {
+                "Mood": "Imp",
+                "Person": "2",
+                "VerbForm": "Fin"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 4,
+                "start": 0
+              },
+              "tag": "VB",
+              "text": "Mark"
+            },
+            {
+              "deprel": "det",
+              "head": 2,
+              "index": 1,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 8,
+                "start": 5
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obj",
+              "head": 0,
+              "index": 2,
+              "lemma": "invoice",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 16,
+                "start": 9
+              },
+              "tag": "NN",
+              "text": "invoice"
+            },
+            {
+              "deprel": "mark",
+              "head": 4,
+              "index": 3,
+              "lemma": "as",
+              "morph": {},
+              "pos": "SCONJ",
+              "span": {
+                "end": 19,
+                "start": 17
+              },
+              "tag": "IN",
+              "text": "as"
+            },
+            {
+              "deprel": "advcl",
+              "head": 0,
+              "index": 4,
+              "lemma": "pay",
+              "morph": {
+                "Tense": "Past",
+                "VerbForm": "Part",
+                "Voice": "Pass"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 24,
+                "start": 20
+              },
+              "tag": "VBN",
+              "text": "paid"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 5,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 25,
+                "start": 24
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "source": "authored-diverse",
+        "text": "Mark the invoice as paid.",
+        "tier": "imperative-ood"
+      },
+      {
+        "baseline": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Pipette) (NP (DT the) (NN sample)) (PP (IN into) (NP (DT each) (NN well)))) (. .))"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "pipette",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 7,
+              "start": 0
+            },
+            "tag": "NN",
+            "text": "Pipette"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "lemma": "pipette",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 7,
+                "start": 0
+              },
+              "tag": "NN",
+              "text": "Pipette"
+            },
+            {
+              "deprel": "det",
+              "head": 2,
+              "index": 1,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 11,
+                "start": 8
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obj",
+              "head": 0,
+              "index": 2,
+              "lemma": "sample",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 18,
+                "start": 12
+              },
+              "tag": "NN",
+              "text": "sample"
+            },
+            {
+              "deprel": "case",
+              "head": 4,
+              "index": 3,
+              "lemma": "into",
+              "morph": {},
+              "pos": "ADP",
+              "span": {
+                "end": 23,
+                "start": 19
+              },
+              "tag": "IN",
+              "text": "into"
+            },
+            {
+              "deprel": "det",
+              "head": 5,
+              "index": 4,
+              "lemma": "each",
+              "morph": {
+                "PronType": "Tot"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 28,
+                "start": 24
+              },
+              "tag": "DT",
+              "text": "each"
+            },
+            {
+              "deprel": "obl",
+              "head": 0,
+              "index": 5,
+              "lemma": "well",
+              "morph": {
+                "Degree": "Pos"
+              },
+              "pos": "ADV",
+              "span": {
+                "end": 33,
+                "start": 29
+              },
+              "tag": "RB",
+              "text": "well"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 6,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 34,
+                "start": 33
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "goldLeading": {
+          "pos": "VERB",
+          "text": "Pipette"
+        },
+        "id": "ood066",
+        "override": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Pipette) (NP (DT the) (NN sample)) (PP (IN into) (NP (DT each) (NN well)))) (. .))"
+          },
+          "event": {
+            "id": "variant-b/0067.txt#sentence-1",
+            "lemma": "pipette",
+            "mode": "spacy-variant-b",
+            "promoted": true,
+            "reason": "promoted",
+            "spacyPos": "VERB",
+            "spacyText": "Pipette",
+            "stanzaPos": "NOUN",
+            "stanzaText": "Pipette"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "pipette",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 7,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Pipette"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "diagnostics": [
+                {
+                  "code": "linguistics.leading_pos_override.promoted",
+                  "message": "Leading POS override promoted for variant-b/0067.txt#sentence-1.",
+                  "severity": "info",
+                  "span": {
+                    "end": 7,
+                    "start": 0
+                  }
+                }
+              ],
+              "head": null,
+              "index": 0,
+              "lemma": "pipette",
+              "morph": {
+                "Mood": "Imp",
+                "Person": "2",
+                "VerbForm": "Fin"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 7,
+                "start": 0
+              },
+              "tag": "VB",
+              "text": "Pipette"
+            },
+            {
+              "deprel": "det",
+              "head": 2,
+              "index": 1,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 11,
+                "start": 8
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obj",
+              "head": 0,
+              "index": 2,
+              "lemma": "sample",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 18,
+                "start": 12
+              },
+              "tag": "NN",
+              "text": "sample"
+            },
+            {
+              "deprel": "case",
+              "head": 4,
+              "index": 3,
+              "lemma": "into",
+              "morph": {},
+              "pos": "ADP",
+              "span": {
+                "end": 23,
+                "start": 19
+              },
+              "tag": "IN",
+              "text": "into"
+            },
+            {
+              "deprel": "obl",
+              "head": 0,
+              "index": 4,
+              "lemma": "each",
+              "morph": {
+                "PronType": "Tot"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 28,
+                "start": 24
+              },
+              "tag": "DT",
+              "text": "each"
+            },
+            {
+              "deprel": "obl",
+              "head": 0,
+              "index": 5,
+              "lemma": "well",
+              "morph": {
+                "Degree": "Pos"
+              },
+              "pos": "ADV",
+              "span": {
+                "end": 33,
+                "start": 29
+              },
+              "tag": "RB",
+              "text": "well"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 6,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 34,
+                "start": 33
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "source": "authored-diverse",
+        "text": "Pipette the sample into each well.",
+        "tier": "imperative-ood"
+      },
+      {
+        "baseline": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Jack) (NP (DT the) (NN car)) (PP (IN before) (S (VP (VBG removing) (NP (DT the) (NN wheel)))))) (. .))"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "Jack",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "PROPN",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "NNP",
+            "text": "Jack"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "lemma": "Jack",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "PROPN",
+              "span": {
+                "end": 4,
+                "start": 0
+              },
+              "tag": "NNP",
+              "text": "Jack"
+            },
+            {
+              "deprel": "det",
+              "head": 2,
+              "index": 1,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 8,
+                "start": 5
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obj",
+              "head": 0,
+              "index": 2,
+              "lemma": "car",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 12,
+                "start": 9
+              },
+              "tag": "NN",
+              "text": "car"
+            },
+            {
+              "deprel": "mark",
+              "head": 4,
+              "index": 3,
+              "lemma": "before",
+              "morph": {},
+              "pos": "SCONJ",
+              "span": {
+                "end": 19,
+                "start": 13
+              },
+              "tag": "IN",
+              "text": "before"
+            },
+            {
+              "deprel": "advcl",
+              "head": 0,
+              "index": 4,
+              "lemma": "remove",
+              "morph": {
+                "Tense": "Pres",
+                "VerbForm": "Part"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 28,
+                "start": 20
+              },
+              "tag": "VBG",
+              "text": "removing"
+            },
+            {
+              "deprel": "det",
+              "head": 6,
+              "index": 5,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 32,
+                "start": 29
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obj",
+              "head": 4,
+              "index": 6,
+              "lemma": "wheel",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 38,
+                "start": 33
+              },
+              "tag": "NN",
+              "text": "wheel"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 7,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 39,
+                "start": 38
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "goldLeading": {
+          "pos": "VERB",
+          "text": "Jack"
+        },
+        "id": "ood074",
+        "override": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Jack) (NP (DT the) (NN car)) (PP (IN before) (S (VP (VBG removing) (NP (DT the) (NN wheel)))))) (. .))"
+          },
+          "event": {
+            "id": "variant-b/0075.txt#sentence-1",
+            "lemma": "jack",
+            "mode": "spacy-variant-b",
+            "promoted": false,
+            "reason": "abstained-spacy-nonverb",
+            "spacyPos": "PROPN",
+            "spacyText": "Jack",
+            "stanzaPos": "PROPN",
+            "stanzaText": "Jack"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "Jack",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "PROPN",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "NNP",
+            "text": "Jack"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "lemma": "Jack",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "PROPN",
+              "span": {
+                "end": 4,
+                "start": 0
+              },
+              "tag": "NNP",
+              "text": "Jack"
+            },
+            {
+              "deprel": "det",
+              "head": 2,
+              "index": 1,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 8,
+                "start": 5
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obj",
+              "head": 0,
+              "index": 2,
+              "lemma": "car",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 12,
+                "start": 9
+              },
+              "tag": "NN",
+              "text": "car"
+            },
+            {
+              "deprel": "mark",
+              "head": 4,
+              "index": 3,
+              "lemma": "before",
+              "morph": {},
+              "pos": "SCONJ",
+              "span": {
+                "end": 19,
+                "start": 13
+              },
+              "tag": "IN",
+              "text": "before"
+            },
+            {
+              "deprel": "advcl",
+              "head": 0,
+              "index": 4,
+              "lemma": "remove",
+              "morph": {
+                "Tense": "Pres",
+                "VerbForm": "Part"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 28,
+                "start": 20
+              },
+              "tag": "VBG",
+              "text": "removing"
+            },
+            {
+              "deprel": "det",
+              "head": 6,
+              "index": 5,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 32,
+                "start": 29
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obj",
+              "head": 4,
+              "index": 6,
+              "lemma": "wheel",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 38,
+                "start": 33
+              },
+              "tag": "NN",
+              "text": "wheel"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 7,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 39,
+                "start": 38
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "source": "authored-diverse",
+        "text": "Jack the car before removing the wheel.",
+        "tier": "imperative-ood"
+      },
+      {
+        "baseline": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Torque) (NP (DT the) (NNS bolts)) (PP (IN to) (NP (NN spec)))) (. .))"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "torque",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 6,
+              "start": 0
+            },
+            "tag": "NN",
+            "text": "Torque"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "lemma": "torque",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 6,
+                "start": 0
+              },
+              "tag": "NN",
+              "text": "Torque"
+            },
+            {
+              "deprel": "det",
+              "head": 2,
+              "index": 1,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 10,
+                "start": 7
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obj",
+              "head": 0,
+              "index": 2,
+              "lemma": "bolt",
+              "morph": {
+                "Number": "Plur"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 16,
+                "start": 11
+              },
+              "tag": "NNS",
+              "text": "bolts"
+            },
+            {
+              "deprel": "case",
+              "head": 4,
+              "index": 3,
+              "lemma": "to",
+              "morph": {},
+              "pos": "PART",
+              "span": {
+                "end": 19,
+                "start": 17
+              },
+              "tag": "TO",
+              "text": "to"
+            },
+            {
+              "deprel": "nmod",
+              "head": 0,
+              "index": 4,
+              "lemma": "spec",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 24,
+                "start": 20
+              },
+              "tag": "NN",
+              "text": "spec"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 5,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 25,
+                "start": 24
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "goldLeading": {
+          "pos": "VERB",
+          "text": "Torque"
+        },
+        "id": "ood075",
+        "override": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Torque) (NP (DT the) (NNS bolts)) (PP (IN to) (NP (NN spec)))) (. .))"
+          },
+          "event": {
+            "id": "variant-b/0076.txt#sentence-1",
+            "lemma": "torque",
+            "mode": "spacy-variant-b",
+            "promoted": true,
+            "reason": "promoted",
+            "spacyPos": "VERB",
+            "spacyText": "Torque",
+            "stanzaPos": "NOUN",
+            "stanzaText": "Torque"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "torque",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 6,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Torque"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "diagnostics": [
+                {
+                  "code": "linguistics.leading_pos_override.promoted",
+                  "message": "Leading POS override promoted for variant-b/0076.txt#sentence-1.",
+                  "severity": "info",
+                  "span": {
+                    "end": 6,
+                    "start": 0
+                  }
+                }
+              ],
+              "head": null,
+              "index": 0,
+              "lemma": "torque",
+              "morph": {
+                "Mood": "Imp",
+                "Person": "2",
+                "VerbForm": "Fin"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 6,
+                "start": 0
+              },
+              "tag": "VB",
+              "text": "Torque"
+            },
+            {
+              "deprel": "det",
+              "head": 2,
+              "index": 1,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 10,
+                "start": 7
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obj",
+              "head": 0,
+              "index": 2,
+              "lemma": "bolt",
+              "morph": {
+                "Number": "Plur"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 16,
+                "start": 11
+              },
+              "tag": "NNS",
+              "text": "bolts"
+            },
+            {
+              "deprel": "case",
+              "head": 4,
+              "index": 3,
+              "lemma": "to",
+              "morph": {},
+              "pos": "PART",
+              "span": {
+                "end": 19,
+                "start": 17
+              },
+              "tag": "TO",
+              "text": "to"
+            },
+            {
+              "deprel": "obl",
+              "head": 0,
+              "index": 4,
+              "lemma": "spec",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 24,
+                "start": 20
+              },
+              "tag": "NN",
+              "text": "spec"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 5,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 25,
+                "start": 24
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "source": "authored-diverse",
+        "text": "Torque the bolts to spec.",
+        "tier": "imperative-ood"
+      },
+      {
+        "baseline": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Prime) (NP (DT the) (NN pump)) (PP (IN before) (S (VP (VBG starting))))) (. .))"
+          },
+          "leading": {
+            "deprel": "amod",
+            "head": 2,
+            "index": 0,
+            "lemma": "Prime",
+            "morph": {
+              "Degree": "Pos"
+            },
+            "pos": "ADJ",
+            "span": {
+              "end": 5,
+              "start": 0
+            },
+            "tag": "JJ",
+            "text": "Prime"
+          },
+          "tokens": [
+            {
+              "deprel": "amod",
+              "head": 2,
+              "index": 0,
+              "lemma": "Prime",
+              "morph": {
+                "Degree": "Pos"
+              },
+              "pos": "ADJ",
+              "span": {
+                "end": 5,
+                "start": 0
+              },
+              "tag": "JJ",
+              "text": "Prime"
+            },
+            {
+              "deprel": "det",
+              "head": 2,
+              "index": 1,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 9,
+                "start": 6
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "root",
+              "head": null,
+              "index": 2,
+              "lemma": "pump",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 14,
+                "start": 10
+              },
+              "tag": "NN",
+              "text": "pump"
+            },
+            {
+              "deprel": "mark",
+              "head": 4,
+              "index": 3,
+              "lemma": "before",
+              "morph": {},
+              "pos": "SCONJ",
+              "span": {
+                "end": 21,
+                "start": 15
+              },
+              "tag": "IN",
+              "text": "before"
+            },
+            {
+              "deprel": "acl",
+              "head": 2,
+              "index": 4,
+              "lemma": "start",
+              "morph": {
+                "Tense": "Pres",
+                "VerbForm": "Part"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 30,
+                "start": 22
+              },
+              "tag": "VBG",
+              "text": "starting"
+            },
+            {
+              "deprel": "punct",
+              "head": 2,
+              "index": 5,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 31,
+                "start": 30
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "goldLeading": {
+          "pos": "VERB",
+          "text": "Prime"
+        },
+        "id": "ood079",
+        "override": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Prime) (NP (DT the) (NN pump)) (PP (IN before) (S (VP (VBG starting))))) (. .))"
+          },
+          "event": {
+            "id": "variant-b/0080.txt#sentence-1",
+            "lemma": "prime",
+            "mode": "spacy-variant-b",
+            "promoted": true,
+            "reason": "promoted",
+            "spacyPos": "VERB",
+            "spacyText": "Prime",
+            "stanzaPos": "ADJ",
+            "stanzaText": "Prime"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "prime",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 5,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Prime"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "diagnostics": [
+                {
+                  "code": "linguistics.leading_pos_override.promoted",
+                  "message": "Leading POS override promoted for variant-b/0080.txt#sentence-1.",
+                  "severity": "info",
+                  "span": {
+                    "end": 5,
+                    "start": 0
+                  }
+                }
+              ],
+              "head": null,
+              "index": 0,
+              "lemma": "prime",
+              "morph": {
+                "Mood": "Imp",
+                "Person": "2",
+                "VerbForm": "Fin"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 5,
+                "start": 0
+              },
+              "tag": "VB",
+              "text": "Prime"
+            },
+            {
+              "deprel": "det",
+              "head": 2,
+              "index": 1,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 9,
+                "start": 6
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obj",
+              "head": 0,
+              "index": 2,
+              "lemma": "pump",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 14,
+                "start": 10
+              },
+              "tag": "NN",
+              "text": "pump"
+            },
+            {
+              "deprel": "mark",
+              "head": 4,
+              "index": 3,
+              "lemma": "before",
+              "morph": {},
+              "pos": "SCONJ",
+              "span": {
+                "end": 21,
+                "start": 15
+              },
+              "tag": "IN",
+              "text": "before"
+            },
+            {
+              "deprel": "advcl",
+              "head": 0,
+              "index": 4,
+              "lemma": "start",
+              "morph": {
+                "Tense": "Pres",
+                "VerbForm": "Part"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 30,
+                "start": 22
+              },
+              "tag": "VBG",
+              "text": "starting"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 5,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 31,
+                "start": 30
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "source": "authored-diverse",
+        "text": "Prime the pump before starting.",
+        "tier": "imperative-ood"
+      },
+      {
+        "baseline": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Time) (NP (DT each) (NN interval)) (ADVP (RB precisely))) (. .))"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "time",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "NN",
+            "text": "Time"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "lemma": "time",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 4,
+                "start": 0
+              },
+              "tag": "NN",
+              "text": "Time"
+            },
+            {
+              "deprel": "det",
+              "head": 2,
+              "index": 1,
+              "lemma": "each",
+              "morph": {
+                "PronType": "Tot"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 9,
+                "start": 5
+              },
+              "tag": "DT",
+              "text": "each"
+            },
+            {
+              "deprel": "nmod:unmarked",
+              "head": 0,
+              "index": 2,
+              "lemma": "interval",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 18,
+                "start": 10
+              },
+              "tag": "NN",
+              "text": "interval"
+            },
+            {
+              "deprel": "advmod",
+              "head": 0,
+              "index": 3,
+              "lemma": "precisely",
+              "morph": {},
+              "pos": "ADV",
+              "span": {
+                "end": 28,
+                "start": 19
+              },
+              "tag": "RB",
+              "text": "precisely"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 4,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 29,
+                "start": 28
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "goldLeading": {
+          "pos": "VERB",
+          "text": "Time"
+        },
+        "id": "ood094",
+        "override": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Time) (NP (DT each) (NN interval)) (ADVP (RB precisely))) (. .))"
+          },
+          "event": {
+            "id": "variant-b/0095.txt#sentence-1",
+            "lemma": "time",
+            "mode": "spacy-variant-b",
+            "promoted": true,
+            "reason": "promoted",
+            "spacyPos": "VERB",
+            "spacyText": "Time",
+            "stanzaPos": "NOUN",
+            "stanzaText": "Time"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "time",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Time"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "diagnostics": [
+                {
+                  "code": "linguistics.leading_pos_override.promoted",
+                  "message": "Leading POS override promoted for variant-b/0095.txt#sentence-1.",
+                  "severity": "info",
+                  "span": {
+                    "end": 4,
+                    "start": 0
+                  }
+                }
+              ],
+              "head": null,
+              "index": 0,
+              "lemma": "time",
+              "morph": {
+                "Mood": "Imp",
+                "Person": "2",
+                "VerbForm": "Fin"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 4,
+                "start": 0
+              },
+              "tag": "VB",
+              "text": "Time"
+            },
+            {
+              "deprel": "det",
+              "head": 2,
+              "index": 1,
+              "lemma": "each",
+              "morph": {
+                "PronType": "Tot"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 9,
+                "start": 5
+              },
+              "tag": "DT",
+              "text": "each"
+            },
+            {
+              "deprel": "obj",
+              "head": 0,
+              "index": 2,
+              "lemma": "interval",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 18,
+                "start": 10
+              },
+              "tag": "NN",
+              "text": "interval"
+            },
+            {
+              "deprel": "advmod",
+              "head": 0,
+              "index": 3,
+              "lemma": "precisely",
+              "morph": {},
+              "pos": "ADV",
+              "span": {
+                "end": 28,
+                "start": 19
+              },
+              "tag": "RB",
+              "text": "precisely"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 4,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 29,
+                "start": 28
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "source": "authored-diverse",
+        "text": "Time each interval precisely.",
+        "tier": "imperative-ood"
+      },
+      {
+        "baseline": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Cool) (ADVP (RB down)) (PP (IN after) (NP (DT the) (NN sprint)))) (. .))"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "cool",
+            "morph": {
+              "Degree": "Pos"
+            },
+            "pos": "ADJ",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "JJ",
+            "text": "Cool"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "lemma": "cool",
+              "morph": {
+                "Degree": "Pos"
+              },
+              "pos": "ADJ",
+              "span": {
+                "end": 4,
+                "start": 0
+              },
+              "tag": "JJ",
+              "text": "Cool"
+            },
+            {
+              "deprel": "advmod",
+              "head": 0,
+              "index": 1,
+              "lemma": "down",
+              "morph": {},
+              "pos": "ADP",
+              "span": {
+                "end": 9,
+                "start": 5
+              },
+              "tag": "RP",
+              "text": "down"
+            },
+            {
+              "deprel": "case",
+              "head": 4,
+              "index": 2,
+              "lemma": "after",
+              "morph": {},
+              "pos": "ADP",
+              "span": {
+                "end": 15,
+                "start": 10
+              },
+              "tag": "IN",
+              "text": "after"
+            },
+            {
+              "deprel": "det",
+              "head": 4,
+              "index": 3,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 19,
+                "start": 16
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obl",
+              "head": 0,
+              "index": 4,
+              "lemma": "sprint",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 26,
+                "start": 20
+              },
+              "tag": "NN",
+              "text": "sprint"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 5,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 27,
+                "start": 26
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "goldLeading": {
+          "pos": "VERB",
+          "text": "Cool"
+        },
+        "id": "ood096",
+        "override": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Cool) (ADVP (RB down)) (PP (IN after) (NP (DT the) (NN sprint)))) (. .))"
+          },
+          "event": {
+            "id": "variant-b/0097.txt#sentence-1",
+            "lemma": "cool",
+            "mode": "spacy-variant-b",
+            "promoted": true,
+            "reason": "promoted",
+            "spacyPos": "VERB",
+            "spacyText": "Cool",
+            "stanzaPos": "ADJ",
+            "stanzaText": "Cool"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "cool",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Cool"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "diagnostics": [
+                {
+                  "code": "linguistics.leading_pos_override.promoted",
+                  "message": "Leading POS override promoted for variant-b/0097.txt#sentence-1.",
+                  "severity": "info",
+                  "span": {
+                    "end": 4,
+                    "start": 0
+                  }
+                }
+              ],
+              "head": null,
+              "index": 0,
+              "lemma": "cool",
+              "morph": {
+                "Mood": "Imp",
+                "Person": "2",
+                "VerbForm": "Fin"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 4,
+                "start": 0
+              },
+              "tag": "VB",
+              "text": "Cool"
+            },
+            {
+              "deprel": "compound:prt",
+              "head": 0,
+              "index": 1,
+              "lemma": "down",
+              "morph": {},
+              "pos": "ADP",
+              "span": {
+                "end": 9,
+                "start": 5
+              },
+              "tag": "RP",
+              "text": "down"
+            },
+            {
+              "deprel": "case",
+              "head": 4,
+              "index": 2,
+              "lemma": "after",
+              "morph": {},
+              "pos": "ADP",
+              "span": {
+                "end": 15,
+                "start": 10
+              },
+              "tag": "IN",
+              "text": "after"
+            },
+            {
+              "deprel": "det",
+              "head": 4,
+              "index": 3,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 19,
+                "start": 16
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obl",
+              "head": 0,
+              "index": 4,
+              "lemma": "sprint",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 26,
+                "start": 20
+              },
+              "tag": "NN",
+              "text": "sprint"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 5,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 27,
+                "start": 26
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "source": "authored-diverse",
+        "text": "Cool down after the sprint.",
+        "tier": "imperative-ood"
+      },
+      {
+        "baseline": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Total) (NP (DT the) (NNS receipts)) (ADVP (RB nightly))) (. .))"
+          },
+          "leading": {
+            "deprel": "amod",
+            "head": 2,
+            "index": 0,
+            "lemma": "total",
+            "morph": {
+              "Degree": "Pos"
+            },
+            "pos": "ADJ",
+            "span": {
+              "end": 5,
+              "start": 0
+            },
+            "tag": "JJ",
+            "text": "Total"
+          },
+          "tokens": [
+            {
+              "deprel": "amod",
+              "head": 2,
+              "index": 0,
+              "lemma": "total",
+              "morph": {
+                "Degree": "Pos"
+              },
+              "pos": "ADJ",
+              "span": {
+                "end": 5,
+                "start": 0
+              },
+              "tag": "JJ",
+              "text": "Total"
+            },
+            {
+              "deprel": "det",
+              "head": 2,
+              "index": 1,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 9,
+                "start": 6
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "root",
+              "head": null,
+              "index": 2,
+              "lemma": "receipt",
+              "morph": {
+                "Number": "Plur"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 18,
+                "start": 10
+              },
+              "tag": "NNS",
+              "text": "receipts"
+            },
+            {
+              "deprel": "advmod",
+              "head": 2,
+              "index": 3,
+              "lemma": "nightly",
+              "morph": {},
+              "pos": "ADV",
+              "span": {
+                "end": 26,
+                "start": 19
+              },
+              "tag": "RB",
+              "text": "nightly"
+            },
+            {
+              "deprel": "punct",
+              "head": 2,
+              "index": 4,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 27,
+                "start": 26
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "goldLeading": {
+          "pos": "VERB",
+          "text": "Total"
+        },
+        "id": "ood100",
+        "override": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Total) (NP (DT the) (NNS receipts)) (ADVP (RB nightly))) (. .))"
+          },
+          "event": {
+            "id": "variant-b/0101.txt#sentence-1",
+            "lemma": "total",
+            "mode": "spacy-variant-b",
+            "promoted": true,
+            "reason": "promoted",
+            "spacyPos": "VERB",
+            "spacyText": "Total",
+            "stanzaPos": "ADJ",
+            "stanzaText": "Total"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "total",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 5,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Total"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "diagnostics": [
+                {
+                  "code": "linguistics.leading_pos_override.promoted",
+                  "message": "Leading POS override promoted for variant-b/0101.txt#sentence-1.",
+                  "severity": "info",
+                  "span": {
+                    "end": 5,
+                    "start": 0
+                  }
+                }
+              ],
+              "head": null,
+              "index": 0,
+              "lemma": "total",
+              "morph": {
+                "Mood": "Imp",
+                "Person": "2",
+                "VerbForm": "Fin"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 5,
+                "start": 0
+              },
+              "tag": "VB",
+              "text": "Total"
+            },
+            {
+              "deprel": "det",
+              "head": 2,
+              "index": 1,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 9,
+                "start": 6
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obj",
+              "head": 0,
+              "index": 2,
+              "lemma": "receipt",
+              "morph": {
+                "Number": "Plur"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 18,
+                "start": 10
+              },
+              "tag": "NNS",
+              "text": "receipts"
+            },
+            {
+              "deprel": "advmod",
+              "head": 0,
+              "index": 3,
+              "lemma": "nightly",
+              "morph": {},
+              "pos": "ADV",
+              "span": {
+                "end": 26,
+                "start": 19
+              },
+              "tag": "RB",
+              "text": "nightly"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 4,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 27,
+                "start": 26
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "source": "authored-diverse",
+        "text": "Total the receipts nightly.",
+        "tier": "imperative-ood"
+      },
+      {
+        "baseline": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Credit) (NP (DT the) (NN account)) (NP (NN today))) (. .))"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "credit",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 6,
+              "start": 0
+            },
+            "tag": "NN",
+            "text": "Credit"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "lemma": "credit",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 6,
+                "start": 0
+              },
+              "tag": "NN",
+              "text": "Credit"
+            },
+            {
+              "deprel": "det",
+              "head": 2,
+              "index": 1,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 10,
+                "start": 7
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obj",
+              "head": 0,
+              "index": 2,
+              "lemma": "account",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 18,
+                "start": 11
+              },
+              "tag": "NN",
+              "text": "account"
+            },
+            {
+              "deprel": "nmod:unmarked",
+              "head": 0,
+              "index": 3,
+              "lemma": "today",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 24,
+                "start": 19
+              },
+              "tag": "NN",
+              "text": "today"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 4,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 25,
+                "start": 24
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "goldLeading": {
+          "pos": "VERB",
+          "text": "Credit"
+        },
+        "id": "ood103",
+        "override": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Credit) (NP (DT the) (NN account)) (NP (NN today))) (. .))"
+          },
+          "event": {
+            "id": "variant-b/0104.txt#sentence-1",
+            "lemma": "credit",
+            "mode": "spacy-variant-b",
+            "promoted": true,
+            "reason": "promoted",
+            "spacyPos": "VERB",
+            "spacyText": "Credit",
+            "stanzaPos": "NOUN",
+            "stanzaText": "Credit"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "credit",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 6,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Credit"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "diagnostics": [
+                {
+                  "code": "linguistics.leading_pos_override.promoted",
+                  "message": "Leading POS override promoted for variant-b/0104.txt#sentence-1.",
+                  "severity": "info",
+                  "span": {
+                    "end": 6,
+                    "start": 0
+                  }
+                }
+              ],
+              "head": null,
+              "index": 0,
+              "lemma": "credit",
+              "morph": {
+                "Mood": "Imp",
+                "Person": "2",
+                "VerbForm": "Fin"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 6,
+                "start": 0
+              },
+              "tag": "VB",
+              "text": "Credit"
+            },
+            {
+              "deprel": "det",
+              "head": 2,
+              "index": 1,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 10,
+                "start": 7
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obj",
+              "head": 0,
+              "index": 2,
+              "lemma": "account",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 18,
+                "start": 11
+              },
+              "tag": "NN",
+              "text": "account"
+            },
+            {
+              "deprel": "obl:unmarked",
+              "head": 0,
+              "index": 3,
+              "lemma": "today",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 24,
+                "start": 19
+              },
+              "tag": "NN",
+              "text": "today"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 4,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 25,
+                "start": 24
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "source": "authored-diverse",
+        "text": "Credit the account today.",
+        "tier": "imperative-ood"
+      },
+      {
+        "baseline": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Ferry) (NP (DT the) (NNS supplies)) (ADVP (RP across))) (. .))"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "ferry",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 5,
+              "start": 0
+            },
+            "tag": "NN",
+            "text": "Ferry"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "head": null,
+              "index": 0,
+              "lemma": "ferry",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 5,
+                "start": 0
+              },
+              "tag": "NN",
+              "text": "Ferry"
+            },
+            {
+              "deprel": "det",
+              "head": 2,
+              "index": 1,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 9,
+                "start": 6
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obj",
+              "head": 0,
+              "index": 2,
+              "lemma": "supplies",
+              "morph": {
+                "Number": "Plur"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 18,
+                "start": 10
+              },
+              "tag": "NNS",
+              "text": "supplies"
+            },
+            {
+              "deprel": "nmod",
+              "head": 2,
+              "index": 3,
+              "lemma": "across",
+              "morph": {},
+              "pos": "ADP",
+              "span": {
+                "end": 25,
+                "start": 19
+              },
+              "tag": "IN",
+              "text": "across"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 4,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 26,
+                "start": 25
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "goldLeading": {
+          "pos": "VERB",
+          "text": "Ferry"
+        },
+        "id": "ood109",
+        "override": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Ferry) (NP (DT the) (NNS supplies)) (ADVP (RP across))) (. .))"
+          },
+          "event": {
+            "id": "variant-b/0110.txt#sentence-1",
+            "lemma": "ferry",
+            "mode": "spacy-variant-b",
+            "promoted": true,
+            "reason": "promoted",
+            "spacyPos": "VERB",
+            "spacyText": "Ferry",
+            "stanzaPos": "NOUN",
+            "stanzaText": "Ferry"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "ferry",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 5,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Ferry"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "diagnostics": [
+                {
+                  "code": "linguistics.leading_pos_override.promoted",
+                  "message": "Leading POS override promoted for variant-b/0110.txt#sentence-1.",
+                  "severity": "info",
+                  "span": {
+                    "end": 5,
+                    "start": 0
+                  }
+                }
+              ],
+              "head": null,
+              "index": 0,
+              "lemma": "ferry",
+              "morph": {
+                "Mood": "Imp",
+                "Person": "2",
+                "VerbForm": "Fin"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 5,
+                "start": 0
+              },
+              "tag": "VB",
+              "text": "Ferry"
+            },
+            {
+              "deprel": "det",
+              "head": 2,
+              "index": 1,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 9,
+                "start": 6
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obj",
+              "head": 0,
+              "index": 2,
+              "lemma": "supplies",
+              "morph": {
+                "Number": "Plur"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 18,
+                "start": 10
+              },
+              "tag": "NNS",
+              "text": "supplies"
+            },
+            {
+              "deprel": "advmod",
+              "head": 0,
+              "index": 3,
+              "lemma": "across",
+              "morph": {},
+              "pos": "ADP",
+              "span": {
+                "end": 25,
+                "start": 19
+              },
+              "tag": "IN",
+              "text": "across"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 4,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 26,
+                "start": 25
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "source": "authored-diverse",
+        "text": "Ferry the supplies across.",
+        "tier": "imperative-ood"
+      },
+      {
+        "baseline": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Open) (NP (UH Validate))) (. .))"
+          },
+          "leading": {
+            "deprel": "amod",
+            "head": 1,
+            "index": 0,
+            "lemma": "Open",
+            "morph": {
+              "Degree": "Pos"
+            },
+            "pos": "ADJ",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "JJ",
+            "text": "Open"
+          },
+          "tokens": [
+            {
+              "deprel": "amod",
+              "head": 1,
+              "index": 0,
+              "lemma": "Open",
+              "morph": {
+                "Degree": "Pos"
+              },
+              "pos": "ADJ",
+              "span": {
+                "end": 4,
+                "start": 0
+              },
+              "tag": "JJ",
+              "text": "Open"
+            },
+            {
+              "deprel": "root",
+              "head": null,
+              "index": 1,
+              "lemma": "validate",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 13,
+                "start": 5
+              },
+              "tag": "NN",
+              "text": "Validate"
+            },
+            {
+              "deprel": "punct",
+              "head": 1,
+              "index": 2,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 14,
+                "start": 13
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "goldLeading": {
+          "pos": "VERB",
+          "text": "Open"
+        },
+        "id": "ood147",
+        "override": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VB Open) (NP (UH Validate))) (. .))"
+          },
+          "event": {
+            "id": "variant-b/0148.txt#sentence-1",
+            "lemma": "open",
+            "mode": "spacy-variant-b",
+            "promoted": true,
+            "reason": "promoted",
+            "spacyPos": "VERB",
+            "spacyText": "Open",
+            "stanzaPos": "ADJ",
+            "stanzaText": "Open"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "open",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Open"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "diagnostics": [
+                {
+                  "code": "linguistics.leading_pos_override.promoted",
+                  "message": "Leading POS override promoted for variant-b/0148.txt#sentence-1.",
+                  "severity": "info",
+                  "span": {
+                    "end": 4,
+                    "start": 0
+                  }
+                }
+              ],
+              "head": null,
+              "index": 0,
+              "lemma": "open",
+              "morph": {
+                "Mood": "Imp",
+                "Person": "2",
+                "VerbForm": "Fin"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 4,
+                "start": 0
+              },
+              "tag": "VB",
+              "text": "Open"
+            },
+            {
+              "deprel": "obj",
+              "head": 0,
+              "index": 1,
+              "lemma": "validate",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 13,
+                "start": 5
+              },
+              "tag": "NN",
+              "text": "Validate"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 2,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 14,
+                "start": 13
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "source": "dps-real",
+        "text": "Open Validate.",
+        "tier": "imperative-ood"
+      },
+      {
+        "baseline": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(NP (NML (JJ Open) (NN Price)) (NNPS Schemes) (. .))"
+          },
+          "leading": {
+            "deprel": "amod",
+            "head": 2,
+            "index": 0,
+            "lemma": "Open",
+            "morph": {
+              "Degree": "Pos"
+            },
+            "pos": "ADJ",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "JJ",
+            "text": "Open"
+          },
+          "tokens": [
+            {
+              "deprel": "amod",
+              "head": 2,
+              "index": 0,
+              "lemma": "Open",
+              "morph": {
+                "Degree": "Pos"
+              },
+              "pos": "ADJ",
+              "span": {
+                "end": 4,
+                "start": 0
+              },
+              "tag": "JJ",
+              "text": "Open"
+            },
+            {
+              "deprel": "compound",
+              "head": 2,
+              "index": 1,
+              "lemma": "price",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 10,
+                "start": 5
+              },
+              "tag": "NN",
+              "text": "Price"
+            },
+            {
+              "deprel": "root",
+              "head": null,
+              "index": 2,
+              "lemma": "scheme",
+              "morph": {
+                "Number": "Plur"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 18,
+                "start": 11
+              },
+              "tag": "NNS",
+              "text": "Schemes"
+            },
+            {
+              "deprel": "punct",
+              "head": 2,
+              "index": 3,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 19,
+                "start": 18
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "goldLeading": {
+          "pos": "VERB",
+          "text": "Open"
+        },
+        "id": "ood154",
+        "override": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(NP (NML (JJ Open) (NN Price)) (NNPS Schemes) (. .))"
+          },
+          "event": {
+            "id": "variant-b/0155.txt#sentence-1",
+            "lemma": "open",
+            "mode": "spacy-variant-b",
+            "promoted": true,
+            "reason": "promoted",
+            "spacyPos": "VERB",
+            "spacyText": "Open",
+            "stanzaPos": "ADJ",
+            "stanzaText": "Open"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "open",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Open"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "diagnostics": [
+                {
+                  "code": "linguistics.leading_pos_override.promoted",
+                  "message": "Leading POS override promoted for variant-b/0155.txt#sentence-1.",
+                  "severity": "info",
+                  "span": {
+                    "end": 4,
+                    "start": 0
+                  }
+                }
+              ],
+              "head": null,
+              "index": 0,
+              "lemma": "open",
+              "morph": {
+                "Mood": "Imp",
+                "Person": "2",
+                "VerbForm": "Fin"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 4,
+                "start": 0
+              },
+              "tag": "VB",
+              "text": "Open"
+            },
+            {
+              "deprel": "compound",
+              "head": 2,
+              "index": 1,
+              "lemma": "price",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 10,
+                "start": 5
+              },
+              "tag": "NN",
+              "text": "Price"
+            },
+            {
+              "deprel": "obj",
+              "head": 0,
+              "index": 2,
+              "lemma": "scheme",
+              "morph": {
+                "Number": "Plur"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 18,
+                "start": 11
+              },
+              "tag": "NNS",
+              "text": "Schemes"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 3,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 19,
+                "start": 18
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "source": "dps-real",
+        "text": "Open Price Schemes.",
+        "tier": "imperative-ood"
+      },
+      {
+        "baseline": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(NP (VP (VB Open) (NP (NNS Components))) (. .))"
+          },
+          "leading": {
+            "deprel": "amod",
+            "head": 1,
+            "index": 0,
+            "lemma": "Open",
+            "morph": {
+              "Degree": "Pos"
+            },
+            "pos": "ADJ",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "JJ",
+            "text": "Open"
+          },
+          "tokens": [
+            {
+              "deprel": "amod",
+              "head": 1,
+              "index": 0,
+              "lemma": "Open",
+              "morph": {
+                "Degree": "Pos"
+              },
+              "pos": "ADJ",
+              "span": {
+                "end": 4,
+                "start": 0
+              },
+              "tag": "JJ",
+              "text": "Open"
+            },
+            {
+              "deprel": "root",
+              "head": null,
+              "index": 1,
+              "lemma": "component",
+              "morph": {
+                "Number": "Plur"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 15,
+                "start": 5
+              },
+              "tag": "NNS",
+              "text": "Components"
+            },
+            {
+              "deprel": "punct",
+              "head": 1,
+              "index": 2,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 16,
+                "start": 15
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "goldLeading": {
+          "pos": "VERB",
+          "text": "Open"
+        },
+        "id": "ood155",
+        "override": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(NP (VP (VB Open) (NP (NNS Components))) (. .))"
+          },
+          "event": {
+            "id": "variant-b/0156.txt#sentence-1",
+            "lemma": "open",
+            "mode": "spacy-variant-b",
+            "promoted": false,
+            "reason": "abstained-spacy-nonverb",
+            "spacyPos": "ADJ",
+            "spacyText": "Open",
+            "stanzaPos": "ADJ",
+            "stanzaText": "Open"
+          },
+          "leading": {
+            "deprel": "amod",
+            "head": 1,
+            "index": 0,
+            "lemma": "Open",
+            "morph": {
+              "Degree": "Pos"
+            },
+            "pos": "ADJ",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "JJ",
+            "text": "Open"
+          },
+          "tokens": [
+            {
+              "deprel": "amod",
+              "head": 1,
+              "index": 0,
+              "lemma": "Open",
+              "morph": {
+                "Degree": "Pos"
+              },
+              "pos": "ADJ",
+              "span": {
+                "end": 4,
+                "start": 0
+              },
+              "tag": "JJ",
+              "text": "Open"
+            },
+            {
+              "deprel": "root",
+              "head": null,
+              "index": 1,
+              "lemma": "component",
+              "morph": {
+                "Number": "Plur"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 15,
+                "start": 5
+              },
+              "tag": "NNS",
+              "text": "Components"
+            },
+            {
+              "deprel": "punct",
+              "head": 1,
+              "index": 2,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 16,
+                "start": 15
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "source": "dps-real",
+        "text": "Open Components.",
+        "tier": "imperative-ood"
+      }
+    ],
+    "promotedCanarySentences": [
+      {
+        "baseline": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (S (VP (VP (VBG Manufacturing) (NP (NP (NNS hundreds)) (PP (IN of) (NP (NP (NNS millions)) (PP (IN of) (NP (NNS doses))))))) (CC and) (VP (VBG getting) (S (NP (NNS people)) (VP (TO to) (VP (VB take) (NP (DT the) (NN vaccine)))))))) (VP (MD will) (VP (VP (VB be) (ADJP (JJR harder))) (CC and) (VP (VB take) (ADVP (RBR longer))))) (. .) ('' \"))"
+          },
+          "leading": {
+            "deprel": "compound",
+            "head": 1,
+            "index": 0,
+            "lemma": "manufacturing",
+            "morph": {
+              "Number": "Sing"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 13,
+              "start": 0
+            },
+            "tag": "NN",
+            "text": "Manufacturing"
+          },
+          "tokens": [
+            {
+              "deprel": "compound",
+              "head": 1,
+              "index": 0,
+              "lemma": "manufacturing",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 13,
+                "start": 0
+              },
+              "tag": "NN",
+              "text": "Manufacturing"
+            },
+            {
+              "deprel": "nsubj",
+              "head": 15,
+              "index": 1,
+              "lemma": "hundred",
+              "morph": {
+                "Number": "Plur"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 22,
+                "start": 14
+              },
+              "tag": "NNS",
+              "text": "hundreds"
+            },
+            {
+              "deprel": "case",
+              "head": 3,
+              "index": 2,
+              "lemma": "of",
+              "morph": {},
+              "pos": "ADP",
+              "span": {
+                "end": 25,
+                "start": 23
+              },
+              "tag": "IN",
+              "text": "of"
+            },
+            {
+              "deprel": "nmod",
+              "head": 1,
+              "index": 3,
+              "lemma": "million",
+              "morph": {
+                "Number": "Plur"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 34,
+                "start": 26
+              },
+              "tag": "NNS",
+              "text": "millions"
+            },
+            {
+              "deprel": "case",
+              "head": 5,
+              "index": 4,
+              "lemma": "of",
+              "morph": {},
+              "pos": "ADP",
+              "span": {
+                "end": 37,
+                "start": 35
+              },
+              "tag": "IN",
+              "text": "of"
+            },
+            {
+              "deprel": "nmod",
+              "head": 3,
+              "index": 5,
+              "lemma": "dose",
+              "morph": {
+                "Number": "Plur"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 43,
+                "start": 38
+              },
+              "tag": "NNS",
+              "text": "doses"
+            },
+            {
+              "deprel": "cc",
+              "head": 7,
+              "index": 6,
+              "lemma": "and",
+              "morph": {},
+              "pos": "CCONJ",
+              "span": {
+                "end": 47,
+                "start": 44
+              },
+              "tag": "CC",
+              "text": "and"
+            },
+            {
+              "deprel": "acl",
+              "head": 1,
+              "index": 7,
+              "lemma": "get",
+              "morph": {
+                "VerbForm": "Ger"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 55,
+                "start": 48
+              },
+              "tag": "VBG",
+              "text": "getting"
+            },
+            {
+              "deprel": "obj",
+              "head": 7,
+              "index": 8,
+              "lemma": "person",
+              "morph": {
+                "Number": "Plur"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 62,
+                "start": 56
+              },
+              "tag": "NNS",
+              "text": "people"
+            },
+            {
+              "deprel": "mark",
+              "head": 10,
+              "index": 9,
+              "lemma": "to",
+              "morph": {},
+              "pos": "PART",
+              "span": {
+                "end": 65,
+                "start": 63
+              },
+              "tag": "TO",
+              "text": "to"
+            },
+            {
+              "deprel": "xcomp",
+              "head": 7,
+              "index": 10,
+              "lemma": "take",
+              "morph": {
+                "VerbForm": "Inf"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 70,
+                "start": 66
+              },
+              "tag": "VB",
+              "text": "take"
+            },
+            {
+              "deprel": "det",
+              "head": 12,
+              "index": 11,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 74,
+                "start": 71
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obj",
+              "head": 10,
+              "index": 12,
+              "lemma": "vaccine",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 82,
+                "start": 75
+              },
+              "tag": "NN",
+              "text": "vaccine"
+            },
+            {
+              "deprel": "aux",
+              "head": 15,
+              "index": 13,
+              "lemma": "will",
+              "morph": {
+                "VerbForm": "Fin"
+              },
+              "pos": "AUX",
+              "span": {
+                "end": 87,
+                "start": 83
+              },
+              "tag": "MD",
+              "text": "will"
+            },
+            {
+              "deprel": "cop",
+              "head": 15,
+              "index": 14,
+              "lemma": "be",
+              "morph": {
+                "VerbForm": "Inf"
+              },
+              "pos": "AUX",
+              "span": {
+                "end": 90,
+                "start": 88
+              },
+              "tag": "VB",
+              "text": "be"
+            },
+            {
+              "deprel": "root",
+              "head": null,
+              "index": 15,
+              "lemma": "hard",
+              "morph": {
+                "Degree": "Cmp"
+              },
+              "pos": "ADJ",
+              "span": {
+                "end": 97,
+                "start": 91
+              },
+              "tag": "JJR",
+              "text": "harder"
+            },
+            {
+              "deprel": "cc",
+              "head": 17,
+              "index": 16,
+              "lemma": "and",
+              "morph": {},
+              "pos": "CCONJ",
+              "span": {
+                "end": 101,
+                "start": 98
+              },
+              "tag": "CC",
+              "text": "and"
+            },
+            {
+              "deprel": "conj",
+              "head": 15,
+              "index": 17,
+              "lemma": "take",
+              "morph": {
+                "VerbForm": "Inf"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 106,
+                "start": 102
+              },
+              "tag": "VB",
+              "text": "take"
+            },
+            {
+              "deprel": "advmod",
+              "head": 17,
+              "index": 18,
+              "lemma": "long",
+              "morph": {
+                "Degree": "Cmp"
+              },
+              "pos": "ADV",
+              "span": {
+                "end": 113,
+                "start": 107
+              },
+              "tag": "RBR",
+              "text": "longer"
+            },
+            {
+              "deprel": "punct",
+              "head": 15,
+              "index": 19,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 114,
+                "start": 113
+              },
+              "tag": ".",
+              "text": "."
+            },
+            {
+              "deprel": "punct",
+              "head": 15,
+              "index": 20,
+              "lemma": "\"",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 115,
+                "start": 114
+              },
+              "tag": "''",
+              "text": "\""
+            }
+          ]
+        },
+        "goldLeading": {
+          "pos": "VERB",
+          "text": "Manufacturing"
+        },
+        "id": "GUM_podcast_pandemic-50",
+        "override": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (S (VP (VP (VBG Manufacturing) (NP (NP (NNS hundreds)) (PP (IN of) (NP (NP (NNS millions)) (PP (IN of) (NP (NNS doses))))))) (CC and) (VP (VBG getting) (S (NP (NNS people)) (VP (TO to) (VP (VB take) (NP (DT the) (NN vaccine)))))))) (VP (MD will) (VP (VP (VB be) (ADJP (JJR harder))) (CC and) (VP (VB take) (ADVP (RBR longer))))) (. .) ('' \"))"
+          },
+          "event": {
+            "id": "variant-b/0706.txt#sentence-1",
+            "lemma": "manufacture",
+            "mode": "spacy-variant-b",
+            "promoted": true,
+            "reason": "promoted",
+            "spacyPos": "VERB",
+            "spacyText": "Manufacturing",
+            "stanzaPos": "NOUN",
+            "stanzaText": "Manufacturing"
+          },
+          "leading": {
+            "deprel": "csubj",
+            "head": 15,
+            "index": 0,
+            "lemma": "manufacture",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 13,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Manufacturing"
+          },
+          "tokens": [
+            {
+              "deprel": "csubj",
+              "diagnostics": [
+                {
+                  "code": "linguistics.leading_pos_override.promoted",
+                  "message": "Leading POS override promoted for variant-b/0706.txt#sentence-1.",
+                  "severity": "info",
+                  "span": {
+                    "end": 13,
+                    "start": 0
+                  }
+                }
+              ],
+              "head": 15,
+              "index": 0,
+              "lemma": "manufacture",
+              "morph": {
+                "Mood": "Imp",
+                "Person": "2",
+                "VerbForm": "Fin"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 13,
+                "start": 0
+              },
+              "tag": "VB",
+              "text": "Manufacturing"
+            },
+            {
+              "deprel": "obj",
+              "head": 0,
+              "index": 1,
+              "lemma": "hundred",
+              "morph": {
+                "Number": "Plur"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 22,
+                "start": 14
+              },
+              "tag": "NNS",
+              "text": "hundreds"
+            },
+            {
+              "deprel": "case",
+              "head": 3,
+              "index": 2,
+              "lemma": "of",
+              "morph": {},
+              "pos": "ADP",
+              "span": {
+                "end": 25,
+                "start": 23
+              },
+              "tag": "IN",
+              "text": "of"
+            },
+            {
+              "deprel": "nmod",
+              "head": 1,
+              "index": 3,
+              "lemma": "million",
+              "morph": {
+                "Number": "Plur"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 34,
+                "start": 26
+              },
+              "tag": "NNS",
+              "text": "millions"
+            },
+            {
+              "deprel": "case",
+              "head": 5,
+              "index": 4,
+              "lemma": "of",
+              "morph": {},
+              "pos": "ADP",
+              "span": {
+                "end": 37,
+                "start": 35
+              },
+              "tag": "IN",
+              "text": "of"
+            },
+            {
+              "deprel": "nmod",
+              "head": 3,
+              "index": 5,
+              "lemma": "dose",
+              "morph": {
+                "Number": "Plur"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 43,
+                "start": 38
+              },
+              "tag": "NNS",
+              "text": "doses"
+            },
+            {
+              "deprel": "cc",
+              "head": 15,
+              "index": 6,
+              "lemma": "and",
+              "morph": {},
+              "pos": "CCONJ",
+              "span": {
+                "end": 47,
+                "start": 44
+              },
+              "tag": "CC",
+              "text": "and"
+            },
+            {
+              "deprel": "csubj",
+              "head": 15,
+              "index": 7,
+              "lemma": "get",
+              "morph": {
+                "VerbForm": "Ger"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 55,
+                "start": 48
+              },
+              "tag": "VBG",
+              "text": "getting"
+            },
+            {
+              "deprel": "obj",
+              "head": 7,
+              "index": 8,
+              "lemma": "person",
+              "morph": {
+                "Number": "Plur"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 62,
+                "start": 56
+              },
+              "tag": "NNS",
+              "text": "people"
+            },
+            {
+              "deprel": "mark",
+              "head": 10,
+              "index": 9,
+              "lemma": "to",
+              "morph": {},
+              "pos": "PART",
+              "span": {
+                "end": 65,
+                "start": 63
+              },
+              "tag": "TO",
+              "text": "to"
+            },
+            {
+              "deprel": "xcomp",
+              "head": 7,
+              "index": 10,
+              "lemma": "take",
+              "morph": {
+                "VerbForm": "Inf"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 70,
+                "start": 66
+              },
+              "tag": "VB",
+              "text": "take"
+            },
+            {
+              "deprel": "det",
+              "head": 12,
+              "index": 11,
+              "lemma": "the",
+              "morph": {
+                "Definite": "Def",
+                "PronType": "Art"
+              },
+              "pos": "DET",
+              "span": {
+                "end": 74,
+                "start": 71
+              },
+              "tag": "DT",
+              "text": "the"
+            },
+            {
+              "deprel": "obj",
+              "head": 10,
+              "index": 12,
+              "lemma": "vaccine",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 82,
+                "start": 75
+              },
+              "tag": "NN",
+              "text": "vaccine"
+            },
+            {
+              "deprel": "aux",
+              "head": 15,
+              "index": 13,
+              "lemma": "will",
+              "morph": {
+                "VerbForm": "Fin"
+              },
+              "pos": "AUX",
+              "span": {
+                "end": 87,
+                "start": 83
+              },
+              "tag": "MD",
+              "text": "will"
+            },
+            {
+              "deprel": "cop",
+              "head": 15,
+              "index": 14,
+              "lemma": "be",
+              "morph": {
+                "VerbForm": "Inf"
+              },
+              "pos": "AUX",
+              "span": {
+                "end": 90,
+                "start": 88
+              },
+              "tag": "VB",
+              "text": "be"
+            },
+            {
+              "deprel": "root",
+              "head": null,
+              "index": 15,
+              "lemma": "hard",
+              "morph": {
+                "Degree": "Cmp"
+              },
+              "pos": "ADJ",
+              "span": {
+                "end": 97,
+                "start": 91
+              },
+              "tag": "JJR",
+              "text": "harder"
+            },
+            {
+              "deprel": "cc",
+              "head": 17,
+              "index": 16,
+              "lemma": "and",
+              "morph": {},
+              "pos": "CCONJ",
+              "span": {
+                "end": 101,
+                "start": 98
+              },
+              "tag": "CC",
+              "text": "and"
+            },
+            {
+              "deprel": "conj",
+              "head": 15,
+              "index": 17,
+              "lemma": "take",
+              "morph": {
+                "VerbForm": "Inf"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 106,
+                "start": 102
+              },
+              "tag": "VB",
+              "text": "take"
+            },
+            {
+              "deprel": "advmod",
+              "head": 17,
+              "index": 18,
+              "lemma": "long",
+              "morph": {
+                "Degree": "Cmp"
+              },
+              "pos": "ADV",
+              "span": {
+                "end": 113,
+                "start": 107
+              },
+              "tag": "RBR",
+              "text": "longer"
+            },
+            {
+              "deprel": "punct",
+              "head": 15,
+              "index": 19,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 114,
+                "start": 113
+              },
+              "tag": ".",
+              "text": "."
+            },
+            {
+              "deprel": "punct",
+              "head": 15,
+              "index": 20,
+              "lemma": "\"",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 115,
+                "start": 114
+              },
+              "tag": "''",
+              "text": "\""
+            }
+          ]
+        },
+        "source": "podcast",
+        "text": "Manufacturing hundreds of millions of doses and getting people to take the vaccine will be harder and take longer.\"",
+        "tier": "gum-hybrid-canary"
+      }
+    ],
+    "promotedNonGumSmokeSentences": [
+      {
+        "baseline": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VP (VB Open) (NP (NNS Reports))) (CC and) (VP (VB click) (NP (VB Refresh)))) (. .))"
+          },
+          "leading": {
+            "deprel": "amod",
+            "head": 1,
+            "index": 0,
+            "lemma": "Open",
+            "morph": {
+              "Degree": "Pos"
+            },
+            "pos": "ADJ",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "JJ",
+            "text": "Open"
+          },
+          "tokens": [
+            {
+              "deprel": "amod",
+              "head": 1,
+              "index": 0,
+              "lemma": "Open",
+              "morph": {
+                "Degree": "Pos"
+              },
+              "pos": "ADJ",
+              "span": {
+                "end": 4,
+                "start": 0
+              },
+              "tag": "JJ",
+              "text": "Open"
+            },
+            {
+              "deprel": "root",
+              "head": null,
+              "index": 1,
+              "lemma": "report",
+              "morph": {
+                "Number": "Plur"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 12,
+                "start": 5
+              },
+              "tag": "NNS",
+              "text": "Reports"
+            },
+            {
+              "deprel": "cc",
+              "head": 3,
+              "index": 2,
+              "lemma": "and",
+              "morph": {},
+              "pos": "CCONJ",
+              "span": {
+                "end": 16,
+                "start": 13
+              },
+              "tag": "CC",
+              "text": "and"
+            },
+            {
+              "deprel": "conj",
+              "head": 1,
+              "index": 3,
+              "lemma": "click",
+              "morph": {
+                "Mood": "Imp",
+                "VerbForm": "Fin"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 22,
+                "start": 17
+              },
+              "tag": "VB",
+              "text": "click"
+            },
+            {
+              "deprel": "obj",
+              "head": 3,
+              "index": 4,
+              "lemma": "refresh",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 30,
+                "start": 23
+              },
+              "tag": "NN",
+              "text": "Refresh"
+            },
+            {
+              "deprel": "punct",
+              "head": 1,
+              "index": 5,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 31,
+                "start": 30
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "goldLeading": {
+          "pos": "VERB",
+          "text": "Open"
+        },
+        "id": "spec-imp-open-and-click",
+        "override": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (VP (VP (VB Open) (NP (NNS Reports))) (CC and) (VP (VB click) (NP (VB Refresh)))) (. .))"
+          },
+          "event": {
+            "id": "variant-b/1018.txt#sentence-1",
+            "lemma": "open",
+            "mode": "spacy-variant-b",
+            "promoted": true,
+            "reason": "promoted",
+            "spacyPos": "VERB",
+            "spacyText": "Open",
+            "stanzaPos": "ADJ",
+            "stanzaText": "Open"
+          },
+          "leading": {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "open",
+            "morph": {
+              "Mood": "Imp",
+              "Person": "2",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Open"
+          },
+          "tokens": [
+            {
+              "deprel": "root",
+              "diagnostics": [
+                {
+                  "code": "linguistics.leading_pos_override.promoted",
+                  "message": "Leading POS override promoted for variant-b/1018.txt#sentence-1.",
+                  "severity": "info",
+                  "span": {
+                    "end": 4,
+                    "start": 0
+                  }
+                }
+              ],
+              "head": null,
+              "index": 0,
+              "lemma": "open",
+              "morph": {
+                "Mood": "Imp",
+                "Person": "2",
+                "VerbForm": "Fin"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 4,
+                "start": 0
+              },
+              "tag": "VB",
+              "text": "Open"
+            },
+            {
+              "deprel": "obj",
+              "head": 0,
+              "index": 1,
+              "lemma": "report",
+              "morph": {
+                "Number": "Plur"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 12,
+                "start": 5
+              },
+              "tag": "NNS",
+              "text": "Reports"
+            },
+            {
+              "deprel": "cc",
+              "head": 3,
+              "index": 2,
+              "lemma": "and",
+              "morph": {},
+              "pos": "CCONJ",
+              "span": {
+                "end": 16,
+                "start": 13
+              },
+              "tag": "CC",
+              "text": "and"
+            },
+            {
+              "deprel": "conj",
+              "head": 0,
+              "index": 3,
+              "lemma": "click",
+              "morph": {
+                "Mood": "Imp",
+                "VerbForm": "Fin"
+              },
+              "pos": "VERB",
+              "span": {
+                "end": 22,
+                "start": 17
+              },
+              "tag": "VB",
+              "text": "click"
+            },
+            {
+              "deprel": "obj",
+              "head": 3,
+              "index": 4,
+              "lemma": "refresh",
+              "morph": {
+                "Number": "Sing"
+              },
+              "pos": "NOUN",
+              "span": {
+                "end": 30,
+                "start": 23
+              },
+              "tag": "NN",
+              "text": "Refresh"
+            },
+            {
+              "deprel": "punct",
+              "head": 0,
+              "index": 5,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "end": 31,
+                "start": 30
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        },
+        "source": "non-gum-spec-smoke",
+        "text": "Open Reports and click Refresh.",
+        "tier": "non-gum-spec-smoke"
+      }
+    ]
+  },
+  "counts": {
+    "oodBaselineResidualCases": 15,
+    "promotedCanarySentences": 1,
+    "promotedNonGumSmokeSentences": 1
+  },
+  "note": "Each case includes baseline and gated-override tokens plus PTB constituency so Claude can adjudicate whether POS promotion re-projects a correct tree.",
+  "schemaVersion": "aaw/imperative-variant-b-reparsed-trees/v0"
+}

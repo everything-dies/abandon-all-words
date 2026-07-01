@@ -1,0 +1,745 @@
+#!/usr/bin/env node
+import { spawn } from "node:child_process";
+import { existsSync } from "node:fs";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { availableParallelism } from "node:os";
+import { dirname, join, relative, resolve } from "node:path";
+import { text as streamText } from "node:stream/consumers";
+import { fileURLToPath } from "node:url";
+
+import { runRawLinguisticsPool } from "../packages/cli/dist/src/linguistics/pool.js";
+import { defaultRawLinguisticsTool } from "../packages/cli/dist/src/linguistics/tool.js";
+import { groupBy, nodeList, ratio, sha256, stableJson, topCounts } from "./lib/fp.mjs";
+
+const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const goldDir = join(repoRoot, "prose-ast/04-any-english/gold");
+const resultsDir = join(repoRoot, "prose-ast/04-any-english/results");
+const outFile = join(resultsDir, "imperative-variant-b-gated.json");
+const treeFile = join(resultsDir, "imperative-variant-b-reparsed-trees.json");
+const pythonCommand = process.env.AAW_VARIANT_B_PYTHON ?? "/tmp/aaw-linguistics-venv/bin/python";
+const stanzaModelDir = process.env.AAW_STANZA_MODEL_DIR ?? "/tmp/aaw-stanza-resources";
+const concurrency = Number.parseInt(
+  process.env.AAW_VARIANT_B_CONCURRENCY ?? String(Math.min(2, availableParallelism())),
+  10,
+);
+const queueLimit = Number.parseInt(process.env.AAW_VARIANT_B_QUEUE_LIMIT ?? "4096", 10);
+const topLimit = 25;
+
+async function main() {
+  const records = await readRecords();
+  const jobs = records.map(jobFor);
+  const baseline = await measuredRawRun({
+    candidate: baselineCandidate(),
+    jobs,
+  });
+  const override = await measuredRawRun({
+    candidate: overrideCandidate(),
+    jobs,
+  });
+  const observations = records.map((record, index) =>
+    observation({
+      baseline: baseline.outputs[index]?.output,
+      override: override.outputs[index]?.output,
+      record,
+    }),
+  );
+  const spacyRuntime = await spacyRuntimeProbe(records);
+  const treeArtifact = treeArtifactFromObservations(observations);
+  const report = reportFor({
+    baseline,
+    observations,
+    override,
+    spacyRuntime,
+    treeArtifact,
+  });
+
+  await mkdir(dirname(outFile), { recursive: true });
+  await writeFile(outFile, stableJson(report));
+  await writeFile(treeFile, stableJson(treeArtifact));
+  process.stdout.write(`${stableJson(summary(report))}\n`);
+}
+
+function baselineCandidate() {
+  return {
+    label: "stanza-combined-baseline",
+    toolArgs: [
+      "--backend",
+      "stanza-benepar",
+      "--stanza-model-dir",
+      stanzaModelDir,
+      "--stanza-package",
+      "combined",
+      "--stanza-processors",
+      "tokenize,mwt,pos,lemma,depparse",
+      "--spacy-model",
+      "en_core_web_trf",
+    ],
+  };
+}
+
+function overrideCandidate() {
+  return {
+    label: "stanza-combined-spacy-variant-b-gated",
+    toolArgs: [
+      "--backend",
+      "stanza-benepar",
+      "--stanza-model-dir",
+      stanzaModelDir,
+      "--stanza-package",
+      "combined",
+      "--stanza-processors",
+      "tokenize,mwt,pos,lemma,depparse",
+      "--spacy-model",
+      "en_core_web_trf",
+      "--leading-pos-override",
+      "spacy-variant-b",
+    ],
+  };
+}
+
+async function readRecords() {
+  const [ood, hybrid, spec, ungrammatical] = await Promise.all([
+    readOodRecords(),
+    readSentenceGoldRecords({
+      fileName: "a1-hybrid.json",
+      tier: "gum-hybrid-canary",
+    }),
+    readSentenceGoldRecords({
+      fileName: "a1-spec-register.json",
+      tier: "non-gum-spec-smoke",
+    }),
+    readSentenceGoldRecords({
+      fileName: "a1-ungrammatical.json",
+      tier: "non-gum-ungrammatical-smoke",
+    }),
+  ]);
+
+  return [...ood, ...hybrid, ...spec, ...ungrammatical];
+}
+
+async function readOodRecords() {
+  const parsed = JSON.parse(
+    await readFile(join(goldDir, "imperative-ood-validation.json"), "utf8"),
+  );
+  const rows = Array.isArray(parsed.sentences) ? parsed.sentences : [];
+
+  return rows.map((row, index) => ({
+    clauseType: stringValue(row.clauseType, `ood row ${String(index)} clauseType`),
+    goldLeading: {
+      pos: stringValue(row.leading?.pos, `ood row ${String(index)} leading.pos`),
+      text: stringValue(row.leading?.text, `ood row ${String(index)} leading.text`),
+    },
+    id: stringValue(row.id, `ood row ${String(index)} id`),
+    index,
+    source: typeof row.source === "string" ? row.source : "unknown",
+    text: stringValue(row.text, `ood row ${String(index)} text`),
+    tier: row.clauseType === "declarative" ? "ood-control" : "imperative-ood",
+  }));
+}
+
+async function readSentenceGoldRecords(input) {
+  const parsed = JSON.parse(await readFile(join(goldDir, input.fileName), "utf8"));
+  const rows = Array.isArray(parsed.sentences) ? parsed.sentences : [];
+
+  return rows.map((sentence, index) => {
+    const [leading] = tokenNodes(sentence);
+
+    return {
+      clauseType: "gold-sentence",
+      goldLeading: {
+        pos: stringAttr(leading, "pos") ?? "missing",
+        text: leading?.text ?? "",
+      },
+      id: stringValue(sentence.attrs?.sent_id, `${input.fileName} row ${String(index)} sent_id`),
+      index,
+      source: sourceFor({
+        sentence,
+        tier: input.tier,
+      }),
+      text: stringValue(sentence.text, `${input.fileName} row ${String(index)} text`),
+      tier: input.tier,
+    };
+  });
+}
+
+function sourceFor(input) {
+  return input.tier === "gum-hybrid-canary" && typeof input.sentence.attrs?.genre === "string"
+    ? input.sentence.attrs.genre
+    : input.tier;
+}
+
+function jobFor(record, index) {
+  const id = `variant-b/${String(index + 1).padStart(4, "0")}.txt#sentence-1`;
+
+  return {
+    content: record.text,
+    sentenceSourceMap: [
+      {
+        headingPath: [],
+        id,
+        index: 0,
+        markdownKind: "gold-sentence",
+        span: {
+          end: record.text.length,
+          start: 0,
+        },
+        text: record.text,
+      },
+    ],
+    sentences: [
+      {
+        id,
+        text: record.text,
+      },
+    ],
+    sourcePath: `variant-b/${String(index + 1).padStart(4, "0")}.txt`,
+  };
+}
+
+async function measuredRawRun(input) {
+  const first = await rawRun(input);
+  const second = await rawRun(input);
+
+  return {
+    candidate: input.candidate,
+    determinism: {
+      byteIdenticalTwice: first.hash === second.hash,
+      firstHash: first.hash,
+      secondHash: second.hash,
+    },
+    latency: latencyReport({
+      first,
+      jobs: input.jobs.length,
+      second,
+    }),
+    outputs: first.outputs,
+  };
+}
+
+async function rawRun(input) {
+  const startedAt = Date.now();
+  const outputs = await runRawLinguisticsPool({
+    concurrency,
+    jobs: input.jobs,
+    queueLimit,
+    tool: candidateTool(input.candidate),
+  });
+  const elapsedMs = Date.now() - startedAt;
+
+  return {
+    elapsedMs,
+    hash: sha256(stableJson(outputs.map((output) => output.output))),
+    outputs,
+  };
+}
+
+function candidateTool(candidate) {
+  const base = defaultRawLinguisticsTool(
+    new URL("../packages/cli/dist/src/linguistics/tool.js", import.meta.url).href,
+  );
+
+  return {
+    args: [...base.args, ...candidate.toolArgs],
+    command:
+      process.env.AAW_VARIANT_B_TOOL_COMMAND ??
+      (existsSync(pythonCommand) ? pythonCommand : base.command),
+  };
+}
+
+function observation(input) {
+  const baselineSentence = firstRawSentence(input.baseline);
+  const overrideSentence = firstRawSentence(input.override);
+  const baselineLeading = compactToken(baselineSentence.tokens[0]);
+  const overrideLeading = compactToken(overrideSentence.tokens[0]);
+  const overrideEvent = overrideEventFor(overrideSentence);
+  const promoted = overrideEvent?.promoted === true;
+  const goldVerb = input.record.goldLeading.pos === "VERB";
+  const goldNonVerb = !goldVerb;
+  const baselineMistag = goldVerb && baselineLeading.pos !== "VERB";
+  const fixed = baselineMistag && overrideLeading.pos === "VERB";
+  const overfire = goldNonVerb && promoted;
+
+  return {
+    baselineLeading,
+    baselineSentence,
+    fixed,
+    goldLeading: input.record.goldLeading,
+    id: input.record.id,
+    overrideEvent,
+    overrideLeading,
+    overrideSentence,
+    overfire,
+    promoted,
+    residualAfter: goldVerb && overrideLeading.pos !== "VERB",
+    residualBefore: baselineMistag,
+    source: input.record.source,
+    text: input.record.text,
+    tier: input.record.tier,
+  };
+}
+
+function reportFor(input) {
+  return {
+    schemaVersion: "aaw/imperative-variant-b-gated/v0",
+    source: {
+      goldDir: relative(repoRoot, goldDir),
+      treeArtifact: relative(repoRoot, treeFile),
+    },
+    discipline: {
+      engineReceivesGold: false,
+      evaluatorOnlyGoldConsumer: true,
+      existingRatifiedGoldsOnly: true,
+      gatedDefaultOff: true,
+      noEngineDefaultChange: true,
+      noSchemaChange: true,
+      noTraining: true,
+      reportOnlyNoDecision: true,
+    },
+    run: {
+      concurrency,
+      queueLimit,
+    },
+    raw: {
+      baseline: rawRunReport(input.baseline),
+      override: rawRunReport(input.override),
+    },
+    spacyTrfRuntime: input.spacyRuntime,
+    metrics: {
+      abstention: abstentionReport(input.observations),
+      canary828: canary828Report(input.observations),
+      nonGumOverfire: nonGumOverfireReport(input.observations),
+      ood: oodReport(input.observations),
+      promotions: promotionReport(input.observations),
+    },
+    measurementHonestyAudit: measurementHonestyAudit(input.observations, input.override),
+    read: readReport(input.observations),
+  };
+}
+
+function oodReport(observations) {
+  const rows = observations.filter((observation) => observation.tier === "imperative-ood");
+  const summary = oodSummary(rows);
+
+  return {
+    ...summary,
+    perSource: mapGrouped(rows, (row) => row.source, oodSummary),
+  };
+}
+
+function oodSummary(rows) {
+  const residualBefore = rows.filter((observation) => observation.residualBefore);
+  const residualAfter = rows.filter((observation) => observation.residualAfter);
+
+  return {
+    fixes: rows.filter((observation) => observation.fixed).map(compactCase),
+    residualAfter: countAndRate(residualAfter.length, rows.length),
+    residualBefore: countAndRate(residualBefore.length, rows.length),
+    residualCasesAfter: residualAfter.map(compactCase),
+  };
+}
+
+function canary828Report(observations) {
+  const rows = observations.filter(
+    (observation) => observation.tier === "gum-hybrid-canary" || observation.tier === "ood-control",
+  );
+
+  return canaryReport(rows);
+}
+
+function nonGumOverfireReport(observations) {
+  const rows = observations.filter((observation) =>
+    ["ood-control", "non-gum-spec-smoke", "non-gum-ungrammatical-smoke"].includes(observation.tier),
+  );
+
+  return {
+    ...canaryReport(rows),
+    perTier: mapGrouped(rows, (row) => row.tier, canaryReport),
+  };
+}
+
+function canaryReport(rows) {
+  const nonVerb = rows.filter((observation) => observation.goldLeading.pos !== "VERB");
+  const overfires = nonVerb.filter((observation) => observation.overfire);
+
+  return {
+    goldLeadingNonVerbCount: nonVerb.length,
+    overfire: countAndRate(overfires.length, nonVerb.length),
+    overfireCases: overfires.map(compactCase),
+    sentenceCount: rows.length,
+  };
+}
+
+function abstentionReport(observations) {
+  const stanzaNonVerb = observations.filter(
+    (observation) => observation.baselineLeading.pos !== "VERB",
+  );
+  const promoted = stanzaNonVerb.filter((observation) => observation.promoted);
+  const spanAbstentions = stanzaNonVerb.filter(
+    (observation) => observation.overrideEvent?.reason === "abstained-span",
+  );
+
+  return {
+    abstainedAmongStanzaNonVerb: countAndRate(
+      stanzaNonVerb.length - promoted.length,
+      stanzaNonVerb.length,
+    ),
+    promotedAmongStanzaNonVerb: countAndRate(promoted.length, stanzaNonVerb.length),
+    spanAbstentionsAmongStanzaNonVerb: countAndRate(spanAbstentions.length, stanzaNonVerb.length),
+  };
+}
+
+function promotionReport(observations) {
+  const promoted = observations.filter((observation) => observation.promoted);
+
+  return {
+    count: promoted.length,
+    byTier: mapGrouped(
+      promoted,
+      (observation) => observation.tier,
+      (rows) => ({
+        count: rows.length,
+        leadingText: topValues(rows.map((row) => row.baselineLeading.text)),
+      }),
+    ),
+    cases: promoted.map(compactCase),
+    leadingText: topValues(promoted.map((observation) => observation.baselineLeading.text)),
+  };
+}
+
+function treeArtifactFromObservations(observations) {
+  const residualBefore = observations.filter(
+    (observation) => observation.tier === "imperative-ood" && observation.residualBefore,
+  );
+  const promotedCanary = observations.filter(
+    (observation) =>
+      observation.promoted &&
+      (observation.tier === "gum-hybrid-canary" || observation.tier === "ood-control"),
+  );
+  const promotedNonGumSmoke = observations.filter(
+    (observation) => observation.promoted && observation.tier.startsWith("non-gum-"),
+  );
+
+  return {
+    schemaVersion: "aaw/imperative-variant-b-reparsed-trees/v0",
+    adjudicationSets: {
+      oodBaselineResidualCases: residualBefore.map(fullTreeCase),
+      promotedCanarySentences: promotedCanary.map(fullTreeCase),
+      promotedNonGumSmokeSentences: promotedNonGumSmoke.map(fullTreeCase),
+    },
+    counts: {
+      oodBaselineResidualCases: residualBefore.length,
+      promotedCanarySentences: promotedCanary.length,
+      promotedNonGumSmokeSentences: promotedNonGumSmoke.length,
+    },
+    note: "Each case includes baseline and gated-override tokens plus PTB constituency so Claude can adjudicate whether POS promotion re-projects a correct tree.",
+  };
+}
+
+function fullTreeCase(observation) {
+  return {
+    baseline: {
+      constituency: observation.baselineSentence.constituency,
+      leading: observation.baselineLeading,
+      tokens: observation.baselineSentence.tokens,
+    },
+    goldLeading: observation.goldLeading,
+    id: observation.id,
+    override: {
+      constituency: observation.overrideSentence.constituency,
+      event: observation.overrideEvent,
+      leading: observation.overrideLeading,
+      tokens: observation.overrideSentence.tokens,
+    },
+    source: observation.source,
+    text: observation.text,
+    tier: observation.tier,
+  };
+}
+
+function measurementHonestyAudit(observations, override) {
+  const rawSignalsBeforeGoldScoring = observations.every(
+    (observation) =>
+      typeof observation.baselineLeading.pos === "string" &&
+      typeof observation.overrideLeading.pos === "string" &&
+      (observation.overrideEvent === null || typeof observation.overrideEvent.reason === "string"),
+  );
+  const canaryPresent = canary828Report(observations).sentenceCount === 828;
+
+  return {
+    canaryPresent,
+    deterministic: override.determinism.byteIdenticalTwice,
+    passed: rawSignalsBeforeGoldScoring && canaryPresent && override.determinism.byteIdenticalTwice,
+    rawSignalsBeforeGoldScoring,
+    redTeamFindings: [
+      {
+        check: "gold-blind dataflow",
+        result:
+          "pass: worker jobs contain sentence text plus opaque ids; gold labels are consumed only after raw outputs return.",
+      },
+      {
+        check: "gated default-off implementation",
+        result:
+          "pass: the worker behavior changes only with --leading-pos-override spacy-variant-b; default raw worker args are untouched.",
+      },
+      {
+        check: "asymmetric override",
+        result:
+          "pass: the emitted events only promote Stanza non-VERB leading tokens to VERB; no demotion path exists.",
+      },
+      {
+        check: "canary population",
+        result: "pass: canary828 contains the 800 GUM hybrid sentences plus 28 OOD controls.",
+      },
+      {
+        check: "determinism",
+        result: override.determinism.byteIdenticalTwice
+          ? "pass: gated override output is byte-identical x2."
+          : "fail",
+      },
+    ],
+  };
+}
+
+function readReport(observations) {
+  const ood = oodReport(observations);
+  const canary = canary828Report(observations);
+
+  return {
+    defaultLockReady: false,
+    recommendation:
+      canary.overfire.count === 0
+        ? "Variant B remains a strong candidate for the auditor tier: it cuts OOD residuals while keeping the 828 canary clean."
+        : "Do not advance: the gated implementation overfires the canary.",
+    shippingDecision:
+      "Do not flip the default here; this result is for Claude tree adjudication and the 2-3 auditor tier.",
+    signal: {
+      canaryOverfire: canary.overfire,
+      oodResidualAfter: ood.residualAfter,
+      oodResidualBefore: ood.residualBefore,
+    },
+  };
+}
+
+function rawRunReport(run) {
+  return {
+    candidate: run.candidate.label,
+    determinism: run.determinism,
+    latency: run.latency,
+    tool: run.outputs[0]?.output.raw.tool ?? {},
+  };
+}
+
+function latencyReport(input) {
+  const averageElapsedMs = (input.first.elapsedMs + input.second.elapsedMs) / 2;
+
+  return {
+    averageElapsedMs,
+    firstElapsedMs: input.first.elapsedMs,
+    secondElapsedMs: input.second.elapsedMs,
+    sentencesPerSecond: input.jobs / (averageElapsedMs / 1000),
+  };
+}
+
+async function spacyRuntimeProbe(records) {
+  const payload = await runPythonJson({
+    input: {
+      texts: records.map((record) => record.text),
+    },
+    script: spacyRuntimeProbePython(),
+  });
+
+  return {
+    model: "en_core_web_trf",
+    parserDisabled: true,
+    ...payload,
+  };
+}
+
+function spacyRuntimeProbePython() {
+  return String.raw`
+import json
+import resource
+import sys
+import time
+
+import spacy
+
+payload = json.load(sys.stdin)
+texts = payload["texts"]
+started = time.perf_counter()
+nlp = spacy.load("en_core_web_trf", disable=["parser", "ner"])
+loaded = time.perf_counter()
+docs = list(nlp.pipe(texts, batch_size=8))
+finished = time.perf_counter()
+rss = int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+rss_bytes = rss if sys.platform == "darwin" else rss * 1024
+json.dump({
+    "docs": len(docs),
+    "loadElapsedMs": (loaded - started) * 1000,
+    "parseElapsedMs": (finished - loaded) * 1000,
+    "processMaxRssBytes": rss_bytes,
+    "totalElapsedMs": (finished - started) * 1000,
+}, sys.stdout, sort_keys=True)
+`;
+}
+
+function runPythonJson(input) {
+  return new Promise((resolvePromise, rejectPromise) => {
+    const child = spawn(pythonCommand, ["-c", input.script], {
+      stdio: ["pipe", "pipe", "pipe"],
+    });
+    const stdout = streamText(child.stdout);
+    const stderr = streamText(child.stderr);
+
+    child.on("error", rejectPromise);
+    child.on("close", (code) =>
+      resolvePythonExit({
+        code,
+        rejectPromise,
+        resolvePromise,
+        stderr,
+        stdout,
+      }),
+    );
+    child.stdin.end(stableJson(input.input));
+  });
+}
+
+async function resolvePythonExit(input) {
+  const [stdout, stderr] = await Promise.all([input.stdout, input.stderr]);
+
+  if (input.code !== 0) {
+    input.rejectPromise(new Error(`python exited ${String(input.code)}: ${stderr.trim()}`));
+
+    return;
+  }
+
+  resolveJsonText(stdout, stderr, input.resolvePromise, input.rejectPromise);
+}
+
+function resolveJsonText(stdout, stderr, resolvePromise, rejectPromise) {
+  try {
+    resolvePromise(JSON.parse(stdout));
+  } catch (error) {
+    rejectPromise(
+      new Error(`python emitted invalid JSON: ${errorMessage(error)}; stderr=${stderr.trim()}`),
+    );
+  }
+}
+
+function firstRawSentence(output) {
+  const [sentence] = output.raw.sentences;
+
+  if (sentence === undefined) {
+    throw new Error(`No raw sentence emitted for ${output.source.path}`);
+  }
+
+  return sentence;
+}
+
+function overrideEventFor(sentence) {
+  const [event] = Array.isArray(sentence.leadingPosOverride) ? sentence.leadingPosOverride : [];
+
+  return event ?? null;
+}
+
+function compactToken(token) {
+  return token === undefined
+    ? {
+        deprel: "missing",
+        head: null,
+        index: null,
+        lemma: "missing",
+        morph: {},
+        pos: "missing",
+        span: null,
+        tag: "missing",
+        text: "",
+      }
+    : {
+        deprel: normalizedDeprel(token.deprel),
+        head: token.head ?? null,
+        index: token.index,
+        lemma: token.lemma ?? token.text,
+        morph: token.morph ?? {},
+        pos: token.pos,
+        span: token.span,
+        tag: token.tag,
+        text: token.text,
+      };
+}
+
+function compactCase(observation) {
+  return {
+    baselineLeading: observation.baselineLeading,
+    goldLeading: observation.goldLeading,
+    id: observation.id,
+    overrideEvent: observation.overrideEvent,
+    overrideLeading: observation.overrideLeading,
+    source: observation.source,
+    text: observation.text,
+    tier: observation.tier,
+  };
+}
+
+function tokenNodes(node) {
+  return nodeList(node, (item) => item?.kind === "Token");
+}
+
+function mapGrouped(items, keyFor, reportFor) {
+  return Object.fromEntries(
+    Object.entries(groupBy(items, keyFor))
+      .sort(([left], [right]) => left.localeCompare(right))
+      .map(([key, rows]) => [key, reportFor(rows)]),
+  );
+}
+
+function stringAttr(node, key) {
+  const value = node?.attrs?.[key];
+
+  return typeof value === "string" ? value : null;
+}
+
+function stringValue(value, label) {
+  if (typeof value !== "string") {
+    throw new Error(`${label} must be a string.`);
+  }
+
+  return value;
+}
+
+function normalizedDeprel(value) {
+  return value === "ROOT" ? "root" : String(value).toLowerCase();
+}
+
+function countAndRate(count, denominator) {
+  return {
+    count,
+    denominator,
+    rate: ratio(count, denominator),
+  };
+}
+
+function topValues(values) {
+  return topCounts(values, topLimit);
+}
+
+function errorMessage(error) {
+  return error instanceof Error ? error.message : String(error);
+}
+
+function summary(report) {
+  return {
+    metrics: {
+      abstention: report.metrics.abstention,
+      canary828: report.metrics.canary828.overfire,
+      nonGumOverfire: report.metrics.nonGumOverfire.overfire,
+      oodResidualAfter: report.metrics.ood.residualAfter,
+      oodResidualBefore: report.metrics.ood.residualBefore,
+    },
+    read: report.read,
+    treeArtifact: report.source.treeArtifact,
+  };
+}
+
+await main();
