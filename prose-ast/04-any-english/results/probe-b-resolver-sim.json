@@ -1,0 +1,1182 @@
+{
+  "candidates": [
+    {
+      "canary778": {
+        "count": 0,
+        "denominator": 778,
+        "rate": 0
+      },
+      "evidence": [
+        "re-parsed override output",
+        "gold canary evaluator"
+      ],
+      "label": "incumbent-gated-benepar",
+      "natural": {
+        "evidence": "imperative-natural-prevalence.json",
+        "goldConfirmedImperativePromotions": {
+          "count": 0,
+          "denominator": 2880,
+          "rate": 0
+        },
+        "goldContradictedPromotions": {
+          "count": 3,
+          "denominator": 2880,
+          "rate": 0.0010416666666666667
+        },
+        "measured": true,
+        "netPositive": false,
+        "promotion": {
+          "count": 3,
+          "denominator": 2880,
+          "rate": 0.0010416666666666667
+        },
+        "read": "not net-positive: observed promotions were contradicted by gold in this sample"
+      },
+      "ood": {
+        "fixedIds": [
+          "ood020",
+          "ood037",
+          "ood039",
+          "ood066",
+          "ood074",
+          "ood075",
+          "ood079",
+          "ood094",
+          "ood096",
+          "ood100",
+          "ood103",
+          "ood109",
+          "ood147",
+          "ood155"
+        ],
+        "fixes": {
+          "count": 14,
+          "denominator": 15,
+          "rate": 0.9333333333333333
+        },
+        "residualIds": [
+          "ood154"
+        ],
+        "unresolvedIncumbentClasses": [
+          "incumbent-residual: Open Price Schemes"
+        ]
+      },
+      "precision750": {
+        "falsePositive": {
+          "count": 2,
+          "denominator": 750,
+          "rate": 0.0026666666666666666
+        },
+        "measured": true,
+        "note": "Ceiling imported from the ratified reconciliation spike's strictest root/no-nsubj/immediate-S-VP precision signal."
+      },
+      "resolvedUnhandledClasses": [],
+      "score": {
+        "criteria": {
+          "canaryZero": true,
+          "naturalNetPositive": false,
+          "oodAtLeastIncumbent": true,
+          "precisionWithinCeiling": true,
+          "resolvesUnhandledClass": false
+        },
+        "passesPreRegisteredRule": false
+      },
+      "source": "prose-ast/04-any-english/results/imperative-arbiter-bakeoff.json"
+    },
+    {
+      "canary778": {
+        "count": 0,
+        "denominator": 778,
+        "rate": 0
+      },
+      "evidence": [
+        "re-parsed override output",
+        "gold canary evaluator"
+      ],
+      "label": "spacy-variant-b-gated",
+      "natural": {
+        "measured": false,
+        "netPositive": false,
+        "reason": "spacy-variant-b was not run in the natural-prevalence probe."
+      },
+      "ood": {
+        "fixedIds": [
+          "ood020",
+          "ood039",
+          "ood066",
+          "ood075",
+          "ood079",
+          "ood094",
+          "ood096",
+          "ood100",
+          "ood103",
+          "ood109",
+          "ood147",
+          "ood154"
+        ],
+        "fixes": {
+          "count": 12,
+          "denominator": 15,
+          "rate": 0.8
+        },
+        "residualIds": [
+          "ood037",
+          "ood074",
+          "ood155"
+        ],
+        "unresolvedIncumbentClasses": [
+          "authored-ambiguous-leading-verb",
+          "authored-ambiguous-leading-verb",
+          "dps-real-open-class"
+        ]
+      },
+      "precision750": {
+        "falsePositive": {
+          "count": 2,
+          "denominator": 750,
+          "rate": 0.0026666666666666666
+        },
+        "measured": true,
+        "note": "Ceiling imported from the ratified reconciliation spike's strictest root/no-nsubj/immediate-S-VP precision signal."
+      },
+      "resolvedUnhandledClasses": [
+        "incumbent-residual: Open Price Schemes"
+      ],
+      "score": {
+        "criteria": {
+          "canaryZero": true,
+          "naturalNetPositive": false,
+          "oodAtLeastIncumbent": false,
+          "precisionWithinCeiling": true,
+          "resolvesUnhandledClass": true
+        },
+        "passesPreRegisteredRule": false
+      },
+      "source": "prose-ast/04-any-english/results/imperative-arbiter-bakeoff.json"
+    },
+    {
+      "canary778": {
+        "count": 0,
+        "denominator": 778,
+        "rate": 0
+      },
+      "evidence": [
+        "offline union of two independently measured gated overrides",
+        "not a shipped resolver"
+      ],
+      "label": "benepar-or-spacy-union",
+      "natural": {
+        "evidence": "imperative-natural-prevalence.json",
+        "goldConfirmedImperativePromotions": {
+          "count": 0,
+          "denominator": 2880,
+          "rate": 0
+        },
+        "goldContradictedPromotions": {
+          "count": 3,
+          "denominator": 2880,
+          "rate": 0.0010416666666666667
+        },
+        "measured": true,
+        "netPositive": false,
+        "promotion": {
+          "count": 3,
+          "denominator": 2880,
+          "rate": 0.0010416666666666667
+        },
+        "read": "not net-positive: observed promotions were contradicted by gold in this sample"
+      },
+      "ood": {
+        "fixedIds": [
+          "ood020",
+          "ood037",
+          "ood039",
+          "ood066",
+          "ood074",
+          "ood075",
+          "ood079",
+          "ood094",
+          "ood096",
+          "ood100",
+          "ood103",
+          "ood109",
+          "ood147",
+          "ood154",
+          "ood155"
+        ],
+        "fixes": {
+          "count": 15,
+          "denominator": 15,
+          "rate": 1
+        },
+        "residualIds": [],
+        "unresolvedIncumbentClasses": []
+      },
+      "precision750": {
+        "falsePositive": null,
+        "measured": false,
+        "reason": "The union was not run over the 750 precision set; cannot claim <= current FP."
+      },
+      "resolvedUnhandledClasses": [
+        "incumbent-residual: Open Price Schemes"
+      ],
+      "score": {
+        "criteria": {
+          "canaryZero": true,
+          "naturalNetPositive": false,
+          "oodAtLeastIncumbent": true,
+          "precisionWithinCeiling": false,
+          "resolvesUnhandledClass": true
+        },
+        "passesPreRegisteredRule": false
+      },
+      "source": "prose-ast/04-any-english/results/imperative-arbiter-bakeoff.json"
+    },
+    {
+      "canary778": {
+        "count": 10,
+        "denominator": 778,
+        "rate": 0.012853470437017995
+      },
+      "evidence": [
+        "offline A/B override experiment"
+      ],
+      "label": "A-construction-lexicon",
+      "natural": {
+        "measured": false,
+        "netPositive": false,
+        "reason": "This older A/B artifact was not run on natural prevalence."
+      },
+      "ood": {
+        "fixedIds": [
+          "ood020",
+          "ood037",
+          "ood039",
+          "ood096",
+          "ood100",
+          "ood103",
+          "ood109",
+          "ood147",
+          "ood154",
+          "ood155"
+        ],
+        "fixes": {
+          "count": 10,
+          "denominator": 15,
+          "rate": 0.6666666666666666
+        },
+        "newErrorIds": [
+          "ood199"
+        ],
+        "residualIds": [
+          "ood066",
+          "ood074",
+          "ood075",
+          "ood079",
+          "ood094"
+        ],
+        "unresolvedIncumbentClasses": [
+          "authored-ambiguous-leading-verb",
+          "authored-ambiguous-leading-verb",
+          "authored-ambiguous-leading-verb",
+          "authored-ambiguous-leading-verb",
+          "authored-ambiguous-leading-verb"
+        ]
+      },
+      "precision750": {
+        "falsePositive": null,
+        "measured": false,
+        "reason": "This older A/B artifact did not include the 750 precision set."
+      },
+      "resolvedUnhandledClasses": [
+        "incumbent-residual: Open Price Schemes"
+      ],
+      "score": {
+        "criteria": {
+          "canaryZero": false,
+          "naturalNetPositive": false,
+          "oodAtLeastIncumbent": false,
+          "precisionWithinCeiling": false,
+          "resolvesUnhandledClass": true
+        },
+        "passesPreRegisteredRule": false
+      },
+      "source": "prose-ast/04-any-english/results/imperative-override-experiment.json"
+    },
+    {
+      "canary778": {
+        "count": 0,
+        "denominator": 778,
+        "rate": 0
+      },
+      "evidence": [
+        "offline A/B override experiment"
+      ],
+      "label": "B-spacy-arbitrated",
+      "natural": {
+        "measured": false,
+        "netPositive": false,
+        "reason": "This older A/B artifact was not run on natural prevalence."
+      },
+      "ood": {
+        "fixedIds": [
+          "ood020",
+          "ood039",
+          "ood066",
+          "ood075",
+          "ood079",
+          "ood094",
+          "ood096",
+          "ood100",
+          "ood103",
+          "ood109",
+          "ood147",
+          "ood154"
+        ],
+        "fixes": {
+          "count": 12,
+          "denominator": 15,
+          "rate": 0.8
+        },
+        "newErrorIds": [],
+        "residualIds": [
+          "ood037",
+          "ood074",
+          "ood155"
+        ],
+        "unresolvedIncumbentClasses": [
+          "authored-ambiguous-leading-verb",
+          "authored-ambiguous-leading-verb",
+          "dps-real-open-class"
+        ]
+      },
+      "precision750": {
+        "falsePositive": null,
+        "measured": false,
+        "reason": "This older A/B artifact did not include the 750 precision set."
+      },
+      "resolvedUnhandledClasses": [
+        "incumbent-residual: Open Price Schemes"
+      ],
+      "score": {
+        "criteria": {
+          "canaryZero": true,
+          "naturalNetPositive": false,
+          "oodAtLeastIncumbent": false,
+          "precisionWithinCeiling": false,
+          "resolvesUnhandledClass": true
+        },
+        "passesPreRegisteredRule": false
+      },
+      "source": "prose-ast/04-any-english/results/imperative-override-experiment.json"
+    },
+    {
+      "canary778": {
+        "count": 10,
+        "denominator": 778,
+        "rate": 0.012853470437017995
+      },
+      "evidence": [
+        "offline A/B override experiment"
+      ],
+      "label": "A-union-B",
+      "natural": {
+        "measured": false,
+        "netPositive": false,
+        "reason": "This older A/B artifact was not run on natural prevalence."
+      },
+      "ood": {
+        "fixedIds": [
+          "ood020",
+          "ood037",
+          "ood039",
+          "ood066",
+          "ood075",
+          "ood079",
+          "ood094",
+          "ood096",
+          "ood100",
+          "ood103",
+          "ood109",
+          "ood147",
+          "ood154",
+          "ood155"
+        ],
+        "fixes": {
+          "count": 14,
+          "denominator": 15,
+          "rate": 0.9333333333333333
+        },
+        "newErrorIds": [
+          "ood199"
+        ],
+        "residualIds": [
+          "ood074"
+        ],
+        "unresolvedIncumbentClasses": [
+          "authored-ambiguous-leading-verb"
+        ]
+      },
+      "precision750": {
+        "falsePositive": null,
+        "measured": false,
+        "reason": "This older A/B artifact did not include the 750 precision set."
+      },
+      "resolvedUnhandledClasses": [
+        "incumbent-residual: Open Price Schemes"
+      ],
+      "score": {
+        "criteria": {
+          "canaryZero": false,
+          "naturalNetPositive": false,
+          "oodAtLeastIncumbent": true,
+          "precisionWithinCeiling": false,
+          "resolvesUnhandledClass": true
+        },
+        "passesPreRegisteredRule": false
+      },
+      "source": "prose-ast/04-any-english/results/imperative-override-experiment.json"
+    },
+    {
+      "canary778": {
+        "count": 0,
+        "denominator": 778,
+        "rate": 0
+      },
+      "evidence": [
+        "offline A/B override experiment"
+      ],
+      "label": "A-intersection-B",
+      "natural": {
+        "measured": false,
+        "netPositive": false,
+        "reason": "This older A/B artifact was not run on natural prevalence."
+      },
+      "ood": {
+        "fixedIds": [
+          "ood020",
+          "ood039",
+          "ood096",
+          "ood100",
+          "ood103",
+          "ood109",
+          "ood147",
+          "ood154"
+        ],
+        "fixes": {
+          "count": 8,
+          "denominator": 15,
+          "rate": 0.5333333333333333
+        },
+        "newErrorIds": [],
+        "residualIds": [
+          "ood037",
+          "ood066",
+          "ood074",
+          "ood075",
+          "ood079",
+          "ood094",
+          "ood155"
+        ],
+        "unresolvedIncumbentClasses": [
+          "authored-ambiguous-leading-verb",
+          "authored-ambiguous-leading-verb",
+          "authored-ambiguous-leading-verb",
+          "authored-ambiguous-leading-verb",
+          "authored-ambiguous-leading-verb",
+          "authored-ambiguous-leading-verb",
+          "dps-real-open-class"
+        ]
+      },
+      "precision750": {
+        "falsePositive": null,
+        "measured": false,
+        "reason": "This older A/B artifact did not include the 750 precision set."
+      },
+      "resolvedUnhandledClasses": [
+        "incumbent-residual: Open Price Schemes"
+      ],
+      "score": {
+        "criteria": {
+          "canaryZero": true,
+          "naturalNetPositive": false,
+          "oodAtLeastIncumbent": false,
+          "precisionWithinCeiling": false,
+          "resolvesUnhandledClass": true
+        },
+        "passesPreRegisteredRule": false
+      },
+      "source": "prose-ast/04-any-english/results/imperative-override-experiment.json"
+    },
+    {
+      "canary778": {
+        "count": 0,
+        "denominator": 778,
+        "rate": 0
+      },
+      "evidence": [
+        "cross-layer reconciliation spike only; not rerun on OOD"
+      ],
+      "label": "reconciliation-signal-root-no-nsubj",
+      "natural": {
+        "measured": false,
+        "netPositive": false,
+        "reason": "This signal was not run on natural prevalence."
+      },
+      "ood": {
+        "fixedIds": [],
+        "fixes": {
+          "count": 5,
+          "denominator": 16,
+          "rate": 0.3125
+        },
+        "note": "This score is on the 150 GUM how-to imperative set, not the 15 OOD residual.",
+        "residualIds": [],
+        "unresolvedIncumbentClasses": [
+          "not-scored-on-ood"
+        ]
+      },
+      "precision750": {
+        "falsePositive": {
+          "count": 64,
+          "denominator": 750,
+          "rate": 0.08533333333333333
+        },
+        "measured": true
+      },
+      "resolvedUnhandledClasses": [],
+      "score": {
+        "criteria": {
+          "canaryZero": true,
+          "naturalNetPositive": false,
+          "oodAtLeastIncumbent": false,
+          "precisionWithinCeiling": false,
+          "resolvesUnhandledClass": false
+        },
+        "passesPreRegisteredRule": false
+      },
+      "source": "prose-ast/04-any-english/results/imperative-reconciliation-spike.json"
+    },
+    {
+      "canary778": {
+        "count": 0,
+        "denominator": 778,
+        "rate": 0
+      },
+      "evidence": [
+        "cross-layer reconciliation spike only; not rerun on OOD"
+      ],
+      "label": "reconciliation-signal-root-no-nsubj-any-s-vp",
+      "natural": {
+        "measured": false,
+        "netPositive": false,
+        "reason": "This signal was not run on natural prevalence."
+      },
+      "ood": {
+        "fixedIds": [],
+        "fixes": {
+          "count": 5,
+          "denominator": 16,
+          "rate": 0.3125
+        },
+        "note": "This score is on the 150 GUM how-to imperative set, not the 15 OOD residual.",
+        "residualIds": [],
+        "unresolvedIncumbentClasses": [
+          "not-scored-on-ood"
+        ]
+      },
+      "precision750": {
+        "falsePositive": {
+          "count": 3,
+          "denominator": 750,
+          "rate": 0.004
+        },
+        "measured": true
+      },
+      "resolvedUnhandledClasses": [],
+      "score": {
+        "criteria": {
+          "canaryZero": true,
+          "naturalNetPositive": false,
+          "oodAtLeastIncumbent": false,
+          "precisionWithinCeiling": false,
+          "resolvesUnhandledClass": false
+        },
+        "passesPreRegisteredRule": false
+      },
+      "source": "prose-ast/04-any-english/results/imperative-reconciliation-spike.json"
+    },
+    {
+      "canary778": {
+        "count": 0,
+        "denominator": 778,
+        "rate": 0
+      },
+      "evidence": [
+        "cross-layer reconciliation spike only; not rerun on OOD"
+      ],
+      "label": "reconciliation-signal-root-no-nsubj-immediate-s-vp",
+      "natural": {
+        "measured": false,
+        "netPositive": false,
+        "reason": "This signal was not run on natural prevalence."
+      },
+      "ood": {
+        "fixedIds": [],
+        "fixes": {
+          "count": 5,
+          "denominator": 16,
+          "rate": 0.3125
+        },
+        "note": "This score is on the 150 GUM how-to imperative set, not the 15 OOD residual.",
+        "residualIds": [],
+        "unresolvedIncumbentClasses": [
+          "not-scored-on-ood"
+        ]
+      },
+      "precision750": {
+        "falsePositive": {
+          "count": 2,
+          "denominator": 750,
+          "rate": 0.0026666666666666666
+        },
+        "measured": true
+      },
+      "resolvedUnhandledClasses": [],
+      "score": {
+        "criteria": {
+          "canaryZero": true,
+          "naturalNetPositive": false,
+          "oodAtLeastIncumbent": false,
+          "precisionWithinCeiling": true,
+          "resolvesUnhandledClass": false
+        },
+        "passesPreRegisteredRule": false
+      },
+      "source": "prose-ast/04-any-english/results/imperative-reconciliation-spike.json"
+    },
+    {
+      "canary778": {
+        "count": 147,
+        "denominator": 778,
+        "rate": 0.18894601542416453
+      },
+      "evidence": [
+        "incumbent benepar promotion",
+        "ERG semantic predicate/vf check"
+      ],
+      "label": "benepar-require-erg-verb-license",
+      "natural": {
+        "measured": false,
+        "netPositive": false,
+        "reason": "ERG-vetoed benepar was not run on natural prevalence."
+      },
+      "ood": {
+        "fixedIds": [
+          "ood020",
+          "ood037",
+          "ood039",
+          "ood079",
+          "ood094",
+          "ood096",
+          "ood100",
+          "ood103",
+          "ood109"
+        ],
+        "fixes": {
+          "count": 9,
+          "denominator": 15,
+          "rate": 0.6
+        },
+        "residualIds": [
+          "ood066",
+          "ood074",
+          "ood075",
+          "ood147",
+          "ood154",
+          "ood155"
+        ],
+        "unresolvedIncumbentClasses": [
+          "authored-ambiguous-leading-verb",
+          "authored-ambiguous-leading-verb",
+          "authored-ambiguous-leading-verb",
+          "dps-real-open-class",
+          "incumbent-residual: Open Price Schemes",
+          "dps-real-open-class"
+        ]
+      },
+      "precision750": {
+        "falsePositive": {
+          "count": 8,
+          "denominator": 750,
+          "rate": 0.010666666666666666
+        },
+        "measured": true,
+        "note": "Counts leading-non-verb precision rows where ERG still licensed the leading token as a verb."
+      },
+      "resolvedUnhandledClasses": [],
+      "score": {
+        "criteria": {
+          "canaryZero": false,
+          "naturalNetPositive": false,
+          "oodAtLeastIncumbent": false,
+          "precisionWithinCeiling": false,
+          "resolvesUnhandledClass": false
+        },
+        "passesPreRegisteredRule": false
+      },
+      "source": "prose-ast/04-any-english/results/imperative-arbiter-bakeoff.json + prose-ast/04-any-english/results/erg-ccg-coverage-probe.json"
+    }
+  ],
+  "comparison": {
+    "bestByOod": "benepar-or-spacy-union",
+    "candidatesPassingPreRegisteredRule": [],
+    "move2Gate": "falsified-on-this-offline-probe"
+  },
+  "discipline": {
+    "engineGoldBlind": true,
+    "noProductionCode": true,
+    "noTraining": true,
+    "offlineJoinOnly": true,
+    "reportOnly": true
+  },
+  "ergProbeBExtension": {
+    "canary778": {
+      "coverageWithVerdict": 0.877892030848329,
+      "parsed": 683,
+      "sentences": 778,
+      "topVerbLicensedLeadingText": [
+        {
+          "count": 4,
+          "leadingText": "Order",
+          "rate": 0.027210884353741496
+        },
+        {
+          "count": 2,
+          "leadingText": "Call",
+          "rate": 0.013605442176870748
+        },
+        {
+          "count": 2,
+          "leadingText": "Request",
+          "rate": 0.013605442176870748
+        },
+        {
+          "count": 1,
+          "leadingText": "Advance",
+          "rate": 0.006802721088435374
+        },
+        {
+          "count": 1,
+          "leadingText": "Anchor",
+          "rate": 0.006802721088435374
+        },
+        {
+          "count": 1,
+          "leadingText": "Appeal",
+          "rate": 0.006802721088435374
+        },
+        {
+          "count": 1,
+          "leadingText": "Average",
+          "rate": 0.006802721088435374
+        },
+        {
+          "count": 1,
+          "leadingText": "Bang",
+          "rate": 0.006802721088435374
+        },
+        {
+          "count": 1,
+          "leadingText": "Bank",
+          "rate": 0.006802721088435374
+        },
+        {
+          "count": 1,
+          "leadingText": "Bolt",
+          "rate": 0.006802721088435374
+        },
+        {
+          "count": 1,
+          "leadingText": "Boo",
+          "rate": 0.006802721088435374
+        },
+        {
+          "count": 1,
+          "leadingText": "Boom",
+          "rate": 0.006802721088435374
+        },
+        {
+          "count": 1,
+          "leadingText": "Bounce",
+          "rate": 0.006802721088435374
+        },
+        {
+          "count": 1,
+          "leadingText": "Bow",
+          "rate": 0.006802721088435374
+        },
+        {
+          "count": 1,
+          "leadingText": "Break",
+          "rate": 0.006802721088435374
+        },
+        {
+          "count": 1,
+          "leadingText": "Broadcast",
+          "rate": 0.006802721088435374
+        },
+        {
+          "count": 1,
+          "leadingText": "Bruise",
+          "rate": 0.006802721088435374
+        },
+        {
+          "count": 1,
+          "leadingText": "Budget",
+          "rate": 0.006802721088435374
+        },
+        {
+          "count": 1,
+          "leadingText": "Burn",
+          "rate": 0.006802721088435374
+        },
+        {
+          "count": 1,
+          "leadingText": "Check",
+          "rate": 0.006802721088435374
+        }
+      ],
+      "verbLicensed": 147,
+      "verbLicensedRate": 0.18894601542416453,
+      "verbLicensedSamples": [
+        {
+          "id": "probe-b-canary-006",
+          "leadingText": "Order",
+          "text": "Order be restored to the realm."
+        },
+        {
+          "id": "probe-b-canary-027",
+          "leadingText": "Order",
+          "text": "Order be the watchword of the guild."
+        },
+        {
+          "id": "probe-b-canary-031",
+          "leadingText": "Pitch",
+          "text": "Pitch be true and the roof will hold."
+        },
+        {
+          "id": "probe-b-canary-036",
+          "leadingText": "Request",
+          "text": "Request be honoured, said the steward."
+        },
+        {
+          "id": "probe-b-canary-053",
+          "leadingText": "Order",
+          "text": "Order be his legacy to the court."
+        },
+        {
+          "id": "probe-b-canary-071",
+          "leadingText": "Dash",
+          "text": "Dash be swift and the message will arrive."
+        },
+        {
+          "id": "probe-b-canary-073",
+          "leadingText": "Request",
+          "text": "Request be with the clerk by noon."
+        },
+        {
+          "id": "probe-b-canary-080",
+          "leadingText": "Order",
+          "text": "Order be the first law of the archive."
+        },
+        {
+          "id": "probe-b-canary-083",
+          "leadingText": "Trust",
+          "text": "Trust be broken but once, they say."
+        },
+        {
+          "id": "probe-b-canary-101",
+          "leadingText": "Hunt",
+          "text": "Hunt for the truth."
+        },
+        {
+          "id": "probe-b-canary-105",
+          "leadingText": "Guide",
+          "text": "Guide to the galaxy."
+        },
+        {
+          "id": "probe-b-canary-106",
+          "leadingText": "Break",
+          "text": "Break in the clouds."
+        },
+        {
+          "id": "probe-b-canary-122",
+          "leadingText": "Shift",
+          "text": "Shift in policy."
+        },
+        {
+          "id": "probe-b-canary-123",
+          "leadingText": "Surge",
+          "text": "Surge in demand."
+        },
+        {
+          "id": "probe-b-canary-125",
+          "leadingText": "Search",
+          "text": "Search for meaning."
+        },
+        {
+          "id": "probe-b-canary-126",
+          "leadingText": "Call",
+          "text": "Call to arms."
+        },
+        {
+          "id": "probe-b-canary-133",
+          "leadingText": "Storm",
+          "text": "Storm on the horizon."
+        },
+        {
+          "id": "probe-b-canary-136",
+          "leadingText": "Light",
+          "text": "Light at the end."
+        },
+        {
+          "id": "probe-b-canary-144",
+          "leadingText": "Bank",
+          "text": "Bank on the corner."
+        },
+        {
+          "id": "probe-b-canary-154",
+          "leadingText": "Lock",
+          "text": "Lock on the door."
+        }
+      ]
+    },
+    "precision750": {
+      "coverageWithVerdict": 0.9013333333333333,
+      "parsed": 676,
+      "sentences": 750,
+      "topVerbLicensedLeadingText": [
+        {
+          "count": 2,
+          "leadingText": "Interview",
+          "rate": 0.25
+        },
+        {
+          "count": 2,
+          "leadingText": "Would",
+          "rate": 0.25
+        },
+        {
+          "count": 1,
+          "leadingText": "Black",
+          "rate": 0.125
+        },
+        {
+          "count": 1,
+          "leadingText": "Can",
+          "rate": 0.125
+        },
+        {
+          "count": 1,
+          "leadingText": "Cheers",
+          "rate": 0.125
+        },
+        {
+          "count": 1,
+          "leadingText": "Please",
+          "rate": 0.125
+        }
+      ],
+      "verbLicensed": 8,
+      "verbLicensedRate": 0.010666666666666666,
+      "verbLicensedSamples": [
+        {
+          "id": "probe-b-precision-128-GUM_conversation_retirement-55",
+          "leadingText": "Can",
+          "text": "Can I grow some basil?"
+        },
+        {
+          "id": "probe-b-precision-312-GUM_interview_hill-2",
+          "leadingText": "Interview",
+          "text": "Interview"
+        },
+        {
+          "id": "probe-b-precision-335-GUM_interview_shalev-7",
+          "leadingText": "Interview",
+          "text": "Interview"
+        },
+        {
+          "id": "probe-b-precision-366-GUM_letter_marcie3-21",
+          "leadingText": "Please",
+          "text": "Please …."
+        },
+        {
+          "id": "probe-b-precision-402-GUM_news_expo-46",
+          "leadingText": "Black",
+          "text": "Black Widow and Captain America"
+        },
+        {
+          "id": "probe-b-precision-436-GUM_podcast_addiction-1",
+          "leadingText": "Would",
+          "text": "Would you say there has to be a negative consequence to the thing you can't stop?"
+        },
+        {
+          "id": "probe-b-precision-448-GUM_podcast_blackholes-57",
+          "leadingText": "Would",
+          "text": "Would you say it's the event horizon of our knowledge?"
+        },
+        {
+          "id": "probe-b-precision-643-GUM_vlog_hiking-71",
+          "leadingText": "Cheers",
+          "text": "Cheers."
+        }
+      ]
+    },
+    "source": "prose-ast/04-any-english/results/grammar-reprobe.json"
+  },
+  "incumbent": {
+    "canary778": {
+      "count": 0,
+      "denominator": 778,
+      "rate": 0
+    },
+    "evidence": [
+      "re-parsed override output",
+      "gold canary evaluator"
+    ],
+    "label": "incumbent-gated-benepar",
+    "natural": {
+      "evidence": "imperative-natural-prevalence.json",
+      "goldConfirmedImperativePromotions": {
+        "count": 0,
+        "denominator": 2880,
+        "rate": 0
+      },
+      "goldContradictedPromotions": {
+        "count": 3,
+        "denominator": 2880,
+        "rate": 0.0010416666666666667
+      },
+      "measured": true,
+      "netPositive": false,
+      "promotion": {
+        "count": 3,
+        "denominator": 2880,
+        "rate": 0.0010416666666666667
+      },
+      "read": "not net-positive: observed promotions were contradicted by gold in this sample"
+    },
+    "ood": {
+      "fixedIds": [
+        "ood020",
+        "ood037",
+        "ood039",
+        "ood066",
+        "ood074",
+        "ood075",
+        "ood079",
+        "ood094",
+        "ood096",
+        "ood100",
+        "ood103",
+        "ood109",
+        "ood147",
+        "ood155"
+      ],
+      "fixes": {
+        "count": 14,
+        "denominator": 15,
+        "rate": 0.9333333333333333
+      },
+      "residualIds": [
+        "ood154"
+      ],
+      "unresolvedIncumbentClasses": [
+        "incumbent-residual: Open Price Schemes"
+      ]
+    },
+    "precision750": {
+      "falsePositive": {
+        "count": 2,
+        "denominator": 750,
+        "rate": 0.0026666666666666666
+      },
+      "measured": true,
+      "note": "Ceiling imported from the ratified reconciliation spike's strictest root/no-nsubj/immediate-S-VP precision signal."
+    },
+    "resolvedUnhandledClasses": [],
+    "score": {
+      "criteria": {
+        "canaryZero": true,
+        "naturalNetPositive": false,
+        "oodAtLeastIncumbent": true,
+        "precisionWithinCeiling": true,
+        "resolvesUnhandledClass": false
+      },
+      "passesPreRegisteredRule": false
+    },
+    "source": "prose-ast/04-any-english/results/imperative-arbiter-bakeoff.json"
+  },
+  "measurementHonestyAudit": {
+    "passed": true,
+    "redTeamFindings": [
+      {
+        "check": "no hindsight relaxation",
+        "result": "pass: candidates are scored against the pre-registered all-of rule; high OOD fixes alone do not pass."
+      },
+      {
+        "check": "natural prevalence",
+        "result": "pass: natural prevalence is treated as bounded evidence. No candidate is credited with natural positives unless the committed artifact observed them."
+      },
+      {
+        "check": "unmeasured dimensions",
+        "result": "pass: candidates missing the 750-precision or natural-prevalence run are marked non-passing instead of inferred clean."
+      },
+      {
+        "check": "ERG extension",
+        "result": "pass: ERG is explicitly measured on the 778-canary and 750-precision sets before scoring the ERG-veto candidate."
+      },
+      {
+        "check": "canary",
+        "result": "pass: 3 candidate(s) fail the canary explicitly rather than being excused."
+      }
+    ]
+  },
+  "preRegisteredRule": {
+    "mustSatisfyAll": [
+      "OOD fixes >= incumbent (14/15 currently measured)",
+      "0 over-fire on the 778 leading-non-verb canary",
+      "750-precision false positives <= current ceiling (2/750)",
+      "resolves at least one class the incumbent leaves unresolved",
+      "net-positive on natural prevalence"
+    ]
+  },
+  "read": {
+    "decision": "Report only; Fernando/Claude decide Move 2.",
+    "result": "No simulated product-of-experts scheme clears the pre-registered all-of rule; Move 2 is falsified by this probe unless new evidence is added.",
+    "strongestNearMiss": {
+      "label": "benepar-or-spacy-union",
+      "read": "It reaches 15/15 OOD fixes and adds the incumbent residual, but lacks a measured 750-precision run and inherits a non-positive natural-prevalence read."
+    }
+  },
+  "schemaVersion": "aaw/probe-b-resolver-sim/v0",
+  "source": {
+    "artifacts": [
+      "prose-ast/04-any-english/results/imperative-arbiter-bakeoff.json",
+      "prose-ast/04-any-english/results/imperative-override-experiment.json",
+      "prose-ast/04-any-english/results/imperative-reconciliation-spike.json",
+      "prose-ast/04-any-english/results/erg-ccg-coverage-probe.json",
+      "prose-ast/04-any-english/results/grammar-reprobe.json",
+      "prose-ast/04-any-english/results/imperative-natural-prevalence.json"
+    ],
+    "hashes": {
+      "prose-ast/04-any-english/results/erg-ccg-coverage-probe.json": "c92f66e6ee4d4f71cea3b90318ad478ad7c56a467309995db990b9e251d3b9c3",
+      "prose-ast/04-any-english/results/grammar-reprobe.json": "c7e61c9094f292a6417afc14b29a7a90d845380d527e120ad1873894566682c9",
+      "prose-ast/04-any-english/results/imperative-arbiter-bakeoff.json": "e7019bf5561023e4a6099dbd337fda063493183d7a7634046b86caa1947c5378",
+      "prose-ast/04-any-english/results/imperative-natural-prevalence.json": "2be9f6427ce019edd2c188c5ccc86342f3b96e9c9a705e91d316abc33ceebdae",
+      "prose-ast/04-any-english/results/imperative-override-experiment.json": "a638dbd3726c107cb1b127ede510b4c8b5ea39f6d0203c656d1bb1044c0d0bae",
+      "prose-ast/04-any-english/results/imperative-reconciliation-spike.json": "8698848cd22f818c6b343ea446301eccb5b37a5c6409db8c868f3c335ca83023"
+    }
+  }
+}

@@ -1,0 +1,960 @@
+{
+  "ccg": {
+    "backend": "depccg",
+    "dpsSpecImperatives": {
+      "coverageWithVerdict": null,
+      "parsed": 0,
+      "reason": "depccg installs under linux/amd64, but the English executable/model invocation did not produce a parse in the smoke test.",
+      "sentences": 0,
+      "verbLicensed": 0,
+      "verbLicensedRate": null
+    },
+    "installProbe": {
+      "image": "aaw-depccg-probe",
+      "importExitCode": 0,
+      "importStdout": "depccg=imported depccg_en=/usr/local/bin/depccg_en modules=__main__,_parsing,allennlp,annotator,argparse,cat,chainer,grammar,instance_models,lang,models,morpha,parsing,printer,semantics,tools,tree,types,unification,utils",
+      "platform": "linux/amd64"
+    },
+    "invocationProbe": {
+      "helpExitCode": 1,
+      "helpHadTraceback": true,
+      "helpSample": "Traceback (most recent call last): File \"/usr/local/lib/python3.9/runpy.py\", line 197, in _run_module_as_main return _run_code(code, main_globals, None, File \"/usr/local/lib/python3.9/runpy.py\", line 87, in _run_code exec(code, run_globals) File \"/usr/local/lib/python3.9/site-packages/depccg/__main__.py\", line 7, in <module> from depccg.printer import print_ File \"/usr/local/lib/python3.9/site-packages/depccg/printer/__init__.py\", line 8, in <module> from depccg.instance_models import SEMANTIC_TEMPLATES File \"/usr/local/lib/python3.9/site-packages/depccg/instance_models.py\", line 8, in <module> from depccg.chainer.supertagger import load_chainer_tagger File \"/usr/local/lib/python3.9/site-packages/depccg/chainer/supertagger.py\", line 5, in <module> import chainer File \"/usr/local/lib/python",
+      "parseExitCode": 1,
+      "parseHadTraceback": true,
+      "parseSample": "Traceback (most recent call last): File \"/usr/local/lib/python3.9/runpy.py\", line 197, in _run_module_as_main return _run_code(code, main_globals, None, File \"/usr/local/lib/python3.9/runpy.py\", line 87, in _run_code exec(code, run_globals) File \"/usr/local/lib/python3.9/site-packages/depccg/__main__.py\", line 7, in <module> from depccg.printer import print_ File \"/usr/local/lib/python3.9/site-packages/depccg/printer/__init__.py\", line 8, in <module> from depccg.instance_models import SEMANTIC_TEMPLATES File \"/usr/local/lib/python3.9/site-packages/depccg/instance_models.py\", line 8, in <module> from depccg.chainer.supertagger import load_chainer_tagger File \"/usr/local/lib/python3.9/site-packages/depccg/chainer/supertagger.py\", line 5, in <module> import chainer File \"/usr/local/lib/python"
+    },
+    "status": "installed-invocation-blocked",
+    "testSentencesNotParsed": 50,
+    "tool": {
+      "image": "aaw-depccg-probe",
+      "platform": "linux/amd64",
+      "setup": "Temporary ignored Docker image built from tmp/depccg-probe.Dockerfile: python:3.9-slim + build-essential + depccg==2.0.3.2."
+    }
+  },
+  "comparison": {
+    "ccgDpsSpecVerbLicensedRate": null,
+    "ergDpsSpecVerbLicensedRate": 0.88,
+    "ergFoundingSpecVerbLicensedRate": 0,
+    "grammarAsSpecArbiter": "falsified-for-spec-register-on-this-probe",
+    "rule": "If neither grammar licenses any founding DPS Open-* spec imperative above ERG's previous 0/3, grammar-as-arbiter is falsified for the spec register."
+  },
+  "discipline": {
+    "noDefaultChange": true,
+    "noProductionCode": true,
+    "noSchemaChange": true,
+    "reportOnly": true
+  },
+  "erg": {
+    "backend": "erg-ace",
+    "dpsSpecImperatives": {
+      "cases": [
+        {
+          "id": "dps-spec-001-ood122",
+          "leadingText": "Open",
+          "parsed": true,
+          "readings": 1,
+          "text": "Open the Service Desk application access request form.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-002-ood123",
+          "leadingText": "Continue",
+          "parsed": true,
+          "readings": 1,
+          "text": "Continue from the welcome page.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-003-ood124",
+          "leadingText": "Search",
+          "parsed": true,
+          "readings": 1,
+          "text": "Search for \"Dynamic Pricing Service (logistics-dynamic-pricing)\".",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-004-ood125",
+          "leadingText": "Continue",
+          "parsed": true,
+          "readings": 1,
+          "text": "Continue to attributes.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-005-ood126",
+          "leadingText": "Add",
+          "parsed": true,
+          "readings": 1,
+          "text": "Add each entity namespace of interest with \"+ Namespace\".",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-006-ood127",
+          "leadingText": "Select",
+          "parsed": true,
+          "readings": 1,
+          "text": "Select either read or write permission.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-007-ood128",
+          "leadingText": "Fill",
+          "parsed": true,
+          "readings": 1,
+          "text": "Fill the reason field.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-008-ood129",
+          "leadingText": "Continue",
+          "parsed": true,
+          "readings": 1,
+          "text": "Continue to review.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-009-ood130",
+          "leadingText": "Review",
+          "parsed": true,
+          "readings": 1,
+          "text": "Review the request.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-010-ood131",
+          "leadingText": "Add",
+          "parsed": true,
+          "readings": 1,
+          "text": "Add the namespace GLOBAL for staging access.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-011-ood132",
+          "leadingText": "Open",
+          "parsed": true,
+          "readings": 1,
+          "text": "Open the Ops Portal for the brand of interest.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-012-ood133",
+          "leadingText": "Open",
+          "parsed": true,
+          "readings": 1,
+          "text": "Open the Dynamic Pricing Service Dashboard.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-013-ood134",
+          "leadingText": "Open",
+          "parsed": true,
+          "readings": 1,
+          "text": "Open the DH Ops Portal.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-014-ood135",
+          "leadingText": "Press",
+          "parsed": true,
+          "readings": 1,
+          "text": "Press \"Dynamic Pricing Service Dashboard\".",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-015-ood136",
+          "leadingText": "Select",
+          "parsed": true,
+          "readings": 1,
+          "text": "Select the country of interest from the Country dropdown menu.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-016-ood137",
+          "leadingText": "Select",
+          "parsed": true,
+          "readings": 1,
+          "text": "Select the Global Entity ID from the top-right dropdown menu.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-017-ood138",
+          "leadingText": "Open",
+          "parsed": true,
+          "readings": 1,
+          "text": "Open the relevant DPS component or assignment record.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-018-ood139",
+          "leadingText": "Open",
+          "parsed": true,
+          "readings": 1,
+          "text": "Open a component or assignment that already has a comment.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-019-ood140",
+          "leadingText": "Open",
+          "parsed": true,
+          "readings": 1,
+          "text": "Open the component or assignment configuration page.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-020-ood141",
+          "leadingText": "Review",
+          "parsed": true,
+          "readings": 1,
+          "text": "Review the comment field on the configuration page.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-021-ood142",
+          "leadingText": "Save",
+          "parsed": true,
+          "readings": 1,
+          "text": "Save a component or assignment configuration.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-022-ood143",
+          "leadingText": "Wait",
+          "parsed": true,
+          "readings": 1,
+          "text": "Wait for the save comment prompt to appear.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-023-ood144",
+          "leadingText": "Fill",
+          "parsed": true,
+          "readings": 1,
+          "text": "Fill the comment field with a concise reason for the change.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-024-ood145",
+          "leadingText": "Save",
+          "parsed": true,
+          "readings": 1,
+          "text": "Save the comment prompt.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-025-ood146",
+          "leadingText": "Search",
+          "parsed": true,
+          "readings": 1,
+          "text": "Search for the comment text from DPS search.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-026-ood147",
+          "leadingText": "Open",
+          "parsed": true,
+          "readings": 1,
+          "text": "Open Validate.",
+          "verbLicensed": false
+        },
+        {
+          "id": "dps-spec-027-ood148",
+          "leadingText": "Open",
+          "parsed": true,
+          "readings": 1,
+          "text": "Open the Co-Funding area.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-028-ood149",
+          "leadingText": "Open",
+          "parsed": true,
+          "readings": 1,
+          "text": "Open the Validate tab.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-029-ood150",
+          "leadingText": "Open",
+          "parsed": true,
+          "readings": 1,
+          "text": "Open the Co-Funding menu.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-030-ood151",
+          "leadingText": "Fill",
+          "parsed": true,
+          "readings": 1,
+          "text": "Fill the CSV fields and save the file.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-031-ood152",
+          "leadingText": "Choose",
+          "parsed": true,
+          "readings": 1,
+          "text": "Choose the saved CSV file.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-032-ood153",
+          "leadingText": "Upload",
+          "parsed": true,
+          "readings": 1,
+          "text": "Upload the CSV file when the file is complete and loaded properly.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-033-ood154",
+          "leadingText": "Open",
+          "parsed": true,
+          "readings": 1,
+          "text": "Open Price Schemes.",
+          "verbLicensed": false
+        },
+        {
+          "id": "dps-spec-034-ood155",
+          "leadingText": "Open",
+          "parsed": true,
+          "readings": 1,
+          "text": "Open Components.",
+          "verbLicensed": false
+        },
+        {
+          "id": "dps-spec-035-ood156",
+          "leadingText": "Choose",
+          "parsed": true,
+          "readings": 1,
+          "text": "Choose the component type of interest.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-036-ood157",
+          "leadingText": "Create",
+          "parsed": true,
+          "readings": 1,
+          "text": "Create a new component.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-037-ood158",
+          "leadingText": "Choose",
+          "parsed": true,
+          "readings": 1,
+          "text": "Choose Delivery Fee.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-038-ood159",
+          "leadingText": "Fill",
+          "parsed": true,
+          "readings": 1,
+          "text": "Fill \"Base Component Name\" with a unique, meaningful value.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-039-ood160",
+          "leadingText": "Press",
+          "parsed": true,
+          "readings": 1,
+          "text": "Press \"Add More Intervals\" if additional Drive Distance/ Drive Time thresholds are needed.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-040-ood161",
+          "leadingText": "Press",
+          "parsed": true,
+          "readings": 1,
+          "text": "Press Remove to take off unwanted thresholds.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-041-ood162",
+          "leadingText": "Save",
+          "parsed": true,
+          "readings": 1,
+          "text": "Save the component.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-042-ood163",
+          "leadingText": "Check",
+          "parsed": true,
+          "readings": 1,
+          "text": "Check \"Flat Delivery Fee\".",
+          "verbLicensed": false
+        },
+        {
+          "id": "dps-spec-043-ood164",
+          "leadingText": "Fill",
+          "parsed": true,
+          "readings": 1,
+          "text": "Fill \"Delivery Fee\" with a value.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-044-ood165",
+          "leadingText": "Choose",
+          "parsed": true,
+          "readings": 1,
+          "text": "Choose Minimum Order Value.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-045-ood166",
+          "leadingText": "Open",
+          "parsed": false,
+          "readings": 0,
+          "text": "Open the Minimum Order Value component create form.",
+          "verbLicensed": false
+        },
+        {
+          "id": "dps-spec-046-ood167",
+          "leadingText": "Open",
+          "parsed": true,
+          "readings": 1,
+          "text": "Open the MOV Type selector.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-047-ood168",
+          "leadingText": "Confirm",
+          "parsed": true,
+          "readings": 1,
+          "text": "Confirm that the form displays the fields for the selected MOV type.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-048-ood169",
+          "leadingText": "Fill",
+          "parsed": true,
+          "readings": 1,
+          "text": "Fill a Minimum Order Value.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-049-ood170",
+          "leadingText": "Fill",
+          "parsed": true,
+          "readings": 1,
+          "text": "Fill a Flat Minimum Order Value.",
+          "verbLicensed": true
+        },
+        {
+          "id": "dps-spec-050-ood171",
+          "leadingText": "Fill",
+          "parsed": true,
+          "readings": 1,
+          "text": "Fill Fleet Delay thresholds with the Minimum Order Value corresponding to said threshold.",
+          "verbLicensed": false
+        }
+      ],
+      "coverageWithVerdict": 0.98,
+      "foundingSpecCases": {
+        "cases": [
+          {
+            "leadingText": "Open",
+            "parsed": true,
+            "readings": 1,
+            "text": "Open Validate.",
+            "verbLicensed": false
+          },
+          {
+            "leadingText": "Open",
+            "parsed": true,
+            "readings": 1,
+            "text": "Open Price Schemes.",
+            "verbLicensed": false
+          },
+          {
+            "leadingText": "Open",
+            "parsed": true,
+            "readings": 1,
+            "text": "Open Components.",
+            "verbLicensed": false
+          }
+        ],
+        "verbLicensed": 0,
+        "verbLicensedRate": 0
+      },
+      "parsed": 49,
+      "sentences": 50,
+      "topUnlicensedLeadingText": [
+        {
+          "count": 4,
+          "leadingText": "Open",
+          "rate": 0.6666666666666666
+        },
+        {
+          "count": 1,
+          "leadingText": "Check",
+          "rate": 0.16666666666666666
+        },
+        {
+          "count": 1,
+          "leadingText": "Fill",
+          "rate": 0.16666666666666666
+        }
+      ],
+      "verbLicensed": 44,
+      "verbLicensedRate": 0.88
+    },
+    "probeBExtension": {
+      "canary778": {
+        "coverageWithVerdict": 0.877892030848329,
+        "parsed": 683,
+        "sentences": 778,
+        "topVerbLicensedLeadingText": [
+          {
+            "count": 4,
+            "leadingText": "Order",
+            "rate": 0.027210884353741496
+          },
+          {
+            "count": 2,
+            "leadingText": "Call",
+            "rate": 0.013605442176870748
+          },
+          {
+            "count": 2,
+            "leadingText": "Request",
+            "rate": 0.013605442176870748
+          },
+          {
+            "count": 1,
+            "leadingText": "Advance",
+            "rate": 0.006802721088435374
+          },
+          {
+            "count": 1,
+            "leadingText": "Anchor",
+            "rate": 0.006802721088435374
+          },
+          {
+            "count": 1,
+            "leadingText": "Appeal",
+            "rate": 0.006802721088435374
+          },
+          {
+            "count": 1,
+            "leadingText": "Average",
+            "rate": 0.006802721088435374
+          },
+          {
+            "count": 1,
+            "leadingText": "Bang",
+            "rate": 0.006802721088435374
+          },
+          {
+            "count": 1,
+            "leadingText": "Bank",
+            "rate": 0.006802721088435374
+          },
+          {
+            "count": 1,
+            "leadingText": "Bolt",
+            "rate": 0.006802721088435374
+          },
+          {
+            "count": 1,
+            "leadingText": "Boo",
+            "rate": 0.006802721088435374
+          },
+          {
+            "count": 1,
+            "leadingText": "Boom",
+            "rate": 0.006802721088435374
+          },
+          {
+            "count": 1,
+            "leadingText": "Bounce",
+            "rate": 0.006802721088435374
+          },
+          {
+            "count": 1,
+            "leadingText": "Bow",
+            "rate": 0.006802721088435374
+          },
+          {
+            "count": 1,
+            "leadingText": "Break",
+            "rate": 0.006802721088435374
+          },
+          {
+            "count": 1,
+            "leadingText": "Broadcast",
+            "rate": 0.006802721088435374
+          },
+          {
+            "count": 1,
+            "leadingText": "Bruise",
+            "rate": 0.006802721088435374
+          },
+          {
+            "count": 1,
+            "leadingText": "Budget",
+            "rate": 0.006802721088435374
+          },
+          {
+            "count": 1,
+            "leadingText": "Burn",
+            "rate": 0.006802721088435374
+          },
+          {
+            "count": 1,
+            "leadingText": "Check",
+            "rate": 0.006802721088435374
+          }
+        ],
+        "verbLicensed": 147,
+        "verbLicensedRate": 0.18894601542416453,
+        "verbLicensedSamples": [
+          {
+            "id": "probe-b-canary-006",
+            "leadingText": "Order",
+            "text": "Order be restored to the realm."
+          },
+          {
+            "id": "probe-b-canary-027",
+            "leadingText": "Order",
+            "text": "Order be the watchword of the guild."
+          },
+          {
+            "id": "probe-b-canary-031",
+            "leadingText": "Pitch",
+            "text": "Pitch be true and the roof will hold."
+          },
+          {
+            "id": "probe-b-canary-036",
+            "leadingText": "Request",
+            "text": "Request be honoured, said the steward."
+          },
+          {
+            "id": "probe-b-canary-053",
+            "leadingText": "Order",
+            "text": "Order be his legacy to the court."
+          },
+          {
+            "id": "probe-b-canary-071",
+            "leadingText": "Dash",
+            "text": "Dash be swift and the message will arrive."
+          },
+          {
+            "id": "probe-b-canary-073",
+            "leadingText": "Request",
+            "text": "Request be with the clerk by noon."
+          },
+          {
+            "id": "probe-b-canary-080",
+            "leadingText": "Order",
+            "text": "Order be the first law of the archive."
+          },
+          {
+            "id": "probe-b-canary-083",
+            "leadingText": "Trust",
+            "text": "Trust be broken but once, they say."
+          },
+          {
+            "id": "probe-b-canary-101",
+            "leadingText": "Hunt",
+            "text": "Hunt for the truth."
+          },
+          {
+            "id": "probe-b-canary-105",
+            "leadingText": "Guide",
+            "text": "Guide to the galaxy."
+          },
+          {
+            "id": "probe-b-canary-106",
+            "leadingText": "Break",
+            "text": "Break in the clouds."
+          },
+          {
+            "id": "probe-b-canary-122",
+            "leadingText": "Shift",
+            "text": "Shift in policy."
+          },
+          {
+            "id": "probe-b-canary-123",
+            "leadingText": "Surge",
+            "text": "Surge in demand."
+          },
+          {
+            "id": "probe-b-canary-125",
+            "leadingText": "Search",
+            "text": "Search for meaning."
+          },
+          {
+            "id": "probe-b-canary-126",
+            "leadingText": "Call",
+            "text": "Call to arms."
+          },
+          {
+            "id": "probe-b-canary-133",
+            "leadingText": "Storm",
+            "text": "Storm on the horizon."
+          },
+          {
+            "id": "probe-b-canary-136",
+            "leadingText": "Light",
+            "text": "Light at the end."
+          },
+          {
+            "id": "probe-b-canary-144",
+            "leadingText": "Bank",
+            "text": "Bank on the corner."
+          },
+          {
+            "id": "probe-b-canary-154",
+            "leadingText": "Lock",
+            "text": "Lock on the door."
+          }
+        ]
+      },
+      "note": "ERG was extended in the same Docker batch over 778 canary non-imperatives and 750 A1-hybrid leading-non-verb precision rows.",
+      "precision750": {
+        "coverageWithVerdict": 0.9013333333333333,
+        "parsed": 676,
+        "sentences": 750,
+        "topVerbLicensedLeadingText": [
+          {
+            "count": 2,
+            "leadingText": "Interview",
+            "rate": 0.25
+          },
+          {
+            "count": 2,
+            "leadingText": "Would",
+            "rate": 0.25
+          },
+          {
+            "count": 1,
+            "leadingText": "Black",
+            "rate": 0.125
+          },
+          {
+            "count": 1,
+            "leadingText": "Can",
+            "rate": 0.125
+          },
+          {
+            "count": 1,
+            "leadingText": "Cheers",
+            "rate": 0.125
+          },
+          {
+            "count": 1,
+            "leadingText": "Please",
+            "rate": 0.125
+          }
+        ],
+        "verbLicensed": 8,
+        "verbLicensedRate": 0.010666666666666666,
+        "verbLicensedSamples": [
+          {
+            "id": "probe-b-precision-128-GUM_conversation_retirement-55",
+            "leadingText": "Can",
+            "text": "Can I grow some basil?"
+          },
+          {
+            "id": "probe-b-precision-312-GUM_interview_hill-2",
+            "leadingText": "Interview",
+            "text": "Interview"
+          },
+          {
+            "id": "probe-b-precision-335-GUM_interview_shalev-7",
+            "leadingText": "Interview",
+            "text": "Interview"
+          },
+          {
+            "id": "probe-b-precision-366-GUM_letter_marcie3-21",
+            "leadingText": "Please",
+            "text": "Please …."
+          },
+          {
+            "id": "probe-b-precision-402-GUM_news_expo-46",
+            "leadingText": "Black",
+            "text": "Black Widow and Captain America"
+          },
+          {
+            "id": "probe-b-precision-436-GUM_podcast_addiction-1",
+            "leadingText": "Would",
+            "text": "Would you say there has to be a negative consequence to the thing you can't stop?"
+          },
+          {
+            "id": "probe-b-precision-448-GUM_podcast_blackholes-57",
+            "leadingText": "Would",
+            "text": "Would you say it's the event horizon of our knowledge?"
+          },
+          {
+            "id": "probe-b-precision-643-GUM_vlog_hiking-71",
+            "leadingText": "Cheers",
+            "text": "Cheers."
+          }
+        ]
+      }
+    },
+    "raw": {
+      "determinism": {
+        "byteIdenticalTwice": true,
+        "firstHash": "fb4c5750fbefa1a5345c448f508f4359c2117f94b9d482f1138a19aab03d1516",
+        "secondHash": "fb4c5750fbefa1a5345c448f508f4359c2117f94b9d482f1138a19aab03d1516"
+      },
+      "elapsedMs": 883652,
+      "exitCode": 0,
+      "stderrSample": "NOTE: 1 readings, added 4299 / 2439 edges to chart (587 fully instantiated, 259 actives used, 453 passives used) RAM: 17215k NOTE: 1 readings, added 1396 / 297 edges to chart (121 fully instantiated, 101 actives used, 77 passives used) RAM: 4274k NOTE: 1 readings, added 4883 / 3034 edges to chart (683 fully instantiated, 300 actives used, 827 passives used) RAM: 30587k NOTE: 1 readings, added 745 / 146 edges to chart (84 fully instantiated, 58 actives used, 50 passives used) RAM: 3073k NOTE: 1 readings, added 2973 / 866 edges to chart (305 fully instantiated, 194 actives used, 261 passives used) RAM: 8595k NOTE: 1 readings, added 2867 / 1517 edges to chart (594 fully instantiated, 191 actives used, 499 passives used) RAM: 12984k NOTE: 1 readings, added 1135 / 294 edges to chart (97 fully i",
+      "stdoutSample": "SENT: Open the Service Desk application access request form. [ LTOP: h0 INDEX: e2 [ e SF: comm TENSE: pres MOOD: indicative PROG: - PERF: - ] RELS: < [ pronoun_q<0:54> LBL: h4 ARG0: x3 [ x PERS: 2 PT: zero ] RSTR: h5 BODY: h6 ] [ pron<0:54> LBL: h7 ARG0: x3 ] [ _open_v_cause<0:4> LBL: h1 ARG0: e2 ARG1: x3 ARG2: x8 [ x PERS: 3 NUM: sg ] ] [ _the_q<5:8> LBL: h9 ARG0: x8 RSTR: h10 BODY: h11 ] [ compound<9:54> LBL: h12 ARG0: e13 [ e SF: prop TENSE: untensed MOOD: indicative PROG: - PERF: - ] ARG1: x8 ARG2: x14 [ x PERS: 3 NUM: sg IND: + PT: notpro ] ] [ proper_q<9:21> LBL: h15 ARG0: x14 RSTR: h16 BODY: h17 ] [ compound<9:21> LBL: h18 ARG0: e19 [ e SF: prop TENSE: untensed MOOD: indicative PROG: - PERF: - ] ARG1: x14 ARG2: x20 [ x PERS: 3 NUM: sg IND: + PT: notpro ] ] [ proper_q<9:16> LBL: h21 "
+    },
+    "status": "measured",
+    "tool": {
+      "args": [
+        "-g",
+        "/ace/erg-2018-x86-64-0.9.34.dat",
+        "-1Tf"
+      ],
+      "command": "docker",
+      "env": {
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "grammar": "/ace/erg-2018-x86-64-0.9.34.dat",
+      "image": "debian:bookworm-slim",
+      "mode": "linux/amd64 docker with cached ACE/ERG mount",
+      "platform": "linux/amd64",
+      "timeout": "none",
+      "volume": "/Users/fernando.camargo/_dev/abandon-all-words/.cache/a2-ace:/ace"
+    }
+  },
+  "measurementHonestyAudit": {
+    "passed": true,
+    "redTeamFindings": [
+      {
+        "check": "DPS sample",
+        "result": "pass: used 50 ratified dps-real imperative rows from imperative-ood-validation.json, not a markdown regex detector."
+      },
+      {
+        "check": "ERG timeout",
+        "result": "pass: ACE is run as one batch with no per-sentence timeout under C.UTF-8, matching the corrected prior probe."
+      },
+      {
+        "check": "CCG",
+        "result": "pass with blocker recorded: CCG status is installed-invocation-blocked."
+      },
+      {
+        "check": "decision discipline",
+        "result": "pass: no schema/default/training change; this artifact reports only."
+      }
+    ]
+  },
+  "previousCoverageProbe": {
+    "ccgStatus": "skipped-install-blocked",
+    "ergImperativeOodVerbLicensedRate": 0.6,
+    "ergOrdinaryCoverageWithVerdict": 0.9125874125874126
+  },
+  "read": {
+    "ccg": "installed-invocation-blocked",
+    "decision": "Report only; Fernando/Claude decide Move 3.",
+    "erg": "ERG remains 0/3 on the founding DPS Open-* spec imperatives.",
+    "result": "Grammar-as-arbiter is falsified for the spec register unless CCG clears the same founding cases."
+  },
+  "schemaVersion": "aaw/grammar-reprobe/v0",
+  "source": {
+    "a1HybridGold": "prose-ast/04-any-english/gold/a1-hybrid.json",
+    "canaryCandidatesGold": "prose-ast/04-any-english/gold/imperative-canary-candidates.json",
+    "hashes": {
+      "prose-ast/04-any-english/gold/a1-hybrid.json": "3bb08fbfde9ef0b9d3caf68491088eda92006e1d2e164d50dacd457b3259af98",
+      "prose-ast/04-any-english/gold/imperative-canary-candidates.json": "7d0eb90ff856028473a9efe74af1471864aaba38f658f639ecbb67f77ba2fb4e",
+      "prose-ast/04-any-english/gold/imperative-ood-validation.json": "fd30f6afb4c0011ae37345902bc77e62c8fd25c1d3e67f113f7ef9c9587bd257",
+      "prose-ast/04-any-english/results/erg-ccg-coverage-probe.json": "c92f66e6ee4d4f71cea3b90318ad478ad7c56a467309995db990b9e251d3b9c3"
+    },
+    "imperativeOodGold": "prose-ast/04-any-english/gold/imperative-ood-validation.json",
+    "previousCoverageProbe": "prose-ast/04-any-english/results/erg-ccg-coverage-probe.json"
+  },
+  "testSet": {
+    "dpsSpecImperatives": {
+      "foundingTexts": [
+        "Open Validate.",
+        "Open Components.",
+        "Open Price Schemes."
+      ],
+      "leadingText": [
+        {
+          "count": 15,
+          "leadingText": "Open",
+          "rate": 0.3
+        },
+        {
+          "count": 8,
+          "leadingText": "Fill",
+          "rate": 0.16
+        },
+        {
+          "count": 4,
+          "leadingText": "Choose",
+          "rate": 0.08
+        },
+        {
+          "count": 3,
+          "leadingText": "Continue",
+          "rate": 0.06
+        },
+        {
+          "count": 3,
+          "leadingText": "Press",
+          "rate": 0.06
+        },
+        {
+          "count": 3,
+          "leadingText": "Save",
+          "rate": 0.06
+        },
+        {
+          "count": 3,
+          "leadingText": "Select",
+          "rate": 0.06
+        },
+        {
+          "count": 2,
+          "leadingText": "Add",
+          "rate": 0.04
+        },
+        {
+          "count": 2,
+          "leadingText": "Review",
+          "rate": 0.04
+        },
+        {
+          "count": 2,
+          "leadingText": "Search",
+          "rate": 0.04
+        },
+        {
+          "count": 1,
+          "leadingText": "Check",
+          "rate": 0.02
+        },
+        {
+          "count": 1,
+          "leadingText": "Confirm",
+          "rate": 0.02
+        },
+        {
+          "count": 1,
+          "leadingText": "Create",
+          "rate": 0.02
+        },
+        {
+          "count": 1,
+          "leadingText": "Upload",
+          "rate": 0.02
+        },
+        {
+          "count": 1,
+          "leadingText": "Wait",
+          "rate": 0.02
+        }
+      ],
+      "sentences": 50
+    }
+  }
+}
