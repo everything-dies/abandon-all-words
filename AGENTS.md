@@ -60,6 +60,11 @@ metric can be satisfied trivially.**
   asserts the metric **catches** it (non-zero). A metric that can't fail on garbage is broken.
 - **Audit the mechanism behind clean results.** 0%-wrong / 100%-right ⇒ first ask "can this be
   satisfied trivially / is test data leaking?" before trusting or ratifying it.
+- **Validate generated data against an independent oracle, never its own producer.** When a slice
+  generates labelled data (augmentation, synthetic golds), its quality check must come from a
+  _different_ mechanism than the one that produced the labels — gold trees, a distinct model, or a
+  human — not the same script/model re-scoring its own output (that only measures self-consistency,
+  not correctness). #68 shipped "100/100, 0 bad" because the generator graded itself. (#73.)
 
 ## Audit tiering — match scrutiny to risk
 
