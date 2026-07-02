@@ -33,11 +33,33 @@ export const phraseNodeKinds = [
 ] as const;
 
 export const linguisticNodeKinds = [...phraseNodeKinds, ...tokenNodeKinds] as const;
+export const dependencyEdgeRels = [
+  "Appositive",
+  "Auxiliary",
+  "Case",
+  "ClausalComplement",
+  "Conjunct",
+  "Coordinator",
+  "Copula",
+  "Dependent",
+  "Determiner",
+  "Expletive",
+  "IndirectObject",
+  "Marker",
+  "Modifier",
+  "Object",
+  "Oblique",
+  "Punctuation",
+  "Root",
+  "Subject",
+  "Vocative",
+] as const;
 
 export type TokenNodeKind = (typeof tokenNodeKinds)[number];
 export type PhraseNodeKind = (typeof phraseNodeKinds)[number];
 export type LinguisticNodeKind = (typeof linguisticNodeKinds)[number];
 export type LinguisticNodeLevel = "clause" | "phrase" | "token";
+export type DependencyEdgeRel = (typeof dependencyEdgeRels)[number];
 
 const tokenKindByUpObject = {
   ADJ: "Adjective",
@@ -109,11 +131,11 @@ const roleByDeprelObject = {
   root: "Root",
   vocative: "Vocative",
   xcomp: "ClausalComplement",
-} as const satisfies Readonly<Record<string, string>>;
+} as const satisfies Readonly<Record<string, DependencyEdgeRel>>;
 
 const tokenKindByUp: Readonly<Record<string, TokenNodeKind>> = tokenKindByUpObject;
 const phraseKindByCat: Readonly<Record<string, PhraseNodeKind>> = phraseKindByCatObject;
-const roleByDeprel: Readonly<Record<string, string>> = roleByDeprelObject;
+const roleByDeprel: Readonly<Record<string, DependencyEdgeRel>> = roleByDeprelObject;
 
 export function tokenKind(upos: string): TokenNodeKind {
   return tokenKindByUp[upos.toUpperCase()] ?? "Other";
@@ -129,7 +151,7 @@ export function phraseLevel(kind: PhraseNodeKind): LinguisticNodeLevel {
   return kind === "Clause" || kind === "SubordinateClause" ? "clause" : "phrase";
 }
 
-export function roleFromDeprel(deprel: string): string {
+export function roleFromDeprel(deprel: string): DependencyEdgeRel {
   const normalized = normalizeDeprel(deprel);
 
   return roleByDeprel[normalized] ?? roleByDeprel[baseDeprel(normalized)] ?? "Dependent";

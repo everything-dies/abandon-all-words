@@ -8,6 +8,7 @@ import {
   type Diagnostic,
   type Document,
   type Edge,
+  type EdgeRel,
   type Node,
   type Span,
 } from "./types.js";
@@ -111,7 +112,12 @@ type PhraseFunctionInput = {
 };
 
 const fullConfidence = 1;
-const flaggedConfidence = 0.5;
+const confidenceFloor = 0.125;
+const confidencePenaltyBySeverity = {
+  error: 0.5,
+  info: 0.125,
+  warn: 0.25,
+} as const satisfies Readonly<Record<Diagnostic["severity"], number>>;
 
 export function fromRawLinguisticsDocument(input: {
   readonly document: RawLinguisticsDocumentInput;
@@ -149,7 +155,7 @@ function sentenceNode(input: {
   readonly sentence: RawLinguisticsSentenceInput;
   readonly source: RawLinguisticsSentenceSourceInput;
 }): Node {
-  const child =
+  const childWithoutDependencyEdges =
     input.sentence.constituency?.format === "ptb"
       ? phraseFromPtb({
           source: input.source,
@@ -164,6 +170,10 @@ function sentenceNode(input: {
           sentence: input.sentence,
           source: input.source,
         });
+  const child = withDependencyEdges({
+    node: childWithoutDependencyEdges,
+    sentence: input.sentence,
+  });
 
   const diagnostics = input.sentence.diagnostics.map((item) =>
     diagnostic({
@@ -622,6 +632,85 @@ function headId(token: RawTokenInput): string | null {
   return tokenId(token.head);
 }
 
+function withDependencyEdges(input: {
+  readonly node: Node;
+  readonly sentence: RawLinguisticsSentenceInput;
+}): Node {
+  return attachDependencyEdges({
+    node: input.node,
+    sentence: input.sentence,
+    tokenNodes: tokenNodesById(input.node),
+  });
+}
+
+function attachDependencyEdges(input: {
+  readonly node: Node;
+  readonly sentence: RawLinguisticsSentenceInput;
+  readonly tokenNodes: Readonly<Record<string, Node>>;
+}): Node {
+  return {
+    ...input.node,
+    edges: [
+      ...input.node.edges.map((item) => ({
+        ...item,
+        node:
+          item.rel === "child" || item.rel === "sentence"
+            ? attachDependencyEdges({
+                node: item.node,
+                sentence: input.sentence,
+                tokenNodes: input.tokenNodes,
+              })
+            : item.node,
+      })),
+      ...dependencyEdgesForToken(input),
+    ],
+  };
+}
+
+function tokenNodesById(node: Node): Readonly<Record<string, Node>> {
+  return {
+    ...(node.attrs["level"] === "token" && node.id !== undefined ? { [node.id]: node } : {}),
+    ...node.edges.reduce(
+      (items, item) => ({
+        ...items,
+        ...(item.rel === "child" || item.rel === "sentence" ? tokenNodesById(item.node) : {}),
+      }),
+      {},
+    ),
+  };
+}
+
+function dependencyEdgesForToken(input: {
+  readonly node: Node;
+  readonly sentence: RawLinguisticsSentenceInput;
+  readonly tokenNodes: Readonly<Record<string, Node>>;
+}): readonly Edge[] {
+  const tokenIndex = tokenIndexFromId(input.node.id);
+  const token = tokenIndex === null ? undefined : input.sentence.tokens[tokenIndex];
+
+  if (token?.head === undefined || token.head === null) {
+    return [];
+  }
+
+  const target = input.tokenNodes[tokenId(token.head)];
+
+  return target === undefined || target.id === input.node.id
+    ? []
+    : [
+        {
+          node: target,
+          rel: roleFromDeprel(token.deprel),
+        },
+      ];
+}
+
+function tokenIndexFromId(id: string | undefined): number | null {
+  const match = id?.match(/^t(?<index>\d+)$/u);
+  const index = match?.groups?.["index"] === undefined ? Number.NaN : Number(match.groups["index"]);
+
+  return Number.isInteger(index) && index > 0 ? index - 1 : null;
+}
+
 function baseCategory(value: string): string {
   return value.split("-")[0] ?? value;
 }
@@ -769,7 +858,12 @@ function textForSpan(input: {
 }
 
 function confidenceFor(diagnostics: readonly Diagnostic[]): number {
-  return diagnostics.length === 0 ? fullConfidence : flaggedConfidence;
+  const score = diagnostics.reduce(
+    (current, item) => current - confidencePenaltyBySeverity[item.severity],
+    fullConfidence,
+  );
+
+  return Math.max(confidenceFloor, score);
 }
 
 function promotedImperativeContradictingNounPhrase(input: {
@@ -820,7 +914,7 @@ function diagnostic(input: {
   };
 }
 
-function edge(rel: "child" | "sentence", node: Node): Edge {
+function edge(rel: EdgeRel, node: Node): Edge {
   return { rel, node };
 }
 

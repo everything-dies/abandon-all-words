@@ -1,11 +1,11 @@
 import type { DataRecord, DataValue } from "@aaw/core/schema/types";
 
-import { linguisticNodeKinds } from "./kinds.js";
+import { dependencyEdgeRels, linguisticNodeKinds } from "./kinds.js";
 
 export const schemaVersion = "prose-ast/v1" as const;
 
 export const nodeKinds = ["Document", "Sentence", ...linguisticNodeKinds] as const;
-export const edgeRels = ["sentence", "child"] as const;
+export const edgeRels = ["sentence", "child", ...dependencyEdgeRels] as const;
 export const provenances = ["grammar", "lemmatizer", "llm", "deep-grammar"] as const;
 export const diagnosticSeverities = ["info", "warn", "error"] as const;
 

@@ -102,6 +102,11 @@ void test("fuses PTB constituency and UD token attributes into prose-ast/v1", ()
     role: "Modifier",
     tag: "JJ",
   });
+  assert.equal(v1.edgeRels.includes("Subject"), true);
+  assert.equal(v1.edgeRels.includes("Modifier"), true);
+  assert.deepEqual(edgeSummary(tokens[0]), [["Modifier", "t2", "Appreciation"]]);
+  assert.deepEqual(edgeSummary(tokens[1]), []);
+  assert.deepEqual(edgeSummary(tokens[2]), [["Coordinator", "t5", "Art"]]);
   assert.equal(sentence.confidence, 1);
   assert.equal(
     tokens.every((node) => node.confidence === 1),
@@ -190,13 +195,58 @@ void test("flags cross-layer PTB preterminal and token tag disagreement", () => 
   const [open, period] = nodesAtLevel(firstSentence(document.root), "token");
 
   assert.equal(open?.kind, "ProperNoun");
-  assert.equal(open?.confidence, 0.5);
+  assert.equal(open?.confidence, 0.75);
   assert.deepEqual(
     open?.diagnostics.map((item) => item.code),
     ["cross-layer.tag-disagreement"],
   );
   assert.equal(period?.confidence, 1);
   assert.deepEqual(period?.diagnostics, []);
+});
+
+void test("grades confidence by diagnostic severity", () => {
+  const document = v1.fromRawLinguisticsDocument({
+    document: rawDocument({
+      diagnostics: [
+        {
+          code: "source-note",
+          message: "Low-impact source note.",
+          severity: "info",
+        },
+        {
+          code: "source-error",
+          message: "High-impact source error.",
+          severity: "error",
+        },
+      ],
+      parse: "(S (VB Open) (. .))",
+      text: "Open.",
+      tokens: [
+        token({
+          deprel: "root",
+          head: null,
+          lemma: "open",
+          pos: "VERB",
+          span: { start: 0, end: 4 },
+          tag: "VB",
+          text: "Open",
+        }),
+        token({
+          deprel: "punct",
+          head: 0,
+          index: 1,
+          lemma: ".",
+          pos: "PUNCT",
+          span: { start: 4, end: 5 },
+          tag: ".",
+          text: ".",
+        }),
+      ],
+    }),
+  });
+  const sentence = firstSentence(document.root);
+
+  assert.equal(sentence.confidence, 0.375);
 });
 
 void test("derives constituency function tags from dependency attachments", () => {
@@ -377,6 +427,7 @@ void test("derives residual constituency function tags from dependency evidence"
 });
 
 function rawDocument(input: {
+  readonly diagnostics?: readonly RawDiagnosticFixture[];
   readonly parse: string;
   readonly text: string;
   readonly tokens: readonly RawTokenFixture[];
@@ -389,7 +440,7 @@ function rawDocument(input: {
             format: "ptb",
             parse: input.parse,
           },
-          diagnostics: [],
+          diagnostics: input.diagnostics ?? [],
           id: "fixture#sentence-1",
           text: input.text,
           tokens: input.tokens,
@@ -446,7 +497,9 @@ function firstSentence(root: Node): Node {
 function nodesAtLevel(root: Node, level: string): readonly Node[] {
   return [
     ...(root.attrs["level"] === level ? [root] : []),
-    ...root.edges.flatMap((edge) => nodesAtLevel(edge.node, level)),
+    ...root.edges.flatMap((edge) =>
+      structuralEdge(edge.rel) ? nodesAtLevel(edge.node, level) : [],
+    ),
   ];
 }
 
@@ -455,8 +508,20 @@ function nodesAtAnyLevel(root: Node, levels: readonly string[]): readonly Node[]
     ...(typeof root.attrs["level"] === "string" && levels.includes(root.attrs["level"])
       ? [root]
       : []),
-    ...root.edges.flatMap((edge) => nodesAtAnyLevel(edge.node, levels)),
+    ...root.edges.flatMap((edge) =>
+      structuralEdge(edge.rel) ? nodesAtAnyLevel(edge.node, levels) : [],
+    ),
   ];
+}
+
+function structuralEdge(rel: string): boolean {
+  return rel === "child" || rel === "sentence";
+}
+
+function edgeSummary(
+  node: Node | undefined,
+): readonly (readonly [string, string | undefined, string])[] {
+  return node?.edges.map((item) => [item.rel, item.node.id, item.node.text] as const) ?? [];
 }
 
 type RawTokenFixture = {
@@ -470,4 +535,10 @@ type RawTokenFixture = {
   readonly span: { readonly end: number; readonly start: number };
   readonly tag: string;
   readonly text: string;
+};
+
+type RawDiagnosticFixture = {
+  readonly code: string;
+  readonly message: string;
+  readonly severity: "error" | "info" | "warn";
 };
