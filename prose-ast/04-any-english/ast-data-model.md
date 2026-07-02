@@ -4,6 +4,12 @@
 > build to. Reframes [`a1.5-enrichment-taxonomy.md`](a1.5-enrichment-taxonomy.md) away from Playwright
 > toward **rich meta for any visitor**. Consumer-surface shape is Fernando's to gate.
 
+> **Status (2026-07-02): navigation projection, not parser-truth surface.** The rich fusion
+> `Document` is the canonical parser output. `AstStore` is the normalized traversal/index surface.
+> Move-1 parity is deferred: tree attrs use `pos`/`tag`/`morph` and per-sentence token ids (`t1`);
+> store attrs use `upos`/`xpos`/`feats` and namespaced ids (`s1:t1`). Typed dependency edges exist
+> on the tree; the store still exposes dependency via attrs/indexes.
+
 ## 1. The model — a queryable element tree ("a DOM for prose")
 
 Every fragment is an **element**; a parent element composes its children (the function-tree:

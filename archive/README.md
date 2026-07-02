@@ -32,5 +32,8 @@ build.** Nothing here is imported by the live parser pipeline (`packages/core`, 
   Dropped on principle (2026-06-29): building a DPS-specific gold treats DPS as a target — the agnostic
   path is to measure the general **imperative register** (which `gold/a1-imperative.json`, GUM how-to,
   already covers) and fix any weakness generally, never with a verb list. Kept for inspiration.
+- `prose-ast/04-any-english/augmentation/imperative-initial-batch.conllu` — rejected #68 synthetic
+  imperative training batch. Archived because the rule-labeler/self-labeling approach was rejected for
+  training; the stable parser does not consume it.
 
 The active build no longer references these paths.

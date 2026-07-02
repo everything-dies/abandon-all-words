@@ -6,6 +6,9 @@ export const schemaVersion = "prose-ast/v1" as const;
 
 export const nodeKinds = ["Document", "Sentence", ...linguisticNodeKinds] as const;
 export const edgeRels = ["sentence", "child", ...dependencyEdgeRels] as const;
+// Real producers today: "grammar" (Stanza+benepar fusion) and "deep-grammar" (A2 verdict
+// artifacts). "lemmatizer" and "llm" are reserved future producers; the shipped normalizer rewrites
+// parser input from a frozen cache and is not a Node.provenance producer.
 export const provenances = ["grammar", "lemmatizer", "llm", "deep-grammar"] as const;
 export const diagnosticSeverities = ["info", "warn", "error"] as const;
 

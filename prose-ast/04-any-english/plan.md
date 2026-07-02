@@ -5,6 +5,8 @@
 > ClearNLP-style `prep/pobj/dobj` deprels were the formalism mismatch). The spaCy references below are
 > the original plan; the implemented default backend is `stanza-benepar`. A1 is built and measured;
 > A1.5 coref (LingMess) + NER are shipped; the normalized store is built and proven stable at scale.
+> The spec-register normalizer is shipped as a cache-and-freeze front end; see
+> [`normalizer/README.md`](normalizer/README.md).
 
 The deliverable is **one ephemeral OCI image with a CLI** — `prose-ast parse <specs/> -> <out/>` —
 that bundles the TS fusion engine + the Python linguistic tools (+ optionally a local LLM), runs a
@@ -64,9 +66,10 @@ TS consumes the linguistic tools **as data across a process boundary**, not via 
   through the Markdown seam. **Workers on from here.** **Gate:** a ratified gold over **real, varied
   English (incl. ungrammatical)** — exact phrase `cat` + UPOS + deprel + lemma + morph + spans; leaf
   round-trip; envelope; fail-loud. (≥2 varied examples per phenomenon.)
-- **A1.5 — AAW enrichment layer.** Additive `provenance:"aaw"` attrs/edges (illocution/mood→mode,
-  value/field/entity/intent, anaphora) over the UD/constituency base — designed against the binding
-  layer's needs, layered incrementally (doesn't block A1).
+- **A1.5 — enrichment layer.** Additive attrs/edges (illocution/mood→mode, value/field/entity/intent,
+  anaphora) over the UD/constituency base — designed against visitor/query needs, layered
+  incrementally. The old `provenance:"aaw"` label is retired; tree-level producers remain the
+  `provenances` enum, while coref provenance is a store attr/free string.
 - **A2 — grammaticality verdict.** Add the deep grammar (ERG via ACE, or a CCG parser) → `compliant /
   noncompliant / unknown` + diagnostics (where/why). Robust parse still categorizes everything (A1);
   A2 adds the ruling. **Gate:** gold pairing grammatical vs ungrammatical sentences with the expected
@@ -77,16 +80,13 @@ TS consumes the linguistic tools **as data across a process boundary**, not via 
 - **A4 — scale.** Harden the worker pools + caching + sharding. **Gate:** throughput target on a large
   batch (docs/sec on `nproc`), and **byte-identical output across two runs** (determinism).
 - **A5 — roles (optional/later).** VerbNet/PropBank/FrameNet thematic-role enrichment.
-- **Normalizer front-end (candidate; prototype _after_ A1).** An LLM that canonicalizes terse spec
-  language ("Open Reports." → "Open the Reports view.") **before** the general parsers, so they parse
-  the domain register confidently — attacking the weakness at the front instead of recovering misses at
-  the back. **Determinism by cache-and-freeze:** normalization is a pure function of the input →
-  content-hash cache, run the LLM **once** offline/on-change behind a review gate, commit the frozen
-  normalized text; CI reads the cache (the LLM never runs in the deterministic gate). Keep the
-  **original text + spans** (annotation, not replacement); validate faithfulness, else flag + fall back
-  to the raw parse (fail-loud). **Measured on the A1 gold's spec-register tier** (does it flip
-  imperatives miss→match without meaning drift?). Does **not** replace A1's raw-parse + match-or-flag
-  baseline/fallback.
+- **Normalizer front-end (shipped cache-and-freeze).** The normalizer canonicalizes terse spec
+  language ("Open Reports." → "Open the Reports view.") **before** the general parsers. The LLM ran
+  offline behind review; the committed cache at
+  [`normalizer/spec-register.normalizations.json`](normalizer/spec-register.normalizations.json) is
+  what deterministic evaluation consumes. The original text + spans are preserved by projection; stale,
+  unreviewed, or unalignable entries fall back to the raw parse with a `normalizer.*` diagnostic. See
+  [`normalizer/README.md`](normalizer/README.md). It does **not** replace A1's raw-parse baseline.
 
 ## Roles & cadence (unchanged)
 

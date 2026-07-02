@@ -9,12 +9,26 @@ import type {
   AstStore,
   AstStoreNode,
   AstStoreNodeId,
+  Document,
   HydratedAstStoreNode,
   Node,
   RawLinguisticsDocumentInput,
   RawLinguisticsSentenceSourceInput,
   RawTokenInput,
 } from "@aaw/prose-ast/v1/index";
+
+void test("keeps the committed Document and Store golden snapshot stable", async () => {
+  const expected = JSON.parse(
+    await readFile("packages/prose-ast/test/fixtures/v1/document-store-golden.json", "utf8"),
+  ) as {
+    readonly document: Document;
+    readonly store: AstStore;
+  };
+  const document = goldenRawDocument();
+
+  assert.deepEqual(v1.fromRawLinguisticsDocument({ document }), expected.document);
+  assert.deepEqual(v1.fromRawLinguisticsStore({ document }), expected.store);
+});
 
 void test("normalizes real Stanza+benepar output into a node store", async () => {
   const document = await readRawFixture("tables.stanza-benepar.linguistics.raw.json");
@@ -396,6 +410,92 @@ function largeRawDocument(tokenCount: number): RawLinguisticsDocumentInput {
     source: {
       lineCount: 1,
       path: "large.md",
+    },
+  };
+}
+
+function goldenRawDocument(): RawLinguisticsDocumentInput {
+  const text = "Cats sleep.";
+  const id = "fixture#sentence-1";
+
+  return {
+    raw: {
+      sentences: [
+        {
+          constituency: {
+            format: "ptb",
+            parse: "(S (NP (NNS Cats)) (VP (VBP sleep)) (. .))",
+          },
+          diagnostics: [],
+          id,
+          text,
+          tokens: [
+            {
+              deprel: "nsubj",
+              head: 1,
+              index: 0,
+              lemma: "cat",
+              morph: {
+                Number: "Plur",
+              },
+              pos: "NOUN",
+              span: {
+                end: 4,
+                start: 0,
+              },
+              tag: "NNS",
+              text: "Cats",
+            },
+            {
+              deprel: "root",
+              head: null,
+              index: 1,
+              lemma: "sleep",
+              morph: {
+                VerbForm: "Fin",
+              },
+              pos: "VERB",
+              span: {
+                end: 10,
+                start: 5,
+              },
+              tag: "VBP",
+              text: "sleep",
+            },
+            {
+              deprel: "punct",
+              head: 1,
+              index: 2,
+              lemma: ".",
+              morph: {},
+              pos: "PUNCT",
+              span: {
+                end: 11,
+                start: 10,
+              },
+              tag: ".",
+              text: ".",
+            },
+          ],
+        },
+      ],
+    },
+    sentenceSourceMap: [
+      {
+        headingPath: [],
+        id,
+        index: 0,
+        markdownKind: "statement",
+        span: {
+          end: text.length,
+          start: 0,
+        },
+        text,
+      },
+    ],
+    source: {
+      lineCount: 1,
+      path: "golden.md",
     },
   };
 }

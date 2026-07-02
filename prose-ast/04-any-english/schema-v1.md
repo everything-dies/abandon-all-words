@@ -1,80 +1,207 @@
 # prose-ast schema v1 — any English
 
-> **Status (2026-06-26): settled + implemented.** The envelope + hybrid vocabulary below were gated by
-> Fernando (2026-06-24) and are built — A1 categorization, A2 grammaticality, and the A1.5 coref + NER
-> enrichment all emit this shape. For the **normalized, queryable store** form of the same data (the
-> byId node store backing the query/traverse API), see [`ast-data-model.md`](ast-data-model.md).
+> **Status (2026-07-02): stable parser surface.** The active parser emits the typed v1
+> `Document` tree from `packages/prose-ast/src/v1/` plus an optional normalized `AstStore`
+> projection. Move 1 shipped typed dependency edges and graded confidence. Moves 2-4 from the
+> parser-architecture review were falsified/dropped; the leading-POS override remains a
+> default-off flag.
 
-> The re-derived schema for the **any-English** target. The **envelope carries over** from v0; what
-> changes is the **vocabulary** (universal, not register-specific) and the **grammaticality verdict**.
-> Consumer-facing surface — Fernando gates the shape.
+This is the consumer-facing schema for the rich fusion `Document` output. For the normalized,
+queryable store projection, see [`ast-data-model.md`](ast-data-model.md).
 
-## Envelope (unchanged from v0)
+## Envelope
 
-`kind` · `text` (rendered) · `span` (source enclosure) · `sourceRanges?` (markdown-crossing) · `attrs`
-· `edges: {rel, node}[]` · `diagnostics: {severity, code, message, span?}[]` · `confidence` (0–1;
-`<1 ⇒ ≥1 diagnostic`) · `provenance` (`grammar` | `lemmatizer` | `llm`; now also `deep-grammar`).
+Every node carries:
 
-## Vocabulary — UD backbone + constituency nesting + an AAW enrichment layer
+`id?` · `kind` · `text` · `span` · `sourceRanges?` · `attrs` ·
+`edges: { rel, node }[]` · `diagnostics: { severity, code, message, span? }[]` · `confidence` ·
+`provenance`.
 
-**Gated (Fernando 2026-06-24):** (1) **hybrid** tree — constituency phrase nesting *and* dependency
-relations; (2) keep **Universal Dependencies** as the standard backbone *and* **enhance it with an
-AAW-specific taxonomy** serving the library's intents.
+- `text` is rendered text.
+- `span` is the source enclosure. `sourceRanges` is present when rendered text crosses Markdown
+  syntax that needs per-character source mapping.
+- `edges` now contains both structural tree edges and token dependency edges, so the rich
+  `Document` is graph-shaped.
+- `confidence` is in `[0, 1]`. Nodes with no diagnostics are `1`.
+- `provenance` is one of `grammar`, `deep-grammar`, `lemmatizer`, `llm`.
 
-- **Structural kinds:** `Document` → `Sentence` (one per statement from the Markdown layer).
-- **Phrase nodes (constituency):** `kind: "Phrase"`, `attrs.cat` (`S`/`NP`/`VP`/`PP`/… from the
-  constituency parser) — phrases nest phrases and tokens to any depth: the "HTML/XML element" nesting.
-- **Token leaves:** `kind: "Token"`, `attrs`: `pos` (UPOS, e.g. `VERB`/`NOUN`), `lemma`,
-  `morph` (UD features `{Tense, Number, Person, Mood, …}`), optional `tag` (PTB). **Punctuation is a
-  first-class token** (`pos: "PUNCT"`, `deprel: "punct"`, attached to its phrase/clause head) — carried
-  with a span, never dropped.
-- **Dependency relations, overlaid on the same tokens:** each token carries its `head` + UD **`deprel`**
-  (`nsubj`/`obj`/`obl`/`amod`/`det`/`case`/`mark`/`conj`/…), as an attr and a typed edge — so the tree
-  holds *both* views: phrase nesting (constituency) **and** typed word-to-word relations (dependency =
-  the charter's "metadata on how nodes connect").
-- **AAW enrichment layer:** additional library-specific attrs/edges layered on the UD/constituency
-  base — carried with `provenance: "aaw"`, **never replacing** the raw UD. Standard underneath; our
-  value-add on top. Includes:
-  - illocution / mood→mode — **incl. sentence type from terminal punctuation** (`?` → interrogative,
-    `!` → exclamative/emphatic, `.` → declarative): the base UD `PUNCT` token gets a _functional_ reading
-    on its `Sentence` — directly feeding intent (a question vs a command → a different Playwright move);
-  - value / field / entity / intent tags — **incl. quoted spans** (quotation marks → literal-string
-    candidates, e.g. a `"Submit"` button label or text to type — high-value for the spec→Playwright
-    bridge);
-  - **coreference** (`refersTo` → antecedent node id) — **implemented** (LingMess, gold-blind vs
-    OntoGUM, CoNLL-F1 ≈ 0.60);
-  - **named entities** (`attrs.entity.type` from NER) — **implemented** (passthrough of Stanza NER);
-  - the rest of the intent/binding-relevant taxonomy is its own design thread (semantic roles, discourse).
+## Node Kinds
 
-Tools: **Stanza** (UD-native POS/lemma/morph/dependency — the default) + **benepar** (constituency), operating on the
-same tokens so the two views align. This is the deepest representation — the charter's "as detailed
-and as deep as possible," now for *any* English.
+The code emits typed linguistic kinds, not generic `Phrase`/`Token` wrappers.
 
-## Grammaticality verdict (the "compliant vs not")
+Structural kinds:
 
-On `Sentence` (and optionally clause spans): `attrs.grammaticality ∈ {compliant, noncompliant,
-unknown}`, plus `diagnostics` saying **where and why** (which constraint, at which span). Produced by
-the **deep grammar** (HPSG ERG parses cleanly ⇒ compliant; needs robust-repair ⇒ not — or a CCG
-type-check), `provenance: "deep-grammar"`. A non-compliant sentence **still carries the robust
-dependency categorization** (fail-soft) — "understandable, but not compliant," exactly the soul.
+- `Document`
+- `Sentence`
 
-## Multi-producer composition
+Phrase/clause kinds:
 
-Each node's `provenance` names its source: `grammar` (Stanza dependency+POS + benepar constituency), `lemmatizer`,
-`deep-grammar` (ERG/CCG verdict), `llm` (constrained residual). **Disagreement ⇒ fail-loud**: the
-owned engine lowers `confidence` and emits a diagnostic rather than silently picking. Layers compose
-over the *same* token spans (stand-off), so the AST is one tree with attributed, sourced nodes.
+- `Clause`
+- `SubordinateClause`
+- `Phrase`
+- `NounPhrase`
+- `NominalGroup`
+- `VerbPhrase`
+- `PrepositionalPhrase`
+- `AdjectivePhrase`
+- `AdverbPhrase`
+- `QuantifierPhrase`
+- `WhPhrase`
 
-## Gate status
+Token kinds:
 
-**Settled (Fernando 2026-06-24):**
-- **Hybrid tree** — constituency phrase nesting *and* dependency relations.
-- **UD backbone + an AAW enrichment taxonomy** (keep the standard, layer our value-add).
-- `deep-grammar` added to the `provenance` set.
+- `Verb`
+- `Noun`
+- `ProperNoun`
+- `Pronoun`
+- `Article`
+- `Adjective`
+- `Adverb`
+- `Auxiliary`
+- `Preposition`
+- `Particle`
+- `Coordinator`
+- `Subordinator`
+- `Interjection`
+- `Numeral`
+- `Punctuation`
+- `Symbol`
+- `Other`
 
-**Remaining (my lean; proceeding unless redirected):**
-- Grammaticality verdict at **sentence level** for v1 (per-clause later).
-- The **AAW enrichment taxonomy content** is its own design thread — I'll sketch the initial set (the
-  intent/binding-relevant categories: illocution, value/field/entity, anaphora) for your input, and
-  layer it incrementally; it's additive (`provenance:"aaw"`), so it doesn't block the UD/constituency
-  base.
+## Structural Edges
+
+- `Document.edges`: `rel: "sentence"` to each `Sentence`.
+- `Sentence` and phrase/clause nodes: `rel: "child"` for constituency nesting.
+- Structural traversal should follow only `sentence`/`child`.
+
+## Dependency Edges
+
+Move 1 added typed token-to-token dependency edges alongside the existing attr pair. For every
+non-root token with a head, fusion emits one edge from the token to its head token:
+
+```json
+{ "rel": "Subject", "node": { "id": "t2", "...": "..." } }
+```
+
+The edge `rel` is the closed role vocabulary derived from the UD `deprel`:
+
+`Appositive` · `Auxiliary` · `Case` · `ClausalComplement` · `Conjunct` · `Coordinator` · `Copula` ·
+`Dependent` · `Determiner` · `Expletive` · `IndirectObject` · `Marker` · `Modifier` · `Object` ·
+`Oblique` · `Punctuation` · `Root` · `Subject` · `Vocative`.
+
+The older attrs remain for compatibility:
+
+- `attrs.deprel`: normalized UD relation, e.g. `nsubj`, `obj`, `obl:tmod`, `root`.
+- `attrs.head`: head token id or `null`.
+- `attrs.role`: the same role vocabulary used by typed dependency edges.
+
+### Graph Semantics
+
+The rich `Document` embeds head nodes by object reference in dependency edges. That is intentionally
+a one-hop, embedded-bare-copy graph surface for consumers that want local navigation:
+
+- follow `sentence`/`child` for the tree;
+- inspect a token's non-structural edges for dependency heads;
+- do not recursively treat dependency edges as structural children.
+
+The normalized `AstStore` uses ids instead of embedded node objects for navigation and indexing.
+
+## Token Attributes
+
+Token attrs include:
+
+- `pos`: UPOS from Stanza (`VERB`, `NOUN`, `PROPN`, ...).
+- `tag`: PTB/XPOS tag (`VB`, `NN`, `NNP`, ...).
+- `lemma`.
+- `morph`: UD feature map.
+- `deprel`, `head`, `role`.
+- `ner` and `entity.type` when NER is present.
+- Markdown inline attrs such as `code`, `emphasis`, `strong`, `linkReference`.
+
+Punctuation is a first-class token (`Punctuation`, `pos: "PUNCT"`, `deprel: "punct"`), never
+dropped.
+
+## Phrase Attributes
+
+Phrase/clause attrs include:
+
+- `cat`: the original constituency category, including function tags when present (`NP`, `VP`,
+  `NP-SBJ`, ...).
+- `level`: `clause` or `phrase`.
+- `func`: derived PTB-style function tag when dependency evidence supports it (`SBJ`, `TMP`, `LOC`,
+  `DIR`, `PRP`, ...).
+- `role`: dependency-role summary for the phrase head.
+
+## Sentence Attributes
+
+Sentence attrs include:
+
+- `cat`: top constituency category.
+- `headingPath`, `index`, `markdownKind`, and other Markdown structure metadata.
+- `grammaticality` only when a deep-grammar result is projected onto the sentence.
+
+## Provenance
+
+Real producers today:
+
+- `grammar`: the Stanza + benepar fusion output.
+- `deep-grammar`: standalone grammaticality verdict artifacts.
+
+Reserved future enum values:
+
+- `lemmatizer`: reserved for a separate lemmatizer producer if one becomes distinct from Stanza.
+- `llm`: reserved for constrained residual layers; the shipped normalizer is cache-and-freeze input
+  rewriting, not an AST provenance producer.
+
+Coreference currently lives on the `AstStore` projection as attrs (`refersTo`, `coref`). Its
+provenance value is a free string supplied by the backend or defaults to `"coref"`; it is not the
+tree-level `Node.provenance` enum.
+
+## Confidence
+
+Fusion confidence is diagnostics-graded:
+
+- start at `1.0`;
+- subtract `0.125` for each `info`;
+- subtract `0.25` for each `warn`;
+- subtract `0.5` for each `error`;
+- floor at `0.125`.
+
+There are deliberate scale divergences between producers:
+
+- fusion `Document`: severity-weighted confidence as above;
+- deep-grammar artifacts: still binary-ish (`1` or `0.5`) around verdict confidence;
+- coreference store attrs: backend/default mention confidence, defaulting to `1` when absent.
+
+Do not compare these values as calibrated probabilities across producers yet. Use them as
+producer-local fail-loud signals.
+
+## Document vs Store
+
+There are two surfaces by design:
+
+- **Fusion `Document`** is the rich parser output. It preserves typed nodes, constituency nesting,
+  token attrs, typed dependency head edges, diagnostics, confidence, and provenance.
+- **`AstStore`** is a navigation projection. It normalizes nodes into `{ root, nodes, indexes }` for
+  traversal and lookup. Move-1 parity is deferred until the interpretation/query layer needs it.
+
+Known divergences:
+
+- tree token attrs use `pos`/`tag`/`morph`; store token attrs use `upos`/`xpos`/`feats`;
+- tree token ids are per sentence (`t1`, `t2`, ...); store token ids are namespaced
+  (`s1:t1`, `s1:t2`, ...);
+- typed dependency edges exist on the fusion `Document`; store still exposes dependency through
+  attrs and indexes.
+
+No code unification is planned for this cleanup slice.
+
+## Tooling
+
+The stable default parser is **Stanza combined + benepar**:
+
+- Stanza provides UD-native POS, lemma, morphology, dependency heads, and NER.
+- benepar provides constituency nesting on the shared tokenization.
+- The spec-register normalizer is shipped as a cache-and-freeze front end for terse UI/spec
+  imperatives; it never runs in the deterministic gate.
+- The leading-POS override is retained only as a default-off diagnostic/experiment flag.
+

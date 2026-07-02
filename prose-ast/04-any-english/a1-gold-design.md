@@ -86,12 +86,15 @@ precision contract exists to prevent.
 Same envelope as v0 (`kind` · `text` · `span` · `attrs` · `edges` · `diagnostics` · `confidence` ·
 `provenance`); the **vocabulary** is the hybrid one. Two views, one tree:
 
-- **Constituency = nesting.** `Document → Sentence → Phrase(attrs.cat ∈ S/NP/VP/PP/…) → … → Token`,
-  via `edges: [{ rel: "child", node }]`. Phrases nest to any depth (the "HTML/XML element" capillarity).
+- **Constituency = nesting.** The active code emits typed phrase/token kinds
+  (`NounPhrase`/`VerbPhrase`/`Noun`/`Verb`/…), but the gold design's shorthand is:
+  `Document → Sentence → phrase(attrs.cat ∈ S/NP/VP/PP/…) → … → token`, via
+  `edges: [{ rel: "child", node }]`. Phrases nest to any depth (the "HTML/XML element" capillarity).
 - **Dependency = CoNLL-U-style head pointers on the leaves.** Every `Token` carries `attrs.deprel`
   (`nsubj`/`obj`/`obl`/`det`/`case`/`mark`/`conj`/…) and `attrs.head` (the **id** of its head token;
   `root` ⇒ `head: null`). This _is_ the dependency graph, in UD's own native encoding — derivable to a
-  typed edge set, but stored as the standard attr pair.
+  typed edge set. The active v1 fusion now stores both: the standard attr pair remains, and Move 1
+  adds head-pointing typed dependency edges (`Subject`, `Object`, `Modifier`, …) alongside it.
 - **Token leaves** also carry `pos` (UPOS), `tag` (PTB), `lemma`, `morph` (UD feature map). Nodes get a
   stable **`id`** (so dependency heads can reference, and stand-off layers can attach).
 - **Spans** map through the Markdown coordinate seam (char offsets into the rendered sentence).

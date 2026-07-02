@@ -6,6 +6,12 @@
   AST-schema/linguistics) + Opus chair, each grounded line-by-line in the source. Verdict unanimous
   on the core.
 
+> **Update (2026-07-02): historical panel record, not the built plan.** The follow-up probes
+> falsified Moves 2-4 for the spec register (#91/#92), and #88 closed the restructure arc with the
+> salvage ruling: only Move 1 shipped. The active code now has typed dependency edges + graded
+> diagnostics confidence; the resolver, grammar-as-authority wiring, and arbitration provenance were
+> not built. The leading-POS override remains a default-off flag.
+
 ## Verdict
 
 **yes-with-changes, trending needs-restructure.** The foundation is right; two of the four pillars
@@ -75,7 +81,7 @@ with moves 1–3). If _both_ stay ~85% unknown → falsified; pivot to a trained
 multitask parser. **That one number decides whether the recommended restructure is even possible** —
 settle it before building anything.
 
-## Grounding
+## Grounding At Review Time
 
 `worker.py` (force_leading_verb:938, depparse re-run:586-587/616-617), `fusion.ts` (confidenceFor
 binary:771-773, override string-match:802, head-as-attr:405, role-as-string:422), `types.ts`

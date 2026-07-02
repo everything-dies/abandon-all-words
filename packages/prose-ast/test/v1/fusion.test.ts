@@ -164,6 +164,71 @@ void test("does not inspect gold when fusing raw linguistic output", () => {
   assert.deepEqual(phrase?.diagnostics, []);
 });
 
+void test("lowers confidence when a promoted imperative still projects as a full noun phrase", () => {
+  const document = v1.fromRawLinguisticsDocument({
+    document: rawDocument({
+      diagnostics: [
+        {
+          code: "linguistics.leading_pos_override.promoted",
+          message: "Leading token was promoted by the default-off override.",
+          severity: "info",
+        },
+      ],
+      parse: "(NP (VB Open) (NNP Components) (. .))",
+      text: "Open Components.",
+      tokens: [
+        token({
+          deprel: "root",
+          head: null,
+          lemma: "open",
+          morph: {
+            Mood: "Imp",
+            Person: "2",
+            VerbForm: "Fin",
+          },
+          pos: "VERB",
+          span: { start: 0, end: 4 },
+          tag: "VB",
+          text: "Open",
+        }),
+        token({
+          deprel: "obj",
+          head: 0,
+          index: 1,
+          lemma: "Components",
+          pos: "PROPN",
+          span: { start: 5, end: 15 },
+          tag: "NNP",
+          text: "Components",
+        }),
+        token({
+          deprel: "punct",
+          head: 0,
+          index: 2,
+          lemma: ".",
+          pos: "PUNCT",
+          span: { start: 15, end: 16 },
+          tag: ".",
+          text: ".",
+        }),
+      ],
+    }),
+  });
+  const sentence = firstSentence(document.root);
+  const [phrase] = nodesAtLevel(sentence, "phrase");
+  const [open, components] = nodesAtLevel(sentence, "token");
+
+  assert.equal(sentence.confidence, 0.875);
+  assert.equal(phrase?.kind, "NounPhrase");
+  assert.equal(phrase?.confidence, 0.75);
+  assert.deepEqual(
+    phrase?.diagnostics.map((item) => item.code),
+    ["constituency-promoted-imperative-np"],
+  );
+  assert.deepEqual(edgeSummary(components), [["Object", "t1", "Open"]]);
+  assert.deepEqual(edgeSummary(open), []);
+});
+
 void test("flags cross-layer PTB preterminal and token tag disagreement", () => {
   const document = v1.fromRawLinguisticsDocument({
     document: rawDocument({

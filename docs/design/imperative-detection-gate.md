@@ -1,9 +1,13 @@
 # Design: imperative-detection gate (precision layer for the leading-POS override)
 
-- **Status:** Draft (2026-07-01, Claude). Feeds #70. To be adversarially reviewed **before** Codex
-  implements, then validated against an adversarial canary at volume + the top-tier re-audit.
+- **Status:** Historical design, implemented only as a default-off flag. The default-flip goal was
+  dropped per #88 after the architecture review/probe arc; keep this document as the design record
+  for the retained flag, not as a shipping plan.
 - **Owner:** Fernando ratifies (precision-contract change). This is the gate that makes the cheap,
   high-recall **benepar** arbiter shippable.
+
+> **Update (2026-07-02):** the gate exists for explicit experiments/debugging, but the parser
+> default does not use it. Do not treat the flip criteria below as active acceptance criteria.
 
 ## Problem
 
