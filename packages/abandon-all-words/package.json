@@ -5,9 +5,34 @@
   "type": "module",
   "description": "AAW CLI — e2i probe: load a URL, intercept + log the network, report what rendered.",
   "bin": {
-    "abandon-all-words": "./src/cli.mjs"
+    "abandon-all-words": "./dist/src/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "types": "./dist/src/index.d.ts",
+  "files": [
+    "dist",
+    "src/cli.mjs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "build:watch": "tsc -b tsconfig.json --watch --preserveWatchOutput",
+    "format": "prettier --write \"src/**/*.{mjs,ts}\" \"test/**/*.ts\" \"README.md\" \"package.json\" \"tsconfig.json\"",
+    "format:check": "prettier --check \"src/**/*.{mjs,ts}\" \"test/**/*.ts\" \"README.md\" \"package.json\" \"tsconfig.json\"",
+    "lint": "cd ../.. && eslint \"packages/abandon-all-words/src/**/*.ts\" \"packages/abandon-all-words/test/**/*.ts\"",
+    "test": "cd ../.. && node --test --test-reporter=dot packages/abandon-all-words/dist/test"
   },
   "dependencies": {
-    "playwright": "^1.49.0"
+    "commander": "^15.0.0",
+    "playwright": "^1.49.0",
+    "valibot": "^1.4.1"
   }
 }

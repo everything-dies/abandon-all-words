@@ -4,6 +4,7 @@
     { "path": "./packages/core" },
     { "path": "./packages/markdown" },
     { "path": "./packages/prose-ast" },
-    { "path": "./packages/cli" }
+    { "path": "./packages/cli" },
+    { "path": "./packages/abandon-all-words" }
   ]
 }

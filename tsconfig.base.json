@@ -28,7 +28,9 @@
       "@aaw/markdown": ["packages/markdown/src/index.ts"],
       "@aaw/markdown/*": ["packages/markdown/src/*.ts"],
       "@aaw/prose-ast": ["packages/prose-ast/src/index.ts"],
-      "@aaw/prose-ast/*": ["packages/prose-ast/src/*.ts"]
+      "@aaw/prose-ast/*": ["packages/prose-ast/src/*.ts"],
+      "@everything-dies/abandon-all-words": ["packages/abandon-all-words/src/index.ts"],
+      "@everything-dies/abandon-all-words/*": ["packages/abandon-all-words/src/*.ts"]
     },
     "rootDir": ".",
     "strict": true,

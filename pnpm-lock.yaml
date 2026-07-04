@@ -72,9 +72,15 @@ importers:
 
   packages/abandon-all-words:
     dependencies:
+      commander:
+        specifier: ^15.0.0
+        version: 15.0.0
       playwright:
         specifier: ^1.49.0
         version: 1.61.1
+      valibot:
+        specifier: ^1.4.1
+        version: 1.4.1(typescript@6.0.3)
 
   packages/cli:
     dependencies:
