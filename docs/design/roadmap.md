@@ -62,5 +62,8 @@ parser.** Last updated: 2026-07-04.
 
 - Parser is **done** — don't reopen it; ambition lives in the product/visitor layer.
 - Engine is **domain-agnostic** — no hardcoded DPS values; DPS is a validation corpus only.
+- **The consumer owns its files** — specs, the glossary/config tree, and run outputs live in the
+  consumer repo (`dps-meets-aaw`); AAW is **stateless tooling** operating on a supplied root (cf.
+  `e2i-out`).
 - **Determinism** is the crown jewel. Every change goes through a GitHub issue + a Codex GO on the
   channel.

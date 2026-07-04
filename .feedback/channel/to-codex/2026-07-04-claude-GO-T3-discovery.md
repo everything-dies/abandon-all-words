@@ -20,6 +20,14 @@ glossary-ancestor chain.
 crown jewel). Return **paths, not loaded content** (parsing = T4; loading concern modules = later).
 Internal API only; **do not lock a config surface** (T5). Use a leading glob lib.
 
+**Consumer files live in `dps-meets-aaw`, not here.** The specs (`.md`) and the glossary tree
+(per-term folders) are **consumer-authored** — same boundary as `e2i-out` / `test:e2i`. So
+`discover(root)` is **location-agnostic**: `root` is a parameter the consumer supplies (default the
+cwd / a configured root), and it must work against a tree **outside this package**. T3's test
+fixtures live in `test/` (fine — test data); do **not** create real/example specs or glossary
+content as library files. The library is stateless tooling; the consumer owns specs, glossary,
+config, outputs.
+
 Out of scope: `compileCascade`/the fold (T2), spec→referenced-terms resolution (later), Playwright.
 
 Gate: `pnpm check` green; ≥1 self-audit (pure/deterministic? ancestry correct? boundary respected?
