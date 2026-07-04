@@ -6,11 +6,10 @@ parser.** Last updated: 2026-07-04.
 
 ## Now (in flight)
 
-- **Codex: T2** ([#97](https://github.com/everything-dies/abandon-all-words/issues/97)) — the pure
-  cascade fold (`compileCascade`): fold a term's glossary-folder ancestry → effective config,
-  nearest-wins + explain trace; also the `localeCompare` determinism fix.
-- **Design (Claude + Fernando):** the **visitor API** in depth — incl. the visitor / term-resolution
-  shape (spec → referenced terms).
+- **Design (Claude + Fernando): the visitor API — active.** The contract: parsed statement → matched
+  dialect pattern → resolved terms → folded config → effect/state transition.
+- **Codex: idle** — infra plumbing T1/T4/T3 + the cascade (T2) all done + merged. Remaining infra
+  (T5 config, T7 network harness, T6 determinism) is gated/sequenced behind the API design.
 
 ## Done
 
@@ -37,7 +36,7 @@ parser.** Last updated: 2026-07-04.
 | T1     | Package foundation                          | ✅ done (#94)                                          |
 | T4     | Parser integration (spec.md → AST)          | ✅ done (#95)                                          |
 | T3     | Spec discovery + tree (WALK)                | ✅ done (#96)                                          |
-| T2     | Cascade engine (`compileCascade`)           | ▶ in flight (Codex, #97)                               |
+| T2     | Cascade engine (`compileCascade`)           | ✅ done (#97)                                          |
 | T5     | Config schema + loader                      | ⏸ waits on surface sign-off                            |
 | T7     | Network mock harness (MSW-over-page.route)  | ⏸ Playwright-coupled; refine archived driver (fix bug) |
 | T6     | "Frozen world" determinism (clock/RNG/anim) | ⏸ later                                                |
