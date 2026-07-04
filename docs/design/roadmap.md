@@ -41,9 +41,10 @@ parser.** Last updated: 2026-07-04.
 ## Design threads
 
 - **Visitor API** — the real prize; being designed (the layer on top).
-- **Filesystem-as-API cascade** ([redesign](redesign.md)): merge-not-replace, nearest-wins, uniform,
-  explainable. Open: **Q-A** (what file declares config), **Q-E** (where the walk stops / `root`
-  marker). Network merge now known: _union-of-routes + override-by-route_.
+- **Filesystem-as-API cascade** ([redesign](redesign.md)): merge-not-replace, nearest-wins,
+  explainable. **Resolved (Q-A/Q-E, 2026-07-04):** glob-declared per-term folders; invocation-root
+  boundary; the cascade runs over the glossary folder depth; a test pulls referenced terms + their
+  folder-ancestor inheritance. Network merge = union-of-routes + override-by-route.
 - **Execution orchestration** ([execution-orchestration](execution-orchestration.md)):
   WALK→COMPILE→REGISTER→RUN; runtime registration + per-dir shims; the handler graph collapses to a
   list. Archived precedent exists.
@@ -53,8 +54,8 @@ parser.** Last updated: 2026-07-04.
 ## Decisions pending Fernando
 
 - **Lock:** runtime-registration + per-dir shims (+ source-map tax); cascade strictly tree for v1.
-- **Design:** filesystem-as-API — **Q-A** (config-declaration file) + **Q-E** (walk boundary /
-  `root` marker). Gates T2/T3.
+- ✅ **Resolved:** filesystem-as-API (Q-A glob per-term folders; Q-E invocation-root; folder-depth
+  cascade over the glossary tree).
 - **Determinism scope for v1:** `page.clock` + seeded RNG + pinned TZ/locale, or defer.
 
 ## Guardrails (drift-check)
