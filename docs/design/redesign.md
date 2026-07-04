@@ -51,22 +51,32 @@ turns `.htaccess`'s action-at-a-distance weakness into an auditable strength.
 
 ### Open questions (grilling queue)
 
-- **Q-A — Unit of declaration.** How does a directory declare each concern: conventionally-named
-  files (`glossary.md`, a context file), a per-directory manifest, or spec frontmatter? (The literal
-  "as API" surface.)
+- **Q-A — Unit of declaration.** → **resolved (2026-07-04):** config is **glob-declared** (the
+  consumer configures the globs; no hardcoded filenames). It lives as a tree of **per-term
+  folders**, each with `index.md` (non-dev prose) + `handler.ts`|`handlers/index.ts` +
+  `context.ts`|`contexts/index.ts`.
 - **Q-B — Does grammar/dialect cascade, or is it global?** → **resolved (§2):** it cascades **with
   override**, uniform with the other concerns. The _writable shape_ is global; the _binding_ (shape
   → effect) is what cascades and can be overridden per subtree.
 - **Q-C — Per-concern merge semantics.** Which concerns union, which override, which deep-merge?
 - **Q-D — What does "state cascades" mean?** Initial/seed state inherited (runtime evolution
   separate)?
-- **Q-E — Boundary.** Where does the walk stop (a `root` marker)?
+- **Q-E — Boundary.** → **resolved (2026-07-04):** the **invocation/config dir** is the boundary;
+  the walk never climbs above it. Safe here because config is glossary-glob-resolved, not
+  spec-ancestor inherited — running a spec subtree can't lose ancestor config.
 - **Q-F — Explicit controls.** Do leaves need `inherit` / `reset` / `don't-inherit` overrides (cf.
   CSS `unset`/`revert`, Apache opt-in inherit)?
 - **Q-G — Shape.** Strictly tree (single parent chain) vs. includes/mixins (multiple inheritance →
   ambiguity). Lean: tree-only to start.
 
 _Decisions get promoted out of this queue into prose as they resolve._
+
+**Resolved cascade model (2026-07-04).** The cascade no longer runs over the _spec_ ancestry — it
+runs over the **glossary term-tree** (Q-A). A spec resolves the **terms it references**; each term's
+effective config = its own folder + its **glossary-folder ancestors** (nearest/deepest wins). So a
+test pulls only the reality it names, `compileCascade` folds a term's folder-ancestor chain, and the
+explain-resolver reads _"this handler came from `/glossary/checkout/`."_ Boundary = the invocation
+root (Q-E). Tree-only (Q-G). Network merge = union-of-routes + override-by-route (Q-C, network).
 
 ---
 

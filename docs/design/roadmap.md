@@ -6,10 +6,11 @@ parser.** Last updated: 2026-07-04.
 
 ## Now (in flight)
 
-- **Codex: idle** — T4 done + merged. The next infra ticket (T3) is **gated on the filesystem-as-API
-  decisions** (Q-A/Q-E) below.
-- **Design (Claude + Fernando):** the visitor API + the filesystem-as-API details (Q-A/Q-E) that
-  unblock the next Codex lane.
+- **Codex: T3** ([#96](https://github.com/everything-dies/abandon-all-words/issues/96)) —
+  glob-discover the spec + glossary trees → typed model. Filesystem-as-API model **locked**
+  (Q-A/Q-E, 2026-07-04): glob-declared per-term folders, invocation-root boundary, folder-depth
+  cascade.
+- **Design (Claude + Fernando):** the visitor API; next gate is the visitor / term-resolution shape.
 
 ## Done
 
@@ -31,8 +32,8 @@ parser.** Last updated: 2026-07-04.
 | ------ | ------------------------------------------- | -------------------------------------------------------- |
 | T1     | Package foundation                          | ✅ done (#94)                                            |
 | T4     | Parser integration (spec.md → AST)          | ✅ done (#95)                                            |
-| T3     | Spec discovery + tree (WALK)                | ⏸ waits on **Q-A** (config-file convention)              |
-| T2     | Cascade engine (`compileCascade`)           | ⏸ waits on **Q-E** boundary (handler merge now grounded) |
+| T3     | Spec discovery + tree (WALK)                | ▶ in flight (Codex, #96)                                 |
+| T2     | Cascade engine (`compileCascade`)           | ⏸ next after T3 — fold a term's glossary-folder ancestry |
 | T5     | Config schema + loader                      | ⏸ waits on surface sign-off                              |
 | T7     | Network mock harness (MSW-over-page.route)  | ⏸ Playwright-coupled; refine archived driver (fix bug)   |
 | T6     | "Frozen world" determinism (clock/RNG/anim) | ⏸ later                                                  |
