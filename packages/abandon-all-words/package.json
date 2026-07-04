@@ -31,6 +31,9 @@
     "test": "cd ../.. && node --test --test-reporter=dot packages/abandon-all-words/dist/test"
   },
   "dependencies": {
+    "@aaw/core": "workspace:*",
+    "@aaw/markdown": "workspace:*",
+    "@aaw/prose-ast": "workspace:*",
     "commander": "^15.0.0",
     "playwright": "^1.49.0",
     "valibot": "^1.4.1"

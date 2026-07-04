@@ -72,6 +72,15 @@ importers:
 
   packages/abandon-all-words:
     dependencies:
+      '@aaw/core':
+        specifier: workspace:*
+        version: link:../core
+      '@aaw/markdown':
+        specifier: workspace:*
+        version: link:../markdown
+      '@aaw/prose-ast':
+        specifier: workspace:*
+        version: link:../prose-ast
       commander:
         specifier: ^15.0.0
         version: 15.0.0
