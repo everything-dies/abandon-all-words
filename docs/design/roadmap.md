@@ -6,11 +6,11 @@ parser.** Last updated: 2026-07-04.
 
 ## Now (in flight)
 
-- **Codex: T3** ([#96](https://github.com/everything-dies/abandon-all-words/issues/96)) —
-  glob-discover the spec + glossary trees → typed model. Filesystem-as-API model **locked**
-  (Q-A/Q-E, 2026-07-04): glob-declared per-term folders, invocation-root boundary, folder-depth
-  cascade.
-- **Design (Claude + Fernando):** the visitor API; next gate is the visitor / term-resolution shape.
+- **Codex: idle** — T3 done + merged. Next infra slice = **T2** (the cascade fold), specced + ready
+  to dispatch (fold a term's glossary-folder ancestry → effective config; also fix the
+  `localeCompare` determinism nit from the T3 review).
+- **Design (Claude + Fernando):** next gate is the **visitor / term-resolution** shape (spec →
+  referenced terms).
 
 ## Done
 
@@ -25,18 +25,22 @@ parser.** Last updated: 2026-07-04.
 - ✅ **T4** ([#95](https://github.com/everything-dies/abandon-all-words/issues/95)) — internal
   `parseSpec(path) → ParsedSpec`: markdown structure + per-statement typed v1 AST + diagnostics +
   source anchors. Pure/deterministic (verified independently), anchors preserved. On main.
+- ✅ **T3** ([#96](https://github.com/everything-dies/abandon-all-words/issues/96)) —
+  `discover(root, globs?) → DiscoveredTree`: glob-discovers the spec + glossary term-trees; per-term
+  ancestry + concern-entry paths (flat + foldered); boundary-safe; pure/deterministic (verified). On
+  main. _Follow-up: `localeCompare` → locale-independent sort (fold into T2)._
 
 ## Infra tickets (the plumbing under the visitor API)
 
-| Ticket | What                                        | Status                                                   |
-| ------ | ------------------------------------------- | -------------------------------------------------------- |
-| T1     | Package foundation                          | ✅ done (#94)                                            |
-| T4     | Parser integration (spec.md → AST)          | ✅ done (#95)                                            |
-| T3     | Spec discovery + tree (WALK)                | ▶ in flight (Codex, #96)                                 |
-| T2     | Cascade engine (`compileCascade`)           | ⏸ next after T3 — fold a term's glossary-folder ancestry |
-| T5     | Config schema + loader                      | ⏸ waits on surface sign-off                              |
-| T7     | Network mock harness (MSW-over-page.route)  | ⏸ Playwright-coupled; refine archived driver (fix bug)   |
-| T6     | "Frozen world" determinism (clock/RNG/anim) | ⏸ later                                                  |
+| Ticket | What                                        | Status                                                     |
+| ------ | ------------------------------------------- | ---------------------------------------------------------- |
+| T1     | Package foundation                          | ✅ done (#94)                                              |
+| T4     | Parser integration (spec.md → AST)          | ✅ done (#95)                                              |
+| T3     | Spec discovery + tree (WALK)                | ✅ done (#96)                                              |
+| T2     | Cascade engine (`compileCascade`)           | ▶ next — pure fold + per-concern merge + localeCompare fix |
+| T5     | Config schema + loader                      | ⏸ waits on surface sign-off                                |
+| T7     | Network mock harness (MSW-over-page.route)  | ⏸ Playwright-coupled; refine archived driver (fix bug)     |
+| T6     | "Frozen world" determinism (clock/RNG/anim) | ⏸ later                                                    |
 
 ## Design threads
 
