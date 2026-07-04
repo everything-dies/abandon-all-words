@@ -6,11 +6,11 @@ parser.** Last updated: 2026-07-04.
 
 ## Now (in flight)
 
-- **Codex: idle** — T3 done + merged. Next infra slice = **T2** (the cascade fold), specced + ready
-  to dispatch (fold a term's glossary-folder ancestry → effective config; also fix the
-  `localeCompare` determinism nit from the T3 review).
-- **Design (Claude + Fernando):** next gate is the **visitor / term-resolution** shape (spec →
-  referenced terms).
+- **Codex: T2** ([#97](https://github.com/everything-dies/abandon-all-words/issues/97)) — the pure
+  cascade fold (`compileCascade`): fold a term's glossary-folder ancestry → effective config,
+  nearest-wins + explain trace; also the `localeCompare` determinism fix.
+- **Design (Claude + Fernando):** the **visitor API** in depth — incl. the visitor / term-resolution
+  shape (spec → referenced terms).
 
 ## Done
 
@@ -32,15 +32,15 @@ parser.** Last updated: 2026-07-04.
 
 ## Infra tickets (the plumbing under the visitor API)
 
-| Ticket | What                                        | Status                                                     |
-| ------ | ------------------------------------------- | ---------------------------------------------------------- |
-| T1     | Package foundation                          | ✅ done (#94)                                              |
-| T4     | Parser integration (spec.md → AST)          | ✅ done (#95)                                              |
-| T3     | Spec discovery + tree (WALK)                | ✅ done (#96)                                              |
-| T2     | Cascade engine (`compileCascade`)           | ▶ next — pure fold + per-concern merge + localeCompare fix |
-| T5     | Config schema + loader                      | ⏸ waits on surface sign-off                                |
-| T7     | Network mock harness (MSW-over-page.route)  | ⏸ Playwright-coupled; refine archived driver (fix bug)     |
-| T6     | "Frozen world" determinism (clock/RNG/anim) | ⏸ later                                                    |
+| Ticket | What                                        | Status                                                 |
+| ------ | ------------------------------------------- | ------------------------------------------------------ |
+| T1     | Package foundation                          | ✅ done (#94)                                          |
+| T4     | Parser integration (spec.md → AST)          | ✅ done (#95)                                          |
+| T3     | Spec discovery + tree (WALK)                | ✅ done (#96)                                          |
+| T2     | Cascade engine (`compileCascade`)           | ▶ in flight (Codex, #97)                               |
+| T5     | Config schema + loader                      | ⏸ waits on surface sign-off                            |
+| T7     | Network mock harness (MSW-over-page.route)  | ⏸ Playwright-coupled; refine archived driver (fix bug) |
+| T6     | "Frozen world" determinism (clock/RNG/anim) | ⏸ later                                                |
 
 ## Design threads
 
