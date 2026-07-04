@@ -6,11 +6,10 @@ parser.** Last updated: 2026-07-04.
 
 ## Now (in flight)
 
-- **T4 — parser integration** (Codex,
-  [#95](https://github.com/everything-dies/abandon-all-words/issues/95)): spec.md → typed
-  parsed-spec via `@aaw/markdown` + `@aaw/prose-ast`. Parallel lane.
-- **Design (Claude + Fernando):** the visitor API, the filesystem-as-API details, and the
-  execution-orchestration decisions.
+- **Codex: idle** — T4 done + merged. The next infra ticket (T3) is **gated on the filesystem-as-API
+  decisions** (Q-A/Q-E) below.
+- **Design (Claude + Fernando):** the visitor API + the filesystem-as-API details (Q-A/Q-E) that
+  unblock the next Codex lane.
 
 ## Done
 
@@ -22,13 +21,16 @@ parser.** Last updated: 2026-07-04.
   `@everything-dies/abandon-all-words` is a real TS package (Commander, Valibot, `tsc -b`,
   `build:watch`). CLI surface minimal (`probe` only). Handshake works after build → run
   `build:watch` as the dev loop.
+- ✅ **T4** ([#95](https://github.com/everything-dies/abandon-all-words/issues/95)) — internal
+  `parseSpec(path) → ParsedSpec`: markdown structure + per-statement typed v1 AST + diagnostics +
+  source anchors. Pure/deterministic (verified independently), anchors preserved. On main.
 
 ## Infra tickets (the plumbing under the visitor API)
 
 | Ticket | What                                        | Status                                                   |
 | ------ | ------------------------------------------- | -------------------------------------------------------- |
 | T1     | Package foundation                          | ✅ done (#94)                                            |
-| T4     | Parser integration (spec.md → AST)          | ▶ in flight (Codex, #95)                                 |
+| T4     | Parser integration (spec.md → AST)          | ✅ done (#95)                                            |
 | T3     | Spec discovery + tree (WALK)                | ⏸ waits on **Q-A** (config-file convention)              |
 | T2     | Cascade engine (`compileCascade`)           | ⏸ waits on **Q-E** boundary (handler merge now grounded) |
 | T5     | Config schema + loader                      | ⏸ waits on surface sign-off                              |
