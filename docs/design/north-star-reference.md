@@ -44,15 +44,26 @@ and reading the table as form-data. The "document graph" is **reconstructed from
 as tree structure. `context`/`state` also thread **across linked sections**, not just sequential
 lines.
 
+**A link is a splice point, not just a reference (from the variant audit).** The base + narrative
+express the journey as a _spine_ (`import target groups`, `edit the imported target group`) whose
+steps **link** to expansion sections; gherkin/terse inline those expansions. To get the canonical
+linear action order, the visitor must **splice each linked section in at its reference position** —
+a link resolves by _inlining_, not just pointing. (Naive spine-first reading mis-orders `Save`
+before the component selects — exactly the trap the audit hit.)
+
 **Open fork (raised by `spec.tree.md`):** the visitor query surface can either work on the
 **flat-tree + stand-off attrs** (query sentences, reconstruct hierarchy from `headingPath` /
 `listItem.parentText`) or present a **deep structural tree** (`section > row > item` as traversable
 nodes). Decide as we walk the spec.
 
-## The variants must stay consistent (verified 2026-07-04)
+## The variants: information-equivalent (adversarially audited 2026-07-05)
 
-The style variants encode the **same actions + targets + values** — only the writing style differs;
-all "should lower to the same API":
+An independent, adversarial audit (4 blind extractions → skeptical diff) confirmed all four
+**source** docs are **information-equivalent**: identical 5 preconditions, identical fully-expanded
+operation sequence, **byte-identical** form table + values (em-dash-vs-hyphen hex-checked, flag
+polarity, notification strings, `Control`/`Variation 1` labels all match), identical assertion.
+Style-only differences (prose vs Given/When/Then vs numbered; inline vs link) do not touch the
+information. **Verdict: design against these as-is.**
 
 - [`variants/spec.narrative.md`](../../prose-ast/04-any-english/north-star/variants/spec.narrative.md)
   — narrative prose.
@@ -61,10 +72,18 @@ all "should lower to the same API":
 - [`variants/spec.terse.md`](../../prose-ast/04-any-english/north-star/variants/spec.terse.md) —
   numbered imperatives (inlines the linked sections).
 
-**The invariant to preserve:** any writing style, but the same information described in all
-variations. A good future regression: assert all variants lower to the same compiled actions.
-_(Known source quirk, consistent across all: precondition guards "DF Elasticity AB Test" but the
-created experiment is "This_is_my_test_experiment".)_
+**The invariant to preserve:** any writing style, same information. Future regression: assert all
+variants lower to the same compiled actions.
+
+**Known source quirks** (consistent across all four — safe to design against, but flag if
+unintended):
+
+- Precondition guards "DF Elasticity AB Test" but the created/asserted experiment is
+  "This_is_my_test_experiment".
+- Experiment Type is "Standard Multi Armed Bandit (MAB)" under a "Standard Experiment" title.
+- **Dangling preconditions:** "Control DF" / "Variant DF" components are declared but never
+  referenced by the steps (the Delivery-fee values actually selected are the `12545…` / `12543…`
+  ids).
 
 ## The plan (Fernando's method)
 
