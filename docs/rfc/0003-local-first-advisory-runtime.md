@@ -1,5 +1,8 @@
 # RFC-0003: Local-First Advisory Runtime
 
+> [!WARNING] Superseded / historical — see [docs/design/redesign.md](../design/redesign.md) for the
+> current product model. This RFC remains as design history only.
+
 Status: Accepted Policy, Partially Implemented
 
 ## Summary

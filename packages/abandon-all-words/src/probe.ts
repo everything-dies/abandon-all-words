@@ -223,8 +223,12 @@ function countBy<T>(
 
 function top(counts: Readonly<Record<string, number>>, limit: number): readonly CountEntry[] {
   return Object.entries(counts)
-    .sort((left, right) => right[1] - left[1] || left[0].localeCompare(right[0]))
+    .sort((left, right) => right[1] - left[1] || compareStable(left[0], right[0]))
     .slice(0, limit);
+}
+
+function compareStable(left: string, right: string): number {
+  return left < right ? -1 : left > right ? 1 : 0;
 }
 
 function hostFor(url: string | undefined): string {

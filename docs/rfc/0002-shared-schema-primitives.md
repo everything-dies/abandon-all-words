@@ -1,5 +1,8 @@
 # RFC-0002: Shared Schema Primitives
 
+> [!WARNING] Superseded / historical — see [docs/design/redesign.md](../design/redesign.md) for the
+> current product model. This RFC remains as design history only.
+
 Status: Accepted And Implemented
 
 ## Summary

@@ -1,5 +1,9 @@
 # Abandon All Words Context
 
+> [!WARNING] Superseded / historical — see [docs/design/redesign.md](docs/design/redesign.md) for
+> the current product model. Keep this file as vocabulary/history unless a newer design doc
+> explicitly points back here.
+
 This context defines the language used to discuss human-authored specs, source structure, intent
 normalization, and consumer-owned execution behavior.
 

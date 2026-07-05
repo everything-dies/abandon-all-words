@@ -1,5 +1,8 @@
 # RFC-0008: Consumer Execution Boundary
 
+> [!WARNING] Superseded / historical — see [docs/design/redesign.md](../design/redesign.md) for the
+> current product model. This RFC remains as design history only.
+
 Status: Accepted, Ergonomics Review Complete 2026-06-22
 
 ## Summary

@@ -1,5 +1,8 @@
 # RFC-0011: Binding as Grammar-Aware Visitors
 
+> [!WARNING] Superseded / historical — see [docs/design/redesign.md](../design/redesign.md) for the
+> current product model. This RFC remains as design history only.
+
 - **Status:** **Accepted / Ratified** (2026-06-24). The design was validated by spikes (#7–#12) and
   **built into `src/`** across promotion slices #13–#17 — engine, both drivers, loader, and report —
   all `e2i`-green and litmus-clean. Supersedes the v1 loader draft

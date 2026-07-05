@@ -1,5 +1,8 @@
 # RFC-0005: Interpretive Classification and Thesis Eval
 
+> [!WARNING] Superseded / historical — see [docs/design/redesign.md](../design/redesign.md) for the
+> current product model. This RFC remains as design history only.
+
 Status: Accepted Direction
 
 ## Summary

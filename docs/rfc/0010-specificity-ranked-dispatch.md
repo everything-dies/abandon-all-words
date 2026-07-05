@@ -1,5 +1,8 @@
 # RFC-0010: Specificity-Ranked Dispatch
 
+> [!WARNING] Superseded / historical — see [docs/design/redesign.md](../design/redesign.md) for the
+> current product model. This RFC remains as design history only.
+
 - **Status:** **Accepted** (2026-06-23). The §8 prototype (issue #5) validated the model —
   `dominates` is correct (`≥` on every axis, `>` on at least one), the escape hatch works, and the
   ambiguity rate is **1/6** on a realistic candidate set (not chatty).

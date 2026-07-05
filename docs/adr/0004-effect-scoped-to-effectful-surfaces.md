@@ -31,8 +31,8 @@ which overstated the position.
 - **Ancillary concerns use the marketshare leader, not an Effect wrapper.** The CLI uses
   **commander**, not `@effect/cli` — the CLI's real effects (file IO, subprocess) live in the
   engine, where Effect is warranted.
-- **Legacy `@aaw/aaw` is unchanged** — its local `Result` style (per ADR-0002) stays; no forced
-  migration.
+- **Archived `packages/aaw` remains historical** — its local `Result` style (per ADR-0002) was not
+  force-migrated before archival.
 
 ## Consequences
 

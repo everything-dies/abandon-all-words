@@ -2,8 +2,9 @@
 
 - **Status:** Accepted
 - **Date:** 2026-06-22
-- **Context for the evidence:** the eval program (term / operation / dependency evals,
-  `.lab/dps/evaluation/notes/`); RFC-0003 (advisory runtime), RFC-0006 (decoupling / adoption).
+- **Context for the evidence:** the archived eval program (term / operation / dependency evals,
+  `archive/lab/dps/evaluation/notes/`); RFC-0003 (advisory runtime), RFC-0006 (decoupling /
+  adoption).
 
 AAW v0 treats deterministic classification, dialect rules, glossary relationships, and consumer
 handlers as the load-bearing core that produces canonical, accepted meaning, including dependencies

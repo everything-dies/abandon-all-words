@@ -1,5 +1,8 @@
 # RFC-0009 — Spec-as-Program: A Denotational Semantics for Human Specs
 
+> [!WARNING] Superseded / historical — see [docs/design/redesign.md](../design/redesign.md) for the
+> current product model. This RFC remains as design history only.
+
 - **Status:** **Accepted as direction** (2026-06-22). This sets the agreed model — _not_ a complete
   implementation. Both feasibility risks were answered by prototypes: **subject extraction** (core
   grammar viable + generalizes on a blind held-out set, 7a/4b/4c; structural tail fenced fail-loud;

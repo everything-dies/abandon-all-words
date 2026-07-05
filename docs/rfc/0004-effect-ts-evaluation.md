@@ -1,5 +1,8 @@
 # RFC-0004: Effect-TS Evaluation
 
+> [!WARNING] Superseded / historical — see [docs/design/redesign.md](../design/redesign.md) for the
+> current product model. This RFC remains as design history only.
+
 Status: Accepted Direction
 
 ## Summary

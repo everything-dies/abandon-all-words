@@ -1,5 +1,8 @@
 # RFC-0001: `toIntent` Adapter And Accept-Gate
 
+> [!WARNING] Superseded / historical — see [docs/design/redesign.md](../design/redesign.md) for the
+> current product model. This RFC remains as design history only.
+
 Status: Draft, Not Implemented
 
 ## Summary
