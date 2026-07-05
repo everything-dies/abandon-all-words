@@ -8,8 +8,10 @@ parser.** Last updated: 2026-07-04.
 
 - **Design (Claude + Fernando): the visitor API — active.** The contract: parsed statement → matched
   dialect pattern → resolved terms → folded config → effect/state transition.
-- **Codex: idle** — infra plumbing T1/T4/T3 + the cascade (T2) all done + merged. Remaining infra
-  (T5 config, T7 network harness, T6 determinism) is gated/sequenced behind the API design.
+- **Codex: T8** ([#99](https://github.com/everything-dies/abandon-all-words/issues/99)) — the
+  loader: T3 paths → loaded glossary handler modules → data for the T2 cascade (TS-capable; context
+  deferred). The one clean infra brick that's design-independent; the rest (T5/T7/T6) waits behind
+  the API design.
 
 ## Done
 
@@ -37,6 +39,7 @@ parser.** Last updated: 2026-07-04.
 | T4     | Parser integration (spec.md → AST)          | ✅ done (#95)                                          |
 | T3     | Spec discovery + tree (WALK)                | ✅ done (#96)                                          |
 | T2     | Cascade engine (`compileCascade`)           | ✅ done (#97)                                          |
+| T8     | Concern loader (paths → loaded handlers)    | ▶ in flight (Codex, #99)                               |
 | T5     | Config schema + loader                      | ⏸ waits on surface sign-off                            |
 | T7     | Network mock harness (MSW-over-page.route)  | ⏸ Playwright-coupled; refine archived driver (fix bug) |
 | T6     | "Frozen world" determinism (clock/RNG/anim) | ⏸ later                                                |
