@@ -8,10 +8,8 @@ parser.** Last updated: 2026-07-04.
 
 - **Design (Claude + Fernando): the visitor API — active.** The contract: parsed statement → matched
   dialect pattern → resolved terms → folded config → effect/state transition.
-- **Codex: T8** ([#99](https://github.com/everything-dies/abandon-all-words/issues/99)) — the
-  loader: T3 paths → loaded glossary handler modules → data for the T2 cascade (TS-capable; context
-  deferred). The one clean infra brick that's design-independent; the rest (T5/T7/T6) waits behind
-  the API design.
+- **Codex: idle** — T8 (loader) done + merged; the `discover → load → fold` handlers pipeline now
+  works end-to-end. Remaining infra (T5/T7/T6 + context loading) waits behind the API design.
 
 ## Done
 
