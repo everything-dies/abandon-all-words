@@ -45,6 +45,20 @@ the effect/state channel, the query surface over the document graph.)_
   of the 3-directional fold: **Reader** = the two cascades' resolved config, **State** = the
   accumulator, **Effect** = Playwright. (Fernando's framing: Redux reducer / `useReducer` /
   `Array.prototype.reduce`.)
+- **RD5 — spec-tree context = an ordered setup-sequence** _(excerpt 3; resolves F7)_. Following
+  RD2 + RD4: the spec-tree "context" is **setup specs whose steps are prepended to the reduce** (run
+  root→leaf, before the test's own steps), **not** a deep-merge data object. The context a test
+  inherits by location is _"run these setup steps first,"_ folded into the same accumulator.
+- **RD6 — a dependency prepends its steps (fresh + seeded, isolation kept)** _(excerpt 3)_. A
+  `depends on [routine]` edge means the dependency's step-sequence is **prepended to the dependent's
+  reduce, from a fresh browser** — the accumulator is _seeded by replaying_ the routine, not by
+  sharing a context. This **de-duplicates authoring** (write a shared routine — e.g. "configure
+  these filters via the UI forms" — once; multiple scenarios depend on it) while keeping
+  `journey == test` isolation. Note the unification: **both** spec-tree context (by location, RD5)
+  **and** dependencies (by link) are just _sources of prepended setup steps_ into the one reduce.
+  _Execution optimization (later):_ where a dependency's effect is capturable as persisted state
+  (login → tokens), run once + reuse via `storageState` instead of replaying; ephemeral UI-state
+  routines (filters) replay.
 
 ## Open forks (to settle as we walk)
 
@@ -57,21 +71,12 @@ the effect/state channel, the query surface over the document graph.)_
 - **F5 — pattern authoring surface:** structural combinators vs phrase-templates vs predicates
   (contract Q1a).
 - **F6 — term resolution:** name-match vs alias index in `index.md` vs coref (contract Q2a).
-- **F7 — spec-tree "context" = setup-sequence or data-merge?** If "logged in" is a setup _spec_, the
-  spec-tree context is an **ordered setup-sequence** (run root→leaf before the test), not the
-  deep-merge-data `context` concern T2 folds today. _Pending confirm._ Maps to a Playwright **setup
-  project + `storageState`** (run login once, persist, reuse).
 - **Boundary (Q-E), per tree:** spec-tree context → boundary = the **spec-tree root** (running a
   subtree must keep ancestor context like "logged in"); glossary → invocation/marker (as decided).
-- **F8 — test-dependency graph.** A grammatical link-syntax (relative/absolute) expresses that a
-  test **depends on** another test → a (non-linear) **DAG** we scan + resolve into the execution
-  sequence (topological order). Distinct from intra-spec **splice**-links (which inline a
-  _section_). Per-test "parallelizable or not" marking — later. Maps to Playwright project
-  `dependencies` / topo scheduling.
-- **Accumulator across test boundaries?** Within a journey the accumulator threads through one
-  context. Across a `depends-on` edge: does the dependent **resume** the dependency's final
-  accumulator (shared/serial state) or start **fresh + seeded** with the dependency's state
-  (per-journey isolation via `storageState`)? Reconcile with `journey == test` isolation.
+- **F8 — dependency-graph open remainder.** The DAG → topological-order → sequence is settled (RD6).
+  Still open: **(a)** is the `depends-on` link the **same syntax** as the intra-spec **splice** link
+  (resolved by target — a _section_ vs a _test_), or a **distinct syntax**? Decide by seeing it in
+  the prompt. **(b)** per-test "parallelizable or not" marking — later.
 
 ## Excerpt log
 
@@ -79,7 +84,8 @@ _(Append-only-ish log of the walkthrough. Per excerpt: the source text, Fernando
 Playwright-level end result, his grammar snippet, and the resolution — what it forced in the API and
 which forks it moved. Pruned when a later excerpt supersedes an earlier take.)_
 
-| #   | Excerpt (source)                                                                                             | Playwright end result                                                                                                                     | Grammar snippet                                                                         | Resolution / forks moved                                                                           |
-| --- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| 1   | Directory framing: test lives under `logged-in/` (vs `logged-out/`); `logged-in/` root declares "logged in". | Before `goto`, set auth state (localStorage tokens) so the app renders authenticated — `storageState` (setup project) or `addInitScript`. | _(pending)_ "logged in" as a setup spec: `Set the auth token to "…"` (generic dialect). | Resolved RD1–RD3; opened F7 + boundary-per-tree.                                                   |
-| 2   | The reduce model + a test-dependency graph.                                                                  | Fold over steps from a virgin browser; deps → topo order → sequence; parallelize per-test (later).                                        | `reduce((acc, step) => next, virginBrowser)`; a `depends on [other test]` link-syntax.  | Resolved RD4 (journey = reduce = State channel). Opened F8 (dep graph) + accumulator-across-tests. |
+| #   | Excerpt (source)                                                                                                    | Playwright end result                                                                                                                     | Grammar snippet                                                                         | Resolution / forks moved                                                                                       |
+| --- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| 1   | Directory framing: test lives under `logged-in/` (vs `logged-out/`); `logged-in/` root declares "logged in".        | Before `goto`, set auth state (localStorage tokens) so the app renders authenticated — `storageState` (setup project) or `addInitScript`. | _(pending)_ "logged in" as a setup spec: `Set the auth token to "…"` (generic dialect). | Resolved RD1–RD3; opened F7 + boundary-per-tree.                                                               |
+| 2   | The reduce model + a test-dependency graph.                                                                         | Fold over steps from a virgin browser; deps → topo order → sequence; parallelize per-test (later).                                        | `reduce((acc, step) => next, virginBrowser)`; a `depends on [other test]` link-syntax.  | Resolved RD4 (journey = reduce = State channel). Opened F8 (dep graph) + accumulator-across-tests.             |
+| 3   | Dependency use-case: de-dup a shared routine across scenarios (e.g. configure filter forms before testing a table). | Fresh browser per test; replay the dependency's steps to seed; `storageState`-reuse as an optimization for persisted-state deps (login).  | `depends on [routine]` — prepends the routine's steps into the reduce.                  | Resolved RD5 (context = setup-sequence) + RD6 (dep = prepend/replay, isolation kept). Open: link-syntax (F8a). |
