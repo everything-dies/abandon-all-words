@@ -35,6 +35,7 @@
     "@aaw/markdown": "workspace:*",
     "@aaw/prose-ast": "workspace:*",
     "commander": "^15.0.0",
+    "jiti": "^2.7.0",
     "playwright": "^1.49.0",
     "tinyglobby": "^0.2.17",
     "valibot": "^1.4.1"
