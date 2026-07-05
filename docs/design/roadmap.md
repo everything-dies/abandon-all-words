@@ -37,7 +37,7 @@ parser.** Last updated: 2026-07-04.
 | T4     | Parser integration (spec.md → AST)          | ✅ done (#95)                                          |
 | T3     | Spec discovery + tree (WALK)                | ✅ done (#96)                                          |
 | T2     | Cascade engine (`compileCascade`)           | ✅ done (#97)                                          |
-| T8     | Concern loader (paths → loaded handlers)    | ▶ in flight (Codex, #99)                               |
+| T8     | Concern loader (paths → loaded handlers)    | ✅ done (#99)                                          |
 | T5     | Config schema + loader                      | ⏸ waits on surface sign-off                            |
 | T7     | Network mock harness (MSW-over-page.route)  | ⏸ Playwright-coupled; refine archived driver (fix bug) |
 | T6     | "Frozen world" determinism (clock/RNG/anim) | ⏸ later                                                |
