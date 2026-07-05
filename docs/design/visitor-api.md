@@ -37,6 +37,14 @@ the effect/state channel, the query surface over the document graph.)_
 - **RD3 — Minimal files, introduced as-needed, never anticipated** _(excerpt 1)_. Create only what
   the reference actually requires, when it requires it; refine configs/specs incrementally — no
   upfront scaffolding of the tree.
+- **RD4 — The journey is a `reduce`** _(excerpt 2)_. Execution = a fold over an ordered step
+  sequence, starting from an **empty accumulator = a virgin browser**; each step transforms the
+  accumulator (state) for the next: `reduce((acc, step) => next, virginBrowser)`. **Setup-context
+  steps** (`define localStorage / cookies` — "logged in") and **test-action steps** (`click a link`,
+  `change route`) are the **same kind** — both fold the accumulator. This is the **State** channel
+  of the 3-directional fold: **Reader** = the two cascades' resolved config, **State** = the
+  accumulator, **Effect** = Playwright. (Fernando's framing: Redux reducer / `useReducer` /
+  `Array.prototype.reduce`.)
 
 ## Open forks (to settle as we walk)
 
@@ -55,6 +63,15 @@ the effect/state channel, the query surface over the document graph.)_
   project + `storageState`** (run login once, persist, reuse).
 - **Boundary (Q-E), per tree:** spec-tree context → boundary = the **spec-tree root** (running a
   subtree must keep ancestor context like "logged in"); glossary → invocation/marker (as decided).
+- **F8 — test-dependency graph.** A grammatical link-syntax (relative/absolute) expresses that a
+  test **depends on** another test → a (non-linear) **DAG** we scan + resolve into the execution
+  sequence (topological order). Distinct from intra-spec **splice**-links (which inline a
+  _section_). Per-test "parallelizable or not" marking — later. Maps to Playwright project
+  `dependencies` / topo scheduling.
+- **Accumulator across test boundaries?** Within a journey the accumulator threads through one
+  context. Across a `depends-on` edge: does the dependent **resume** the dependency's final
+  accumulator (shared/serial state) or start **fresh + seeded** with the dependency's state
+  (per-journey isolation via `storageState`)? Reconcile with `journey == test` isolation.
 
 ## Excerpt log
 
@@ -62,6 +79,7 @@ _(Append-only-ish log of the walkthrough. Per excerpt: the source text, Fernando
 Playwright-level end result, his grammar snippet, and the resolution — what it forced in the API and
 which forks it moved. Pruned when a later excerpt supersedes an earlier take.)_
 
-| #   | Excerpt (source)                                                                                             | Playwright end result                                                                                                                     | Grammar snippet                                                                         | Resolution / forks moved                         |
-| --- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| 1   | Directory framing: test lives under `logged-in/` (vs `logged-out/`); `logged-in/` root declares "logged in". | Before `goto`, set auth state (localStorage tokens) so the app renders authenticated — `storageState` (setup project) or `addInitScript`. | _(pending)_ "logged in" as a setup spec: `Set the auth token to "…"` (generic dialect). | Resolved RD1–RD3; opened F7 + boundary-per-tree. |
+| #   | Excerpt (source)                                                                                             | Playwright end result                                                                                                                     | Grammar snippet                                                                         | Resolution / forks moved                                                                           |
+| --- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| 1   | Directory framing: test lives under `logged-in/` (vs `logged-out/`); `logged-in/` root declares "logged in". | Before `goto`, set auth state (localStorage tokens) so the app renders authenticated — `storageState` (setup project) or `addInitScript`. | _(pending)_ "logged in" as a setup spec: `Set the auth token to "…"` (generic dialect). | Resolved RD1–RD3; opened F7 + boundary-per-tree.                                                   |
+| 2   | The reduce model + a test-dependency graph.                                                                  | Fold over steps from a virgin browser; deps → topo order → sequence; parallelize per-test (later).                                        | `reduce((acc, step) => next, virginBrowser)`; a `depends on [other test]` link-syntax.  | Resolved RD4 (journey = reduce = State channel). Opened F8 (dep graph) + accumulator-across-tests. |
