@@ -16,11 +16,10 @@ Last updated: 2026-07-06.
 (nothing clean left that isn't design-entangled or anticipatory). **Next move is Fernando's:** give
 the **next north-star excerpt** with its Playwright-level end result + an inspirational grammar
 snippet — e.g. the top of `## Steps` (`Open Experiments` …) for hop-1 verb/object matching, or
-`Fill the [initial fields](#initial-fields)`
-
-- its table for the link-splice + table-as-form. Claude then traces it through the 5 hops (see
-  [contract](visitor-api-contract.md)), refines, and records the resolved piece + moved forks below.
-  **Convention:** Fernando writes in Portuguese; docs + code stay in English.
+`Fill the [initial fields](#initial-fields)` with its table (the link-splice and table-as-form
+case). Claude then traces it through the 5 hops (see [contract](visitor-api-contract.md)), refines,
+and records the resolved piece and the forks it moved. **Convention:** Fernando writes in
+Portuguese; docs and code stay in English.
 
 ## The emerging API
 
