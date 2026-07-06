@@ -6,11 +6,21 @@ resolved and pruned/revised when superseded**. It is the crystallizing API — t
 [contract doc](visitor-api-contract.md) is the fixed scaffold (the 5 hops + design space);
 [north-star-reference](north-star-reference.md) is the fixed target.
 
-Status: **empty scaffold** — fills as Fernando walks the reference (each excerpt: its
-Playwright-level end result + an inspirational grammar snippet → we refine → a resolved piece lands
-here).
+Status: **in progress** — excerpts 1–3 resolved (RD1–RD6); mid-walkthrough.
 
-Last updated: 2026-07-04 (created).
+Last updated: 2026-07-06.
+
+**▶ Resume point (after a break).** We are walking the
+[north-star reference](north-star-reference.md) excerpt-by-excerpt. The infra spine is **done** (T1
+/ T4 / T3 / T2 / T8 — `discover → parse → load → fold` works end-to-end, on `main`); Codex is idle
+(nothing clean left that isn't design-entangled or anticipatory). **Next move is Fernando's:** give
+the **next north-star excerpt** with its Playwright-level end result + an inspirational grammar
+snippet — e.g. the top of `## Steps` (`Open Experiments` …) for hop-1 verb/object matching, or
+`Fill the [initial fields](#initial-fields)`
+
+- its table for the link-splice + table-as-form. Claude then traces it through the 5 hops (see
+  [contract](visitor-api-contract.md)), refines, and records the resolved piece + moved forks below.
+  **Convention:** Fernando writes in Portuguese; docs + code stay in English.
 
 ## The emerging API
 
