@@ -1,0 +1,31 @@
+examples/recover-a-draft.md
+  s_8dc1149c6e7695::t_037808b9abfe9f 1-5
+docs/evidence.md
+  s_8dc1149c6e7695::t_2766fab6cd3ea8 22-23,47-48
+  s_8dc1149c6e7695::t_a6013035cff333 41
+  s_8dc1149c6e7695::t_2bd0b98a1f8b84 33-37,42-43
+  s_8dc1149c6e7695::t_037808b9abfe9f 1-21,24-32,38-40,44-46,49-57
+README.md
+  s_8dc1149c6e7695::t_a6013035cff333 46-47
+  s_8dc1149c6e7695::t_037808b9abfe9f 3-5,7,9-10,14,16-18,23,25,28-32,35-44
+  s_8dc1149c6e7695::t_2766fab6cd3ea8 11-12,20-21
+docs/participate.md
+  s_8dc1149c6e7695::t_037808b9abfe9f 1-2,6-8,14-24,30-38
+  s_8dc1149c6e7695::t_2766fab6cd3ea8 3-5,9-13,25-29,39-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "32d52f27ed41742c13298becfc59c66398dffa2f",
+  "prompts": {},
+  "sessions": {
+    "s_8dc1149c6e7695": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019ef9dd-0f1b-7630-bd54-6251be3dfb91",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
