@@ -1,64 +1,47 @@
 # Abandon All Words
 
-Abandon All Words explores how to use ordinary Markdown as the source for software behavior tests.
-The parser turns a spec into structured JSON and traces each statement back to its original wording.
-Binding those statements to application actions and assertions is still in design.
+> Restore the draft.
+>
+> Restore the **latest** draft.
 
-## Try the parser
+Latest edited, saved, or archived? The author should be able to see which meaning the test used.
 
-From the repository root, use Node.js 24 and pnpm 10.12.1. This walkthrough uses the structural
-Markdown parser and runs without a browser, Python, or language models.
+Abandon All Words is an experimental toolchain for turning ordinary Markdown into software behavior
+tests. The goal is for the people who describe a journey to recognize their words in the test
+result. Developers supply the application-specific actions and assertions. When a sentence leaves an
+important choice unresolved, the proposed runner should point to the source and stop before acting.
+
+## What works today
+
+The structural parser preserves statements and their Markdown source spans. The linguistic pipeline
+adds syntax and diagnostics with external workers. The library can also discover glossary folders,
+load handler modules, and combine handlers from parent and child folders.
+
+Matching prose to application actions and executing a journey are still in design. The browser probe
+is a separate tool for observing a running app.
+
+## Try the sentence pair
+
+From the repository root, with Node.js 24 and pnpm 10.12.1:
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm build
+out=$(mktemp -d)
+node packages/cli/dist/src/index.js parse examples/recover-a-draft.md --out "$out"
+cat "$out/recover-a-draft.prose-ast.json"
 ```
 
-Try a one-line instruction under a heading, using a fresh temporary directory for input and output:
+The output contains two `Sentence` nodes with distinct source spans. This path uses no browser,
+Python, or language models. See the [walkthrough and recorded evidence](docs/evidence.md) for what
+the result establishes.
 
-```sh
-demo=$(mktemp -d)
-printf '# New notebook\n\nOpen [Notes](./notes.md).\n' > "$demo/journey.md"
-node packages/cli/dist/src/index.js parse "$demo/journey.md" --out "$demo/output"
-cat "$demo/output/journey.prose-ast.json"
-```
+## Help shape the next experiment
 
-The statement reads `Open Notes.` in the JSON, but it still carries the link to `./notes.md`, the
-heading `New notebook`, and the character offsets of the original Markdown. `parse` also accepts a
-directory and writes one `prose-ast/v1` document per Markdown file.
+The next product milestone is one source-linked action on a synthetic app, paired with a case that
+stops on an unresolved choice. [Work with us](docs/participate.md) if you write specs, build test
+tools, study language, or can sponsor an evaluation. Follow progress in
+[open issues](https://github.com/everything-dies/abandon-all-words/issues?q=is%3Aissue%20is%3Aopen).
 
-## Other entry points
-
-- **Browser probe.** `abandon-all-words probe` opens a URL in Playwright Chromium, records network
-  activity, and reports what rendered. It takes a URL, not a spec. After building, run
-  `node packages/abandon-all-words/dist/src/cli.js probe --help` for options. To run it against your
-  own app, install the browser with
-  `pnpm --filter @everything-dies/abandon-all-words exec playwright install chromium`, then use
-  `--url http://127.0.0.1:5173` in place of `--help` if your app listens there. Logs and screenshots
-  can contain application data.
-- **Library.** The experimental [TypeScript interfaces](packages/abandon-all-words/src/index.ts)
-  discover specs and glossary folders, parse individual specs, and load and combine glossary
-  handlers in inheritance order.
-- **Language research.** The [parser CLI](packages/cli/src/index.ts) also exposes `linguistics` for
-  raw tool output and evaluators for syntax (`evaluate-a1`), references between mentions
-  (`evaluate-a1-coref`), and grammaticality (`evaluate-a2`). These are separate experiments with
-  external workers, models, or grammars; they are not stages of the quick start.
-
-## Project state
-
-The [design notes](docs/design/redesign.md) describe the proposed path from parsed specs to test
-execution. There were no open issues at the December 6, 2026 refresh. The
-[open issues list](https://github.com/everything-dies/abandon-all-words/issues?q=is%3Aissue%20is%3Aopen)
-shows the current queue.
-
-To check the compiled tests after `pnpm build`, pass the files directly to Node. On Node.js 24, the
-workspace's `pnpm test` script stops at the Markdown package because it passes a directory instead
-of test files.
-
-```sh
-node --test 'packages/*/dist/test/**/*.test.js'
-```
-
-## License
-
-The project code is licensed under the [Apache License 2.0](LICENSE).
+Maintained by [Fernando Camargo](https://github.com/fernandocamargo). The project code uses the
+[Apache License 2.0](LICENSE).
