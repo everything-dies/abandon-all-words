@@ -1,72 +1,50 @@
 # What this is about
 
-This project is currently a TypeScript library and CLI for turning human-written Markdown specs into
-deterministic, source-backed testing artifacts. The long-term execution path is a library-owned
+The people who know a product's rules and exceptions should be able to write the tests that protect
+them. A support specialist knows where users get stuck. An operations expert knows the conditions
+under which a routine must change. Product owners, project managers, designers, developers, and QA
+engineers each see different ways the same feature can succeed or fail. Each should be able to put
+that knowledge into a test in their own words.
+
+Those Markdown journeys become a shared manual precise enough to describe ordinary use, variations,
+and exceptions, and to support automated verification of the behavior they describe. Developers
+provide the reusable pieces that connect the manual to the application. They should rarely have to
+translate a whole journey into test code.
+
+Abandon All Words is currently a TypeScript library and CLI for turning human-written Markdown specs
+into deterministic, source-backed testing artifacts. The long-term design calls for a library-owned
 runner that registers tests in memory during build or test startup. Vite, Playwright, MSW, and other
-tooling integrations are integration targets, not the identity of the project.
+tools are integration targets.
 
-The pipeline starts with deterministic source analysis, glossary indexing, and classification. LLM
-Advisory may help normalize varied human phrasing, but it remains opt-in, untrusted suggestion data
-until deterministic code, visitors, locks, or humans accept it. Consumer-owned handlers decide how
-accepted meaning eventually becomes browser interactions, mocked network behavior, fixture setup,
-assertions, or reports.
+The pipeline begins with deterministic source analysis, glossary indexing, and classification. The
+Term Index and deterministic classification provide canonical evidence for product vocabulary.
+Opt-in LLM Advisory can suggest normalizations and interpretations. Those suggestions are untrusted
+until deterministic code, visitors, locks, or humans accept them. Consumer-owned handlers decide how
+accepted meaning becomes browser interactions, mocked network behavior, fixture setup, assertions,
+or reports.
 
-The goal is to empower the people who understand the business rules, product specifications, edge
-cases, and expected user behavior most deeply to define usage plans and diverse user journeys
-themselves. These descriptions become part of a shared knowledge base: an ultra-explicit manual that
-documents how the application should behave across scenarios, variations, and functional
-expectations, while also enabling automated verification of everything described there.
-
-At the same time, this approach avoids placing additional demands on the development team to
-manually translate every requirement into test code. Tests written by the same people who
-implemented a feature can also suffer from inherent bias: developers often test what they know they
-built, rather than every way the feature might be used, misunderstood, combined with other flows, or
-broken by future changes. This limits the confidence those tests can provide when significant
-refactoring, redesign, or architectural changes are required.
-
-AI-generated test code alone does not fully solve this problem either. During development, generated
-code is frequently modified, rewritten, or discarded across iterations, which means the original
-intent behind a test can easily become diluted or lost. By keeping the source of truth in
-natural-language Markdown files, the system preserves the human reasoning, product expectations, and
-business context behind each test case.
-
-Consequently, anyone involved in shaping the product—project managers, product owners, designers,
-developers, QA engineers, support teams, or domain experts—is welcome to describe and document
-specific routines from their own perspective and experience. This also aligns naturally with
-agent-based workflows, since the input is plain human language written in Markdown and can therefore
-be read, extended, challenged, and maintained by both humans and AI agents.
-
-Philosophically, this should not be a Gherkin dialect. It is a Markdown-native intent language:
-human documents remain the source of product meaning, deterministic artifacts preserve source
-structure, the Term Index and deterministic classification provide canonical vocabulary evidence,
-and LLM Advisory can suggest non-authoritative interpretations when enabled. Consumer-owned handlers
-decide how accepted intents become Playwright actions, MSW behavior, fixture setup, assertions, or
-reports.
+This is a Markdown-native language for expressing intent, independent of Gherkin syntax. The
+author's document remains the source of product meaning, and deterministic artifacts preserve its
+structure. Humans and agents can read, extend, challenge, and maintain the same document. Even when
+generated test code gets rewritten or discarded, the Markdown keeps the reasoning, expected
+behavior, and business context in view.
 
 # Why this exists
 
-Modern applications often have far more expected behavior than their automated test suites actually
-describe. Many business rules live in tickets, design discussions, product meetings, Slack threads,
-QA notes, support conversations, or in the heads of people who understand the product deeply. Even
-when these rules are eventually translated into tests, that translation usually depends on
-developers or QA engineers manually turning human expectations into code.
+How many rules in an application are written down only in a ticket, a design discussion, a product
+meeting, a Slack thread, or a QA or support note? How many live only with the people who use the
+product every day? Today, going from knowing a rule to testing it usually requires a developer or QA
+engineer to turn that rule into code.
 
-This creates several problems.
+That handoff shapes what the team tests. Developers can verify the paths they built and the
+assumptions they considered. The people who use or support the software know other paths, the ways
+users misunderstand a feature, and the combinations that can break when the app changes. When those
+perspectives are missing from the suite, a green run offers less confidence during a refactor,
+redesign, or architectural change.
 
-First, the people who best understand the product are not always the people writing the tests.
-Product owners, designers, support teams, QA specialists, and domain experts may know exactly how a
-feature should behave, but they often cannot directly encode that knowledge into the test suite.
-
-Second, automated tests tend to reflect implementation knowledge. Developers naturally test the
-paths they know, the assumptions they made, and the cases they considered while building the
-feature. This is useful, but it can also create blind spots. The resulting tests may confirm that
-the implementation behaves as expected from the developer’s perspective, while missing scenarios
-that matter from a user, business, or product perspective.
-
-Third, documentation and verification are usually separated. Markdown documents, product specs, user
-stories, and acceptance criteria describe intent, while Playwright tests verify behavior. Over time,
-these two sources drift apart. The documentation may become stale, the tests may become hard to
-understand, and the original reasoning behind a scenario may disappear.
+The handoff also creates two records. Markdown specs, user stories, and acceptance criteria carry
+the intent. Playwright tests verify behavior. The records can drift until the documentation is
+outdated, the tests are hard to read, and nobody remembers why a check was added.
 
 These concerns are not only theoretical. Practical experience and academic research both suggest
 that software requirements become more reliable when the people who understand the product, business
@@ -84,46 +62,34 @@ developers, shared examples can create a common language between stakeholders an
 teams, and empirical studies report improvements in collaboration, requirement clarity, requirement
 tracking, and artifact reuse.
 
-The lesson is that product knowledge should remain present, explicit, and reviewable throughout the
-verification process. This library exists to reduce exactly that gap by allowing stakeholders to
-describe the behaviors, routines, scenarios, exceptions, UI interactions, and expectations they care
-about before that knowledge is compressed into implementation-specific test code.
+The point is to keep product knowledge visible and reviewable all the way through verification. Let
+stakeholders describe the routines, exceptions, interactions, and outcomes that matter in language
+they can check together. Use the same Markdown as the source for registering tests in memory.
+Generated files can help with debugging, exports, or compatibility. The normal execution path should
+work without them.
 
-Its purpose is to make human-readable product knowledge directly useful for automated testing.
-Instead of treating documentation as passive text and tests as separate code, the library treats
-Markdown as an executable source of intent. The same document that explains how the application
-should behave can also become the foundation for in-memory test-runner registrations. Generated
-files may exist as explicit debug, export, or compatibility artifacts, but they should not be
-required in the normal execution path.
-
-The long-term goal is not only to make test creation faster. The deeper goal is to make product
-understanding more explicit, more collaborative, and more verifiable.
+Faster authoring is useful. The deeper goal is to make what the team knows about the product
+explicit enough to discuss, revise, and verify together.
 
 # Product thesis
 
-AAW lets the people who own product requirements write user-journey tests in plain Markdown, so
-behavior can be verified from the perspective of the people who define it rather than being
-re-encoded only through developer bias.
+When the required vocabulary and technical bindings exist, a product expert can write a journey in
+plain Markdown and have it checked from their perspective. Unsupported or ambiguous wording should
+produce a clear diagnostic. It takes both the prose and the application-specific bindings to make a
+test meaningful.
 
-The core promise is not that every vague sentence becomes a correct test. The promise is that a
-human-readable product flow can become source-backed test behavior when the required product
-vocabulary and technical bindings exist, and that unsupported or ambiguous meaning becomes a clear
-diagnostic instead of a confident guess.
-
-The one failure mode that voids the promise is a wrong-reason outcome: a test passes or fails
-because AAW misread the prose, not because the application behaved the way the author meant. A false
-pass is worse than no test because it gives developers false confidence. The quality bar for the MVP
-is therefore:
+The failure that breaks the promise is a pass or fail caused by a misreading of the spec. A false
+pass gives developers confidence they have not earned. The quality bar for the MVP comes down to one
+question.
 
 > Does every pass and every fail happen for a reason the human author would recognize?
 
-An honest "this sentence cannot be faithfully tested yet" diagnostic is a successful outcome. A
-silent wrong-reason pass is the critical failure.
+“This sentence cannot be faithfully tested yet” is an honest and useful result. A test that passes
+quietly for the wrong reason is the critical failure.
 
-The economic bet is binding reuse. AAW should reduce developer load only if occasional
-developer-authored bindings, visitors, resource mappings, and handlers cover many
-stakeholder-authored specs. If developers must hand-bind almost every new term in almost every new
-spec, AAW has added work rather than removed it.
+The economic bet is binding reuse. Developers write bindings, visitors, resource mappings, and
+handlers occasionally. Product experts use them across many specs. If nearly every new term in
+nearly every new spec needs its own binding, the tool has increased the team's workload.
 
 # Usage and first configuration
 
