@@ -1,64 +1,64 @@
-# abandon-all-words
+# Abandon All Words
 
-Markdown-native human spec interpreter experiments for Abandon All Words.
+Abandon All Words explores how to use ordinary Markdown as the source for software behavior tests.
+The parser turns a spec into structured JSON and traces each statement back to its original wording.
+Binding those statements to application actions and assertions is still in design.
 
-## Current implementation
+## Try the parser
 
-The current implementation is an experimental deterministic interpreter spine:
+From the repository root, use Node.js 24 and pnpm 10.12.1. This walkthrough uses the structural
+Markdown parser and runs without a browser, Python, or language models.
 
-- `surface.parse` parses Markdown Human Specs into a source-anchored `surface/v0` artifact.
-- `tree.sectionize` rebuilds structural section containment and preserves statements, tables, and
-  inline links as `tree/v0`.
-- `terms.index`, `terms.find`, and `terms.scan` build and query a deterministic glossary-backed
-  `terms/v0` index.
-- `classification.from({ tree, terms })` emits deterministic `classification/v0` term and operation
-  spans across scenario titles, statements, and table header/data cells with source anchors, hashes,
-  provenance, and ambiguity diagnostics.
-- `evaluation.from({ classification, truth, advisory })` scores deterministic and optional advisory
-  term-span and operation candidates against human-labeled ground truth, including negative labels
-  and unlabeled false-positive predictions. Advisory term suggestions need typed `termId` values,
-  and advisory operation suggestions need typed `operationId` values, to score as known identities.
-- `operations.vocabulary`, `operations.scan`, and `operations.find` expose the provisional closed
-  operation label space used by the first interpretive eval.
-- `advisory.from` can run advisory providers through `mock`, `ollama`, or `openai`; advisory output
-  remains untrusted suggestion data.
-- `config.load`, `runner.load`, and `visitors.collect` load the current lab project shape and
-  grouped visitor modules.
-
-It does not perform intent normalization, build-time test registration, or runtime dispatch yet.
-
-CLI smoke examples:
-
-```shell
-npm run build
-node packages/cli/dist/src/index.js parse .refs/dps-ui-specs-from-user-manual-v0.1/src --out /tmp/aaw-parse
-node packages/cli/dist/src/index.js linguistics .refs/dps-ui-specs-from-user-manual-v0.1/src --out /tmp/aaw-linguistics
-node packages/cli/dist/src/index.js evaluate-a1 prose-ast/04-any-english/gold --out /tmp/aaw-a1-evaluation.json
+```sh
+pnpm install --frozen-lockfile
+pnpm build
 ```
 
-`parse` emits `prose-ast/v1` JSON, `linguistics` emits raw tool JSON, and `evaluate-a1` compares the
-current Stanza+benepar fusion against the ratified A1 gold.
+Try a one-line instruction under a heading, using a fresh temporary directory for input and output:
 
-## Tooling
+```sh
+demo=$(mktemp -d)
+printf '# New notebook\n\nOpen [Notes](./notes.md).\n' > "$demo/journey.md"
+node packages/cli/dist/src/index.js parse "$demo/journey.md" --out "$demo/output"
+cat "$demo/output/journey.prose-ast.json"
+```
 
-Runtime dependencies:
+The statement reads `Open Notes.` in the JSON, but it still carries the link to `./notes.md`, the
+heading `New notebook`, and the character offsets of the original Markdown. `parse` also accepts a
+directory and writes one `prose-ast/v1` document per Markdown file.
 
-- `unified`, `remark-parse`, and `remark-gfm`: parse Markdown and GFM tables into source-positioned
-  syntax trees.
-- `valibot`: validates schema-owned artifacts behind internal parse helpers.
-- `Ramda`: supports shared functional collection work in workspace packages.
+## Other entry points
 
-Development dependencies:
+- **Browser probe.** `abandon-all-words probe` opens a URL in Playwright Chromium, records network
+  activity, and reports what rendered. It takes a URL, not a spec. After building, run
+  `node packages/abandon-all-words/dist/src/cli.js probe --help` for options. To run it against your
+  own app, install the browser with
+  `pnpm --filter @everything-dies/abandon-all-words exec playwright install chromium`, then use
+  `--url http://127.0.0.1:5173` in place of `--help` if your app listens there. Logs and screenshots
+  can contain application data.
+- **Library.** The experimental [TypeScript interfaces](packages/abandon-all-words/src/index.ts)
+  discover specs and glossary folders, parse individual specs, and load and combine glossary
+  handlers in inheritance order.
+- **Language research.** The [parser CLI](packages/cli/src/index.ts) also exposes `linguistics` for
+  raw tool output and evaluators for syntax (`evaluate-a1`), references between mentions
+  (`evaluate-a1-coref`), and grammaticality (`evaluate-a2`). These are separate experiments with
+  external workers, models, or grammars; they are not stages of the quick start.
 
-- TypeScript: compiles the parser, CLI, and exported types.
-- Node type definitions: support Node 20 APIs in TypeScript.
-- Prettier: formats Markdown, JSON, JSONC, YAML, and TypeScript through VS Code format-on-save and
-  CLI scripts.
+## Project state
 
-Useful commands:
+The [design notes](docs/design/redesign.md) describe the proposed path from parsed specs to test
+execution. There were no open issues at the December 6, 2026 refresh. The
+[open issues list](https://github.com/everything-dies/abandon-all-words/issues?q=is%3Aissue%20is%3Aopen)
+shows the current queue.
 
-- `npm run build`
-- `npm test`
-- `npm run check`
-- `npm run format`
-- `npm run format:check`
+To check the compiled tests after `pnpm build`, pass the files directly to Node. On Node.js 24, the
+workspace's `pnpm test` script stops at the Markdown package because it passes a directory instead
+of test files.
+
+```sh
+node --test 'packages/*/dist/test/**/*.test.js'
+```
+
+## License
+
+The project code is licensed under the [Apache License 2.0](LICENSE).
